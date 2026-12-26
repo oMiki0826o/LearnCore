@@ -8,10 +8,11 @@ export const questionKey=(q:Question)=>q.id+':'+q.revision;
 export function scoped(questions:Question[],scope:Scope):Question[]{return [...new Map(questions.filter(q=>(scope.subjects?.length?scope.subjects.includes(q.subject):q.subject===scope.subject)&&(!scope.family||examFamily(q.source)===scope.family)&&(!scope.examKey||examKey(q.source)===scope.examKey)&&(!scope.year||q.source.year===scope.year)&&(!scope.topics?.length||q.topics.some(t=>scope.topics!.includes(t)))).map(q=>[questionKey(q),q])).values()];}
 export function eligible(questions:Question[],scope:Scope):Question[]{return scoped(questions,scope).filter(q=>scope.paper?q.contentMode==='pdf':(q.contentMode??'inline')==='inline'||(q.contentMode==='pdf'&&!!q.source.url&&!!scope.readyPapers?.includes(q.source.url)));}
 export function scopeCounts(questions:Question[],scope:Scope){return {total:scoped(questions,scope).length,available:eligible(questions,scope).length};}
+export function completePaper(questions:Question[],scope:Scope):boolean{if(!scope.examKey)return false;const all=scoped(questions,scope),ready=eligible(questions,scope);const expected=all[0]?.source.examQuestionCount;return Number.isInteger(expected)&&expected===all.length&&all.length===ready.length&&all.every(q=>q.source.examQuestionCount===expected)&&new Set(all.map(q=>q.source.number)).size===all.length;}
 export function buildSession(questions:Question[],attempts:Record<string,boolean>,reviews:ReviewState,opts:SessionOptions):Question[]{
  const limit=Number.isFinite(opts.count)?Math.max(0,Math.min(500,Math.floor(opts.count))):20;
  let qs=eligible(questions,opts.scope);
- if(opts.scope.complete){const total=scoped(questions,opts.scope);const declared=new Set(total.map(q=>q.source.examQuestionCount).filter(n=>n!==undefined));if(!opts.scope.examKey||total.length!==qs.length||qs.length>limit||declared.size>1||(declared.size===1&&![...declared].includes(total.length)))return [];}
+ if(opts.scope.complete&&(!completePaper(questions,opts.scope)||qs.length>limit||opts.mode!=='exam'))return [];
  if(opts.mode==='wrong')qs=qs.filter(q=>attempts[questionKey(q)]===false);
  if(opts.mode==='adaptive')return planPractice(qs,reviews,questionKey,opts.now,limit);
  if(opts.mode==='exam')return qs.sort((a,b)=>(a.source.year??0)-(b.source.year??0)||a.source.number.localeCompare(b.source.number,undefined,{numeric:true})).slice(0,limit);
