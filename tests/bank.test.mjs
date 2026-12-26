@@ -10,7 +10,7 @@ test('all five official years contain 20 unique references each',()=>{
  assert.equal(new Set(bank.questions.map(q=>q.id)).size,100);
  for(let y=111;y<=115;y++)assert.equal(filterQuestions(bank.questions,{years:[y]}).length,20);
  assert.equal(bank.questions.filter(q=>q.response.type==='manual').length,10);
- assert.equal(bank.questions.filter(q=>q.contentMode==='inline').length,18);
+ assert.equal(bank.questions.filter(q=>q.contentMode==='inline').length,49);
 });
 test('runtime pack equals independent authoring database',()=>assert.deepEqual(JSON.parse(readFileSync('dist/packs/gsat-math-a.json','utf8')),bank));
 test('actual source, chapter and official answer are joined',()=>{
@@ -35,9 +35,20 @@ test('constant arithmetic equivalence and malformed input',()=>{
 });
 
 test('every question has independent source regions and an original solution draft',()=>{
- assert.equal(bank.questions.filter(q=>q.contentMode==='pdf').length,82);
+ assert.equal(bank.questions.filter(q=>q.contentMode==='pdf').length,51);
  assert.ok(bank.questions.every(q=>q.source.regions?.length&&q.title&&q.solution.length>20&&q.solutionStatus==='draft'));
  assert.ok(bank.questions.filter(q=>Number(q.source.number)>=18).every(q=>q.source.groupRegions?.length));
  const q=bank.questions.find(q=>q.contentMode==='pdf');
  assert.throws(()=>parsePack({...bank,questions:[{...q,source:{...q.source,regions:[{page:1,x:0,y:0,width:2,height:.3}]}}]}));
+});
+
+test('inline choices are actual content; reported 111 Q7 is directly answerable',()=>{
+ const direct=bank.questions.filter(q=>q.contentMode==='inline');
+ assert.ok(direct.every(q=>!q.content.includes('從官方原卷顯示')));
+ for(const q of direct)if(['single','multiple'].includes(q.response.type))assert.ok(q.response.options.every(o=>o.text.trim()&&!/^選項\s*\d+$/.test(o.text)));
+ const q=direct.find(q=>q.id==='tw-gsat-math-a-111-q07');
+ assert.ok(q.content.includes('5n-21'));
+ assert.equal(q.response.options.length,5);
+ assert.equal(grade(q,['2','4']),true);
+ assert.equal(grade(q,['2']),false);
 });
