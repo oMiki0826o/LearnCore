@@ -1,4 +1,4 @@
-import {categories,families,categoryMatches,examFamily,examCollections,type Category,type ExamFamily} from './catalog.js';
+import {categories,families,categoryMatches,examFamily,examCollections,courses,courseMatches,disciplineTopics,type Course,type Category,type ExamFamily} from './catalog.js';
 import {t,language,setLanguage} from './i18n.js';
 import {storePaper,removePaper} from './pdf.js';
 import type {Pack,Question,Subject} from './core.js';
@@ -8,7 +8,7 @@ import {listBanks,putBank,deleteBank} from './bank-store.js';
 const el=<K extends keyof HTMLElementTagNameMap>(tag:K,text='',cls='')=>{const e=document.createElement(tag);e.textContent=text;e.className=cls;return e;};
 const btn=(text:string,fn:()=>void,cls='')=>{const b=el('button',text,cls);b.type='button';b.onclick=fn;return b;};
 type Tab='study'|'years'|'stats'|'settings';
-type Route={tab:Tab;subject?:string;group?:string;topic?:string;year?:number;paper?:boolean;category?:Category;family?:ExamFamily;examKey?:string;subjects?:string[]};
+type Route={tab:Tab;subject?:string;group?:string;topic?:string;year?:number;paper?:boolean;category?:Category;course?:string;family?:ExamFamily;examKey?:string;subjects?:string[]};
 type Ports={root:HTMLElement;pack:()=>Pack;builtin:()=>Pack;readyPapers:()=>readonly string[];refreshPapers:()=>Promise<void>;known:(q:Question)=>boolean|undefined;due:(q:Question)=>boolean;start:(scope:Scope,mode:Mode,count:number)=>boolean;resume:()=>boolean;canResume:()=>boolean;activate:(p:Pack|null)=>void;theme:()=>string;toggleTheme:()=>void;clear:()=>void};
 const icons:Record<string,string>={algebra:'M7 20c4 0 4-6 6-12 1-4 2-5 5-5 M8 11h10',geometry:'M3 20L12 4l9 16z M9 20a5 5 0 0 0-3-4',data:'M3 20h18 M5 17V9h3v8 M11 17V4h3v13 M17 17v-6h3v6',matrix:'M5 3H3v18h2 M19 3h2v18h-2 M8 7h2 M14 7h2 M8 12h2 M14 12h2 M8 17h2 M14 17h2',study:'M3 5h7v14H3z M10 5h7v14h-7 M17 6l4-1 3 14-4 1z',years:'M4 6h16v15H4z M4 10h16 M8 3v5 M16 3v5',stats:'M4 20h16 M5 16v-5 M11 16V5 M17 16V8',settings:'M4 7h16 M4 12h16 M4 17h16 M8 4v6 M16 9v6 M10 14v6',back:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',mixed:'M3 6h3c5 0 7 12 12 12h3 M17 14l4 4-4 4 M3 18h3c5 0 7-12 12-12h3 M17 2l4 4-4 4',timed:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 7v5l4 2',streak:'M13 2c2 5-4 6-2 10 2 1 4-1 4-3 4 4 5 8 1 11-4 3-11 1-11-5 0-4 4-7 8-13z',adaptive:'M4 8a8 8 0 1 1 0 8 M4 3v5h5 M12 8v4l3 2',wrong:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 7v6 M12 16v1',exam:'M5 3h10l4 4v14H5z M14 3v5h5 M8 12h8 M8 16h8',search:'M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14 M15 15l5 5'};
 function icon(name:string){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.65');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.setAttribute('aria-hidden','true');const p=document.createElementNS(svg.namespaceURI,'path');p.setAttribute('d',icons[name]??icons.exam);svg.append(p);return svg;}
@@ -49,16 +49,52 @@ export function createNavigation(p:Ports){
  if((category==='science'||category==='social')||(!category&&family)){for(const bank of banks){for(const cat of (category?[category]:['science','social'] as const)){const ids=bank.subjects.filter(s=>categoryMatches(cat,s.id)).map(s=>s.id);if(ids.length<2)continue;const scope:Scope={subject:ids[0],subjects:ids,family,readyPapers:p.readyPapers()};for(const exam of examCollections(scoped(bank.questions,scope))){if(new Set(exam.questions.map(q=>q.subject)).size<2)continue;const full={...scope,examKey:exam.key,complete:true};if(!completePaper(bank.questions,full))continue;const label=[exam.year,exam.label,t('完整試卷')].filter(Boolean).join(' ');list.prepend(card(label,bank.subjects.filter(s=>exam.questions.some(q=>q.subject===s.id)).map(s=>s.name).join(' · '),()=>{if(p.pack().id!==bank.id)p.activate(bank.id===p.builtin().id?null:bank);launch(full,'exam',500);},'exam'));}}}}
  if(!list.children.length)list.append(el('p',t('尚未安裝題庫'),'notice'));
  list.append(btn(t('前往題庫管理'),()=>go({tab:'settings'}),'setting-row'));}).catch(()=>{if(id===renderId)list.append(el('p',t('無法讀取本機題庫'),'notice'));});}
- function study(){if(!route.subject&&!route.category){catalog();return;}if(!route.subject){const cfg=categories.find(c=>c.id===route.category);top(t(cfg?.label??'選擇科目'),()=>go({tab:'study'}));bankList(route.category);return;}
+ function coursePage(course:Course){
+ const category=course.category;top(t(course.label),()=>go({tab:'study',category}));
+ const list=el('div');p.root.append(list);const id=renderId;
+ void listBanks().then(imported=>{
+ if(id!==renderId)return;
+ const banks=[p.builtin(),...imported.filter(b=>b.id!==p.builtin().id)];
+ const matches=banks.flatMap(bank=>bank.subjects.filter(s=>bank.questions.some(q=>q.subject===s.id&&courseMatches(course,q))).map(subject=>({bank,subject})));
+ const open=(bank:Pack,s:Subject,group?:string)=>{if(p.pack().id!==bank.id)p.activate(bank.id===p.builtin().id?null:bank);go({tab:'study',category,course:course.id,family:course.family,subject:s.id,group});};
+ if(!course.integrated&&matches.length===1){open(matches[0].bank,matches[0].subject);return;}
+ if(course.integrated){
+ for(const {bank,subject} of matches.filter(x=>x.subject.id===course.integrated)){
+  const scope:Scope={subject:subject.id,family:course.family};
+  list.append(card(t('全部練習'),countLabel(scope,bank),()=>open(bank,subject),category));
+ }
+ for(const bank of banks){const ids=matches.filter(x=>x.bank.id===bank.id&&x.subject.id!==course.integrated).map(x=>x.subject.id);
+ if(ids.length>1){const scope:Scope={subject:ids[0],subjects:ids,family:course.family};list.append(card(t('跨科混合練習'),countLabel(scope,bank),()=>{if(p.pack().id!==bank.id)p.activate(bank.id===p.builtin().id?null:bank);launch(scope,'mixed',20);},'mixed'));}}
+ }
+ for(const discipline of course.disciplines){
+ const label=categories.find(c=>c.id===category)?.subjects.find(s=>s.id===discipline)?.label??discipline;
+ const rows=matches.filter(x=>x.subject.id===discipline||x.subject.id.startsWith(discipline+'-'));
+ let shown=false;
+ if(course.integrated)for(const {bank,subject} of matches.filter(x=>x.subject.id===course.integrated)){
+ const topics=disciplineTopics(subject,discipline);if(!topics.length)continue;
+ const scope:Scope={subject:subject.id,family:course.family,topics};
+ if(!scopeCounts(bank.questions,scope).total)continue;
+ list.append(card(t(label),countLabel(scope,bank),()=>open(bank,subject,discipline),discipline));shown=true;
+ }
+ for(const {bank,subject} of rows){list.append(card(course.integrated?t(label):subject.name,countLabel({subject:subject.id,family:course.family},bank),()=>open(bank,subject),discipline));shown=true;}
+ if(!shown)list.append(card(t(label),t('尚未安裝題庫'),()=>go({tab:'settings'}),discipline));
+ }
+ list.append(btn(t('前往題庫管理'),()=>go({tab:'settings'}),'setting-row'));
+ }).catch(()=>{if(id===renderId)list.append(el('p',t('無法讀取本機題庫'),'notice'));});
+ }
+ function study(){if(!route.subject&&!route.category){catalog();return;}
+ const course=courses(route.category??'custom').find(c=>c.id===route.course);
+ if(!route.subject){if(course){coursePage(course);return;}const cfg=categories.find(c=>c.id===route.category);top(t(cfg?.label??'選擇科目'),()=>go({tab:'study'}));const entries=courses(route.category??'custom');if(entries.length){for(const c of entries)p.root.append(card(t(c.label),t(c.family==='gsat'?'學測歷屆':'分科測驗歷屆'),()=>go({tab:'study',category:c.category,course:c.id,family:c.family}),c.integrated??c.disciplines[0]));return;}bankList(route.category);return;}
  const subjects=p.pack().subjects;const subject=subjects.find(s=>s.id===route.subject);
  if(!subject){catalog();return;}
  const groups=topicGroups(subject),group=groups.find(g=>g.id===route.group),topic=subject.topics.find(t=>t.id===route.topic);
- if(topic){scopePage(subject,scopeOf(subject,{topics:[topic.id]}),topic.name,()=>go({tab:'study',category:route.category,family:route.family,subject:subject.id,group:group?.id}));return;}
- if(group){top(group.id==='other'?t(group.name):group.name,()=>go({tab:'study',category:route.category,family:route.family,subject:subject.id}),subject.name);const scope=scopeOf(subject,{topics:group.topics});p.root.append(modes(scope));if(p.canResume())p.root.append(card(t('繼續練習'),t('上一次的練習進度'),()=>{p.resume();},'resume'));for(const id of group.topics){const t=subject.topics.find(t=>t.id===id)!;const qs=all(scopeOf(subject,{topics:[id]})),c=counts(qs);p.root.append(card(t.name,countLabel(scopeOf(subject,{topics:[id]})),()=>go({tab:'study',category:route.category,family:route.family,subject:subject.id,group:group.id,topic:id}),c.total&&c.correct===c.total?'done':topicIcons[id]??'exam',qs));}return;}
- top(subject.name,()=>go({tab:'study',category:route.category}),t(subject.id==='math-a'?'學測練習':'題庫練習'));const scope=scopeOf(subject),qs=all(scope),c=counts(qs);const overview=el('section','','overview-panel');overview.append(el('h2',t('總體進度')),progress(qs),el('p',t('{correct} / {total} 題已答對',{correct:c.correct,total:c.total})+' · '+countLabel(scope),'muted'));p.root.append(overview,modes(scope));
+ if(topic){scopePage(subject,scopeOf(subject,{topics:[topic.id]}),topic.name,()=>go({tab:'study',category:route.category,course:route.course,family:route.family,subject:subject.id,group:group?.id}));return;}
+ if(group){top(group.id==='other'?t(group.name):group.name,()=>go(course?.integrated?{tab:'study',category:route.category,course:course.id,family:course.family}:{tab:'study',category:route.category,course:route.course,family:route.family,subject:subject.id}),subject.name);const scope=scopeOf(subject,{topics:group.topics});p.root.append(modes(scope));if(p.canResume())p.root.append(card(t('繼續練習'),t('上一次的練習進度'),()=>{p.resume();},'resume'));for(const id of group.topics){const t=subject.topics.find(t=>t.id===id)!;const qs=all(scopeOf(subject,{topics:[id]})),c=counts(qs);p.root.append(card(t.name,countLabel(scopeOf(subject,{topics:[id]})),()=>go({tab:'study',category:route.category,course:route.course,family:route.family,subject:subject.id,group:group.id,topic:id}),c.total&&c.correct===c.total?'done':topicIcons[id]??'exam',qs));}return;}
+ top(course&&!course.integrated?t(course.label):subject.name,()=>go({tab:'study',category:route.category,course:course?.integrated?course.id:undefined,family:course?.integrated?course.family:undefined}),t(route.family==='gsat'||subject.id==='math-a'?'學測練習':route.family==='ast'?'分科測驗歷屆':'題庫練習'));const scope=scopeOf(subject),qs=all(scope),c=counts(qs);const overview=el('section','','overview-panel');overview.append(el('h2',t('總體進度')),progress(qs),el('p',t('{correct} / {total} 題已答對',{correct:c.correct,total:c.total})+' · '+countLabel(scope),'muted'));p.root.append(overview,modes(scope));
  if(p.canResume())p.root.append(card(t('繼續練習'),t('返回上次的練習進度'),()=>{p.resume();},'resume'));
  const wrong=card(t('複習錯題'),t('{n} 題等待複習',{n:counts(direct(scope)).wrong}),()=>launch(scope,'wrong',20),'wrong');wrong.disabled=!counts(direct(scope)).wrong;p.root.append(wrong,el('h2',t('章節'),'section-label'));
- for(const g of groups){const gq=all(scopeOf(subject,{topics:g.topics}));p.root.append(card(g.id==='other'?t(g.name):g.name,t('{n} 個章節',{n:g.topics.length})+' · '+countLabel(scopeOf(subject,{topics:g.topics})),()=>go({tab:'study',category:route.category,family:route.family,subject:subject.id,group:g.id}),g.id,gq));}
+ if(course&&subject.id!==course.integrated){for(const topic of subject.topics){const scope=scopeOf(subject,{topics:[topic.id]});const qs=all(scope);if(qs.length)p.root.append(card(topic.name,countLabel(scope),()=>go({tab:'study',category:route.category,course:route.course,family:route.family,subject:subject.id,topic:topic.id}),topicIcons[topic.id]??'exam',qs));}return;}
+ for(const g of groups){const gq=all(scopeOf(subject,{topics:g.topics}));p.root.append(card(g.id==='other'?t(g.name):g.name,t('{n} 個章節',{n:g.topics.length})+' · '+countLabel(scopeOf(subject,{topics:g.topics})),()=>go({tab:'study',category:route.category,course:route.course,family:route.family,subject:subject.id,group:g.id}),g.id,gq));}
  }
  function years(){if(!route.family){top(t('歷屆試題'));for(const f of families)p.root.append(card(t(f.label),t('按年份瀏覽'),()=>go({tab:'years',family:f.id}),'exam'));return;}
  if(!route.subject){top(t(families.find(f=>f.id===route.family)?.label??'歷屆試題'),()=>go({tab:'years'}));bankList(undefined,route.family);return;}
