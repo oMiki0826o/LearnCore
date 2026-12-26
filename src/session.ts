@@ -1,14 +1,12 @@
 import {planPractice,type ReviewState} from './adaptive.js';
 import type {Question,Subject} from './core.js';
 export type Mode='exam'|'mixed'|'adaptive'|'wrong'|'timed'|'streak';
-export type Scope={subject:string;topics?:string[];year?:number;paper?:boolean};
+export type Scope={subject:string;topics?:string[];year?:number;paper?:boolean;readyPapers?:readonly string[]};
 export type SessionOptions={mode:Mode;scope:Scope;count:number;now:number;random?:()=>number};
 export const questionKey=(q:Question)=>q.id+':'+q.revision;
-export function eligible(questions:Question[],scope:Scope):Question[]{
- return [...new Map(questions.filter(q=>q.subject===scope.subject&&
-  (!scope.year||q.source.year===scope.year)&&(!scope.topics?.length||q.topics.some(t=>scope.topics!.includes(t)))&&
-  (scope.paper?q.contentMode==='pdf':(q.contentMode??'inline')==='inline')).map(q=>[questionKey(q),q])).values()];
-}
+export function scoped(questions:Question[],scope:Scope):Question[]{return [...new Map(questions.filter(q=>q.subject===scope.subject&&(!scope.year||q.source.year===scope.year)&&(!scope.topics?.length||q.topics.some(t=>scope.topics!.includes(t)))).map(q=>[questionKey(q),q])).values()];}
+export function eligible(questions:Question[],scope:Scope):Question[]{return scoped(questions,scope).filter(q=>scope.paper?q.contentMode==='pdf':(q.contentMode??'inline')==='inline'||(q.contentMode==='pdf'&&!!q.source.url&&!!scope.readyPapers?.includes(q.source.url)));}
+export function scopeCounts(questions:Question[],scope:Scope){return {total:scoped(questions,scope).length,available:eligible(questions,scope).length};}
 export function buildSession(questions:Question[],attempts:Record<string,boolean>,reviews:ReviewState,opts:SessionOptions):Question[]{
  const limit=Number.isFinite(opts.count)?Math.max(0,Math.min(500,Math.floor(opts.count))):20;
  let qs=eligible(questions,opts.scope);

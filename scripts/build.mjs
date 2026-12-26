@@ -8,6 +8,7 @@ const require=createRequire(import.meta.url);
 rmSync('dist',{recursive:true,force:true});
 execFileSync(process.platform==='win32'?'tsc.cmd':'tsc',['-p','tsconfig.json'],{stdio:'inherit',shell:process.platform==='win32'});
 cpSync('public','dist',{recursive:true});
+execFileSync(process.execPath,['scripts/icons.mjs'],{stdio:'inherit'});
 execFileSync(process.execPath,['scripts/compile-bank.mjs'],{stdio:'inherit'});
 mkdirSync('dist/vendor',{recursive:true});
 cpSync('node_modules/fflate/esm/browser.js','dist/vendor/fflate.js');
