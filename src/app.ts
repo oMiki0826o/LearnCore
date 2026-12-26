@@ -1,3 +1,4 @@
+import {setupUpdates} from './update.js';
 import {scatterFigure} from './figure.js';
 import {t} from './i18n.js';
 import {buildSession,questionKey,summary,type Scope,type Mode} from './session.js';
@@ -121,9 +122,4 @@ function practice(){
  update();typeset(card);
 }
 const url=new URLSearchParams(location.search).get('pack');new RemoteProvider('./packs/gsat-math-a.json').load().then(async p=>{builtin=p;pack=p;try{const active=stored<string>('learncore:active-bank','');if(url)pack=await fetchImport(url);else pack=(await listBanks()).find(b=>b.id===active)??p;}catch(e){console.warn('Using bundled bank',e);}await refreshPapers();restoreSession();const now=Date.now();for(const q of pack.questions){const id=qkey(q);if(!reviews[id]&&typeof attempts[id]==='boolean'){reviews[id]={...recordReview(undefined,attempts[id],now),dueAt:now};}}save(reviewKey,reviews);home();}).catch(e=>{clear();root.append(el('h1',t('無法載入題庫')),el('p',String(e.message)),button(t('重試'),()=>location.reload(),'primary'));});
-if('serviceWorker' in navigator){
- let controlled=!!navigator.serviceWorker.controller,reloading=false;
- navigator.serviceWorker.addEventListener('controllerchange',()=>{if(controlled&&!reloading){reloading=true;location.reload();}controlled=true;});
- function offer(reg:ServiceWorkerRegistration){if(!reg.waiting||!navigator.serviceWorker.controller||document.querySelector('.update-banner'))return;const bar=el('aside','','update-banner');bar.setAttribute('role','status');bar.append(el('span',t('有新版本可以使用')),button(t('更新'),()=>{reg.waiting?.postMessage('ACTIVATE_UPDATE');bar.remove();},'primary'),button(t('稍後'),()=>bar.remove()));document.body.append(bar);}
- window.addEventListener('load',()=>{void navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{offer(reg);reg.addEventListener('updatefound',()=>{const worker=reg.installing;worker?.addEventListener('statechange',()=>{if(worker.state==='installed')offer(reg);});});return reg.update();}).catch(()=>{});});
-}
+setupUpdates();

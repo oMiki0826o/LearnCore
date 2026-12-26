@@ -26,6 +26,7 @@ jobs:
           trap 'kill $SERVER' EXIT
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           python tests/browser.py
+          python tests/update-browser.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

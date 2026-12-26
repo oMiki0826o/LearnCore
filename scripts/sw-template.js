@@ -3,7 +3,7 @@ const PREFIX='learncore:'+self.registration.scope+':';
 const NAME=PREFIX+CACHE;
 const allowed=new Set(ASSETS.map(p=>new URL(p,self.registration.scope).href));
 const index=new URL('./index.html',self.registration.scope).href;
-self.addEventListener('install',e=>e.waitUntil(caches.open(NAME).then(c=>c.addAll(ASSETS))));
+self.addEventListener('install',e=>e.waitUntil(caches.open(NAME).then(c=>c.addAll(ASSETS.map(url=>new Request(new URL(url,self.registration.scope),{cache:'reload',integrity:INTEGRITY[url]})))).catch(async err=>{await caches.delete(NAME);throw err;})));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;

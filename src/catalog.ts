@@ -1,4 +1,4 @@
-import type {Source,Question} from './core.js';
+import type {Source,Question,Subject} from './core.js';
 export type Category='chinese'|'english'|'math'|'science'|'social'|'custom';
 export type ExamFamily='gsat'|'ast'|'mock'|'other'|'custom';
 export const categories:readonly {id:Category;label:string;subjects:readonly {id:string;label:string}[]}[]=[
@@ -22,3 +22,16 @@ export function examFamily(source:Source):ExamFamily{
 export function examKey(s:Source):string{return JSON.stringify([examFamily(s),s.year??null,s.examId??s.exam,s.examId?null:s.url??null]);}
 export function examCollections(qs:Question[]){const m=new Map<string,{key:string;label:string;year?:number;family:ExamFamily;questions:Question[]}>();for(const q of qs){const s=q.source,key=examKey(s);let e=m.get(key);if(!e){e={key,label:s.exam,year:s.year,family:examFamily(s),questions:[]};m.set(key,e);}e.questions.push(q);}return [...m.values()].sort((a,b)=>(b.year??0)-(a.year??0)||a.label.localeCompare(b.label)||a.key.localeCompare(b.key));}
 export function categoryMatches(category:Category,id:string){return category==='custom'||subjectIds(category).some(x=>id===x||id.startsWith(x+'-'));}
+
+export type Course={id:string;label:string;family:'gsat'|'ast';category:'science'|'social';integrated?:string;disciplines:readonly string[]};
+const integrated=(category:'science'|'social',label:string,disciplines:string[]):Course=>({id:'gsat-'+category,label,family:'gsat',category,integrated:category,disciplines});
+const ast=(category:'science'|'social',id:string,label:string):Course=>({id:'ast-'+id,label,family:'ast',category,disciplines:[id]});
+const courseCatalog:readonly Course[]=[
+ integrated('science','學測自然',['physics','chemistry','biology','earth-science']),
+ ast('science','physics','分科物理'),ast('science','chemistry','分科化學'),ast('science','biology','分科生物'),
+ integrated('social','學測社會',['history','geography','civics']),
+ ast('social','history','分科歷史'),ast('social','geography','分科地理'),ast('social','civics','分科公民與社會')
+];
+export const courses=(category:Category)=>courseCatalog.filter(c=>c.category===category);
+export const disciplineTopics=(subject:Subject,id:string)=>subject.topics.filter(t=>t.id===id||t.id.startsWith(id+'-')).map(t=>t.id);
+export function courseMatches(course:Course,q:Question):boolean{return examFamily(q.source)===course.family&&(q.subject===course.integrated||course.disciplines.some(d=>q.subject===d||q.subject.startsWith(d+'-')));}

@@ -23,8 +23,13 @@ mkdirSync('dist/vendor/pdfjs',{recursive:true});
 for(const p of ['pdf.mjs','pdf.worker.mjs'])cpSync(join('node_modules/pdfjs-dist/legacy/build',p),join('dist/vendor/pdfjs',p));
 for(const p of ['cmaps','standard_fonts','wasm','LICENSE']){const from=join('node_modules/pdfjs-dist',p);if(existsSync(from))cpSync(from,join('dist/vendor/pdfjs',p),{recursive:true});}
 const walk=(dir)=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(join(dir,e.name)):[join(dir,e.name)]);
-const assets=walk('dist').filter(p=>!p.endsWith('sw.js')).sort();
-const h=createHash('sha256');for(const p of assets){h.update(p);h.update(readFileSync(p));}
+const assets=walk('dist').filter(p=>!p.endsWith('sw.js')&&!p.endsWith('version.json')).sort();
+const template=readFileSync('scripts/sw-template.js','utf8');
+const h=createHash('sha256');h.update(template);for(const p of assets){h.update(p);h.update(readFileSync(p));}
 const version='learncore-'+h.digest('hex').slice(0,16);
+const html=readFileSync('dist/index.html','utf8');
+writeFileSync('dist/index.html',html.replace('</head>','<meta name="learncore-version" content="'+version+'"></head>'));
+writeFileSync('dist/version.json',JSON.stringify({version})+'\n');
 const urls=assets.map(p=>'./'+p.slice(5).replaceAll('\\','/'));
-writeFileSync('dist/sw.js','const CACHE='+JSON.stringify(version)+';const ASSETS='+JSON.stringify(urls)+';\n'+readFileSync('scripts/sw-template.js','utf8'));
+const integrity=Object.fromEntries(assets.map((p,i)=>[urls[i],'sha256-'+createHash('sha256').update(readFileSync(p)).digest('base64')]));
+writeFileSync('dist/sw.js','const CACHE='+JSON.stringify(version)+';const ASSETS='+JSON.stringify(urls)+';const INTEGRITY='+JSON.stringify(integrity)+';\n'+template);

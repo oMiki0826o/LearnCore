@@ -1,5 +1,17 @@
 export type Locale='zh-Hant'|'en';
 const en:Record<string,string>={
+"學測自然":"GSAT Science",
+"分科物理":"AST Physics",
+"分科化學":"AST Chemistry",
+"分科生物":"AST Biology",
+"學測社會":"GSAT Social Studies",
+"分科歷史":"AST History",
+"分科地理":"AST Geography",
+"分科公民與社會":"AST Civics",
+"全部練習":"All questions",
+"正在更新…":"Updating…",
+"更新未完成，請稍後再試":"Update not completed. Try again later.",
+"更新會重新載入頁面，尚未送出的答案可能遺失。確定更新？":"Updating reloads the app. Unsubmitted answers may be lost. Continue?",
 "自然":"Science",
 "社會":"Social studies",
 "國寫":"Chinese writing",

@@ -49,9 +49,13 @@ with sync_playwright() as p:
     page.get_by_role('heading',name='選擇科目',exact=True).wait_for()
     assert page.locator('.subject-tile').count()==6
     tap(page,'自然')
+    page.get_by_text('分科物理',exact=True).wait_for()
+    tap(page,'學測自然')
     page.get_by_text('地球科學',exact=True).wait_for()
     tab(page,'練習')
     tap(page,'社會')
+    page.get_by_text('分科公民與社會',exact=True).wait_for()
+    tap(page,'學測社會')
     page.get_by_text('公民與社會',exact=True).wait_for()
     tab(page,'練習')
     page.screenshot(path=str(qa/'00-subjects.png'),animations='disabled')
