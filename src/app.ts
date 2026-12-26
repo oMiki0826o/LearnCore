@@ -2,13 +2,12 @@ import {buildSession,questionKey,summary,type Scope,type Mode} from './session.j
 import {createNavigation} from './navigation.js';
 import {listBanks} from './bank-store.js';
 import {fetchImport} from './bank-import.js';
-import {recordReview,planPractice,topicStats,type ReviewState} from './adaptive.js';
+import {recordReview,type ReviewState} from './adaptive.js';
 import {paperPanel} from './pdf.js';
-import {RemoteProvider,filterQuestions,grade,sourceLabel,type Pack,type Question} from './core.js';
+import {RemoteProvider,grade,sourceLabel,type Pack,type Question} from './core.js';
 const root=document.querySelector<HTMLElement>('#app')!;
 const el=<K extends keyof HTMLElementTagNameMap>(tag:K,text='',cls='')=>{const e=document.createElement(tag);e.textContent=text;e.className=cls;return e;};
 const button=(text:string,fn:()=>void,cls='')=>{const e=el('button',text,cls);e.type='button';e.onclick=fn;return e;};
-const select=(label:string,options:[string,string][])=>{const s=el('select');s.setAttribute('aria-label',label);for(const [v,t] of options){const o=el('option',t);o.value=v;s.append(o);}return s;};
 const link=(text:string,url:string)=>{const a=el('a',text,'source-link');a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;};
 type MJ={startup?:{promise?:Promise<unknown>};typesetPromise?:(nodes:HTMLElement[])=>Promise<unknown>;typesetClear?:(nodes:HTMLElement[])=>void};
 function mathJax(){return (window as unknown as {MathJax?:MJ}).MathJax;}
@@ -30,10 +29,10 @@ let theme=stored<string>(themeKey,'light');if(!['light','dark'].includes(theme))
 function applyTheme(){const t=theme==='system'?preferred():theme;document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]')?.setAttribute('content',t==='dark'?'#20201e':'#f4f2ee');}
 applyTheme();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
 function stopTimer(){if(timer!==undefined){window.clearInterval(timer);timer=undefined;}}
-function sessionSave(){save(sessionKey,{pack:pack.id,version:pack.version,ids:queue.map(questionKey),pos,results,mode:sessionMode,deadline});}
+function sessionSave(nextPos=pos){save(sessionKey,{pack:pack.id,version:pack.version,ids:queue.map(questionKey),pos:nextPos,results,mode:sessionMode,deadline});}
 function sessionClear(){queue=[];pos=0;results=[];deadline=0;stopTimer();save(sessionKey,null);}
 function restoreSession(){const s=stored<{pack:string;version:string;ids:string[];pos:number;results:(boolean|null)[];mode:Mode;deadline:number}|null>(sessionKey,null);
- if(!s||s.pack!==pack.id||s.version!==pack.version||!Array.isArray(s.ids)||!Array.isArray(s.results)||!Number.isInteger(s.pos)||s.pos<0||s.pos>=s.ids.length||s.results.length!==s.pos||!s.results.every(x=>x===null||typeof x==='boolean')||!['exam','mixed','adaptive','wrong','timed','streak'].includes(s.mode))return;
+ if(!s||s.pack!==pack.id||s.version!==pack.version||!Array.isArray(s.ids)||!Array.isArray(s.results)||!Number.isInteger(s.pos)||s.pos<0||s.pos>=s.ids.length||s.results.length!==s.pos||!s.results.every(x=>x===null||typeof x==='boolean')||!Number.isFinite(s.deadline)||!['exam','mixed','adaptive','wrong','timed','streak'].includes(s.mode))return;
  const byId=new Map(pack.questions.map(q=>[questionKey(q),q]));const qs=s.ids.map(id=>byId.get(id));if(qs.some(q=>!q)||new Set(s.ids).size!==s.ids.length)return;
  queue=qs as Question[];pos=s.pos;results=s.results;sessionMode=s.mode;deadline=s.deadline;
 }
@@ -66,7 +65,7 @@ function practice(){
  stopTimer();const q=queue[pos];if(!q||(sessionMode==='timed'&&Date.now()>=deadline)){finish();return;}
  clear();window.scrollTo(0,0);root.classList.remove('browse-screen');root.classList.add('practice-screen');
  const h=el('header','','practice-header'),nav=el('div','','practice-nav');
- const back=button('×',home,'back-button');back.setAttribute('aria-label','返回題庫');
+ const back=button('×',()=>{if(committed){pos++;if(pos>=queue.length||(sessionMode==='streak'&&outcome===false))sessionClear();else sessionSave();}home();},'back-button');back.setAttribute('aria-label','返回題庫');
  const subject=pack.subjects.find(s=>s.id===q.subject);
  const topic=subject?.topics.find(t=>t.id===q.topics[0])?.name??subject?.name??q.subject;
  const title=el('div','','practice-title');title.append(el('strong',topic),el('span',subject?.name??q.subject,'muted'));
@@ -76,7 +75,7 @@ function practice(){
  const source=el('div','','question-meta');source.append(el('p',sourceLabel(q),'source'));const r=q.response;
  source.append(el('span',r.type==='single'?'單選題':r.type==='multiple'?'多選題':r.type==='manual'?'非選擇題':'選填題','type-label'));card.append(source);
  if(q.contentMode!=='pdf')card.append(el('h1',q.content,'question'));
- let available=q.contentMode!=='pdf',submitted=false;
+ let available=q.contentMode!=='pdf',submitted=false,committed=false;let outcome:boolean|null=null;
  const original=el('details','','source-details');original.append(el('summary',q.contentMode==='pdf'?'原始試卷':'查看原卷'));
  if(q.source.url)original.append(link('大考中心原卷',q.source.url+(q.source.page?'#page='+String(q.source.page+1):'')));
  if(q.source.regions?.length){const panel=paperPanel(q);original.append(panel);if(q.contentMode==='pdf'){original.open=true;panel.addEventListener('paper-state',e=>{available=(e as CustomEvent<boolean>).detail;controls.hidden=!available;update();});}}
@@ -103,14 +102,14 @@ function practice(){
  }else if(r.type==='manual'){controls.append(el('p','寫出解題過程，再自行評閱。','muted'));const input=el('textarea');input.setAttribute('aria-label','解題過程');input.rows=5;const sk='learncore:written:'+qkey(q);input.value=stored<string>(sk,'');input.oninput=()=>save(sk,input.value);controls.append(input);ready=()=>true;
  }else{const {wrap,input}=mathInput('答案');controls.append(wrap);getAnswer=()=>input.value;ready=()=>!!input.value.trim();input.addEventListener('input',()=>update());controls.addEventListener('click',()=>update());}
  card.append(controls,result);root.append(card);
- let outcome:boolean|null=null;const next=()=>{results.push(outcome);pos++;sessionSave();if(sessionMode==='streak'&&outcome===false){finish();return;}practice();};const setResult=(ok:boolean)=>{outcome=ok;attempts[qkey(q)]=ok;save(key,attempts);reviews[qkey(q)]=recordReview(reviews[qkey(q)],ok,Date.now());save(reviewKey,reviews);};
+ const commitOutcome=()=>{if(committed)return;committed=true;results.push(outcome);if(sessionMode==='streak'&&outcome===false)save(sessionKey,null);else sessionSave(pos+1);};const next=()=>{commitOutcome();pos++;if(sessionMode==='streak'&&outcome===false){finish();return;}practice();};const setResult=(ok:boolean)=>{outcome=ok;attempts[qkey(q)]=ok;save(key,attempts);reviews[qkey(q)]=recordReview(reviews[qkey(q)],ok,Date.now());save(reviewKey,reviews);commitOutcome();};
  const actions=el('footer','','actions practice-footer');const skip=button('跳過',()=>{if(!available){next();return;}reveal(true);},'skip-button');const confirm=button(r.type==='manual'?'查看評分原則':'確認答案',()=>{if(available&&ready())reveal(false);},'primary');actions.append(skip,confirm);root.append(actions);
  function update(){confirm.disabled=submitted||!available||!ready();}
  function reveal(skipped:boolean){if(submitted)return;submitted=true;update();controls.querySelectorAll('math-field').forEach(x=>(x as MathField).readOnly=true);controls.querySelectorAll('button,input,textarea').forEach(x=>(x as HTMLButtonElement|HTMLInputElement|HTMLTextAreaElement).disabled=true);
   const ok=!skipped&&r.type!=='manual'&&grade(q,getAnswer());
   if(r.type==='manual'&&!skipped){result.append(el('h2','自行評閱'));if(q.source.rubricUrl)result.append(link('官方評分原則',q.source.rubricUrl));const row=el('div','','row');row.append(button('已掌握',()=>{setResult(true);next();}),button('需要複習',()=>{setResult(false);next();}));result.append(row);actions.replaceChildren(button('下一題',next,'primary'));}
   else{
-   if(!skipped)setResult(ok);
+   if(!skipped)setResult(ok);else commitOutcome();
    result.append(el('h2',skipped?'已跳過':ok?'答對了':'答錯了',skipped?'':ok?'correct':'incorrect'));
    if(r.type==='single'||r.type==='multiple'){for(const b of choiceButtons){const id=b.dataset.id!;if(r.answer.includes(id))b.dataset.evaluation='correct';else if(chosen.includes(id))b.dataset.evaluation='incorrect';}const list=(ids:string[])=>ids.map(id=>letters(id)+' · '+(q.contentMode==='pdf'?'原卷 ('+id+')':r.options.find(o=>o.id===id)?.text??id)).join('\n');if(!skipped)result.append(el('p','你的答案','muted'),el('p',list(chosen),'answer-value'));result.append(el('p','正確答案','muted'),el('p',list(r.answer),'answer-value'));}
    else if(r.type!=='manual'){const ans=Array.isArray(r.answer)?r.answer.join(' / '):String(r.answer);result.append(el('p','正確答案','muted'),el('p',ans,'answer-value'));}

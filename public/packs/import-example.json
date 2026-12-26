@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "example-custom-bank",
+  "version": "1.0.0",
+  "subjects": [
+    {
+      "id": "example",
+      "name": "自訂科目",
+      "topics": [
+        {
+          "id": "arithmetic",
+          "name": "基本運算"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "example-01",
+      "revision": 1,
+      "subject": "example",
+      "topics": [
+        "arithmetic"
+      ],
+      "source": {
+        "kind": "demo",
+        "exam": "自製練習",
+        "number": "1"
+      },
+      "content": "$1+1$ 等於多少？",
+      "response": {
+        "type": "single",
+        "options": [
+          {
+            "id": "a",
+            "text": "1"
+          },
+          {
+            "id": "b",
+            "text": "2"
+          }
+        ],
+        "answer": [
+          "b"
+        ]
+      },
+      "solution": "$1+1=2$。"
+    }
+  ]
+}

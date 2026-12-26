@@ -17,3 +17,9 @@ The original question records are not republished as PDFs. The browser bundles P
 ## Adaptive practice
 
 src/adaptive.ts is independent of subject and UI. Incorrect attempts become due after 10 minutes; consecutive correct attempts use 1, 3, 7, 14, 30, 60 and 90 day intervals. Due questions precede new questions from weaker topics (smoothed observed accuracy). Future-due items are excluded and each session is limited to 20 unique records. The existing filters are preserved. Review state is local and revision-scoped; manual self-assessment is not objective grading. This heuristic is not FSRS or a validated mastery estimator.
+
+## Navigation and bank library
+
+- src/navigation.ts: route-based subject/group/chapter/year browsing and settings UI, no dropdown-based chapter navigation.
+- src/session.ts: pure scope, deduplication, mode and group-aware random selection; session summary. Timed mode uses a 15-minute absolute deadline, up to 20 questions. Streak mode ends after the first wrong answer. Session progress is stored by bank ID/version and question revision.
+- src/bank-import.ts / bank-store.ts: bounded validated JSON input, explicit preview and atomic IndexedDB commit. No arbitrary scripts, no bundled bank replacement. Browser imports compiled JSON; source Markdown compiler remains CLI.
