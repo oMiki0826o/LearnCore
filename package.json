@@ -1,1 +1,19 @@
-{"name":"learncore","version":"0.1.0","private":true,"type":"module","scripts":{"build":"node scripts/build.mjs","test":"tsc -p tsconfig.json && node --test tests/*.test.mjs","typecheck":"tsc --noEmit -p tsconfig.json","dev":"npm run build && node scripts/serve.mjs"},"devDependencies":{"typescript":"5.8.3"}}
+{
+  "name": "learncore",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "tsc -p tsconfig.json && node scripts/compile-bank.mjs && node --test tests/*.test.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "dev": "npm run build && node scripts/serve.mjs",
+    "compile-bank": "node scripts/compile-bank.mjs"
+  },
+  "dependencies": {
+    "mathjax-full": "3.2.2"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  }
+}

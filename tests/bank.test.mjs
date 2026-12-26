@@ -1,0 +1,35 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {compileBank} from '../scripts/compile-bank.mjs';
+import {parsePack,filterQuestions,grade} from '../dist/src/core.js';
+import {arithmetic,equivalent} from '../dist/src/math.js';
+const bank=compileBank('database/packs/gsat-math-a');
+test('all five official years contain 20 unique references each',()=>{
+ assert.equal(parsePack(bank).questions.length,100);
+ assert.equal(new Set(bank.questions.map(q=>q.id)).size,100);
+ for(let y=111;y<=115;y++)assert.equal(filterQuestions(bank.questions,{years:[y]}).length,20);
+ assert.equal(bank.questions.filter(q=>q.response.type==='manual').length,10);
+ assert.equal(bank.questions.filter(q=>q.contentMode==='inline').length,18);
+});
+test('runtime pack equals independent authoring database',()=>assert.deepEqual(JSON.parse(readFileSync('dist/packs/gsat-math-a.json','utf8')),bank));
+test('actual source, chapter and official answer are joined',()=>{
+ const q=bank.questions.find(q=>q.id==='tw-gsat-math-a-115-q01');
+ assert.equal(q.source.year,115);assert.equal(q.source.number,'1');assert.equal(q.source.page,1);
+ assert.equal(grade(q,['2']),true);assert.equal(grade(q,['1']),false);
+ assert.ok(filterQuestions(bank.questions,{years:[115],topics:['probability']}).includes(q));
+ assert.ok(bank.questions.filter(q=>q.contentMode==='reference').every(q=>q.topics[0]==='unclassified'));
+});
+test('slot answers preserve official positions, including minus signs',()=>{
+ const q=bank.questions.find(q=>q.id==='tw-gsat-math-a-114-q13');
+ assert.equal(grade(q,['-','6','3']),true);assert.equal(grade(q,['6','-','3']),false);assert.equal(grade(q,['−','6','3']),true);
+});
+test('constant arithmetic equivalence and malformed input',()=>{
+ assert.ok(equivalent('1/sqrt(3)','sqrt(3)/3'));
+ assert.ok(equivalent('-2sqrt(3)/3','-2/sqrt(3)'));
+ assert.ok(equivalent('\\frac{1}{2}','0.5'));
+ assert.equal(arithmetic('-2^2'),-4);
+ assert.equal(arithmetic('2^3^2'),512);
+ for(const s of ['','1/0','sqrt(-1)','alert(1)','0x10','2+','1 2 3abc'])assert.equal(arithmetic(s),null,s);
+ assert.equal(equivalent('0','0.1'),false);
+});
