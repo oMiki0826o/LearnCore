@@ -113,6 +113,7 @@ with sync_playwright() as p:
     tap(page,'114 學年度')
     page.get_by_role('button',name='跳過').click()
     page.get_by_role('button',name='下一題').click()
+    assert page.locator('.slot-format').inner_text()=='答案格式：([1][2], [3])'
     for i,v in enumerate(['-','6','3'],1): page.get_by_label('答題格 '+str(i)).fill(v)
     page.get_by_role('button',name='確認答案').click()
     page.get_by_text('答對了').wait_for()
