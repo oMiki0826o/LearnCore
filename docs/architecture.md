@@ -10,4 +10,6 @@ UI remains a dependency-light TypeScript DOM application. The provider validates
 - src/app.ts: source-aware practice, exact answer-sheet slot sequences, written self-review, local wrong-answer review, scratch canvas, formula notes, MathJax rendering.
 - PWA build hashes and precaches local assets and the bundled compiled bank; external PDFs and external banks are not available offline by default. First successful online load and service-worker installation required.
 - Stable question IDs and revisions keep learning history independent. Browser localStorage can be cleared or exhausted; no server sync.
-- This is a basic practice implementation, not official exam scoring. 18 inline paraphrases / 82 reference-only records; chapter classification is incomplete. No WYSIWYG formula editor or adaptive scheduler yet.
+- This is a basic practice implementation, not official exam scoring. 100 classified individual records, 18 with inline paraphrases and 82 with source regions. Original PDFs are imported into local IndexedDB and rendered inside the app, including group passages and figures. All solution drafts require independent review and the region coordinates need actual-PDF visual QA. MathLive provides structured formula input; no adaptive scheduler yet.
+
+The original question records are not republished as PDFs. The browser bundles PDF.js and MathLive; local source PDFs are not uploaded or transmitted. Offline precaching includes vendor files and the bundled bank.

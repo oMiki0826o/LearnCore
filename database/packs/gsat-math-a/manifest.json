@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "tw-gsat-math-a",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "curriculum": "TW-108",
   "subjects": [
     {
@@ -67,10 +67,6 @@
         {
           "id": "equations",
           "name": "方程式與聯立方程組"
-        },
-        {
-          "id": "unclassified",
-          "name": "待分類（原卷作答）"
         }
       ]
     }

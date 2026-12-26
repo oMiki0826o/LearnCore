@@ -1,15 +1,11 @@
 # LearnCore question database
 
-The database is independent of the UI. Each pack has a manifest, annual exam metadata/official answer keys, and individual Markdown overrides. The compiler produces a runtime JSON pack. Files are data only.
+111–115 GSAT Mathematics A, 100 individual Markdown records. Each record contains a stable exam/question ID (derived at compilation), title, topics, original PDF page and normalized source crop, optional common passage crop, and an independently drafted worked solution. The annual exam.json contains official answer keys. 18 records also include a text paraphrase; 82 use original PDF regions. No question is left unclassified.
 
-## GSAT Mathematics A (108 curriculum)
+Original PDFs are not republished. Download the linked official PDF and import into the app once for that year. The file remains in local IndexedDB, and PDF.js renders each question and its common passage/figures inside the app. The image regions were mapped from official PDF page previews and need visual regression checking with the real PDFs. All solutions are marked draft pending independent human verification. 
 
-111–115: 5 official papers, 100 question references (including 10 manually assessed written questions). 18 questions have paraphrased standalone text and independently written explanations. Remaining questions are reference-only: open the original PDF and locate the indicated question number before answering. They are not falsely classified by chapter. Question 18–20 may depend on the common passage in the official paper.
+Official source: https://www.ceec.edu.tw/xmfile?xsmsid=0J052424829869345634 . Public reproduction of exam content is subject to the applicable rights; see TIPO opinion 1151123: https://www.tipo.gov.tw/tw/copyright/692-105092.html . The MIT code license does not apply to third-party source PDFs or materials.
 
-Official source: https://www.ceec.edu.tw/xmfile?xsmsid=0J052424829869345634 . Each annual exam.json records the actual PDF, official answer key and written marking guide. Slot answers preserve the original answer-sheet cell sequence, not a guessed numeric fraction. The 5 annual keys were read from the published answer sheets.
+## Schema
 
-## Authoring
-
-Each .md uses JSON front matter (the JSON subset of YAML) between --- delimiters, followed by exactly one # 題目 and one # 解析 section. One question per file. A .json override can use the same metadata plus content and solution strings. The compiler joins the override with its official source and answer key. Topic IDs must exist in the manifest. The source-only fallback does not invent text, options, explanations or chapter assignments.
-
-Question IDs are stable: tw-gsat-math-a-111-q01. Update revision if question content or answer semantics change. Source references are not licensed under the software MIT license.
+Each qNN.md has JSON-compatible YAML front matter and # 題目 / # 解析 sections. sourceRegions and groupRegions contain printed page (PDF page index + one cover page), x/y/width/height normalized to 0–1, measured from the page top-left. The source PDF preserves all mathematical glyphs and figures. For inline records, options are editable text; PDF records use option IDs and exact answer slots. solutionStatus=draft until independently reviewed. Compile with npm run compile-bank.

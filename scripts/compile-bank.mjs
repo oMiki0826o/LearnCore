@@ -34,6 +34,10 @@ export function compileBank(root){
     if(!Array.isArray(a)||!a.length||a.some(x=>!/^[1-5]$/.test(x))||new Set(a).size!==a.length||(expected==='single'&&a.length!==1))throw Error('Invalid choice key');
    }else if(expected==='slots'&&(!Array.isArray(a)||!a.length||a.some(x=>!/^[-0-9]$/.test(x))))throw Error('Invalid slot key');
    const o=overrides.get(k.number);
+   if(!o)throw Error('Missing individual question record: '+year+'/'+n);
+   const regions=o.sourceRegions;const groups=o.groupRegions??[];
+   const valid=r=>r&&Number.isInteger(r.page)&&r.page>=1&&r.page<=7&&[r.x,r.y,r.width,r.height].every(Number.isFinite)&&r.x>=0&&r.y>=0&&r.width>0&&r.height>0&&r.x+r.width<=1.000001&&r.y+r.height<=1.000001;
+   if(!['inline','pdf'].includes(o.contentMode)||!o.title||!Array.isArray(regions)||!regions.length||!regions.every(valid)||!Array.isArray(groups)||!groups.every(valid)||(n>=18&&!groups.length)||o.topics.includes('unclassified'))throw Error('Invalid source region or classification: '+year+'/'+n);
    const id=manifest.id+'-'+year+'-q'+String(n).padStart(2,'0');
    if(ids.has(id))throw Error('Duplicate ID: '+id);ids.add(id);
    let response;
@@ -43,7 +47,7 @@ export function compileBank(root){
     response={type:expected,options,answer:a};
    }else if(expected==='slots')response={type:'slots',answer:a};
    else response={type:'manual'};
-   questions.push({id,revision:o?.revision??1,subject:e.subject,topics:o?.topics??['unclassified'],source:{kind:'official',exam:e.exam,year,number:k.number,url:e.questionUrl,answerUrl:e.answerUrl,rubricUrl:e.rubricUrl,...(o?.page?{page:o.page}:{}),...(k.group?{groupId:year+'-'+k.group}:{})},contentMode:o?'inline':'reference',...(o?{transcription:o.transcription??'paraphrase'}:{}),content:o?.content??('請開啟原始試卷，閱讀第 '+n+' 題'+(k.group?'及共用題幹':'')+'後作答。'),response,solution:o?.solution??(expected==='manual'?'請對照大考中心非選擇題評分原則自行評閱。':'本題尚未整理獨立解析，請核對大考中心公告答案。')});
+   questions.push({id,revision:o?.revision??1,subject:e.subject,topics:o?.topics??['unclassified'],source:{kind:'official',exam:e.exam,year,number:k.number,url:e.questionUrl,answerUrl:e.answerUrl,rubricUrl:e.rubricUrl,...(o?.page?{page:o.page}:{}),...(k.group?{groupId:year+'-'+k.group}:{}),regions, ...(groups.length?{groupRegions:groups}:{})},contentMode:o.contentMode,title:o.title,solutionStatus:o.solutionStatus??'draft',...(o.transcription?{transcription:o.transcription}:{}),content:o?.content??('請開啟原始試卷，閱讀第 '+n+' 題'+(k.group?'及共用題幹':'')+'後作答。'),response,solution:o?.solution??(expected==='manual'?'請對照大考中心非選擇題評分原則自行評閱。':'本題尚未整理獨立解析，請核對大考中心公告答案。')});
   }
  }
  return {...manifest,questions};

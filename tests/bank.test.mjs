@@ -18,7 +18,7 @@ test('actual source, chapter and official answer are joined',()=>{
  assert.equal(q.source.year,115);assert.equal(q.source.number,'1');assert.equal(q.source.page,1);
  assert.equal(grade(q,['2']),true);assert.equal(grade(q,['1']),false);
  assert.ok(filterQuestions(bank.questions,{years:[115],topics:['probability']}).includes(q));
- assert.ok(bank.questions.filter(q=>q.contentMode==='reference').every(q=>q.topics[0]==='unclassified'));
+ assert.ok(bank.questions.every(q=>q.topics.length&&!q.topics.includes('unclassified')));
 });
 test('slot answers preserve official positions, including minus signs',()=>{
  const q=bank.questions.find(q=>q.id==='tw-gsat-math-a-114-q13');
@@ -32,4 +32,12 @@ test('constant arithmetic equivalence and malformed input',()=>{
  assert.equal(arithmetic('2^3^2'),512);
  for(const s of ['','1/0','sqrt(-1)','alert(1)','0x10','2+','1 2 3abc'])assert.equal(arithmetic(s),null,s);
  assert.equal(equivalent('0','0.1'),false);
+});
+
+test('every question has independent source regions and an original solution draft',()=>{
+ assert.equal(bank.questions.filter(q=>q.contentMode==='pdf').length,82);
+ assert.ok(bank.questions.every(q=>q.source.regions?.length&&q.title&&q.solution.length>20&&q.solutionStatus==='draft'));
+ assert.ok(bank.questions.filter(q=>Number(q.source.number)>=18).every(q=>q.source.groupRegions?.length));
+ const q=bank.questions.find(q=>q.contentMode==='pdf');
+ assert.throws(()=>parsePack({...bank,questions:[{...q,source:{...q.source,regions:[{page:1,x:0,y:0,width:2,height:.3}]}}]}));
 });
