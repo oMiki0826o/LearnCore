@@ -32,10 +32,13 @@ def tab(page, text):
 def chapter(page, group, topic):
     tab(page,'練習')
     tap(page,'數學')
+    tap(page,'數學 A')
     tap(page,group)
     tap(page,topic)
 def year(page, n):
     tab(page,'歷屆')
+    tap(page,'學測歷屆')
+    tap(page,'數學 A')
     tap(page,str(n)+' 學年度')
 def back(page):
     page.get_by_role('button',name='返回題庫',exact=True).click()
@@ -44,13 +47,19 @@ with sync_playwright() as p:
     page=b.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,color_scheme='dark')
     page.goto('http://127.0.0.1:8765')
     page.get_by_role('heading',name='選擇科目',exact=True).wait_for()
-    assert page.locator('.subject-tile').count()==4
-    assert page.get_by_text('100 題收錄 · 49 題可練習',exact=True).is_visible()
+    assert page.locator('.subject-tile').count()==6
+    tap(page,'自然')
+    page.get_by_text('地球科學',exact=True).wait_for()
+    tab(page,'練習')
+    tap(page,'社會')
+    page.get_by_text('公民與社會',exact=True).wait_for()
+    tab(page,'練習')
     page.screenshot(path=str(qa/'00-subjects.png'),animations='disabled')
     tap(page,'國文')
-    page.get_by_text('尚未安裝題庫',exact=True).wait_for()
+    page.get_by_text('尚未安裝題庫',exact=True).first.wait_for()
     tab(page,'練習')
     tap(page,'數學')
+    tap(page,'數學 A')
     page.screenshot(path=str(qa/'01-home.png'),animations='disabled')
     tap(page,'幾何與三角函數')
     page.screenshot(path=str(qa/'02-chapters.png'),animations='disabled')
@@ -65,6 +74,7 @@ with sync_playwright() as p:
     page.get_by_role('navigation',name='Main navigation').get_by_role('button',name='Practice',exact=True).click()
     page.get_by_role('heading',name='Choose a subject',exact=True).wait_for()
     page.get_by_role('button',name='Mathematics',exact=False).click()
+    page.get_by_text('數學 A',exact=True).click()
     page.get_by_text('Overall progress',exact=True).wait_for()
     page.get_by_role('navigation',name='Main navigation').get_by_role('button',name='Settings',exact=True).click()
     tap(page,'繁體中文')
@@ -95,6 +105,7 @@ with sync_playwright() as p:
     back(page)
     tab(page,'練習')
     tap(page,'數學')
+    tap(page,'數學 A')
     tap(page,'繼續練習')
     page.get_by_text('115 學測・第 2 題').wait_for()
     back(page)
@@ -106,40 +117,32 @@ with sync_playwright() as p:
     page.get_by_role('button',name='確認答案').click()
     page.get_by_text('答對了').wait_for()
     back(page)
-    # Import is performed in Settings only. Counts reflect the added local paper.
-    tab(page,'設定')
-    upload=page.get_by_label('匯入原卷 111',exact=True)
-    upload.set_input_files({'name':'wrong.pdf','mimeType':'application/pdf','buffer':fixture_pdf(112)})
-    page.get_by_text('PDF 封面年份不符',exact=False).wait_for(timeout=30000)
-    upload.set_input_files({'name':'synthetic.pdf','mimeType':'application/pdf','buffer':fixture_pdf(111)})
-    page.get_by_text('已匯入',exact=True).wait_for(timeout=30000)
+    # All built-in questions, including former PDF-only items, work offline.
     year(page,111)
     assert page.locator('.overview-number').inner_text()=='20 題收錄 · 20 題可練習'
-    tap(page,'開始練習')
+    tap(page,'完整試卷')
     for _ in range(2):
         page.get_by_role('button',name='跳過').click()
         page.get_by_role('button',name='下一題').click()
     page.get_by_text('111 學測・第 3 題').wait_for()
     assert page.locator('input[type=file]').count()==0
-    page.locator('canvas.paper-crop').first.wait_for(timeout=30000)
-    page.get_by_role('button',name='原卷選項 5').click()
+    assert page.locator('.question-figure svg circle').count()>10
+    page.locator('.choice[data-id="5"]').click()
     page.get_by_role('button',name='確認答案').click()
     page.get_by_text('答對了').wait_for()
     page.wait_for_function("navigator.serviceWorker.controller !== null",timeout=60000)
     page.context.set_offline(True)
     page.reload()
     page.get_by_role('heading',name='選擇科目',exact=True).wait_for()
-    year(page,111)
-    tap(page,'開始練習')
+    year(page,112)
+    tap(page,'完整試卷')
     for _ in range(2):
         page.get_by_role('button',name='跳過').click()
         page.get_by_role('button',name='下一題').click()
-    page.locator('canvas.paper-crop').first.wait_for(timeout=30000)
+    page.get_by_text('112 學測・第 3 題').wait_for()
+    assert page.locator('.question-figure svg circle').count()>10
     assert page.locator('input[type=file]').count()==0
     back(page)
-    tab(page,'設定')
-    page.get_by_role('button',name='移除原卷',exact=True).click()
-    page.get_by_role('button',name='移除原卷',exact=True).wait_for(state='detached')
     page.context.set_offline(False)
     chapter(page,'數與代數','不等式與可行區域')
     tap(page,'111 學年度')
@@ -184,7 +187,7 @@ with sync_playwright() as p:
     tap(page,'內建題庫')
     tab(page,'練習')
     page.get_by_role('heading',name='選擇科目',exact=True).wait_for()
-    assert page.request.get('http://127.0.0.1:8765/icon-180.png').body()[:8]==b'\x89PNG\r\n\x1a\n'
+    assert page.request.get('http://127.0.0.1:8765/apple-touch-icon-v2.png').body()[:8]==b'\x89PNG\r\n\x1a\n'
     for width in (320,390,768):
         page.set_viewport_size({'width':width,'height':844})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

@@ -1,3 +1,4 @@
+import {scatterFigure} from './figure.js';
 import {t} from './i18n.js';
 import {buildSession,questionKey,summary,type Scope,type Mode} from './session.js';
 import {createNavigation} from './navigation.js';
@@ -76,7 +77,7 @@ function practice(){
  const card=el('section','','question-sheet');
  const source=el('div','','question-meta');source.append(el('p',sourceLabel(q),'source'));const r=q.response;
  source.append(el('span',t(r.type==='single'?'單選題':r.type==='multiple'?'多選題':r.type==='manual'?'非選擇題':'選填題'),'type-label'));card.append(source);
- if(q.contentMode!=='pdf')card.append(el('h1',q.content,'question'));
+ if(q.contentMode!=='pdf'){card.append(el('h1',q.content,'question'));if(q.figure)card.append(scatterFigure(q.figure));}
  let available=q.contentMode!=='pdf',submitted=false,committed=false;let outcome:boolean|null=null;
  if(q.contentMode==='pdf'){const panel=paperPanel(q);panel.addEventListener('paper-state',e=>{available=(e as CustomEvent<boolean>).detail;controls.hidden=!available;update();});card.append(panel);}
  if(q.source.url){const original=link(t('查看原卷'),q.source.url+(q.source.page?'#page='+String(q.source.page+1):''));original.className='source-link original-link';card.append(original);}

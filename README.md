@@ -22,7 +22,7 @@
 
 LearnCore 是一款開源, 模組化的學習與刷題平台, 以台灣學測數學 A 為首個應用場景. 透過獨立題庫與通用學習引擎, 讓題目資料與操作介面分離, 並保留未來擴充其他科目與自訂題庫的能力.
 
-目前為 v0.1.0 基礎開發版本. 內建 111 至 115 學測數學 A 五份官方試卷索引, 共 100 題. 其中 49 題可直接閱讀及作答, 其餘 51 題以原卷定位呈現; 100 題均有章節標籤及解法草稿, 原卷 PDF 由使用者下載後在 App 匯入並儲存在本機. 支援選填格與非選擇題自評. Markdown/JSON 編譯, LaTeX 顯示, 有限常數式數值等價判定及基礎 PWA 已加入; MathLive 結構化編輯已加入; 完整文字轉錄, 解析獨立複核, 正式計分尚未完成.
+目前內建 111–115 學測數學 A 五份試卷，共 100 題，皆有可直接作答的改述題幹、對應官方答案及獨立撰寫的解析草稿，不必匯入 PDF。兩道散布圖以近似點位重繪；其他圖形條件以文字或坐標描述，非原圖逐字轉錄。非選題採自評；解析仍待人工複核，尚未提供官方配分計算。其他科目及模擬考支援匯入，未內建完整題庫。
 
 ### 功能
 
@@ -84,7 +84,7 @@ GitHub Pages 部署請前往 Settings > Pages, 將 Source 設為 GitHub Actions.
 
 LearnCore is an open-source, modular learning and exam practice platform, starting with Taiwan's GSAT Mathematics A. Its independent question banks and reusable learning engine separate content from the user interface, allowing future expansion to other subjects and custom question banks.
 
-Version 0.1.0 is an early development foundation. The bundled bank indexes 100 questions from five official GSAT Mathematics A papers (111–115). 49 have directly usable paraphrased content and explanations; 51 use source PDF regions. The default practice mode excludes these 51 source-only records. All 100 have topic tags and draft solutions. Import the official PDFs locally to see original questions and figures in the app. Slot grading, written self-review, Markdown/JSON compilation, LaTeX rendering, bounded numeric expression equivalence, and basic PWA caching are included. MathLive structured input is included. Full text transcription, independent solution review, and official scoring remain incomplete.
+The bundled bank contains 100 directly answerable, paraphrased questions from five official GSAT Mathematics A papers (111–115), with official answer keys and independently drafted solutions. Two scatter diagrams are approximate redraws; other geometric conditions are expressed in text or coordinates. No PDF import is required. Written responses use self-review; independent solution review and official scoring remain incomplete. Other subjects and mock exams support imported banks but are not bundled complete.
 
 ### Features
 

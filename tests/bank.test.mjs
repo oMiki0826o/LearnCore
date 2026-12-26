@@ -10,7 +10,7 @@ test('all five official years contain 20 unique references each',()=>{
  assert.equal(new Set(bank.questions.map(q=>q.id)).size,100);
  for(let y=111;y<=115;y++)assert.equal(filterQuestions(bank.questions,{years:[y]}).length,20);
  assert.equal(bank.questions.filter(q=>q.response.type==='manual').length,10);
- assert.equal(bank.questions.filter(q=>q.contentMode==='inline').length,49);
+ assert.equal(bank.questions.filter(q=>q.contentMode==='inline').length,100);
 });
 test('runtime pack equals independent authoring database',()=>assert.deepEqual(JSON.parse(readFileSync('dist/packs/gsat-math-a.json','utf8')),bank));
 test('actual source, chapter and official answer are joined',()=>{
@@ -35,10 +35,10 @@ test('constant arithmetic equivalence and malformed input',()=>{
 });
 
 test('every question has independent source regions and an original solution draft',()=>{
- assert.equal(bank.questions.filter(q=>q.contentMode==='pdf').length,51);
+ assert.equal(bank.questions.filter(q=>q.contentMode==='pdf').length,0);
  assert.ok(bank.questions.every(q=>q.source.regions?.length&&q.title&&q.solution.length>20&&q.solutionStatus==='draft'));
  assert.ok(bank.questions.filter(q=>Number(q.source.number)>=18).every(q=>q.source.groupRegions?.length));
- const q=bank.questions.find(q=>q.contentMode==='pdf');
+ const q=bank.questions[0];
  assert.throws(()=>parsePack({...bank,questions:[{...q,source:{...q.source,regions:[{page:1,x:0,y:0,width:2,height:.3}]}}]}));
 });
 
@@ -52,3 +52,5 @@ test('inline choices are actual content; reported 111 Q7 is directly answerable'
  assert.equal(grade(q,['2','4']),true);
  assert.equal(grade(q,['2']),false);
 });
+
+test('all official questions work without an imported PDF; scatter data is structured and bounded',()=>{for(let year=111;year<=115;year++){const qs=bank.questions.filter(q=>q.source.year===year);assert.equal(qs.length,20);assert.ok(qs.every(q=>q.contentMode==='inline'));}const charts=bank.questions.filter(q=>q.figure);assert.equal(charts.length,2);for(const q of charts){assert.equal(q.figure.kind,'scatter');assert.ok(q.figure.points.length>10);}const q=charts[0];assert.throws(()=>parsePack({...bank,questions:[{...q,figure:{...q.figure,points:[[Infinity,0]]}}]}));});

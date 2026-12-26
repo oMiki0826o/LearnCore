@@ -1,0 +1,24 @@
+import type {Source,Question} from './core.js';
+export type Category='chinese'|'english'|'math'|'science'|'social'|'custom';
+export type ExamFamily='gsat'|'ast'|'mock'|'other'|'custom';
+export const categories:readonly {id:Category;label:string;subjects:readonly {id:string;label:string}[]}[]=[
+ {id:'chinese',label:'國文',subjects:[{id:'chinese',label:'國文'},{id:'chinese-writing',label:'國寫'}]},
+ {id:'english',label:'英文',subjects:[{id:'english',label:'英文'}]},
+ {id:'math',label:'數學',subjects:[{id:'math-a',label:'數學 A'},{id:'math-b',label:'數學 B'},{id:'math-jia',label:'數學甲'},{id:'math-yi',label:'數學乙'}]},
+ {id:'science',label:'自然',subjects:[{id:'science',label:'自然綜合'},{id:'physics',label:'物理'},{id:'chemistry',label:'化學'},{id:'biology',label:'生物'},{id:'earth-science',label:'地球科學'}]},
+ {id:'social',label:'社會',subjects:[{id:'social',label:'社會綜合'},{id:'history',label:'歷史'},{id:'geography',label:'地理'},{id:'civics',label:'公民與社會'}]},
+ {id:'custom',label:'自訂題組',subjects:[]}
+];
+export const families:readonly {id:ExamFamily;label:string}[]=[{id:'gsat',label:'學測歷屆'},{id:'ast',label:'分科測驗歷屆'},{id:'mock',label:'模擬考歷屆'},{id:'other',label:'其他考試'},{id:'custom',label:'自訂題組'}];
+export const subjectIds=(category:Category)=>categories.find(c=>c.id===category)?.subjects.map(s=>s.id)??[];
+export function examFamily(source:Source):ExamFamily{
+ if(source.family)return source.family;
+ if(source.kind==='mock')return 'mock';
+ if(source.kind==='demo')return 'custom';
+ if(/分科|指考|^AST$/i.test(source.exam))return 'ast';
+ if(/學測|^GSAT$/i.test(source.exam))return 'gsat';
+ return 'other';
+}
+export function examKey(s:Source):string{return JSON.stringify([examFamily(s),s.year??null,s.examId??s.exam,s.examId?null:s.url??null]);}
+export function examCollections(qs:Question[]){const m=new Map<string,{key:string;label:string;year?:number;family:ExamFamily;questions:Question[]}>();for(const q of qs){const s=q.source,key=examKey(s);let e=m.get(key);if(!e){e={key,label:s.exam,year:s.year,family:examFamily(s),questions:[]};m.set(key,e);}e.questions.push(q);}return [...m.values()].sort((a,b)=>(b.year??0)-(a.year??0)||a.label.localeCompare(b.label)||a.key.localeCompare(b.key));}
+export function categoryMatches(category:Category,id:string){return category==='custom'||subjectIds(category).some(x=>id===x||id.startsWith(x+'-'));}
