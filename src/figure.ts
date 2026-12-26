@@ -1,3 +1,4 @@
+import {t} from './i18n.js';
 import type {ScatterFigure} from './core.js';
 const ns='http://www.w3.org/2000/svg';
 export function scatterFigure(f:ScatterFigure):HTMLElement{
@@ -12,5 +13,5 @@ export function scatterFigure(f:ScatterFigure):HTMLElement{
  add('line',{x1:42,x2:292,y1:zy,y2:zy,stroke:'currentColor','stroke-width':1.4});add('line',{x1:zx,x2:zx,y1:28,y2:278,stroke:'currentColor','stroke-width':1.4});
  add('text',{x:292,y:310,'font-size':12,'text-anchor':'end',fill:'currentColor'},f.xLabel);add('text',{x:42,y:17,'font-size':12,fill:'currentColor'},f.yLabel);
  for(const [x,y] of f.points)add('circle',{cx:X(x),cy:Y(y),r:2.8,fill:'currentColor'});
- wrap.append(svg);const caption=document.createElement('figcaption');caption.className='muted';caption.textContent='依原卷重繪示意，點位近似';wrap.append(caption);return wrap;
+ wrap.append(svg);const caption=document.createElement('figcaption');caption.className='muted';caption.textContent=t('依原卷重繪示意，點位近似');wrap.append(caption);return wrap;
 }
