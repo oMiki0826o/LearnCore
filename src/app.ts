@@ -1,3 +1,4 @@
+import {recordReview,planPractice,topicStats,type ReviewState} from './adaptive.js';
 import {paperPanel} from './pdf.js';
 import {RemoteProvider,filterQuestions,grade,sourceLabel,type Pack,type Question} from './core.js';
 const root=document.querySelector<HTMLElement>('#app')!;
@@ -13,6 +14,9 @@ const key='learncore:attempts:v1';
 function stored<T>(k:string,fallback:T):T{try{return JSON.parse(localStorage.getItem(k)??'null')??fallback;}catch{return fallback;}}
 function save(k:string,v:unknown){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch{return false;}}
 let attempts=stored<Record<string,boolean>>(key,{});if(typeof attempts!=='object'||Array.isArray(attempts))attempts={};
+const reviewKey='learncore:review:v1';
+let reviews=stored<ReviewState>(reviewKey,{});if(!reviews||typeof reviews!=='object'||Array.isArray(reviews))reviews={};
+for(const [id,r] of Object.entries(reviews)){if(!r||![r.attempts,r.correct,r.streak,r.lastAt,r.dueAt].every(Number.isFinite)||r.attempts<1||r.correct<0||r.correct>r.attempts||r.streak<0||r.streak>r.correct)delete reviews[id];}
 let pack:Pack,queue:Question[]=[];let pos=0;let onlyWrong=false;
 const qkey=(q:Question)=>pack.id+':'+q.id+':'+q.revision;
 const known=(q:Question)=>attempts[qkey(q)];
@@ -21,14 +25,15 @@ function home(){header('專注練習','學習進度 · 獨立題庫');const own=
  const stats=el('section','','stats');for(const [n,t] of [[own.length,'已作答'],[wrong.length,'待複習'],[pack.questions.length,'題庫索引']] as const){const d=el('div');d.append(el('strong',String(n)),el('span',t));stats.append(d);}root.append(stats);
  const card=el('section','','card');card.append(el('h2',onlyWrong?'錯題複習':'題庫篩選'),el('p','依章節或年份練習。下載並匯入官方原卷 PDF 後，可在 App 內閱讀每道完整題目及附圖。','muted'));
  const subject=select('科目',pack.subjects.map(s=>[s.id,s.name]));const topic=select('章節',[]),year=select('年份',[]),mode=select('題目形式',[['','全部題目'],['inline','含文字重述'],['pdf','原卷圖文']]);
- const order=select('順序',[['exam','原始年份／題號'],['random','隨機順序']]);
+ const order=select('順序',[['exam','原始年份／題號'],['random','隨機順序'],['adaptive','適性練習（最多20題）']]);
  function setOptions(s:HTMLSelectElement,values:[string,string][]){s.replaceChildren();for(const [v,t] of values){const o=el('option',t);o.value=v;s.append(o);}}
  function refresh(){const s=pack.subjects.find(x=>x.id===subject.value);setOptions(topic,[['','全部章節'],...(s?.topics??[]).map(t=>[t.id,t.name] as [string,string])]);const ys=[...new Set(pack.questions.filter(q=>q.subject===subject.value&&q.source.year!==undefined).map(q=>q.source.year!))].sort((a,b)=>b-a);setOptions(year,[['','全部年份'],...ys.map(y=>[String(y),y+' 學年度'] as [string,string])]);}
  refresh();const count=el('p','','muted');
  const filtered=()=>filterQuestions(pack.questions,{subjects:[subject.value],topics:topic.value?[topic.value]:[],years:year.value?[Number(year.value)]:[]}).filter(q=>(!onlyWrong||known(q)===false)&&(!mode.value||(q.contentMode??'inline')===mode.value));
- const start=button('開始練習',()=>{queue=filtered().slice();if(order.value==='random')for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]];}else queue.sort((a,b)=>(a.source.year??0)-(b.source.year??0)||Number(a.source.number)-Number(b.source.number));pos=0;practice();},'primary');
- const update=()=>{count.textContent='符合 '+filtered().length+' 題';start.disabled=!filtered().length;};subject.onchange=()=>{refresh();update();};topic.onchange=year.onchange=mode.onchange=update;
- card.append(subject,topic,year,mode,order,count,start);root.append(card,button(onlyWrong?'返回全部題庫':'複習錯題 ('+wrong.length+')',()=>{onlyWrong=!onlyWrong;home();},'wide'),el('p','題庫版本 '+pack.version+' · '+inline+' 道文字重述 / '+(pack.questions.length-inline)+' 道原卷圖文；題庫含解析及章節標籤。','muted'));update();
+ const candidates=()=>order.value==='adaptive'?planPractice(filtered(),reviews,qkey,Date.now(),20):filtered();
+ const start=button('開始練習',()=>{queue=candidates().slice();if(order.value==='adaptive'){/* preserve review priority */}else if(order.value==='random')for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]];}else queue.sort((a,b)=>(a.source.year??0)-(b.source.year??0)||Number(a.source.number)-Number(b.source.number));pos=0;practice();},'primary');
+ const update=()=>{const n=candidates().length;count.textContent=order.value==='adaptive'?'本次安排 '+n+' 題（到期複習優先）':'符合 '+n+' 題';start.disabled=!n;};subject.onchange=()=>{refresh();update();};topic.onchange=year.onchange=mode.onchange=order.onchange=update;
+ const adaptiveButton=button('今日適性練習',()=>{order.value='adaptive';update();if(!start.disabled)start.click();},'wide');card.append(subject,topic,year,mode,order,count,start,adaptiveButton);root.append(card,button(onlyWrong?'返回全部題庫':'複習錯題 ('+wrong.length+')',()=>{onlyWrong=!onlyWrong;home();},'wide'),el('p','題庫版本 '+pack.version+' · '+inline+' 道文字重述 / '+(pack.questions.length-inline)+' 道原卷圖文；題庫含解析及章節標籤。','muted'));const summary=el('section','','card');summary.append(el('h2','章節學習紀錄'));const statsByTopic=topicStats(pack.questions,reviews,qkey,Date.now());for(const s of pack.subjects){for(const t of s.topics){const v=statsByTopic[t.id];if(!v)continue;const row=el('p',t.name+' · '+v.seen+'/'+v.total+' 題 · '+(v.accuracy===null?'尚無紀錄':Math.round(v.accuracy*100)+'% 正確率')+' · '+v.due+' 題到期','muted');summary.append(row);}}root.append(summary);update();
 }
 type MathField=HTMLElement&{value:string;insert:(s:string,options?:Record<string,unknown>)=>boolean;executeCommand:(s:string)=>boolean;readOnly:boolean};
 const keys:[string,string][]=[['√','\\sqrt{#?}'],['分數','\\frac{#?}{#?}'],['平方','^{2}'],['次方','^{#?}'],['π','\\pi'],['−','-'],['×','\\times'],['÷','\\div'],['log','\\log_{#?}#?'],['sin','\\sin\\left(#?\\right)'],['cos','\\cos\\left(#?\\right)'],['tan','\\tan\\left(#?\\right)'],['向量','\\vec{#?}'],['矩陣','\\begin{pmatrix}#?&#?\\\\#?&#?\\end{pmatrix}'],['排列','P_{#?}^{#?}'],['組合','\\binom{#?}{#?}']];
@@ -57,11 +62,11 @@ function practice(){const q=queue[pos];if(!q){onlyWrong=false;home();return;}hea
  }else if(r.type==='manual'){controls.append(el('p','非選擇題 · 請完成手寫或文字解題，再依官方評分原則自行評閱。','muted'));const input=el('textarea');input.setAttribute('aria-label','解題過程');input.rows=5;const sk='learncore:written:'+qkey(q);input.value=stored<string>(sk,'');input.oninput=()=>save(sk,input.value);controls.append(input);ready=()=>true;
  }else{const {wrap,input}=mathInput('答案');controls.append(wrap);getAnswer=()=>input.value;ready=()=>!!input.value.trim();}
  card.append(controls);const board=scratch(q);const scratchToggle=button('手寫草稿 / 公式',()=>{board.hidden=!board.hidden;scratchToggle.setAttribute('aria-expanded',String(!board.hidden));});scratchToggle.setAttribute('aria-expanded','false');card.append(scratchToggle,board);
- const next=()=>{pos++;practice();};const skip=button('跳過',next);const setResult=(ok:boolean)=>{attempts[qkey(q)]=ok;save(key,attempts);};
+ const next=()=>{pos++;practice();};const skip=button('跳過',next);const setResult=(ok:boolean)=>{attempts[qkey(q)]=ok;save(key,attempts);reviews[qkey(q)]=recordReview(reviews[qkey(q)],ok,Date.now());save(reviewKey,reviews);};
  const confirm=button(r.type==='manual'?'查看評分原則':'確認答案',()=>{if(!ready())return;confirm.disabled=true;controls.querySelectorAll('math-field').forEach(x=>(x as MathField).readOnly=true);controls.querySelectorAll('button,input,textarea').forEach(x=>(x as HTMLButtonElement|HTMLInputElement|HTMLTextAreaElement).disabled=true);
  if(r.type==='manual'){result.append(el('h2','自行評閱'),el('p',q.solutionStatus==='draft'?'解法草稿（尚待逐題人工複核）':'解析','muted'),el('p',q.solution));if(q.source.rubricUrl)result.append(link('官方評分原則',q.source.rubricUrl));const row=el('div','','row');row.append(button('已掌握',()=>{setResult(true);next();}),button('需要複習',()=>{setResult(false);next();}));result.append(row);
  }else{const ok=grade(q,getAnswer());setResult(ok);const ans=Array.isArray(r.answer)?r.answer.join(r.type==='slots'?' / ':'、'):String(r.answer);result.append(el('h2',ok?'答對了':'答錯了',ok?'correct':'incorrect'),el('p','正確答案：'+ans),el('p',q.solution));if(q.source.answerUrl)result.append(link('官方答案',q.source.answerUrl));result.append(button('下一題',next,'primary'));}typeset(result);},'primary');
  const actions=el('div','','actions');actions.append(skip,confirm);card.append(actions,result);typeset(card);
 }
-const url=new URLSearchParams(location.search).get('pack');new RemoteProvider(url||'./packs/gsat-math-a.json').load().then(p=>{pack=p;home();}).catch(e=>{header('無法載入題庫','請檢查題庫網址或連線');root.append(el('p',String(e.message)),button('重試',()=>location.reload()));});
+const url=new URLSearchParams(location.search).get('pack');new RemoteProvider(url||'./packs/gsat-math-a.json').load().then(p=>{pack=p;const now=Date.now();for(const q of pack.questions){const id=qkey(q);if(!reviews[id]&&typeof attempts[id]==='boolean'){reviews[id]={...recordReview(undefined,attempts[id],now),dueAt:now};}}save(reviewKey,reviews);home();}).catch(e=>{header('無法載入題庫','請檢查題庫網址或連線');root.append(el('p',String(e.message)),button('重試',()=>location.reload()));});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>{void navigator.serviceWorker.register('./sw.js').catch(()=>{});});

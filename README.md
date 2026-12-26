@@ -22,7 +22,7 @@
 
 LearnCore 是一款開源, 模組化的學習與刷題平台, 以台灣學測數學 A 為首個應用場景. 透過獨立題庫與通用學習引擎, 讓題目資料與操作介面分離, 並保留未來擴充其他科目與自訂題庫的能力.
 
-目前為 v0.1.0 基礎開發版本. 內建 111 至 115 學測數學 A 五份官方試卷索引, 共 100 題. 其中 18 題已重述題意並附解析, 其餘 82 題以原卷定位呈現; 100 題均有章節標籤及解法草稿, 原卷 PDF 由使用者下載後在 App 匯入並儲存在本機. 支援選填格與非選擇題自評. Markdown/JSON 編譯, LaTeX 顯示, 有限常數式數值等價判定及基礎 PWA 已加入; MathLive 結構化編輯已加入; 完整文字轉錄, 解析獨立複核, 正式計分及適性排程尚未完成.
+目前為 v0.1.0 基礎開發版本. 內建 111 至 115 學測數學 A 五份官方試卷索引, 共 100 題. 其中 18 題已重述題意並附解析, 其餘 82 題以原卷定位呈現; 100 題均有章節標籤及解法草稿, 原卷 PDF 由使用者下載後在 App 匯入並儲存在本機. 支援選填格與非選擇題自評. Markdown/JSON 編譯, LaTeX 顯示, 有限常數式數值等價判定及基礎 PWA 已加入; MathLive 結構化編輯已加入; 完整文字轉錄, 解析獨立複核, 正式計分尚未完成.
 
 ### 功能
 
@@ -84,7 +84,7 @@ GitHub Pages 部署請前往 Settings > Pages, 將 Source 設為 GitHub Actions.
 
 LearnCore is an open-source, modular learning and exam practice platform, starting with Taiwan's GSAT Mathematics A. Its independent question banks and reusable learning engine separate content from the user interface, allowing future expansion to other subjects and custom question banks.
 
-Version 0.1.0 is an early development foundation. The bundled bank indexes 100 questions from five official GSAT Mathematics A papers (111–115). 18 have paraphrased content and explanations; 82 use source PDF regions. All 100 have topic tags and draft solutions. Import the official PDFs locally to see original questions and figures in the app. Slot grading, written self-review, Markdown/JSON compilation, LaTeX rendering, bounded numeric expression equivalence, and basic PWA caching are included. MathLive structured input is included. Full text transcription, independent solution review, official scoring and adaptive scheduling remain incomplete.
+Version 0.1.0 is an early development foundation. The bundled bank indexes 100 questions from five official GSAT Mathematics A papers (111–115). 18 have paraphrased content and explanations; 82 use source PDF regions. All 100 have topic tags and draft solutions. Import the official PDFs locally to see original questions and figures in the app. Slot grading, written self-review, Markdown/JSON compilation, LaTeX rendering, bounded numeric expression equivalence, and basic PWA caching are included. MathLive structured input is included. Full text transcription, independent solution review, and official scoring remain incomplete.
 
 ### Features
 
@@ -130,3 +130,9 @@ For GitHub Pages, navigate to Settings > Pages and select GitHub Actions as the 
 ### License
 
 The project code is licensed under the MIT License, see [LICENSE](./LICENSE). Third-party exam questions and educational materials remain subject to their respective rights and terms.
+
+## 適性練習 / Adaptive practice
+
+- 錯題 10 分鐘後到期, 連續答對延長間隔, 優先安排到期題及薄弱章節新題. 每次最多 20 題.
+- Wrong answers return after 10 minutes; correct streaks extend review intervals. Due reviews and weaker topics are prioritized, up to 20 questions per session.
+- Local deterministic interval scheduler; not FSRS. All records remain on the device.

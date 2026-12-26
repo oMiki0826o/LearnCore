@@ -78,4 +78,13 @@ with sync_playwright() as p:
     page.get_by_role('button',name='移除此年度本機 PDF').click()
     page.get_by_text('請下載官方原卷後匯入，即可在 App 內顯示每題及附圖，之後可離線使用。').wait_for()
     page.context.set_offline(False)
+    # Adaptive schedule is persisted after answers and skips not-yet-due questions.
+    page.get_by_role('button',name='返回題庫').click()
+    page.get_by_label('年份').select_option('115')
+    page.get_by_label('章節').select_option('probability')
+    page.get_by_label('題目形式').select_option('inline')
+    page.get_by_label('順序').select_option('adaptive')
+    assert page.get_by_role('button',name='開始練習').is_disabled()
+    page.get_by_text('本次安排 0 題（到期複習優先）').wait_for()
+    assert page.evaluate("Object.values(JSON.parse(localStorage.getItem('learncore:review:v1'))).some(x => x.correct === 1 && x.dueAt > Date.now())")
     b.close()
