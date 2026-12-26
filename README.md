@@ -22,7 +22,7 @@
 
 LearnCore 是一款開源, 模組化的學習與刷題平台, 以台灣學測數學 A 為首個應用場景. 透過獨立題庫與通用學習引擎, 讓題目資料與操作介面分離, 並保留未來擴充其他科目與自訂題庫的能力.
 
-目前為 v0.1.0 基礎開發版本. 內建題目僅供功能測試, 尚未收錄經校對的正式歷屆學測試題. Markdown 題庫編譯, 結構化公式輸入, 符號等價判題, 適性學習及 PWA 離線功能尚未實作.
+目前為 v0.1.0 基礎開發版本. 內建 111 至 115 學測數學 A 五份官方試卷索引, 共 100 題. 其中 18 題已重述題意並附解析, 其餘 82 題需開啟原卷作答. 支援選填格與非選擇題自評. Markdown/JSON 編譯, LaTeX 顯示, 有限常數式數值等價判定及基礎 PWA 已加入; 完整轉錄, 公式所見即所得編輯器, 正式計分及適性排程尚未實作.
 
 ### 功能
 
@@ -61,7 +61,7 @@ npm test
 npm run build
 ```
 
-外部題庫可透過 `?pack=<JSON 題庫網址>` 載入, 資料來源需允許 CORS. 題庫規格及模組架構詳見 [核心型別](./src/core.ts) 與 [架構文件](./docs/architecture.md).
+外部題庫可透過 `?pack=<JSON 題庫網址>` 載入, 資料來源需允許 CORS. 題庫規格及模組架構詳見 [核心型別](./src/core.ts) 與 [架構文件](./docs/architecture.md), [題庫資料結構](./database/README.md).
 
 GitHub Pages 部署請前往 Settings > Pages, 將 Source 設為 GitHub Actions. 主分支工作流程會先測試及建置, 再執行部署.
 
@@ -84,7 +84,7 @@ GitHub Pages 部署請前往 Settings > Pages, 將 Source 設為 GitHub Actions.
 
 LearnCore is an open-source, modular learning and exam practice platform, starting with Taiwan's GSAT Mathematics A. Its independent question banks and reusable learning engine separate content from the user interface, allowing future expansion to other subjects and custom question banks.
 
-Version 0.1.0 is an early development foundation. The bundled questions are test fixtures, not verified past GSAT questions. Markdown compilation, structured formula input, symbolic equivalence grading, adaptive learning, and offline PWA support are not yet implemented.
+Version 0.1.0 is an early development foundation. The bundled bank indexes 100 questions from five official GSAT Mathematics A papers (111–115). 18 have paraphrased content and explanations; 82 require the original PDF. Slot grading, written self-review, Markdown/JSON compilation, LaTeX rendering, bounded numeric expression equivalence, and basic PWA caching are included. Full transcription, a WYSIWYG math editor, official scoring and adaptive scheduling are not yet implemented.
 
 ### Features
 
@@ -123,7 +123,7 @@ npm test
 npm run build
 ```
 
-Load an external question bank using `?pack=<JSON question bank URL>`. The host must permit CORS. See the [core types](./src/core.ts) and [architecture documentation](./docs/architecture.md) for the data contract and module boundaries.
+Load an external question bank using `?pack=<JSON question bank URL>`. The host must permit CORS. See the [core types](./src/core.ts) and [architecture documentation](./docs/architecture.md), [question database](./database/README.md) for the data contract and module boundaries.
 
 For GitHub Pages, navigate to Settings > Pages and select GitHub Actions as the source. The main branch workflow tests and builds the project before deployment.
 
