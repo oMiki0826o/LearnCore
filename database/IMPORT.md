@@ -1,7 +1,13 @@
 # Question bank import
 
-Use Settings > Import bank with a UTF-8 JSON file or an HTTPS URL (CORS required). Download import-example.json from the settings screen. Markdown/JSON authoring files for GSAT are compiled with npm run compile-bank; browser import accepts the compiled schema, not arbitrary PDFs, source trees or executable code.
+Use Settings > Import bank with a UTF-8 JSON file, ZIP archive, or an HTTPS URL (CORS required). Both JSON and Markdown-source ZIP examples are generated in the build and downloadable from Settings.
 
-The import has a 12 MiB limit, 20,000 question limit, strict ID/reference/choice validation, preview, confirmation and atomic IndexedDB replacement. Existing bundled IDs are reserved. Same-ID updates require a new version and a higher revision for changed questions. Removing a bank does not delete revision-scoped answer records. Imported banks are stored on-device and work offline after the app is cached. PDF source rendering is a separate local import flow. The importer validates structure, not mathematical or factual accuracy. Imported content is rendered as text/TeX, never arbitrary HTML/JS.
+## Accepted formats
 
-Schema example: public/packs/import-example.json. Source metadata distinguishes demo, mock and official exams. Keep option IDs stable; labels A/B/C are display labels only.
+1. A compiled JSON Pack (see public/packs/import-example.json).
+2. ZIP with exactly one pack.json at its root.
+3. ZIP with manifest.json (the same Pack fields except questions) and questions/<id>.md or questions/<id>.json. Each JSON question is a complete Question. Each Markdown question has JSON-compatible YAML front matter containing all Question fields except content and solution, then # 題目 and # 解析 sections. Files are sorted and merged before schema validation. No arbitrary paths, scripts, HTML, external assets, or nested archives.
+
+The import has a 12 MiB compressed and expanded size limit, 5,001 ZIP entries and 20,000 question limit, strict ID/reference/choice validation, preview, confirmation and atomic IndexedDB replacement. Source URLs must be HTTPS. Unsafe TeX commands are rejected. ZIP files are processed in memory, not extracted to the filesystem. Existing bundled IDs are reserved. Same-ID updates require a new version and a higher revision for changed questions. Removing a bank does not delete revision-scoped answer records. Imported banks are stored on-device and work offline after the app is cached. PDF source rendering is a separate local import flow. The importer validates structure, not mathematical or factual accuracy.
+
+Schema example: public/packs/import-example.json. Source metadata distinguishes demo, mock and official exams. Keep option IDs stable; labels A/B/C are display labels only. The built-in GSAT source tree with annual official answer sheets still uses npm run compile-bank; it is a distinct authoring layout from the portable ZIP format.

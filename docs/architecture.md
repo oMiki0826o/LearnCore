@@ -22,4 +22,4 @@ src/adaptive.ts is independent of subject and UI. Incorrect attempts become due 
 
 - src/navigation.ts: route-based subject/group/chapter/year browsing and settings UI, no dropdown-based chapter navigation.
 - src/session.ts: pure scope, deduplication, mode and group-aware random selection; session summary. Timed mode uses a 15-minute absolute deadline, up to 20 questions. Streak mode ends after the first wrong answer. Session progress is stored by bank ID/version and question revision.
-- src/bank-import.ts / bank-store.ts: bounded validated JSON input, explicit preview and atomic IndexedDB commit. No arbitrary scripts, no bundled bank replacement. Browser imports compiled JSON; source Markdown compiler remains CLI.
+- src/bank-import.ts / bank-store.ts: bounded validated JSON input, explicit preview and atomic IndexedDB commit. No arbitrary scripts, no bundled bank replacement. Browser imports compiled JSON and bounded portable ZIP archives with JSON-compatible Markdown front matter. The built-in annual GSAT source compiler remains CLI.
