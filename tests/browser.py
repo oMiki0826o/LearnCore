@@ -1,4 +1,26 @@
 from playwright.sync_api import sync_playwright
+def fixture_pdf(year):
+    # Original synthetic 8-page PDF, no exam content. Exercise PDF.js and IndexedDB.
+    objects = [b'<< /Type /Catalog /Pages 2 0 R >>',
+               b'<< /Type /Pages /Count 8 /Kids [' + b' '.join(str(4+2*i).encode()+b' 0 R' for i in range(8)) + b'] >>',
+               b'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>']
+    for i in range(8):
+        page=4+2*i
+        objects.append(f'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents {page+1} 0 R >>'.encode())
+        stream=f'BT /F1 20 Tf 70 700 Td ({year} test page {i}) Tj ET 0 0 0 rg 70 100 455 500 re f'.encode()
+        objects.append(f'<< /Length {len(stream)} >>\nstream\n'.encode()+stream+b'\nendstream')
+    out=bytearray(b'%PDF-1.4\n')
+    offsets=[0]
+    for i,obj in enumerate(objects,1):
+        offsets.append(len(out))
+        out.extend(f'{i} 0 obj\n'.encode()+obj+b'\nendobj\n')
+    start=len(out)
+    out.extend(f'xref\n0 {len(offsets)}\n0000000000 65535 f \n'.encode())
+    for offset in offsets[1:]:
+        out.extend(f'{offset:010} 00000 n \n'.encode())
+    out.extend(f'trailer\n<< /Size {len(offsets)} /Root 1 0 R >>\nstartxref\n{start}\n%%EOF\n'.encode())
+    return bytes(out)
+
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--no-sandbox'])
     page=b.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
@@ -32,7 +54,15 @@ with sync_playwright() as p:
     page.get_by_label('章節').select_option('statistics')
     page.get_by_role('button',name='開始練習').click()
     page.get_by_text('111 學測・第 3 題').wait_for()
-    assert page.get_by_label('匯入 111 原卷 PDF').is_visible()
+    upload=page.get_by_label('匯入 111 原卷 PDF')
+    assert upload.is_visible()
+    upload.set_input_files({'name':'wrong-year.pdf','mimeType':'application/pdf','buffer':fixture_pdf(112)})
+    page.get_by_text('匯入失敗：PDF 封面年份不符，請確認檔案').wait_for(timeout=30000)
+    upload.set_input_files({'name':'synthetic-111.pdf','mimeType':'application/pdf','buffer':fixture_pdf(111)})
+    page.get_by_text('已顯示原卷題目及必要共用題幹。').wait_for(timeout=30000)
+    assert page.locator('canvas.paper-crop').count() >= 1
+    assert page.locator('canvas.paper-crop').first.evaluate('(c) => c.width > 0 && c.height > 0 && c.getContext("2d").getImageData(0,0,c.width,c.height).data.some((x,i) => i%4!==3 && x<200)')
+
     page.get_by_role('button',name='選項 5').click()
     page.get_by_role('button',name='確認答案').click()
     page.get_by_text('答對了').wait_for()
@@ -40,5 +70,12 @@ with sync_playwright() as p:
     page.context.set_offline(True)
     page.reload()
     page.get_by_role('button',name='開始練習').wait_for()
+    page.get_by_label('年份').select_option('111')
+    page.get_by_label('章節').select_option('statistics')
+    page.get_by_role('button',name='開始練習').click()
+    page.get_by_text('已顯示原卷題目及必要共用題幹。').wait_for(timeout=30000)
+    assert page.locator('canvas.paper-crop').first.is_visible()
+    page.get_by_role('button',name='移除此年度本機 PDF').click()
+    page.get_by_text('請下載官方原卷後匯入，即可在 App 內顯示每題及附圖，之後可離線使用。').wait_for()
     page.context.set_offline(False)
     b.close()
