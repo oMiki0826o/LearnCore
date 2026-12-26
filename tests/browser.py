@@ -117,40 +117,32 @@ with sync_playwright() as p:
     page.get_by_role('button',name='確認答案').click()
     page.get_by_text('答對了').wait_for()
     back(page)
-    # Import is performed in Settings only. Counts reflect the added local paper.
-    tab(page,'設定')
-    upload=page.get_by_label('匯入原卷 111',exact=True)
-    upload.set_input_files({'name':'wrong.pdf','mimeType':'application/pdf','buffer':fixture_pdf(112)})
-    page.get_by_text('PDF 封面年份不符',exact=False).wait_for(timeout=30000)
-    upload.set_input_files({'name':'synthetic.pdf','mimeType':'application/pdf','buffer':fixture_pdf(111)})
-    page.get_by_text('已匯入',exact=True).wait_for(timeout=30000)
+    # All built-in questions, including former PDF-only items, work offline.
     year(page,111)
     assert page.locator('.overview-number').inner_text()=='20 題收錄 · 20 題可練習'
-    tap(page,'開始練習')
+    tap(page,'完整試卷')
     for _ in range(2):
         page.get_by_role('button',name='跳過').click()
         page.get_by_role('button',name='下一題').click()
     page.get_by_text('111 學測・第 3 題').wait_for()
     assert page.locator('input[type=file]').count()==0
-    page.locator('canvas.paper-crop').first.wait_for(timeout=30000)
-    page.get_by_role('button',name='原卷選項 5').click()
+    assert page.locator('.question-figure svg circle').count()>10
+    page.locator('.choice[data-id="5"]').click()
     page.get_by_role('button',name='確認答案').click()
     page.get_by_text('答對了').wait_for()
     page.wait_for_function("navigator.serviceWorker.controller !== null",timeout=60000)
     page.context.set_offline(True)
     page.reload()
     page.get_by_role('heading',name='選擇科目',exact=True).wait_for()
-    year(page,111)
-    tap(page,'開始練習')
+    year(page,112)
+    tap(page,'完整試卷')
     for _ in range(2):
         page.get_by_role('button',name='跳過').click()
         page.get_by_role('button',name='下一題').click()
-    page.locator('canvas.paper-crop').first.wait_for(timeout=30000)
+    page.get_by_text('112 學測・第 3 題').wait_for()
+    assert page.locator('.question-figure svg circle').count()>10
     assert page.locator('input[type=file]').count()==0
     back(page)
-    tab(page,'設定')
-    page.get_by_role('button',name='移除原卷',exact=True).click()
-    page.get_by_role('button',name='移除原卷',exact=True).wait_for(state='detached')
     page.context.set_offline(False)
     chapter(page,'數與代數','不等式與可行區域')
     tap(page,'111 學年度')

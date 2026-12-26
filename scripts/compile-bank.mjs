@@ -47,7 +47,7 @@ export function compileBank(root){
     response={type:expected,options,answer:a};
    }else if(expected==='slots')response={type:'slots',answer:a};
    else response={type:'manual'};
-   questions.push({id,revision:o?.revision??1,subject:e.subject,topics:o?.topics??['unclassified'],source:{kind:'official',family:'gsat',examId:'gsat-math-a-'+year,examQuestionCount:e.keys.length,exam:e.exam,year,number:k.number,url:e.questionUrl,answerUrl:e.answerUrl,rubricUrl:e.rubricUrl,...(o?.page?{page:o.page}:{}),...(k.group?{groupId:year+'-'+k.group}:{}),regions, ...(groups.length?{groupRegions:groups}:{})},contentMode:o.contentMode,title:o.title,solutionStatus:o.solutionStatus??'draft',...(o.transcription?{transcription:o.transcription}:{}),content:o?.content??('請開啟原始試卷，閱讀第 '+n+' 題'+(k.group?'及共用題幹':'')+'後作答。'),response,solution:o?.solution??(expected==='manual'?'請對照大考中心非選擇題評分原則自行評閱。':'本題尚未整理獨立解析，請核對大考中心公告答案。')});
+   questions.push({id,revision:o?.revision??1,subject:e.subject,topics:o?.topics??['unclassified'],source:{kind:'official',family:'gsat',examId:'gsat-math-a-'+year,examQuestionCount:e.keys.length,exam:e.exam,year,number:k.number,url:e.questionUrl,answerUrl:e.answerUrl,rubricUrl:e.rubricUrl,...(o?.page?{page:o.page}:{}),...(k.group?{groupId:year+'-'+k.group}:{}),regions, ...(groups.length?{groupRegions:groups}:{})},contentMode:o.contentMode,...(o.figure?{figure:o.figure}:{}),title:o.title,solutionStatus:o.solutionStatus??'draft',...(o.transcription?{transcription:o.transcription}:{}),content:o?.content??('請開啟原始試卷，閱讀第 '+n+' 題'+(k.group?'及共用題幹':'')+'後作答。'),response,solution:o?.solution??(expected==='manual'?'請對照大考中心非選擇題評分原則自行評閱。':'本題尚未整理獨立解析，請核對大考中心公告答案。')});
   }
  }
  return {...manifest,questions};
