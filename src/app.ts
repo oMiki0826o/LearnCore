@@ -1,10 +1,13 @@
-import {recordReview,planPractice,topicStats,type ReviewState} from './adaptive.js';
+import {buildSession,questionKey,summary,type Scope,type Mode} from './session.js';
+import {createNavigation} from './navigation.js';
+import {listBanks} from './bank-store.js';
+import {fetchImport} from './bank-import.js';
+import {recordReview,type ReviewState} from './adaptive.js';
 import {paperPanel} from './pdf.js';
-import {RemoteProvider,filterQuestions,grade,sourceLabel,type Pack,type Question} from './core.js';
+import {RemoteProvider,grade,sourceLabel,type Pack,type Question} from './core.js';
 const root=document.querySelector<HTMLElement>('#app')!;
 const el=<K extends keyof HTMLElementTagNameMap>(tag:K,text='',cls='')=>{const e=document.createElement(tag);e.textContent=text;e.className=cls;return e;};
 const button=(text:string,fn:()=>void,cls='')=>{const e=el('button',text,cls);e.type='button';e.onclick=fn;return e;};
-const select=(label:string,options:[string,string][])=>{const s=el('select');s.setAttribute('aria-label',label);for(const [v,t] of options){const o=el('option',t);o.value=v;s.append(o);}return s;};
 const link=(text:string,url:string)=>{const a=el('a',text,'source-link');a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;};
 type MJ={startup?:{promise?:Promise<unknown>};typesetPromise?:(nodes:HTMLElement[])=>Promise<unknown>;typesetClear?:(nodes:HTMLElement[])=>void};
 function mathJax(){return (window as unknown as {MathJax?:MJ}).MathJax;}
@@ -17,29 +20,29 @@ let attempts=stored<Record<string,boolean>>(key,{});if(typeof attempts!=='object
 const reviewKey='learncore:review:v1';
 let reviews=stored<ReviewState>(reviewKey,{});if(!reviews||typeof reviews!=='object'||Array.isArray(reviews))reviews={};
 for(const [id,r] of Object.entries(reviews)){if(!r||![r.attempts,r.correct,r.streak,r.lastAt,r.dueAt].every(Number.isFinite)||r.attempts<1||r.correct<0||r.correct>r.attempts||r.streak<0||r.streak>r.correct)delete reviews[id];}
-let pack:Pack,queue:Question[]=[];let pos=0;let onlyWrong=false;
+let pack:Pack,builtin:Pack,queue:Question[]=[];let pos=0;let sessionMode:Mode='exam',results:(boolean|null)[]=[];let deadline=0,timer:number|undefined;const sessionKey='learncore:session:v2';
 const qkey=(q:Question)=>pack.id+':'+q.id+':'+q.revision;
 const known=(q:Question)=>attempts[qkey(q)];
 const themeKey='learncore:theme';
 const preferred=()=>matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-let theme=stored<string>(themeKey,'system');if(!['light','dark','system'].includes(theme))theme='system';
-function applyTheme(){const t=theme==='system'?preferred():theme;document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]')?.setAttribute('content',t==='dark'?'#000000':'#ffffff');}
+let theme=stored<string>(themeKey,'light');if(!['light','dark'].includes(theme))theme='light';
+function applyTheme(){const t=theme==='system'?preferred():theme;document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]')?.setAttribute('content',t==='dark'?'#20201e':'#f4f2ee');}
 applyTheme();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
-function header(title:string,sub:string){clear();window.scrollTo(0,0);const h=el('header');const top=el('div','','topbar');const mark=el('span','LearnCore','brand');const toggle=button(theme==='dark'||(theme==='system'&&preferred()==='dark')?'淺色':'深色',()=>{theme=document.documentElement.dataset.theme==='dark'?'light':'dark';save(themeKey,theme);applyTheme();toggle.textContent=theme==='dark'?'淺色':'深色';},'theme-toggle');toggle.setAttribute('aria-label','切換黑白主題');top.append(mark,toggle);h.append(top,el('h1',title),el('p',sub,'muted'));root.append(h);}
-function home(){root.classList.remove('practice-screen');header(onlyWrong?'錯題':'練習','學測題庫');const own=pack.questions.filter(q=>typeof known(q)==='boolean');const wrong=own.filter(q=>known(q)===false);const inline=pack.questions.filter(q=>q.contentMode==='inline').length;
- const stats=el('section','','stats');for(const [n,t] of [[own.length,'已作答'],[wrong.length,'待複習'],[inline,'可直接作答']] as const){const d=el('div');d.append(el('strong',String(n)),el('span',t));stats.append(d);}root.append(stats);
- const card=el('section','','card filters');card.append(el('h2','選擇題目'));
- const subject=select('科目',pack.subjects.map(s=>[s.id,s.name]));const topic=select('章節',[]),year=select('年份',[]),mode=select('題目形式',[['inline','可直接作答'],['pdf','需匯入原卷']]);
- const order=select('順序',[['exam','原始年份／題號'],['random','隨機順序'],['adaptive','適性練習（最多20題）']]);
- function setOptions(s:HTMLSelectElement,values:[string,string][]){s.replaceChildren();for(const [v,t] of values){const o=el('option',t);o.value=v;s.append(o);}}
- function refresh(){const s=pack.subjects.find(x=>x.id===subject.value);setOptions(topic,[['','全部章節'],...(s?.topics??[]).map(t=>[t.id,t.name] as [string,string])]);const ys=[...new Set(pack.questions.filter(q=>q.subject===subject.value&&q.source.year!==undefined).map(q=>q.source.year!))].sort((a,b)=>b-a);setOptions(year,[['','全部年份'],...ys.map(y=>[String(y),y+' 學年度'] as [string,string])]);}
- refresh();const count=el('p','','muted');
- const filtered=()=>filterQuestions(pack.questions,{subjects:[subject.value],topics:topic.value?[topic.value]:[],years:year.value?[Number(year.value)]:[]}).filter(q=>(!onlyWrong||known(q)===false)&&((q.contentMode??'inline')===mode.value));
- const candidates=()=>order.value==='adaptive'?planPractice(filtered(),reviews,qkey,Date.now(),20):filtered();
- const start=button('開始練習',()=>{queue=candidates().slice();if(order.value==='adaptive'){/* preserve review priority */}else if(order.value==='random')for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]];}else queue.sort((a,b)=>(a.source.year??0)-(b.source.year??0)||Number(a.source.number)-Number(b.source.number));pos=0;practice();},'primary');
- const update=()=>{const n=candidates().length;count.textContent=order.value==='adaptive'?'本次安排 '+n+' 題（到期複習優先）':'符合 '+n+' 題';start.disabled=!n;};subject.onchange=()=>{refresh();update();};topic.onchange=year.onchange=mode.onchange=order.onchange=update;
- const adaptiveButton=button('今日適性練習',()=>{order.value='adaptive';update();if(!start.disabled)start.click();},'wide');const nav=el('nav','','home-nav');const all=button('全部題庫',()=>{onlyWrong=false;home();});const wrongTab=button('錯題 ('+wrong.length+')',()=>{onlyWrong=true;home();});all.setAttribute('aria-pressed',String(!onlyWrong));wrongTab.setAttribute('aria-pressed',String(onlyWrong));nav.append(all,wrongTab);root.insertBefore(nav,stats);const fields=el('div','','filter-list');for(const [label,field] of [['科目',subject],['章節',topic],['年份',year],['題目形式',mode],['順序',order]] as const){const row=el('label','','filter-row');row.append(el('span',label),field);fields.append(row);}const actions=el('div','','home-actions');actions.append(count,start,adaptiveButton);card.append(fields,actions);root.append(card);const info=el('details','','bank-info');info.append(el('summary','題庫資訊'),el('p','版本 '+pack.version+' · '+inline+' 題文字重述 / '+(pack.questions.length-inline)+' 題原卷圖文。','muted'),el('p','預設僅顯示完整題幹與選項。尚未轉錄的題目另列於「需匯入原卷」，不混入一般練習。','muted'));root.append(info);const summary=el('section','','card chapter-summary');summary.append(el('h2','按章節練習'));const statsByTopic=topicStats(pack.questions,reviews,qkey,Date.now());for(const s of pack.subjects){for(const t of s.topics){const v=statsByTopic[t.id];if(!v)continue;const n=pack.questions.filter(q=>q.subject===s.id&&q.topics.includes(t.id)&&(q.contentMode??'inline')==='inline').length;const row=button('',()=>{subject.value=s.id;refresh();topic.value=t.id;mode.value='inline';update();if(!start.disabled)start.click();},'chapter-row');row.disabled=n===0;row.append(el('span',t.name),el('span',n+' 題 · '+(v.accuracy===null?'—':Math.round(v.accuracy*100)+'%')+' ›','muted'));summary.append(row);}}root.append(summary);update();
+function stopTimer(){if(timer!==undefined){window.clearInterval(timer);timer=undefined;}}
+function sessionSave(nextPos=pos){save(sessionKey,{pack:pack.id,version:pack.version,ids:queue.map(questionKey),pos:nextPos,results,mode:sessionMode,deadline});}
+function sessionClear(){queue=[];pos=0;results=[];deadline=0;stopTimer();save(sessionKey,null);}
+function restoreSession(){const s=stored<{pack:string;version:string;ids:string[];pos:number;results:(boolean|null)[];mode:Mode;deadline:number}|null>(sessionKey,null);
+ if(!s||s.pack!==pack.id||s.version!==pack.version||!Array.isArray(s.ids)||!Array.isArray(s.results)||!Number.isInteger(s.pos)||s.pos<0||s.pos>=s.ids.length||s.results.length!==s.pos||!s.results.every(x=>x===null||typeof x==='boolean')||!Number.isFinite(s.deadline)||!['exam','mixed','adaptive','wrong','timed','streak'].includes(s.mode))return;
+ const byId=new Map(pack.questions.map(q=>[questionKey(q),q]));const qs=s.ids.map(id=>byId.get(id));if(qs.some(q=>!q)||new Set(s.ids).size!==s.ids.length)return;
+ queue=qs as Question[];pos=s.pos;results=s.results;sessionMode=s.mode;deadline=s.deadline;
 }
+function home(){stopTimer();navigatorUI.render();}
+function activate(p:Pack|null){sessionClear();pack=p??builtin;save('learncore:active-bank',pack.id);navigatorUI.reset();}
+function start(scope:Scope,mode:Mode,count:number){const a:Record<string,boolean>={},r:ReviewState={};for(const q of pack.questions){const k=questionKey(q);if(typeof known(q)==='boolean')a[k]=known(q)!;if(reviews[qkey(q)])r[k]=reviews[qkey(q)];}
+ const qs=buildSession(pack.questions,a,r,{scope,mode,count,now:Date.now()});if(!qs.length)return false;
+ queue=qs;pos=0;results=[];sessionMode=mode;deadline=mode==='timed'?Date.now()+15*60_000:0;sessionSave();practice();return true;}
+function finish(){stopTimer();const s=summary(results),total=queue.length;sessionClear();clear();root.classList.remove('practice-screen');root.classList.add('browse-screen');const box=el('section','','finish-panel');box.append(el('div','✓','finish-icon'),el('h1','本次練習結束'),el('p',s.total+' / '+total+' 題已完成','muted'));const grid=el('div','','stat-grid');for(const [n,t] of [[s.correct,'答對'],[s.wrong,'答錯'],[s.skipped,'跳過']] as const){const d=el('div','','stat-tile');d.append(el('strong',String(n)),el('span',t,'muted'));grid.append(d);}box.append(grid,button('返回題庫',home,'primary big-action'));root.append(box);}
+const navigatorUI=createNavigation({root,pack:()=>pack,known,due:q=>!!reviews[qkey(q)]&&reviews[qkey(q)].dueAt<=Date.now(),start,resume:()=>{if(!queue[pos])return false;practice();return true;},canResume:()=>!!queue[pos],activate,theme:()=>theme,toggleTheme:()=>{theme=theme==='dark'?'light':'dark';save(themeKey,theme);applyTheme();},clear});
 type MathField=HTMLElement&{value:string;insert:(s:string,options?:Record<string,unknown>)=>boolean;executeCommand:(s:string)=>boolean;readOnly:boolean};
 const keys:[string,string][]=[['√','\\sqrt{#?}'],['分數','\\frac{#?}{#?}'],['平方','^{2}'],['次方','^{#?}'],['π','\\pi'],['−','-'],['×','\\times'],['÷','\\div'],['log','\\log_{#?}#?'],['sin','\\sin\\left(#?\\right)'],['cos','\\cos\\left(#?\\right)'],['tan','\\tan\\left(#?\\right)'],['向量','\\vec{#?}'],['矩陣','\\begin{pmatrix}#?&#?\\\\#?&#?\\end{pmatrix}'],['排列','P_{#?}^{#?}'],['組合','\\binom{#?}{#?}']];
 function mathInput(label:string){const wrap=el('div','','math-input');const input=document.createElement('math-field') as MathField;input.setAttribute('aria-label',label);input.setAttribute('math-virtual-keyboard-policy','manual');input.setAttribute('smart-fence','');const kb=el('div','','keyboard');
@@ -59,20 +62,20 @@ function scratch(q:Question){const box=el('section','','scratch');box.hidden=tru
  return box;
 }
 function practice(){
- const q=queue[pos];if(!q){onlyWrong=false;home();return;}
- clear();window.scrollTo(0,0);root.classList.add('practice-screen');
+ stopTimer();const q=queue[pos];if(!q||(sessionMode==='timed'&&Date.now()>=deadline)){finish();return;}
+ clear();window.scrollTo(0,0);root.classList.remove('browse-screen');root.classList.add('practice-screen');
  const h=el('header','','practice-header'),nav=el('div','','practice-nav');
- const back=button('×',home,'back-button');back.setAttribute('aria-label','返回題庫');
+ const back=button('×',()=>{if(committed){pos++;if(pos>=queue.length||(sessionMode==='streak'&&outcome===false))sessionClear();else sessionSave();}home();},'back-button');back.setAttribute('aria-label','返回題庫');
  const subject=pack.subjects.find(s=>s.id===q.subject);
  const topic=subject?.topics.find(t=>t.id===q.topics[0])?.name??subject?.name??q.subject;
  const title=el('div','','practice-title');title.append(el('strong',topic),el('span',subject?.name??q.subject,'muted'));
- nav.append(back,title,el('span',(pos+1)+' / '+queue.length,'session-count'));h.append(nav);
+ const count=el('span',(pos+1)+' / '+queue.length,'session-count');nav.append(back,title,count);h.append(nav);if(sessionMode==='timed'){const tick=()=>{const secs=Math.max(0,Math.ceil((deadline-Date.now())/1000));count.textContent=Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0')+' · '+(pos+1)+'/'+queue.length;if(!secs)finish();};timer=window.setInterval(tick,1000);}
  const bar=el('progress');bar.max=queue.length;bar.value=pos+1;bar.setAttribute('aria-label','練習進度');h.append(bar);root.append(h);
  const card=el('section','','question-sheet');
  const source=el('div','','question-meta');source.append(el('p',sourceLabel(q),'source'));const r=q.response;
  source.append(el('span',r.type==='single'?'單選題':r.type==='multiple'?'多選題':r.type==='manual'?'非選擇題':'選填題','type-label'));card.append(source);
  if(q.contentMode!=='pdf')card.append(el('h1',q.content,'question'));
- let available=q.contentMode!=='pdf',submitted=false;
+ let available=q.contentMode!=='pdf',submitted=false,committed=false;let outcome:boolean|null=null;
  const original=el('details','','source-details');original.append(el('summary',q.contentMode==='pdf'?'原始試卷':'查看原卷'));
  if(q.source.url)original.append(link('大考中心原卷',q.source.url+(q.source.page?'#page='+String(q.source.page+1):'')));
  if(q.source.regions?.length){const panel=paperPanel(q);original.append(panel);if(q.contentMode==='pdf'){original.open=true;panel.addEventListener('paper-state',e=>{available=(e as CustomEvent<boolean>).detail;controls.hidden=!available;update();});}}
@@ -80,7 +83,7 @@ function practice(){
  const board=scratch(q),scratchToggle=button('草稿',()=>{board.hidden=!board.hidden;scratchToggle.setAttribute('aria-expanded',String(!board.hidden));},'scratch-toggle');scratchToggle.setAttribute('aria-expanded','false');scratchToggle.setAttribute('aria-label','手寫草稿 / 公式');
  const toolbar=el('div','','question-tools');toolbar.append(scratchToggle);card.append(toolbar,board);
  const controls=el('div','','answer-controls');controls.hidden=!available;let chosen:string[]=[];let getAnswer:()=>string|string[]=()=>chosen;let ready=()=>chosen.length>0;const result=el('section','','result');
- const letters=(id:string)=>String.fromCharCode(64+Number(id));
+ const letters=(id:string)=>r.type==='single'||r.type==='multiple'?String.fromCharCode(65+r.options.findIndex(o=>o.id===id)):id;
  const choiceButtons:HTMLButtonElement[]=[];
  if(r.type==='single'||r.type==='multiple'){
   controls.append(el('p',r.type==='multiple'?'選擇所有正確選項':'選擇一個答案','answer-caption muted'));
@@ -99,14 +102,14 @@ function practice(){
  }else if(r.type==='manual'){controls.append(el('p','寫出解題過程，再自行評閱。','muted'));const input=el('textarea');input.setAttribute('aria-label','解題過程');input.rows=5;const sk='learncore:written:'+qkey(q);input.value=stored<string>(sk,'');input.oninput=()=>save(sk,input.value);controls.append(input);ready=()=>true;
  }else{const {wrap,input}=mathInput('答案');controls.append(wrap);getAnswer=()=>input.value;ready=()=>!!input.value.trim();input.addEventListener('input',()=>update());controls.addEventListener('click',()=>update());}
  card.append(controls,result);root.append(card);
- const next=()=>{pos++;practice();};const setResult=(ok:boolean)=>{attempts[qkey(q)]=ok;save(key,attempts);reviews[qkey(q)]=recordReview(reviews[qkey(q)],ok,Date.now());save(reviewKey,reviews);};
+ const commitOutcome=()=>{if(committed)return;committed=true;results.push(outcome);if(sessionMode==='streak'&&outcome===false)save(sessionKey,null);else sessionSave(pos+1);};const next=()=>{commitOutcome();pos++;if(sessionMode==='streak'&&outcome===false){finish();return;}practice();};const setResult=(ok:boolean)=>{outcome=ok;attempts[qkey(q)]=ok;save(key,attempts);reviews[qkey(q)]=recordReview(reviews[qkey(q)],ok,Date.now());save(reviewKey,reviews);commitOutcome();};
  const actions=el('footer','','actions practice-footer');const skip=button('跳過',()=>{if(!available){next();return;}reveal(true);},'skip-button');const confirm=button(r.type==='manual'?'查看評分原則':'確認答案',()=>{if(available&&ready())reveal(false);},'primary');actions.append(skip,confirm);root.append(actions);
  function update(){confirm.disabled=submitted||!available||!ready();}
  function reveal(skipped:boolean){if(submitted)return;submitted=true;update();controls.querySelectorAll('math-field').forEach(x=>(x as MathField).readOnly=true);controls.querySelectorAll('button,input,textarea').forEach(x=>(x as HTMLButtonElement|HTMLInputElement|HTMLTextAreaElement).disabled=true);
   const ok=!skipped&&r.type!=='manual'&&grade(q,getAnswer());
   if(r.type==='manual'&&!skipped){result.append(el('h2','自行評閱'));if(q.source.rubricUrl)result.append(link('官方評分原則',q.source.rubricUrl));const row=el('div','','row');row.append(button('已掌握',()=>{setResult(true);next();}),button('需要複習',()=>{setResult(false);next();}));result.append(row);actions.replaceChildren(button('下一題',next,'primary'));}
   else{
-   if(!skipped)setResult(ok);
+   if(!skipped)setResult(ok);else commitOutcome();
    result.append(el('h2',skipped?'已跳過':ok?'答對了':'答錯了',skipped?'':ok?'correct':'incorrect'));
    if(r.type==='single'||r.type==='multiple'){for(const b of choiceButtons){const id=b.dataset.id!;if(r.answer.includes(id))b.dataset.evaluation='correct';else if(chosen.includes(id))b.dataset.evaluation='incorrect';}const list=(ids:string[])=>ids.map(id=>letters(id)+' · '+(q.contentMode==='pdf'?'原卷 ('+id+')':r.options.find(o=>o.id===id)?.text??id)).join('\n');if(!skipped)result.append(el('p','你的答案','muted'),el('p',list(chosen),'answer-value'));result.append(el('p','正確答案','muted'),el('p',list(r.answer),'answer-value'));}
    else if(r.type!=='manual'){const ans=Array.isArray(r.answer)?r.answer.join(' / '):String(r.answer);result.append(el('p','正確答案','muted'),el('p',ans,'answer-value'));}
@@ -116,5 +119,9 @@ function practice(){
  }
  update();typeset(card);
 }
-const url=new URLSearchParams(location.search).get('pack');new RemoteProvider(url||'./packs/gsat-math-a.json').load().then(p=>{pack=p;const now=Date.now();for(const q of pack.questions){const id=qkey(q);if(!reviews[id]&&typeof attempts[id]==='boolean'){reviews[id]={...recordReview(undefined,attempts[id],now),dueAt:now};}}save(reviewKey,reviews);home();}).catch(e=>{header('無法載入題庫','請檢查題庫網址或連線');root.append(el('p',String(e.message)),button('重試',()=>location.reload()));});
-if('serviceWorker' in navigator)window.addEventListener('load',()=>{void navigator.serviceWorker.register('./sw.js').catch(()=>{});});
+const url=new URLSearchParams(location.search).get('pack');new RemoteProvider('./packs/gsat-math-a.json').load().then(async p=>{builtin=p;pack=p;try{const active=stored<string>('learncore:active-bank','');if(url)pack=await fetchImport(url);else pack=(await listBanks()).find(b=>b.id===active)??p;}catch(e){console.warn('Using bundled bank',e);}restoreSession();const now=Date.now();for(const q of pack.questions){const id=qkey(q);if(!reviews[id]&&typeof attempts[id]==='boolean'){reviews[id]={...recordReview(undefined,attempts[id],now),dueAt:now};}}save(reviewKey,reviews);home();}).catch(e=>{clear();root.append(el('h1','無法載入題庫'),el('p',String(e.message)),button('重試',()=>location.reload(),'primary'));});
+if('serviceWorker' in navigator){
+ let controlled=!!navigator.serviceWorker.controller,reloading=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(controlled&&!reloading){reloading=true;location.reload();}controlled=true;});
+ window.addEventListener('load',()=>{void navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});});
+}

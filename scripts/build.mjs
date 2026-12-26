@@ -1,3 +1,4 @@
+import {zipSync,strToU8} from 'fflate';
 import {execFileSync} from 'node:child_process';
 import {cpSync,rmSync,mkdirSync,readdirSync,readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {createRequire} from 'node:module';
@@ -9,6 +10,10 @@ execFileSync(process.platform==='win32'?'tsc.cmd':'tsc',['-p','tsconfig.json'],{
 cpSync('public','dist',{recursive:true});
 execFileSync(process.execPath,['scripts/compile-bank.mjs'],{stdio:'inherit'});
 mkdirSync('dist/vendor',{recursive:true});
+cpSync('node_modules/fflate/esm/browser.js','dist/vendor/fflate.js');
+cpSync('node_modules/fflate/LICENSE','dist/vendor/fflate-LICENSE.txt');
+const sample=JSON.parse(readFileSync('public/packs/import-example.json','utf8'));const {questions,...manifest}=sample;const {content,solution,...meta}=questions[0];
+writeFileSync('dist/packs/import-example.zip',zipSync({'manifest.json':strToU8(JSON.stringify(manifest,null,2)),'questions/example-01.md':strToU8('---\n'+JSON.stringify(meta,null,2)+'\n---\n# 題目\n\n'+content+'\n\n# 解析\n\n'+solution+'\n')}));
 cpSync(require.resolve('mathjax-full/es5/tex-svg.js'),'dist/vendor/tex-svg.js');
 // Copy browser distributions without CDN dependencies; preserve font and worker paths.
 mkdirSync('dist/vendor/mathlive',{recursive:true});
