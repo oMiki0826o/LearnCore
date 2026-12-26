@@ -1,5 +1,8 @@
 export type Locale='zh-Hant'|'en';
 const en:Record<string,string>={
+  '答案格式':'Answer format',
+  '依原卷重繪示意，點位近似':'Approximate redraw of the original figure',
+
 "自然":"Science",
 "社會":"Social studies",
 "國寫":"Chinese writing",

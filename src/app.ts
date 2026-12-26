@@ -97,7 +97,8 @@ function practice(){
   controls.append(choices);
  }else if(r.type==='slots'){
   controls.append(el('p',t('依題目格式逐格填寫數字或負號。'),'answer-caption muted'));const grid=el('div','','slots');
-  const inputs=r.answer.map((_,i)=>{const d=el('label',q.source.number+'-'+(i+1));const field=el('input');field.maxLength=1;field.inputMode='text';field.autocomplete='off';field.setAttribute('aria-label',t('答題格 {n}',{n:i+1}));field.oninput=()=>{field.value=field.value.replace(/[^0-9−-]/g,'').slice(0,1);if(field.value)inputs[i+1]?.focus();update();};d.append(field);grid.append(d);return field;});
+  if(r.format)controls.append(el('p',t('答案格式')+'：'+r.format,'slot-format'));
+  const inputs=r.answer.map((_,i)=>{const d=el('label','['+(i+1)+']');const field=el('input');field.maxLength=1;field.inputMode='text';field.autocomplete='off';field.setAttribute('aria-label',t('答題格 {n}',{n:i+1}));field.oninput=()=>{field.value=field.value.replace(/[^0-9−-]/g,'').slice(0,1);if(field.value)inputs[i+1]?.focus();update();};d.append(field);grid.append(d);return field;});
   const keyboard=el('div','','slot-keyboard');let active=0;inputs.forEach((x,i)=>x.onfocus=()=>{active=i;});for(const k of ['7','8','9','4','5','6','1','2','3','−','0','⌫']){const b=button(k,()=>{if(k==='⌫'){if(!inputs[active].value&&active>0)active--;inputs[active].value='';inputs[active].focus();}else{inputs[active].value=k;inputs[active].focus();if(active<inputs.length-1)inputs[++active].focus();}update();});b.onpointerdown=e=>e.preventDefault();keyboard.append(b);}
   controls.append(grid,keyboard);getAnswer=()=>inputs.map(x=>x.value);ready=()=>inputs.every(x=>/^[-−0-9]$/.test(x.value));
  }else if(r.type==='manual'){controls.append(el('p',t('寫出解題過程，再自行評閱。'),'muted'));const input=el('textarea');input.setAttribute('aria-label',t('解題過程'));input.rows=5;const sk='learncore:written:'+qkey(q);input.value=stored<string>(sk,'');input.oninput=()=>save(sk,input.value);controls.append(input);ready=()=>true;
@@ -113,7 +114,7 @@ function practice(){
    if(!skipped)setResult(ok);else commitOutcome();
    result.append(el('h2',t(skipped?'已跳過':ok?'答對了':'答錯了'),skipped?'':ok?'correct':'incorrect'));
    if(r.type==='single'||r.type==='multiple'){for(const b of choiceButtons){const id=b.dataset.id!;if(r.answer.includes(id))b.dataset.evaluation='correct';else if(chosen.includes(id))b.dataset.evaluation='incorrect';}const list=(ids:string[])=>ids.map(id=>letters(id)+' · '+(q.contentMode==='pdf'?t('原卷')+' ('+id+')':r.options.find(o=>o.id===id)?.text??id)).join('\n');if(!skipped)result.append(el('p',t('你的答案'),'muted'),el('p',list(chosen),'answer-value'));result.append(el('p',t('正確答案'),'muted'),el('p',list(r.answer),'answer-value'));}
-   else if(r.type!=='manual'){const ans=Array.isArray(r.answer)?r.answer.join(' / '):String(r.answer);result.append(el('p',t('正確答案'),'muted'),el('p',ans,'answer-value'));}
+   else if(r.type!=='manual'){const ans=r.type==='slots'&&r.format?r.format.replace(/\[(\d+)\]/g,(_,i:string)=>r.answer[Number(i)-1]):Array.isArray(r.answer)?r.answer.join(' / '):String(r.answer);result.append(el('p',t('正確答案'),'muted'),el('p',ans,'answer-value'));}
    if(q.source.answerUrl)result.append(link(t('官方答案'),q.source.answerUrl));actions.replaceChildren(button(t('下一題 →'),next,'primary'));actions.firstElementChild?.setAttribute('aria-label',t('下一題'));
   }
   result.append(el('h3',t('解析')),el('p',q.solution));if(q.solutionStatus==='draft')result.append(el('p',t('解析尚待複核'),'muted'));typeset(result);result.scrollIntoView({block:'start',behavior:'smooth'});
