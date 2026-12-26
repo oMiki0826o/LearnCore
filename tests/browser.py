@@ -63,7 +63,9 @@ with sync_playwright() as p:
     tap(page,'開始練習')
     page.get_by_text('115 學測・第 1 題').wait_for()
     assert page.get_by_role('button',name='確認答案').is_disabled()
-    page.wait_for_function("document.querySelector('.question mjx-container') !== null || !document.querySelector('.question').textContent.includes('
+    page.wait_for_function("document.querySelector('.question mjx-container') !== null || !document.querySelector('.question').textContent.includes(String.fromCharCode(36))")
+    page.screenshot(path=str(qa/'03-practice.png'),animations='disabled')
+    page.get_by_role('button',name='(2) 30 元').click()
     page.get_by_role('button',name='確認答案').click()
     page.get_by_text('答對了').wait_for()
     page.screenshot(path=str(qa/'04-result.png'),animations='disabled')
