@@ -1,0 +1,3 @@
+# Math A foundation
+
+Keep the existing TypeScript DOM app and provider contract. Build an independent database directory, compile structured annual keys and individual Markdown/JSON question overrides into a runtime pack. Provide all 111–115 exam references and official grading keys; inline transcription only for verified samples, with honest coverage labels. Reference-only items use the official PDF, not invented content. Support exact slot sequences and written self-assessment; do not claim official exam scores. Use safe text/LaTeX rendering, numeric constant-expression comparison, shortcuts and local wrong-answer review. Offline support covers the app and downloaded pack, not external PDFs. Keep the existing pull request unmerged until CI is verified.
