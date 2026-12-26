@@ -1,0 +1,34 @@
+import {planPractice,type ReviewState} from './adaptive.js';
+import type {Question,Subject} from './core.js';
+export type Mode='exam'|'mixed'|'adaptive'|'wrong'|'timed'|'streak';
+export type Scope={subject:string;topics?:string[];year?:number;paper?:boolean};
+export type SessionOptions={mode:Mode;scope:Scope;count:number;now:number;random?:()=>number};
+export const questionKey=(q:Question)=>q.id+':'+q.revision;
+export function eligible(questions:Question[],scope:Scope):Question[]{
+ return [...new Map(questions.filter(q=>q.subject===scope.subject&&
+  (!scope.year||q.source.year===scope.year)&&(!scope.topics?.length||q.topics.some(t=>scope.topics!.includes(t)))&&
+  (scope.paper?q.contentMode==='pdf':(q.contentMode??'inline')==='inline')).map(q=>[questionKey(q),q])).values()];
+}
+export function buildSession(questions:Question[],attempts:Record<string,boolean>,reviews:ReviewState,opts:SessionOptions):Question[]{
+ const limit=Number.isFinite(opts.count)?Math.max(0,Math.min(500,Math.floor(opts.count))):20;
+ let qs=eligible(questions,opts.scope);
+ if(opts.mode==='wrong')qs=qs.filter(q=>attempts[questionKey(q)]===false);
+ if(opts.mode==='adaptive')return planPractice(qs,reviews,questionKey,opts.now,limit);
+ if(opts.mode==='exam')return qs.sort((a,b)=>(a.source.year??0)-(b.source.year??0)||a.source.number.localeCompare(b.source.number,undefined,{numeric:true})).slice(0,limit);
+ // Group records remain adjacent when randomizing; never reorder within a shared passage.
+ const groups=new Map<string,Question[]>();for(const q of qs){const k=q.source.groupId?'group:'+q.source.groupId:'q:'+questionKey(q);const a=groups.get(k)??[];a.push(q);groups.set(k,a);}
+ const blocks=[...groups.values()];const rng=opts.random??Math.random;
+ for(let i=blocks.length-1;i>0;i--){const j=Math.max(0,Math.min(i,Math.floor(rng()*(i+1))));[blocks[i],blocks[j]]=[blocks[j],blocks[i]];}
+ const out:Question[]=[];for(const block of blocks){if(out.length+block.length<=limit)out.push(...block.sort((a,b)=>a.source.number.localeCompare(b.source.number,undefined,{numeric:true})));}return out;
+}
+export function summary(results:(boolean|null)[]){return {correct:results.filter(x=>x===true).length,wrong:results.filter(x=>x===false).length,skipped:results.filter(x=>x===null).length,total:results.length};}
+export type TopicGroup={id:string;name:string;symbol:string;topics:string[]};
+const mathGroups:TopicGroup[]=[
+ {id:'algebra',name:'數與代數',symbol:'ƒ',topics:['numbers','polynomial','exponents','sequence','equations','inequality']},
+ {id:'geometry',name:'幾何與三角函數',symbol:'△',topics:['line-circle','trig','plane-vector','space-vector','space-geometry']},
+ {id:'data',name:'機率與統計',symbol:'⊞',topics:['combinatorics','probability','statistics']},
+ {id:'matrix',name:'矩陣與線性變換',symbol:'▦',topics:['matrix']}];
+export function topicGroups(subject:Subject):TopicGroup[]{
+ const available=new Set(subject.topics.map(t=>t.id));const result=subject.id==='math-a'?mathGroups.map(g=>({...g,topics:g.topics.filter(t=>available.delete(t))})).filter(g=>g.topics.length):[];
+ if(available.size)result.push({id:'other',name:subject.id==='math-a'?'其他章節':'所有章節',symbol:'≡',topics:[...available]});return result;
+}
