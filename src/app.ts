@@ -120,4 +120,8 @@ function practice(){
  update();typeset(card);
 }
 const url=new URLSearchParams(location.search).get('pack');new RemoteProvider('./packs/gsat-math-a.json').load().then(async p=>{builtin=p;pack=p;try{const active=stored<string>('learncore:active-bank','');if(url)pack=await fetchImport(url);else pack=(await listBanks()).find(b=>b.id===active)??p;}catch(e){console.warn('Using bundled bank',e);}restoreSession();const now=Date.now();for(const q of pack.questions){const id=qkey(q);if(!reviews[id]&&typeof attempts[id]==='boolean'){reviews[id]={...recordReview(undefined,attempts[id],now),dueAt:now};}}save(reviewKey,reviews);home();}).catch(e=>{clear();root.append(el('h1','無法載入題庫'),el('p',String(e.message)),button('重試',()=>location.reload(),'primary'));});
-if('serviceWorker' in navigator)window.addEventListener('load',()=>{void navigator.serviceWorker.register('./sw.js').catch(()=>{});});
+if('serviceWorker' in navigator){
+ let controlled=!!navigator.serviceWorker.controller,reloading=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(controlled&&!reloading){reloading=true;location.reload();}controlled=true;});
+ window.addEventListener('load',()=>{void navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});});
+}

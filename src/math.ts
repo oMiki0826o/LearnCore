@@ -1,7 +1,7 @@
 // Bounded arithmetic parser: no eval, variables, arbitrary functions or symbolic proofs.
 export function arithmetic(input:string):number|null{
  if(input.length>250)return null;
- let s=input.replace(/\s+/g,'').replace(/−/g,'-').replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/π/g,'pi').replace(/\\pi/g,'pi').replace(/\\left|\\right/g,'').replace(/²/g,'^2').replace(/³/g,'^3');
+ let s=input.replace(/\s+/g,'').replace(/−/g,'-').replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/π/g,'pi').replace(/\\pi/g,'pi').replace(/\\times|\\cdot/g,'*').replace(/\\div/g,'/').replace(/\\left|\\right/g,'').replace(/²/g,'^2').replace(/³/g,'^3');
  // Expand innermost TeX fractions and radicals without executing input.
  for(let i=0;i<24;i++){
   const next=s.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g,'(($1)/($2))').replace(/\\sqrt\{([^{}]+)\}/g,'sqrt($1)').replace(/\^\{([^{}]+)\}/g,'^($1)');
