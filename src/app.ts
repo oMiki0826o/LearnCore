@@ -28,14 +28,14 @@ const known=(q:Question)=>attempts[qkey(q)];
 const themeKey='learncore:theme';
 const preferred=()=>matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 let theme=stored<string>(themeKey,'light');if(!['light','dark'].includes(theme))theme='light';
-function applyTheme(){const t=theme==='system'?preferred():theme;document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]')?.setAttribute('content',t==='dark'?'#1d2730':'#f2f1ed');}
+function applyTheme(){const appearance=theme==='system'?preferred():theme;document.documentElement.dataset.theme=appearance;document.querySelector('meta[name=theme-color]')?.setAttribute('content',appearance==='dark'?'#1d2730':'#f2f1ed');}
 applyTheme();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
 function stopTimer(){if(timer!==undefined){window.clearInterval(timer);timer=undefined;}}
 function sessionSave(nextPos=pos){save(sessionKey,{pack:pack.id,version:pack.version,ids:queue.map(questionKey),pos:nextPos,results,mode:sessionMode,deadline});}
 function sessionClear(){queue=[];pos=0;results=[];deadline=0;stopTimer();save(sessionKey,null);}
 function restoreSession(){const s=stored<{pack:string;version:string;ids:string[];pos:number;results:(boolean|null)[];mode:Mode;deadline:number}|null>(sessionKey,null);
  if(!s||s.pack!==pack.id||s.version!==pack.version||!Array.isArray(s.ids)||!Array.isArray(s.results)||!Number.isInteger(s.pos)||s.pos<0||s.pos>=s.ids.length||s.results.length!==s.pos||!s.results.every(x=>x===null||typeof x==='boolean')||!Number.isFinite(s.deadline)||!['exam','mixed','adaptive','wrong','timed','streak'].includes(s.mode))return;
- const byId=new Map(pack.questions.map(q=>[questionKey(q),q]));const qs=s.ids.map(id=>byId.get(id));if(qs.some(q=>!q)||new Set(s.ids).size!==s.ids.length)return;
+ const byId=new Map(pack.questions.map(q=>[questionKey(q),q]));const qs=s.ids.map(id=>byId.get(id));if(qs.some(q=>!q||(q.contentMode==='pdf'&&!readyPapers.includes(q.source.url??'')))||new Set(s.ids).size!==s.ids.length)return;
  queue=qs as Question[];pos=s.pos;results=s.results;sessionMode=s.mode;deadline=s.deadline;
 }
 function home(){stopTimer();navigatorUI.render();}
@@ -43,8 +43,7 @@ function activate(p:Pack|null){sessionClear();pack=p??builtin;save('learncore:ac
 function start(scope:Scope,mode:Mode,count:number){const a:Record<string,boolean>={},r:ReviewState={};for(const q of pack.questions){const k=questionKey(q);if(typeof known(q)==='boolean')a[k]=known(q)!;if(reviews[qkey(q)])r[k]=reviews[qkey(q)];}
  const qs=buildSession(pack.questions,a,r,{scope:{...scope,readyPapers},mode,count,now:Date.now()});if(!qs.length)return false;
  queue=qs;pos=0;results=[];sessionMode=mode;deadline=mode==='timed'?Date.now()+15*60_000:0;sessionSave();practice();return true;}
-const translateResult=(label:string)=>t(label);
-function finish(){stopTimer();const s=summary(results),total=queue.length;sessionClear();clear();root.classList.remove('practice-screen');root.classList.add('browse-screen');const box=el('section','','finish-panel');box.append(el('div','✓','finish-icon'),el('h1',t('本次練習結束')),el('p',t('{done} / {total} 題已完成',{done:s.total,total}),'muted'));const grid=el('div','','stat-grid');for(const [n,t] of [[s.correct,'答對'],[s.wrong,'答錯'],[s.skipped,'跳過']] as const){const d=el('div','','stat-tile');d.append(el('strong',String(n)),el('span',translateResult(t),'muted'));grid.append(d);}box.append(grid,button(t('返回題庫'),home,'primary big-action'));root.append(box);}
+function finish(){stopTimer();const s=summary(results),total=queue.length;sessionClear();clear();root.classList.remove('practice-screen');root.classList.add('browse-screen');const box=el('section','','finish-panel');box.append(el('div','✓','finish-icon'),el('h1',t('本次練習結束')),el('p',t('{done} / {total} 題已完成',{done:s.total,total}),'muted'));const grid=el('div','','stat-grid');for(const [n,label] of [[s.correct,'答對'],[s.wrong,'答錯'],[s.skipped,'跳過']] as const){const d=el('div','','stat-tile');d.append(el('strong',String(n)),el('span',t(label),'muted'));grid.append(d);}box.append(grid,button(t('返回題庫'),home,'primary big-action'));root.append(box);}
 const navigatorUI=createNavigation({root,pack:()=>pack,builtin:()=>builtin,readyPapers:()=>readyPapers,refreshPapers,known,due:q=>!!reviews[qkey(q)]&&reviews[qkey(q)].dueAt<=Date.now(),start,resume:()=>{if(!queue[pos])return false;practice();return true;},canResume:()=>!!queue[pos],activate,theme:()=>theme,toggleTheme:()=>{theme=theme==='dark'?'light':'dark';save(themeKey,theme);applyTheme();},clear});
 type MathField=HTMLElement&{value:string;insert:(s:string,options?:Record<string,unknown>)=>boolean;executeCommand:(s:string)=>boolean;readOnly:boolean};
 const keys:[string,string][]=[['√','\\sqrt{#?}'],['分數','\\frac{#?}{#?}'],['平方','^{2}'],['次方','^{#?}'],['π','\\pi'],['−','-'],['×','\\times'],['÷','\\div'],['log','\\log_{#?}#?'],['sin','\\sin\\left(#?\\right)'],['cos','\\cos\\left(#?\\right)'],['tan','\\tan\\left(#?\\right)'],['向量','\\vec{#?}'],['矩陣','\\begin{pmatrix}#?&#?\\\\#?&#?\\end{pmatrix}'],['排列','P_{#?}^{#?}'],['組合','\\binom{#?}{#?}']];

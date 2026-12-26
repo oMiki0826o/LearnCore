@@ -25,3 +25,6 @@ src/adaptive.ts is independent of subject and UI. Incorrect attempts become due 
 - src/bank-import.ts / bank-store.ts: bounded validated JSON input, explicit preview and atomic IndexedDB commit. No arbitrary scripts, no bundled bank replacement. Browser imports compiled JSON and bounded portable ZIP archives with JSON-compatible Markdown front matter. The built-in annual GSAT source compiler remains CLI.
 
 Service worker: precache complete release under scope-specific hash, activate only after successful installation; navigation is cache-consistent and controlled clients reload on worker replacement. CI produces mobile UI screenshots for visual review.
+
+## Subject catalog and localization
+Practice starts at a subject category catalog. Built-in Math A has 100 indexed records, 49 inline; the remaining PDF-backed records become available when annual papers are stored in Settings. Chapter progress denominators use unique indexed records, not sums of overlapping chapter tags. Imported Chinese and English subject IDs can be routed to their categories; arbitrary banks remain accessible under Custom banks. UI strings live in i18n.ts; subject and question content are not translated. The app offers a waiting service-worker update and uses generated PNG icons for iOS.
