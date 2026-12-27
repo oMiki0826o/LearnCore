@@ -1,61 +1,9 @@
+import data from './catalog-data.js';
 import { indexTopics } from './curriculum.js';
 import type { Source, Question, Subject } from './core.js';
 export type Category = string;
 export type ExamFamily = string;
-export const categories: readonly {
-  id: Category;
-  label: string;
-  subjects: readonly { id: string; label: string }[];
-}[] = [
-  {
-    id: 'chinese',
-    label: '國文',
-    subjects: [
-      { id: 'chinese', label: '國文' },
-      { id: 'chinese-writing', label: '國寫' },
-    ],
-  },
-  { id: 'english', label: '英文', subjects: [{ id: 'english', label: '英文' }] },
-  {
-    id: 'math',
-    label: '數學',
-    subjects: [
-      { id: 'math-a', label: '數學 A' },
-      { id: 'math-b', label: '數學 B' },
-      { id: 'math-jia', label: '數學甲' },
-      { id: 'math-yi', label: '數學乙' },
-    ],
-  },
-  {
-    id: 'science',
-    label: '自然',
-    subjects: [
-      { id: 'science', label: '自然綜合' },
-      { id: 'physics', label: '物理' },
-      { id: 'chemistry', label: '化學' },
-      { id: 'biology', label: '生物' },
-      { id: 'earth-science', label: '地球科學' },
-    ],
-  },
-  {
-    id: 'social',
-    label: '社會',
-    subjects: [
-      { id: 'social', label: '社會綜合' },
-      { id: 'history', label: '歷史' },
-      { id: 'geography', label: '地理' },
-      { id: 'civics', label: '公民與社會' },
-    ],
-  },
-  { id: 'custom', label: '自訂題組', subjects: [] },
-];
-export const families: readonly { id: ExamFamily; label: string }[] = [
-  { id: 'gsat', label: '學測歷屆' },
-  { id: 'ast', label: '分科測驗歷屆' },
-  { id: 'mock', label: '模擬考歷屆' },
-  { id: 'other', label: '其他考試' },
-  { id: 'custom', label: '自訂題組' },
-];
+export const { categories, families, outlines } = data;
 export const subjectIds = (category: Category) =>
   categories.find((c) => c.id === category)?.subjects.map((s) => s.id) ?? [];
 export function examFamily(source: Source): ExamFamily {
@@ -100,37 +48,12 @@ export function categoryMatches(category: Category, id: string) {
 export type Course = {
   id: string;
   label: string;
-  family: 'gsat' | 'ast';
-  category: 'science' | 'social';
+  family: ExamFamily;
+  category: Category;
   integrated?: string;
   disciplines: readonly string[];
 };
-const integrated = (category: 'science' | 'social', label: string, disciplines: string[]): Course => ({
-  id: 'gsat-' + category,
-  label,
-  family: 'gsat',
-  category,
-  integrated: category,
-  disciplines,
-});
-const ast = (category: 'science' | 'social', id: string, label: string): Course => ({
-  id: 'ast-' + id,
-  label,
-  family: 'ast',
-  category,
-  disciplines: [id],
-});
-const courseCatalog: readonly Course[] = [
-  integrated('science', '學測自然', ['physics', 'chemistry', 'biology', 'earth-science']),
-  ast('science', 'physics', '分科物理'),
-  ast('science', 'chemistry', '分科化學'),
-  ast('science', 'biology', '分科生物'),
-  integrated('social', '學測社會', ['history', 'geography', 'civics']),
-  ast('social', 'history', '分科歷史'),
-  ast('social', 'geography', '分科地理'),
-  ast('social', 'civics', '分科公民與社會'),
-];
-export const courses = (category: Category) => courseCatalog.filter((c) => c.category === category);
+export const courses = (category: Category) => data.courses.filter((c) => c.category === category);
 export const disciplineTopics = (subject: Subject, id: string) =>
   subject.topics.some((t) => t.parentId)
     ? indexTopics(subject.topics).descendants(id)

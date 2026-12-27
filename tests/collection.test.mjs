@@ -133,3 +133,21 @@ test('map question preserves the required illustration and all assets resolve', 
     for (const image of refs) assert.ok(readFileSync('dist/packs/assets/' + entry.id + '/' + image).length);
   }
 });
+
+test('uninstalled AST subjects expose independent, browsable chapter trees', async () => {
+  const { outlines } = await import('../dist/src/catalog.js');
+  for (const name of [
+    'physics',
+    'biology',
+    'chemistry',
+    'civics',
+    'history',
+    'geography',
+    'math-jia',
+    'math-yi',
+  ]) {
+    const tree = indexTopics(outlines[name]);
+    assert.ok(tree.children.get(undefined).length >= 5);
+    assert.ok(tree.children.get(undefined).every((node) => tree.children.get(node.id)?.length >= 2));
+  }
+});

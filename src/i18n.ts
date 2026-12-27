@@ -1,5 +1,7 @@
 export type Locale = 'zh-Hant' | 'en';
 const en: Record<string, string> = {
+  匯出題庫: 'Export bank',
+  '可瀏覽章節，安裝題庫後即可練習。': 'Browse topics here. Install a bank to start practicing.',
   '{n}% 完成率': '{n}% complete',
   '部分題目缺少章節，已列入未分類。': 'Missing topics were placed in Uncategorized.',
   '未知題型將改為自行核對。': 'Unsupported questions use self-review.',

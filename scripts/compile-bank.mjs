@@ -1,3 +1,4 @@
+import { indexTopics } from '../dist/src/curriculum.js';
 import {
   copyFileSync,
   lstatSync,
@@ -201,5 +202,21 @@ export function compileCollection(root = 'database/packs', out = 'dist/packs') {
   writeFileSync(join(out, 'registry.json'), JSON.stringify(registry, null, 2) + '\n');
   return registry;
 }
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+function compileCatalog() {
+  const path = 'database/catalog.md';
+  const { meta } = frontMatter(text(path), path);
+  const outlines = {};
+  for (const file of readdirSync('database/outlines').sort()) {
+    if (!/^[a-z0-9-]+\.md$/.test(file)) continue;
+    const nodes = curriculum(join('database/outlines', file));
+    indexTopics(nodes);
+    outlines[file.slice(0, -3)] = nodes;
+  }
+  const json = JSON.stringify({ ...meta, outlines });
+  mkdirSync('dist/src', { recursive: true });
+  writeFileSync('dist/src/catalog-data.js', 'export default JSON.parse(' + JSON.stringify(json) + ');\n');
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  compileCatalog();
   compileCollection(undefined, process.argv[2]);
+}

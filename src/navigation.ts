@@ -1,5 +1,6 @@
 import {
   additionalCategories,
+  outlines,
   belongs,
   categories,
   families,
@@ -423,6 +424,32 @@ export function createNavigation(p: Ports) {
     }
     p.root.append(grid);
   }
+  function outline(subject: string, title: string, back: () => void) {
+    const topics = outlines[subject];
+    if (!Array.isArray(topics)) {
+      go({ tab: 'settings' });
+      return;
+    }
+    const tree = indexTopics(topics);
+    const show = (parent?: string) => {
+      ++renderId;
+      p.clear();
+      top(
+        parent ? tree.nodes.get(parent)!.name : title,
+        parent ? () => show(tree.nodes.get(parent)!.parentId) : back,
+        t('尚未安裝題庫'),
+      );
+      p.root.append(el('p', t('可瀏覽章節，安裝題庫後即可練習。'), 'muted'));
+      for (const child of tree.children.get(parent) ?? []) {
+        const button = card(child.name, t('尚未安裝題庫'), () => show(child.id), 'exam');
+        button.disabled = !tree.children.has(child.id);
+        p.root.append(button);
+      }
+      p.root.append(btn(t('前往題庫管理'), () => go({ tab: 'settings' }), 'setting-row'));
+      nav();
+    };
+    show();
+  }
   function bankList(category: Category | undefined, family?: ExamFamily) {
     const list = el('div');
     p.root.append(list);
@@ -450,7 +477,7 @@ export function createNavigation(p: Ports) {
           for (const s of cfg.subjects) {
             const matches = candidates.filter((x) => x.subject.id === s.id);
             if (!matches.length) {
-              const row = card(t(s.label), t('尚未安裝題庫'), () => go({ tab: 'settings' }), s.id);
+              const row = card(t(s.label), t('尚未安裝題庫'), () => outline(s.id, t(s.label), render), s.id);
               list.append(row);
             } else
               for (const { bank, subject } of matches)
@@ -565,6 +592,10 @@ export function createNavigation(p: Ports) {
           if (p.pack().id !== bank.id) p.activate(bank.id === p.builtin().id ? null : bank);
           go({ tab: 'study', category, course: course.id, family: course.family, subject: s.id, group });
         };
+        if (!course.integrated && !matches.length && course.disciplines.length === 1) {
+          outline(course.disciplines[0], t(course.label), () => go({ tab: 'study', category }));
+          return;
+        }
         if (!course.integrated && matches.length === 1) {
           open(matches[0].bank, matches[0].subject);
           return;
@@ -1026,6 +1057,18 @@ export function createNavigation(p: Ports) {
         'muted',
       ),
     );
+    if (!bundled(p.pack().id)) {
+      current.append(
+        btn(t('匯出題庫'), () => {
+          const blob = new Blob([JSON.stringify(p.pack())], { type: 'application/json' });
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.download = p.pack().id + '.json';
+          link.click();
+          setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+        }),
+      );
+    }
     p.root.append(current);
     paperManager(p.pack().questions);
     const panel = el('section', '', 'import-panel');
