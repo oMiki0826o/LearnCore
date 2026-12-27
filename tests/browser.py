@@ -60,7 +60,7 @@ with sync_playwright() as p:
     tab(page,'練習')
     page.screenshot(path=str(qa/'00-subjects.png'),animations='disabled')
     tap(page,'國文')
-    page.get_by_text('尚未安裝題庫',exact=True).first.wait_for()
+    page.get_by_text('國文（國綜）',exact=True).first.wait_for()
     tab(page,'練習')
     tap(page,'數學')
     tap(page,'數學 A')

@@ -20,9 +20,9 @@
 
 ### 關於
 
-LearnCore 是一款開源, 模組化的學習與刷題平台, 以台灣學測數學 A 為首個應用場景. 透過獨立題庫與通用學習引擎, 讓題目資料與操作介面分離, 並保留未來擴充其他科目與自訂題庫的能力.
+LearnCore 是以 Markdown 題庫驅動的靜態練習平台。題庫、章節與評分共用同一套核心，學習紀錄儲存在本機。
 
-目前內建 111–115 學測數學 A 五份試卷，共 100 題，皆有可直接作答的改述題幹、對應官方答案及獨立撰寫的解析草稿，不必匯入 PDF。兩道散布圖以近似點位重繪；其他圖形條件以文字或坐標描述，非原圖逐字轉錄。非選題採自評；解析仍待人工複核，尚未提供官方配分計算。其他科目及模擬考支援匯入，未內建完整題庫。
+收錄 111 至 115 學年度國綜、英文、數學 A、數學 B、社會及自然共 1,115 題。1,105 題可自動核對答案，另保留數學 A 既有 10 題自評題。作答不需匯入 PDF。新增題目的分類、轉錄與解答仍待複核，作文及其他需人工評閱的題目留待第二階段。詳見[題數、來源及使用範圍](./database/README.md)。
 
 ### 功能
 
@@ -61,7 +61,7 @@ npm test
 npm run build
 ```
 
-外部題庫可透過 `?pack=<JSON 題庫網址>` 載入, 資料來源需允許 CORS. 題庫規格及模組架構詳見 [核心型別](./src/core.ts) 與 [架構文件](./docs/architecture.md), [題庫資料結構](./database/README.md).
+外部題庫可透過 `?pack=<JSON 題庫網址>` 預填匯入網址，驗證預覽後確認安裝, 資料來源需允許 CORS. 題庫規格及模組架構詳見 [核心型別](./src/core.ts) 與 [架構文件](./docs/architecture.md), [題庫資料結構](./database/README.md).
 
 GitHub Pages 部署請前往 Settings > Pages, 將 Source 設為 GitHub Actions. 主分支工作流程會先測試及建置, 再執行部署.
 
@@ -82,9 +82,9 @@ GitHub Pages 部署請前往 Settings > Pages, 將 Source 設為 GitHub Actions.
 
 ### About
 
-LearnCore is an open-source, modular learning and exam practice platform, starting with Taiwan's GSAT Mathematics A. Its independent question banks and reusable learning engine separate content from the user interface, allowing future expansion to other subjects and custom question banks.
+LearnCore is a static, Markdown-driven practice app with local learning history and shared curriculum, practice and scoring logic.
 
-The bundled bank contains 100 directly answerable, paraphrased questions from five official GSAT Mathematics A papers (111–115), with official answer keys and independently drafted solutions. Two scatter diagrams are approximate redraws; other geometric conditions are expressed in text or coordinates. No PDF import is required. Written responses use self-review; independent solution review and official scoring remain incomplete. Other subjects and mock exams support imported banks but are not bundled complete.
+The six GSAT collections cover years 111–115 with 1,105 automatically checked responses and 10 existing Mathematics A self-review items. Original PDFs are optional. Transcriptions, topic assignments and draft answers still need editorial review. See the [collection inventory](./database/README.md).
 
 ### Features
 
@@ -123,7 +123,7 @@ npm test
 npm run build
 ```
 
-Load an external question bank using `?pack=<JSON question bank URL>`. The host must permit CORS. See the [core types](./src/core.ts) and [architecture documentation](./docs/architecture.md), [question database](./database/README.md) for the data contract and module boundaries.
+Prefill the import preview using `?pack=<JSON question bank URL>`. The host must permit CORS. See the [core types](./src/core.ts) and [architecture documentation](./docs/architecture.md), [question database](./database/README.md) for the data contract and module boundaries.
 
 For GitHub Pages, navigate to Settings > Pages and select GitHub Actions as the source. The main branch workflow tests and builds the project before deployment.
 

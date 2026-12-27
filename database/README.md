@@ -1,11 +1,34 @@
-# LearnCore question database
+# LearnCore 題庫
 
-111–115 GSAT Mathematics A, 100 individual Markdown records. All 100 include self-contained paraphrased question content and independently drafted solutions, plus official answer keys in annual exam.json. Two scatter diagrams use structured approximate points. Other figures are represented by textual or coordinate conditions where possible. Original source regions remain available for reference.
+題庫以 Markdown 維護。執行 `npm run compile-bank` 會先編譯 TypeScript，再掃描 `database/packs/`、驗證資料並產生 `dist/packs/registry.json`、各科 JSON 及作答圖片。建置網站請執行 `npm run build`。發布時須保留完整 dist 目錄。
 
-Original PDFs are not republished or required for practice. Optional PDF import is available for compatible external banks. All solutions are marked draft pending independent human verification; the diagrams and paraphrases are not a certified verbatim transcription.
+## 學測 111 至 115 學年度
 
-Official source: https://www.ceec.edu.tw/xmfile?xsmsid=0J052424829869345634 . Public reproduction of exam content is subject to the applicable rights; see TIPO opinion 1151123: https://www.tipo.gov.tw/tw/copyright/692-105092.html . The MIT code license does not apply to third-party source PDFs or materials.
+| 題庫 | 111 | 112 | 113 | 114 | 115 | 合計 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 國文（國綜） | 34 | 34 | 33 | 33 | 33 | 167 |
+| 英文 | 47 | 47 | 47 | 47 | 47 | 235 |
+| 數學 A | 20 | 20 | 20 | 20 | 20 | 100 |
+| 數學 B | 18 | 18 | 18 | 18 | 18 | 90 |
+| 社會 | 57 | 56 | 54 | 54 | 54 | 275 |
+| 自然 | 52 | 52 | 48 | 48 | 48 | 248 |
 
-## Schema
+六科共 1,115 筆，其中 1,105 題有客觀答案。保留數學 A 既有 10 題自評題。新編五科不含作文、國寫或需人工判讀的非選題。題目保留原卷編號，因此題號可能不連續。練習得分不代表大考中心正式級分。
 
-Each qNN.md has JSON-compatible YAML front matter and # 題目 / # 解析 sections. sourceRegions and groupRegions contain printed page (PDF page index + one cover page), x/y/width/height normalized to 0–1, measured from the page top-left. Optional figure objects contain bounded numeric scatter data and labels, never executable HTML. Source coordinates are retained for reference. For inline records, options are editable text; PDF records use option IDs and exact answer slots. solutionStatus=draft until independently reviewed. Compile with npm run compile-bank.
+新增題目依[大考中心歷年試題](https://www.ceec.edu.tw/xmfile?xsmsid=0J052424829869345634)整理。題目與共用資料包含文字轉錄及圖文裁切，版面、上下標及特殊符號以圖和原卷為準。分類與轉錄仍需人工複核。解答以答案核對為主，未提供逐題詳解。數學 A 保留原先的改述與解析草稿。第三方試題、選文及圖表不適用程式碼的 MIT 授權。公開使用前請查核素材權利，參閱[智慧財產局說明](https://www.tipo.gov.tw/tw/copyright/692-105092.html)。
+
+## 新增題庫
+
+每個題庫的資料夾名稱只用英數、連字號和底線。題庫 ID 應永久保持穩定。每次發布修改後的題庫需增加 version，更動題目需增加 revision。
+
+- `pack.md` 的 JSON 前置資料提供 schemaVersion、id、name、version、subject、examType 等欄位。primary 設定預設開啟的題庫。
+- `curriculum.md` 的標題層級決定上下層關係，如 `# 物理 {#physics}` 下接 `## 力學 {#mechanics}`。章節 ID 不能重複，且不可跳層。
+- `exams/<year>/exam.md` 提供年份、試卷名稱、來源、收錄題數。僅收客觀題的試卷須標 `objectiveOnly`。兼容原有數學 A 在試卷層定義 keys 的方式，同一題不得重複定義兩份答案。
+- `exams/<year>/01.md` 或其 questions 子目錄放個別題目。JSON 前置資料置於兩行 `---` 之間，正文分為題目、選項、提示、解析。選項與提示可選。選項亦可寫入 response.options。
+- `exams/<year>/materials/<key>.md` 放共用題幹。以 material 指向 key，同題組用相同的 source.groupId。
+- `assets/` 放 PNG、JPG 或 WebP。檔名只用英數、連字號和底線。visualOptions 表示選項內容已包含於圖中。
+- 個人題庫匯入格式見 [IMPORT.md](IMPORT.md)。外部格式與編輯用目錄各自有解析入口，最後共用資料驗證。
+
+## 核對答案
+
+在裝有 pdfplumber 的環境執行 `scripts/verify-ceec.py <資料夾>`。先將 30 份原卷與選擇（填）題答案放入資料夾，檔名採 `115-英文-Q.pdf`、`115-英文-A.pdf`，科目名稱依序為國綜、英文、數學A、數學B、社會、自然。工具按答案表欄位解析，逐題比對編譯結果，另核對已登記的原卷 SHA-256。這項檢查不驗證圖片構圖或章節分類。
