@@ -1,60 +1,222 @@
-import {readdirSync,readFileSync,mkdirSync,writeFileSync,existsSync} from 'node:fs';
-import {join,dirname} from 'node:path';
-import {pathToFileURL} from 'node:url';
-const read=p=>JSON.parse(readFileSync(p,'utf8'));
-export function readOverride(path){
- if(path.endsWith('.json'))return read(path);
- const raw=readFileSync(path,'utf8').replace(/\r\n/g,'\n');
- const m=raw.match(/^---\n([\s\S]*?)\n---\n# 題目\n([\s\S]*?)\n# 解析\n([\s\S]*)$/);
- if(!m)throw Error('Invalid Markdown sections: '+path);
- const meta=JSON.parse(m[1]);
- if(!m[2].trim()||!m[3].trim())throw Error('Empty content/solution: '+path);
- return {...meta,content:m[2].trim(),solution:m[3].trim()};
+import { indexTopics } from '../dist/src/curriculum.js';
+import {
+  copyFileSync,
+  lstatSync,
+  readdirSync,
+  readFileSync,
+  mkdirSync,
+  writeFileSync,
+  existsSync,
+} from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { frontMatter, parseMarkdown } from '../dist/src/markdown.js';
+import { parseImport } from '../dist/src/bank-import.js';
+
+const text = (path) => readFileSync(path, 'utf8');
+const metadata = (root, name, legacy) => {
+  const path = join(root, name + '.md');
+  return existsSync(path)
+    ? frontMatter(text(path), path).meta
+    : JSON.parse(text(join(root, legacy + '.json')));
+};
+export function readOverride(path) {
+  return path.endsWith('.json') ? JSON.parse(text(path)) : parseMarkdown(text(path), path);
 }
-export function compileBank(root){
- const manifest=read(join(root,'manifest.json'));
- const questions=[];const ids=new Set();
- const topicIds=new Set(manifest.subjects.flatMap(s=>s.topics.map(t=>t.id)));
- for(const year of manifest.years){
-  const dir=join(root,'exams',String(year));const e=read(join(dir,'exam.json'));
-  if(e.year!==year||e.subject!==manifest.subjects[0].id||e.keys.length!==20||e.keys.some((k,i)=>k.number!==String(i+1)))throw Error('Invalid exam: '+year);
-  for(const key of ['questionUrl','answerUrl','rubricUrl'])if(!e[key].startsWith('https://www.ceec.edu.tw/'))throw Error('Invalid CEEC source: '+key);
-  const overrides=new Map();const qdir=join(dir,'questions');
-  if(existsSync(qdir))for(const name of readdirSync(qdir).sort()){
-   if(!/\.(md|json)$/.test(name))continue;
-   const o=readOverride(join(qdir,name));
-   if(!/^(?:[1-9]|1[0-9]|20)$/.test(o.number)||overrides.has(o.number)||!Array.isArray(o.topics)||!o.topics.length||o.topics.some(t=>!topicIds.has(t))||!o.content?.trim()||!o.solution?.trim()||!Number.isInteger(o.revision)||o.revision<1)throw Error('Invalid override: '+name);
-   overrides.set(o.number,o);
+function curriculum(path) {
+  const stack = [],
+    topics = [];
+  for (const line of text(path).split(/\r?\n/)) {
+    if (!line.startsWith('#')) continue;
+    const match = line.match(/^(#+)\s+(.+?)\s+\{#([\w.-]+)\}\s*$/);
+    if (!match || match[1].length > stack.length + 1) throw Error('Invalid curriculum: ' + line);
+    stack.length = match[1].length - 1;
+    topics.push({ id: match[3], name: match[2], ...(stack.length ? { parentId: stack.at(-1) } : {}) });
+    stack.push(match[3]);
   }
-  for(const k of e.keys){
-   const n=Number(k.number);const expected=n<=6||n===18?'single':n<=12?'multiple':n<=17?'slots':'manual';
-   if(k.type!==expected)throw Error('Wrong response type: '+year+'/'+n);
-   const a=k.answer;
-   if(expected==='single'||expected==='multiple'){
-    if(!Array.isArray(a)||!a.length||a.some(x=>!/^[1-5]$/.test(x))||new Set(a).size!==a.length||(expected==='single'&&a.length!==1))throw Error('Invalid choice key');
-   }else if(expected==='slots'&&(!Array.isArray(a)||!a.length||a.some(x=>!/^[-0-9]$/.test(x))))throw Error('Invalid slot key');
-   const o=overrides.get(k.number);
-   if(!o)throw Error('Missing individual question record: '+year+'/'+n);
-   const regions=o.sourceRegions;const groups=o.groupRegions??[];
-   const valid=r=>r&&Number.isInteger(r.page)&&r.page>=1&&r.page<=7&&[r.x,r.y,r.width,r.height].every(Number.isFinite)&&r.x>=0&&r.y>=0&&r.width>0&&r.height>0&&r.x+r.width<=1.000001&&r.y+r.height<=1.000001;
-   if(!['inline','pdf'].includes(o.contentMode)||!o.title||!Array.isArray(regions)||!regions.length||!regions.every(valid)||!Array.isArray(groups)||!groups.every(valid)||(n>=18&&!groups.length)||o.topics.includes('unclassified'))throw Error('Invalid source region or classification: '+year+'/'+n);
-   const id=manifest.id+'-'+year+'-q'+String(n).padStart(2,'0');
-   if(ids.has(id))throw Error('Duplicate ID: '+id);ids.add(id);
-   let response;
-   if(expected==='single'||expected==='multiple'){
-    const options=o?.options??Array.from({length:5},(_,i)=>({id:String(i+1),text:'選項 '+(i+1)}));
-    if(options.length!==5||options.some((x,i)=>x.id!==String(i+1)||typeof x.text!=='string'||!x.text.trim()))throw Error('Invalid options: '+id);
-    response={type:expected,options,answer:a};
-   }else if(expected==='slots')response={type:'slots',answer:a};
-   else response={type:'manual'};
-   questions.push({id,revision:o?.revision??1,subject:e.subject,topics:o?.topics??['unclassified'],source:{kind:'official',family:'gsat',examId:'gsat-math-a-'+year,examQuestionCount:e.keys.length,exam:e.exam,year,number:k.number,url:e.questionUrl,answerUrl:e.answerUrl,rubricUrl:e.rubricUrl,...(o?.page?{page:o.page}:{}),...(k.group?{groupId:year+'-'+k.group}:{}),regions, ...(groups.length?{groupRegions:groups}:{})},contentMode:o.contentMode,...(o.figure?{figure:o.figure}:{}),title:o.title,solutionStatus:o.solutionStatus??'draft',...(o.transcription?{transcription:o.transcription}:{}),content:o?.content??('請開啟原始試卷，閱讀第 '+n+' 題'+(k.group?'及共用題幹':'')+'後作答。'),response,solution:o?.solution??(expected==='manual'?'請對照大考中心非選擇題評分原則自行評閱。':'本題尚未整理獨立解析，請核對大考中心公告答案。')});
-  }
- }
- return {...manifest,questions};
+  return topics;
 }
-if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
- const out=process.argv[2]??'dist/packs/gsat-math-a.json';mkdirSync(dirname(out),{recursive:true});
- const pack=compileBank('database/packs/gsat-math-a');
- writeFileSync(out,JSON.stringify(pack,null,2)+'\n');
- console.log('Compiled '+pack.questions.length+' questions; '+pack.questions.filter(q=>q.contentMode==='inline').length+' inline.');
+const directories = (root) =>
+  readdirSync(root, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => d.name)
+    .sort();
+export function compileBank(root) {
+  const manifest = metadata(root, 'pack', 'manifest');
+  if (!manifest.subjects)
+    manifest.subjects = [
+      {
+        id: manifest.subject,
+        name: manifest.name,
+        category: manifest.category,
+        topics: curriculum(join(root, 'curriculum.md')),
+      },
+    ];
+  const questions = [];
+  const topicIds = new Map(manifest.subjects.map((s) => [s.id, new Set(s.topics.map((t) => t.id))]));
+  const exams = join(root, 'exams');
+  const folders = directories(exams);
+  if (
+    manifest.years &&
+    (manifest.years.length !== folders.length || folders.some((y) => !manifest.years.includes(Number(y))))
+  )
+    throw Error('Exam inventory mismatch');
+  for (const folder of folders) {
+    const dir = join(exams, folder),
+      e = metadata(dir, 'exam', 'exam');
+    const year = e.year,
+      subject = e.subject ?? manifest.subject;
+    if (!Number.isSafeInteger(year) || (/^\d+$/.test(folder) && String(year) !== folder))
+      throw Error('Invalid exam: ' + folder);
+    const qdir = existsSync(join(dir, 'questions')) ? join(dir, 'questions') : dir;
+    const records = new Map(),
+      materials = new Map();
+    for (const name of readdirSync(qdir).sort()) {
+      if (!/\.(md|json)$/.test(name) || /^exam\.(md|json)$/.test(name)) continue;
+      const o = readOverride(join(qdir, name));
+      if (typeof o.material === 'string') {
+        const key = o.material;
+        if (!/^[A-Za-z0-9_-]{1,100}$/.test(key)) throw Error('Invalid material: ' + key);
+        if (!materials.has(key)) {
+          const path = join(dir, 'materials', key + '.md');
+          if (!lstatSync(path).isFile()) throw Error('Invalid material: ' + key);
+          const { meta, body } = frontMatter(text(path), path);
+          materials.set(key, { ...meta, content: body });
+        }
+        const material = materials.get(key);
+        o.groupRegions = material.regions;
+        o.material = { content: material.content, assets: material.assets };
+      }
+      const number = String(o.number ?? o.source?.number ?? '');
+      if (!number.trim() || records.has(number)) throw Error('Invalid question number: ' + name);
+      records.set(number, o);
+    }
+    const keys = e.keys ?? Array.from(records.keys(), (number) => ({ number }));
+    if (
+      !Array.isArray(keys) ||
+      !keys.length ||
+      keys.length !== records.size ||
+      keys.length !== (e.questionCount ?? keys.length)
+    )
+      throw Error('Invalid exam inventory: ' + folder);
+    for (const k of keys) {
+      const number = String(k.number),
+        o = records.get(number);
+      if (!o || !records.delete(number)) throw Error('Missing or repeated record: ' + folder + '/' + number);
+      if (e.keys && o.response) throw Error('Conflicting answer sources: ' + number);
+      const type = k.type ?? o.type;
+      const response = o.response ?? {
+        type,
+        ...(o.options ? { options: o.options } : {}),
+        ...(type === 'manual' ? {} : { answer: k.answer ?? o.answer }),
+      };
+      const family = e.family ?? manifest.examType ?? 'gsat';
+      const examId = e.id ?? [family, subject, folder].join('-');
+      const source = {
+        ...o.source,
+        paperPages: e.paperPages,
+        paperSha256: e.paperSha256,
+        objectiveOnly: e.objectiveOnly,
+        kind: e.kind ?? 'official',
+        family,
+        examId,
+        examQuestionCount: keys.length,
+        exam: e.exam,
+        year,
+        number,
+        url: e.questionUrl ?? o.source?.url,
+        answerUrl: e.answerUrl ?? o.source?.answerUrl,
+        rubricUrl: e.rubricUrl ?? o.source?.rubricUrl,
+        page: o.page ?? o.source?.page,
+        ...(k.group ? { groupId: year + '-' + k.group } : {}),
+        regions: o.sourceRegions ?? o.source?.regions,
+        ...(o.groupRegions?.length ? { groupRegions: o.groupRegions } : {}),
+      };
+      if (!o.topics?.length || o.topics.some((key) => !topicIds.get(subject)?.has(key)))
+        throw Error('Unknown topic: ' + folder + '/' + number);
+      const id = o.id ?? manifest.id + '-' + folder + '-q' + number.padStart(2, '0');
+      const {
+        number: unused,
+        options,
+        type: kind,
+        answer,
+        sourceRegions,
+        groupRegions,
+        page,
+        source: authorSource,
+        ...extra
+      } = o;
+      questions.push({
+        ...extra,
+        id,
+        revision: o.revision,
+        subject,
+        topics: o.topics,
+        source,
+        contentMode: o.contentMode ?? 'inline',
+        solutionStatus: o.solutionStatus ?? 'draft',
+        response,
+      });
+    }
+  }
+  return parseImport(JSON.stringify({ ...manifest, questions }), true);
+}
+export function compileCollection(root = 'database/packs', out = 'dist/packs') {
+  const ids = new Set(),
+    registry = [];
+  mkdirSync(out, { recursive: true });
+  for (const folder of directories(root)) {
+    if (!/^[a-zA-Z0-9_-]+$/.test(folder) || folder === 'registry')
+      throw Error('Invalid pack folder: ' + folder);
+    const pack = compileBank(join(root, folder));
+    if (ids.has(pack.id)) throw Error('Duplicate pack: ' + pack.id);
+    ids.add(pack.id);
+    const assets = new Set(
+      pack.questions.flatMap((q) => [...(q.assets ?? []), ...(q.material?.assets ?? [])]),
+    );
+    if (assets.size) {
+      const src = join(root, folder, 'assets'),
+        dest = join(out, 'assets', pack.id);
+      if (!lstatSync(src).isDirectory()) throw Error('Invalid assets directory');
+      mkdirSync(dest, { recursive: true });
+      for (const asset of assets) {
+        const path = join(src, asset),
+          stat = lstatSync(path);
+        if (!stat.isFile() || !stat.size || stat.size > 5000000) throw Error('Invalid image: ' + asset);
+        copyFileSync(path, join(dest, asset));
+      }
+    }
+    const file = folder + '.json';
+    writeFileSync(join(out, file), JSON.stringify(pack, null, 2) + '\n');
+    registry.push({
+      primary: pack.primary === true,
+      families: [...new Set(pack.questions.map((q) => q.source.family))],
+      id: pack.id,
+      version: pack.version,
+      file,
+      subjects: pack.subjects,
+      count: pack.questions.length,
+    });
+  }
+  if (!registry.length) throw Error('No packs');
+  writeFileSync(join(out, 'registry.json'), JSON.stringify(registry, null, 2) + '\n');
+  return registry;
+}
+function compileCatalog() {
+  const path = 'database/catalog.md';
+  const { meta } = frontMatter(text(path), path);
+  const outlines = {};
+  for (const file of readdirSync('database/outlines').sort()) {
+    if (!/^[a-z0-9-]+\.md$/.test(file)) continue;
+    const nodes = curriculum(join('database/outlines', file));
+    indexTopics(nodes);
+    outlines[file.slice(0, -3)] = nodes;
+  }
+  const json = JSON.stringify({ ...meta, outlines });
+  mkdirSync('dist/src', { recursive: true });
+  writeFileSync('dist/src/catalog-data.js', 'export default JSON.parse(' + JSON.stringify(json) + ');\n');
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  compileCatalog();
+  compileCollection(undefined, process.argv[2]);
 }

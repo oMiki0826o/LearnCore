@@ -1,79 +1,252 @@
-import {unzip} from 'fflate';
-import {parsePack,type Pack} from './core.js';
-export const MAX_BYTES=12*1024*1024;
-const reserved=new Set(['tw-gsat-math-a','demo']);
-const safeId=(x:string)=>/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(x)&&!['constructor','prototype','__proto__'].includes(x);
-export function parseImport(raw:string):Pack{
- if(new TextEncoder().encode(raw).byteLength>MAX_BYTES)throw Error('題庫超過 12 MB');
- let data:unknown;try{data=JSON.parse(raw);}catch{throw Error('不是有效的 JSON 題庫');}
- let p:Pack;try{p=parsePack(data);}catch{throw Error('題庫結構無效：請檢查 schemaVersion、科目、章節、題號與答案');}
- if(!safeId(p.id)||!p.subjects.length||!p.questions.length||p.questions.length>20000||p.subjects.length>100)throw Error('題庫識別碼或數量不符規格');
- for(const s of p.subjects){if(!safeId(s.id)||s.name.length>120||s.topics.length>1000||s.topics.some(t=>!safeId(t.id)||t.name.length>120))throw Error('科目或章節識別碼不符規格');}
- for(const q of p.questions){
-  if(!safeId(q.id)||!q.topics.length||q.content.length>30000||q.solution.length>60000||!q.content.trim()||!q.solution.trim())throw Error('題目格式不符：'+q.id);
-  const r=q.response;const texts=[q.content,q.solution,...(r.type==='single'||r.type==='multiple'?r.options.map(o=>o.text):[])];
-  if(texts.some(t=>/\\(?:href|url|html\w*|require|includegraphics|style|class|cssId|unicode)\b/i.test(t)))throw Error('題庫含不支援的 TeX 指令：'+q.id);
-  if(r.type==='single'||r.type==='multiple'){
-   if(r.options.length<2||r.options.length>26||r.options.some(o=>!safeId(o.id)||!o.text.trim()||o.text.length>10000))throw Error('選項格式不符：'+q.id);
-   if((q.contentMode??'inline')==='inline'&&r.options.some(o=>/^選項\s*\d+$/.test(o.text.trim())))throw Error('選項不可為占位文字：'+q.id);
+import { parseMarkdown } from './markdown.js';
+import { encodeImage, validateAssets } from './asset-library.js';
+import { unzip } from 'fflate';
+import { parsePack, type Pack } from './core.js';
+export const MAX_BYTES = 12 * 1024 * 1024;
+const reserved = new Set(['tw-gsat-math-a', 'demo']);
+const safeId = (x: string) =>
+  /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(x) && !['constructor', 'prototype', '__proto__'].includes(x);
+export function parseImport(raw: string, bundled = false): Pack {
+  if (new TextEncoder().encode(raw).byteLength > MAX_BYTES) throw Error('題庫超過 12 MB');
+  let data: unknown;
+  try {
+    data = JSON.parse(raw);
+  } catch {
+    throw Error('不是有效的 JSON 題庫');
   }
-  if((q.contentMode??'inline')==='inline'&&q.content.includes('從官方原卷顯示'))throw Error('題幹不可為占位文字：'+q.id);
-  for(const u of [q.source.url,q.source.answerUrl,q.source.rubricUrl])if(u){const parsed=new URL(u);if(parsed.protocol!=='https:'||parsed.username||parsed.password)throw Error('不安全的來源連結：'+q.id);}
- }return p;
+  let p: Pack;
+  try {
+    p = parsePack(data);
+  } catch {
+    throw Error('題庫結構無效：請檢查 schemaVersion、科目、章節、題號與答案');
+  }
+  if (
+    !safeId(p.id) ||
+    !p.subjects.length ||
+    !p.questions.length ||
+    p.questions.length > 20000 ||
+    p.subjects.length > 100
+  )
+    throw Error('題庫識別碼或數量不符規格');
+  for (const s of p.subjects) {
+    if (
+      (s.category !== undefined && (typeof s.category !== 'string' || !safeId(s.category))) ||
+      !safeId(s.id) ||
+      s.name.length > 120 ||
+      s.topics.length > 1000 ||
+      s.topics.some((t) => !safeId(t.id) || t.name.length > 120)
+    )
+      throw Error('科目或章節識別碼不符規格');
+  }
+  for (const q of p.questions) {
+    if (
+      !safeId(q.id) ||
+      !q.topics.length ||
+      q.content.length > 30000 ||
+      q.solution.length > 60000 ||
+      !q.content.trim() ||
+      !q.solution.trim()
+    )
+      throw Error('題目格式不符：' + q.id);
+    const r = q.response;
+    const texts = [
+      q.content,
+      q.solution,
+      q.material?.content ?? '',
+      q.hint ?? '',
+      ...(r.type === 'single' || r.type === 'multiple' ? r.options.map((o) => o.text) : []),
+    ];
+    if (
+      texts.some((t) => /\\(?:href|url|html\w*|require|includegraphics|style|class|cssId|unicode)\b/i.test(t))
+    )
+      throw Error('題庫含不支援的 TeX 指令：' + q.id);
+    if (r.type === 'single' || r.type === 'multiple') {
+      if (
+        r.options.length < 2 ||
+        r.options.length > 26 ||
+        r.options.some((o) => !safeId(o.id) || !o.text.trim() || o.text.length > 10000)
+      )
+        throw Error('選項格式不符：' + q.id);
+      if (
+        (q.contentMode ?? 'inline') === 'inline' &&
+        r.options.some((o) => /^選項\s*\d+$/.test(o.text.trim()))
+      )
+        throw Error('選項不可為占位文字：' + q.id);
+    }
+    if ((q.contentMode ?? 'inline') === 'inline' && q.content.includes('從官方原卷顯示'))
+      throw Error('題幹不可為占位文字：' + q.id);
+    for (const u of [q.source.url, q.source.answerUrl, q.source.rubricUrl])
+      if (u) {
+        const parsed = new URL(u);
+        if (parsed.protocol !== 'https:' || parsed.username || parsed.password)
+          throw Error('不安全的來源連結：' + q.id);
+      }
+  }
+  validateAssets(p, bundled);
+  return p;
 }
-export function validateReplacement(next:Pack,previous?:Pack){
- if(reserved.has(next.id))throw Error('不可覆蓋內建題庫，請使用不同 ID');
- if(!previous)return;
- if(previous.id!==next.id)throw Error('題庫 ID 不相符');
- const old=new Map(previous.questions.map(q=>[q.id,q]));
- for(const q of next.questions){const before=old.get(q.id);if(!before)continue;if(q.revision<before.revision)throw Error('題目 revision 不可倒退：'+q.id);
- if(q.revision===before.revision&&JSON.stringify(q)!==JSON.stringify(before))throw Error('題目變更時必須提高 revision：'+q.id);}
- if(next.version===previous.version&&JSON.stringify(next)!==JSON.stringify(previous))throw Error('題庫內容變更時必須更新 version');
+export function validateReplacement(next: Pack, previous?: Pack) {
+  if (reserved.has(next.id)) throw Error('不可覆蓋內建題庫，請使用不同 ID');
+  if (!previous) return;
+  if (previous.id !== next.id) throw Error('題庫 ID 不相符');
+  const old = new Map(previous.questions.map((q) => [q.id, q]));
+  // Shared material may change in place. Compare its bytes once per filename.
+  const changedImages = new Set(
+    Object.keys(previous.images ?? {}).filter((name) => previous.images?.[name] !== next.images?.[name]),
+  );
+  for (const q of next.questions) {
+    const before = old.get(q.id);
+    if (!before) continue;
+    if (q.revision < before.revision) throw Error('題目 revision 不可倒退：' + q.id);
+    const imageChanged =
+      before.assets?.some((name) => changedImages.has(name)) ||
+      before.material?.assets?.some((name) => changedImages.has(name));
+    if (q.revision === before.revision && (imageChanged || JSON.stringify(q) !== JSON.stringify(before)))
+      throw Error('題目變更時必須提高 revision：' + q.id);
+  }
+  if (next.version === previous.version && JSON.stringify(next) !== JSON.stringify(previous))
+    throw Error('題庫內容變更時必須更新 version');
 }
-async function readBytesBounded(response:Response,max=MAX_BYTES):Promise<Uint8Array>{
- if(!response.ok)throw Error('載入失敗 ('+response.status+')');
- const declared=Number(response.headers.get('content-length')??0);if(declared>max)throw Error('檔案過大');
- if(!response.body)throw Error('空白回應');const reader=response.body.getReader();let total=0;const chunks:Uint8Array[]=[];
- try{while(true){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;if(total>max)throw Error('檔案過大');chunks.push(value);}const result=new Uint8Array(total);let offset=0;for(const c of chunks){result.set(c,offset);offset+=c.length;}return result;}finally{await reader.cancel().catch(()=>{});reader.releaseLock();}
+async function readBytesBounded(response: Response, max = MAX_BYTES): Promise<Uint8Array> {
+  if (!response.ok) throw Error('載入失敗 (' + response.status + ')');
+  const declared = Number(response.headers.get('content-length') ?? 0);
+  if (declared > max) throw Error('檔案過大');
+  if (!response.body) throw Error('空白回應');
+  const reader = response.body.getReader();
+  let total = 0;
+  const chunks: Uint8Array[] = [];
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > max) throw Error('檔案過大');
+      chunks.push(value);
+    }
+    const result = new Uint8Array(total);
+    let offset = 0;
+    for (const c of chunks) {
+      result.set(c, offset);
+      offset += c.length;
+    }
+    return result;
+  } finally {
+    await reader.cancel().catch(() => {});
+    reader.releaseLock();
+  }
 }
-const decode=(bytes:Uint8Array)=>new TextDecoder('utf-8',{fatal:true}).decode(bytes);
-export async function readBounded(response:Response,max=MAX_BYTES):Promise<string>{return decode(await readBytesBounded(response,max));}
-function parseMarkdown(raw:string,path:string):unknown{
- const text=raw.replace(/\r\n/g,'\n');const match=text.match(/^---\n([\s\S]*?)\n---\n# 題目\n([\s\S]*?)\n# 解析\n([\s\S]*)$/);
- if(!match)throw Error('Markdown 結構無效：'+path);
- let meta:unknown;try{meta=JSON.parse(match[1]);}catch{throw Error('Markdown 前置資料必須為 JSON 相容 YAML：'+path);}
- if(!meta||typeof meta!=='object'||Array.isArray(meta))throw Error('Markdown 前置資料無效：'+path);
- return {...meta,content:match[2].trim(),solution:match[3].trim()};
+const decode = (bytes: Uint8Array) => new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+export async function readBounded(response: Response, max = MAX_BYTES): Promise<string> {
+  return decode(await readBytesBounded(response, max));
 }
-export async function parseArchive(data:Uint8Array):Promise<Pack>{
- if(data.byteLength>MAX_BYTES)throw Error('ZIP 超過 12 MB');
- const seen=new Map<string,number>();let total=0,entries=0;
- const files=await new Promise<Record<string,Uint8Array>>((resolve,reject)=>{
-  try{unzip(data,{filter(file){
-   if(++entries>5001)throw Error('ZIP 檔案數超過上限');
-   const name=file.name;
-   if(name==='questions/'&&file.originalSize===0)return false;
-   if(!/^(?:pack\.json|manifest\.json|questions\/[A-Za-z0-9][A-Za-z0-9._-]{0,127}\.(?:md|json))$/.test(name)||name.split('/').some(s=>s==='..'||s==='.')||seen.has(name))throw Error('ZIP 含不支援或重複的路徑：'+name);
-   if(!Number.isSafeInteger(file.originalSize)||file.originalSize<0||!Number.isSafeInteger(file.size)||file.size<0||![0,8].includes(file.compression))throw Error('ZIP 中央目錄無效');
-   total+=file.originalSize;if(total>MAX_BYTES)throw Error('ZIP 解壓縮大小超過 12 MB');seen.set(name,file.originalSize);return true;
-  }},(err,result)=>err?reject(err):resolve(result));}catch(e){reject(e);}
- });
- for(const [name,size] of seen){if(!Object.hasOwn(files,name)||files[name].length!==size)throw Error('ZIP 檔案大小不符：'+name);}
- if(Object.hasOwn(files,'pack.json')){if(seen.size!==1)throw Error('pack.json 不可與其他題庫檔混用');return parseImport(decode(files['pack.json']));}
- if(!Object.hasOwn(files,'manifest.json'))throw Error('ZIP 需要 pack.json 或 manifest.json');
- const manifest=JSON.parse(decode(files['manifest.json']));
- if(!manifest||typeof manifest!=='object'||Array.isArray(manifest)||Object.hasOwn(manifest,'questions'))throw Error('manifest.json 不可包含 questions');
- const questions=Object.keys(files).filter(n=>n.startsWith('questions/')).sort().map(path=>path.endsWith('.md')?parseMarkdown(decode(files[path]),path):JSON.parse(decode(files[path])));
- return parseImport(JSON.stringify({...manifest,questions}));
+export async function parseArchive(data: Uint8Array): Promise<Pack> {
+  if (data.byteLength > MAX_BYTES) throw Error('ZIP 超過 12 MB');
+  const seen = new Map<string, number>();
+  let total = 0,
+    entries = 0;
+  const files = await new Promise<Record<string, Uint8Array>>((resolve, reject) => {
+    try {
+      unzip(
+        data,
+        {
+          filter(file) {
+            if (++entries > 5001) throw Error('ZIP 檔案數超過上限');
+            const name = file.name;
+            if ((name === 'questions/' || name === 'assets/') && file.originalSize === 0) return false;
+            if (
+              !/^(?:assets\/[A-Za-z0-9_-]{1,120}\.(?:webp|jpg|png)|pack\.json|manifest\.json|questions\/[A-Za-z0-9][A-Za-z0-9._-]{0,127}\.(?:md|json))$/.test(
+                name,
+              ) ||
+              name.split('/').some((s) => s === '..' || s === '.') ||
+              seen.has(name)
+            )
+              throw Error('ZIP 含不支援或重複的路徑：' + name);
+            if (
+              !Number.isSafeInteger(file.originalSize) ||
+              file.originalSize < 0 ||
+              !Number.isSafeInteger(file.size) ||
+              file.size < 0 ||
+              ![0, 8].includes(file.compression)
+            )
+              throw Error('ZIP 中央目錄無效');
+            total += file.originalSize;
+            if (total > MAX_BYTES) throw Error('ZIP 解壓縮大小超過 12 MB');
+            seen.set(name, file.originalSize);
+            return true;
+          },
+        },
+        (err, result) => (err ? reject(err) : resolve(result)),
+      );
+    } catch (e) {
+      reject(e);
+    }
+  });
+  for (const [name, size] of seen) {
+    if (!Object.hasOwn(files, name) || files[name].length !== size) throw Error('ZIP 檔案大小不符：' + name);
+  }
+  const images = Object.entries(files).filter(([path]) => path.startsWith('assets/'));
+  function withImages(pack: Record<string, unknown>) {
+    if (!images.length) return parseImport(JSON.stringify(pack));
+    if (Object.hasOwn(pack, 'images')) throw Error('ZIP 圖庫不可重複定義');
+    return parseImport(
+      JSON.stringify({
+        ...pack,
+        images: Object.fromEntries(
+          images.map(([path, data]) => {
+            const name = path.slice(7);
+            return [name, encodeImage(name, data)];
+          }),
+        ),
+      }),
+    );
+  }
+  if (Object.hasOwn(files, 'pack.json')) {
+    if (seen.size !== images.length + 1) throw Error('pack.json 不可與其他題庫檔混用');
+    return withImages(JSON.parse(decode(files['pack.json'])));
+  }
+  if (!Object.hasOwn(files, 'manifest.json')) throw Error('ZIP 需要 pack.json 或 manifest.json');
+  const manifest = JSON.parse(decode(files['manifest.json']));
+  if (
+    !manifest ||
+    typeof manifest !== 'object' ||
+    Array.isArray(manifest) ||
+    Object.hasOwn(manifest, 'questions')
+  )
+    throw Error('manifest.json 不可包含 questions');
+  const questions = Object.keys(files)
+    .filter((n) => n.startsWith('questions/'))
+    .sort()
+    .map((path) =>
+      path.endsWith('.md') ? parseMarkdown(decode(files[path]), path) : JSON.parse(decode(files[path])),
+    );
+  return withImages({ ...manifest, questions });
 }
-export async function parseBytes(bytes:Uint8Array):Promise<Pack>{
- if(bytes.byteLength>MAX_BYTES)throw Error('檔案過大');
- if(bytes[0]===0x50&&bytes[1]===0x4b)return parseArchive(bytes);
- return parseImport(decode(bytes));
+export async function parseBytes(bytes: Uint8Array): Promise<Pack> {
+  if (bytes.byteLength > MAX_BYTES) throw Error('檔案過大');
+  if (bytes[0] === 0x50 && bytes[1] === 0x4b) return parseArchive(bytes);
+  return parseImport(decode(bytes));
 }
-export async function fetchImport(url:string):Promise<Pack>{
- const u=new URL(url);if(u.protocol!=='https:'||u.username||u.password)throw Error('請輸入 HTTPS 題庫網址');
- const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),15000);
- try{return await parseBytes(await readBytesBounded(await fetch(u.href,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'})));}finally{clearTimeout(timer);}
+export async function fetchImport(url: string): Promise<Pack> {
+  const u = new URL(url);
+  if (u.protocol !== 'https:' || u.username || u.password) throw Error('請輸入 HTTPS 題庫網址');
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+  try {
+    return await parseBytes(
+      await readBytesBounded(
+        await fetch(u.href, {
+          signal: controller.signal,
+          credentials: 'omit',
+          referrerPolicy: 'no-referrer',
+          cache: 'no-store',
+        }),
+      ),
+    );
+  } finally {
+    clearTimeout(timer);
+  }
 }
-export async function fileImport(file:File):Promise<Pack>{if(file.size>MAX_BYTES)throw Error('檔案過大');return parseBytes(new Uint8Array(await file.arrayBuffer()));}
+export async function fileImport(file: File): Promise<Pack> {
+  if (file.size > MAX_BYTES) throw Error('檔案過大');
+  return parseBytes(new Uint8Array(await file.arrayBuffer()));
+}
