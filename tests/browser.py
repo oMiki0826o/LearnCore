@@ -196,3 +196,23 @@ with sync_playwright() as p:
         page.set_viewport_size({'width':width,'height':844})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     b.close()
+
+# Fresh storage so the all-paper pass cannot mask navigation or history regressions.
+with sync_playwright() as playwright:
+    browser = playwright.chromium.launch(args=['--no-sandbox'])
+    try:
+        page = browser.new_page(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
+        errors = []
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        page.goto('http://127.0.0.1:8765/')
+        page.wait_for_function("navigator.serviceWorker.controller !== null", timeout=120000)
+        page.context.set_offline(True)
+        page.reload()
+        page.get_by_role('heading', name='選擇科目', exact=True).wait_for()
+        script = Path('tests/offline-collection.js').read_text(encoding='utf-8')
+        result = page.evaluate('(' + script + ')()')
+        assert result == {'exams': 30, 'graded': 1105, 'skipped': 10}, result
+        assert not errors, errors
+        print('Offline GSAT browser coverage', result)
+    finally:
+        browser.close()
