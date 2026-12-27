@@ -115,3 +115,22 @@ test('portable ZIP verifies and installs referenced images only', async () => {
     parseArchive(zipSync({ 'pack.json': strToU8(raw), 'assets/../chart.png': png })),
   );
 });
+
+test('replacing an image requires revisions on every dependent question', () => {
+  const [base] = pack.questions;
+  const previous = {
+    ...pack,
+    images: { 'chart.png': 'original' },
+    questions: [
+      { ...base, assets: ['chart.png'] },
+      { ...base, id: 'shared', material: { content: 'group', assets: ['chart.png'] } },
+      { ...base, id: 'unrelated' },
+    ],
+  };
+  const next = { ...previous, version: '2', images: { 'chart.png': 'updated' } };
+  assert.throws(() => validateReplacement(next, previous), /revision/);
+  next.questions = previous.questions.map((q) => ({ ...q, revision: q.id === 'q' ? 2 : 1 }));
+  assert.throws(() => validateReplacement(next, previous), /shared/);
+  next.questions[1].revision = 2;
+  assert.doesNotThrow(() => validateReplacement(next, previous));
+});

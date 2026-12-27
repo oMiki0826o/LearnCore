@@ -90,11 +90,18 @@ export function validateReplacement(next: Pack, previous?: Pack) {
   if (!previous) return;
   if (previous.id !== next.id) throw Error('題庫 ID 不相符');
   const old = new Map(previous.questions.map((q) => [q.id, q]));
+  // Shared material may change in place. Compare its bytes once per filename.
+  const changedImages = new Set(
+    Object.keys(previous.images ?? {}).filter((name) => previous.images?.[name] !== next.images?.[name]),
+  );
   for (const q of next.questions) {
     const before = old.get(q.id);
     if (!before) continue;
     if (q.revision < before.revision) throw Error('題目 revision 不可倒退：' + q.id);
-    if (q.revision === before.revision && JSON.stringify(q) !== JSON.stringify(before))
+    const imageChanged =
+      before.assets?.some((name) => changedImages.has(name)) ||
+      before.material?.assets?.some((name) => changedImages.has(name));
+    if (q.revision === before.revision && (imageChanged || JSON.stringify(q) !== JSON.stringify(before)))
       throw Error('題目變更時必須提高 revision：' + q.id);
   }
   if (next.version === previous.version && JSON.stringify(next) !== JSON.stringify(previous))
