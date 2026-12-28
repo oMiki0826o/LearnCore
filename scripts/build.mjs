@@ -76,6 +76,17 @@ for(const file of readdirSync('database/announcements').filter(n=>n.endsWith('.m
 }
 news.sort((a,b)=>b.date.localeCompare(a.date)||b.file.localeCompare(a.file));
 writeFileSync('dist/announcements/index.json',JSON.stringify(news));
+// HTML normalizes line endings before checking the exact inline script text.
+const indexPath = 'dist/index.html';
+const source = readFileSync(indexPath, 'utf8').replace(/\r\n?/g, '\n');
+const importMap = source.match(/<script type="importmap">([\s\S]*?)<\/script>/)?.[1];
+if (!importMap || !source.includes('__IMPORT_MAP_HASH__')) {
+  throw Error('Missing import map or CSP hash placeholder in public/index.html');
+}
+const mapHash = createHash('sha256').update(importMap).digest('base64');
+const html = source.replace('__IMPORT_MAP_HASH__', 'sha256-' + mapHash);
+writeFileSync(indexPath, html);
+
 const assets=walk('dist').filter(p=>!p.endsWith('sw.js')&&!p.endsWith('version.json')).sort();
 const template=solutionRecord.toString()+'\nconst PROOF='+JSON.stringify(proof)+';\n'+readFileSync('scripts/sw-template.js','utf8');
 const h=createHash('sha256');h.update(template);for(const p of assets){h.update(p);h.update(readFileSync(p));}
@@ -83,8 +94,12 @@ let commit='local';
 try {commit=execFileSync('git',['rev-parse','--short','HEAD'],{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim();} catch {}
 h.update(commit);
 const version='learncore-'+h.digest('hex').slice(0,16);
-const html=readFileSync('dist/index.html','utf8').replace('</head>','<meta name="learncore-commit" content="'+commit+'"></head>');
-writeFileSync('dist/index.html',html.replace('</head>','<meta name="learncore-version" content="'+version+'"></head>'));
+const metadata = [
+  '    <meta name="learncore-commit" content="' + commit + '">',
+  '    <meta name="learncore-version" content="' + version + '">',
+  '  </head>',
+].join('\n');
+writeFileSync(indexPath, html.replace('  </head>', metadata));
 writeFileSync('dist/version.json',JSON.stringify({version})+'\n');
 const urls=assets.map(p=>'./'+p.slice(5).replaceAll('\\','/'));
 const sizes=assets.map(p=>readFileSync(p).length);

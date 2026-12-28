@@ -190,3 +190,15 @@ test('neither registry format can supply answer data or malformed topic IDs',()=
     assert.throws(()=>expandIndex(broken),/科目/);
   }
 });
+
+test('the shipped CSP permits the exact import map and preserves the release metadata', () => {
+  const html = readFileSync('dist/index.html', 'utf8');
+  const map = html.split('<script type="importmap">')[1].split('</script>')[0];
+  const digest = createHash('sha256').update(map).digest('base64');
+  assert.equal(html.match(/script-src\s+([^;]+)/)[1], "'self' 'sha256-" + digest + "'");
+  assert.equal(JSON.parse(map).imports.fflate, './vendor/fflate.js');
+  assert.ok(readFileSync('dist/vendor/fflate.js').length > 0);
+  assert.match(html, /name="learncore-commit" content="(?:local|[a-f0-9]+)"/);
+  assert.ok(html.includes('name="learncore-version" content="' + read('version.json').version + '"'));
+  assert.ok(!html.includes('__IMPORT_MAP_HASH__'));
+});
