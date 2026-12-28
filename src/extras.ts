@@ -139,13 +139,30 @@ export function reportPanel(context?:{bank:string;version:string;question:string
     try{await navigator.clipboard.writeText(text());copy.textContent='已複製';}
     catch{copy.textContent='複製失敗，請下載 TXT';}
   });
-  const save=action('下載 TXT',()=>{
-    const url=URL.createObjectURL(new Blob([text()],{type:'text/plain;charset=utf-8'}));
-    const a=document.createElement('a');
-    a.href=url;
-    a.download='LearnCore-report.txt';
-    a.click();
-    setTimeout(()=>URL.revokeObjectURL(url),10000);
+  const message=document.createElement('span');
+  message.setAttribute('role','status');
+  const save=action('下載 TXT',async()=>{
+    const file=new File([text()],'LearnCore-report.txt',{type:'text/plain'});
+    message.textContent='';
+    save.disabled=true;
+    try{
+      // A native file sheet can be dismissed without navigating the installed app.
+      if(navigator.maxTouchPoints && navigator.share && navigator.canShare?.({files:[file]})){
+        await navigator.share({files:[file]});
+        return;
+      }
+      const url=URL.createObjectURL(file);
+      const a=document.createElement('a');
+      a.href=url;
+      a.download=file.name;
+      a.target='_blank';
+      a.rel='noopener noreferrer';
+      a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),30000);
+    }catch(error){
+      if(!(error instanceof DOMException && error.name==='AbortError'))
+        message.textContent='無法儲存檔案，請改用複製。';
+    }finally{save.disabled=false;}
   });
   const link=document.createElement('a');
   link.textContent='前往 GitHub 預覽';
@@ -158,6 +175,6 @@ export function reportPanel(context?:{bank:string;version:string;question:string
   };
   type.onchange=preview.oninput=update;
   update();
-  panel.append(type,preview,copy,save,link);
+  panel.append(type,preview,copy,save,link,message);
   return panel;
 }

@@ -484,24 +484,18 @@ export function createNavigation(p: Ports) {
       return;
     }
     const tree = indexTopics(topics);
-    const show = (parent?: string) => {
-      ++renderId;
-      p.clear();
-      top(
-        parent ? tree.nodes.get(parent)!.name : title,
-        () => go({tab:'study',category:route.category}),
-        t('尚未安裝題庫'),
-      );
-      p.root.append(el('p', t('可瀏覽章節，安裝題庫後即可練習。'), 'muted'));
-      for (const child of tree.children.get(parent) ?? []) {
-        const button = card(child.name, t('尚未安裝題庫'), () => go({...route,outline:{subject,title,parent:child.id}}), 'exam');
-        button.disabled = !tree.children.has(child.id);
-        p.root.append(button);
-      }
-      p.root.append(btn(t('前往題庫管理'), () => go({ tab: 'settings' }), 'setting-row'));
-      nav();
-    };
-    show(parent);
+    top(
+      parent ? tree.nodes.get(parent)!.name : title,
+      () => go({tab:'study',category:route.category}),
+      t('尚未安裝題庫'),
+    );
+    p.root.append(el('p', t('可瀏覽章節，安裝題庫後即可練習。'), 'muted'));
+    for (const child of tree.children.get(parent) ?? []) {
+      const button = card(child.name, t('尚未安裝題庫'), () => go({...route,outline:{subject,title,parent:child.id}}), 'exam');
+      button.disabled = !tree.children.has(child.id);
+      p.root.append(button);
+    }
+    p.root.append(btn(t('前往題庫管理'), () => go({ tab: 'settings' }), 'setting-row'));
   }
   function bankList(category: Category | undefined, family?: ExamFamily) {
     const list = el('div');

@@ -23,7 +23,9 @@ export function announcements(viewAll?:()=>void,expanded=false){
       };
       mark();
       list.textContent=entries.length?'':'目前沒有公告';
-      for(const entry of viewAll?entries.slice(0,3):entries){
+      // Keep an open article in place until the next visit to settings.
+      const preview=unread.size ? entries.filter(entry=>unread.has(entry.id)).slice(0,3) : entries.slice(0,1);
+      for(const entry of viewAll?preview:entries){
         const item=document.createElement('details');
         item.className='tree-row';
         const title=document.createElement('summary');

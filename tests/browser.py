@@ -51,6 +51,117 @@ def year(page, n):
     tap(page,str(n)+' 學年度')
 def back(page):
     page.get_by_role('button',name='返回題庫',exact=True).click()
+def check_report_cancel(browser):
+    with browser.new_context(has_touch=True,is_mobile=True,viewport={'width':390,'height':844}) as context:
+        page=context.new_page()
+        page.add_init_script('''Object.defineProperties(navigator,{
+          canShare:{value:data=>data.files[0].type==='text/plain'},
+          share:{value:async data=>{
+            window.reportText=await data.files[0].text();
+            throw new DOMException('cancel','AbortError');
+          }}
+        })''')
+        page.goto('http://127.0.0.1:8765/')
+        def cancel(label,description):
+            tap(page,label)
+            field=page.get_by_label('回報內容預覽')
+            field.fill(description)
+            button=page.get_by_role('button',name='下載 TXT')
+            button.scroll_into_view_if_needed()
+            before=page.evaluate('[history.state,scrollY]')
+            button.click()
+            wait_until(page,'value=>window.reportText?.includes(value)',arg=description)
+            assert button.is_enabled() and field.input_value()==description
+            assert page.evaluate('[history.state,scrollY]')==before
+        tab(page,'設定')
+        cancel('意見回饋','保留設定頁的文字')
+        year(page,115)
+        tap(page,'開始練習')
+        page.get_by_role('button',name='跳過').click()
+        page.locator('.solution-body h3').wait_for()
+        cancel('回報題目或詳解問題','保留題目頁的文字')
+        assert 'tw-gsat-math-a' in page.evaluate('window.reportText')
+        assert page.locator('.session-count').inner_text()=='1 / 20'
+    print('Cancelling native TXT export preserved both feedback forms and page position')
+
+def check_reinstall(browser):
+    with browser.new_context(service_workers='block') as context:
+        page=context.new_page()
+        page.on('dialog',lambda dialog: dialog.accept())
+        page.goto('http://127.0.0.1:8765/')
+        pack=page.request.get('http://127.0.0.1:8765/packs/import-example.json').json()
+        def install():
+            tab(page,'設定')
+            tap(page,'＋ 匯入題庫')
+            page.get_by_label('匯入 JSON 或 ZIP 題庫').set_input_files(
+                dict(name='custom.json',mimeType='application/json',buffer=json.dumps(pack).encode()))
+            tap(page,'確認匯入')
+            page.locator('.bank-row').filter(has_text=pack['version']).wait_for()
+        def verify():
+            page.reload()
+            tab(page,'統計')
+            page.get_by_text('累計作答 1 次 · 已完成 1 / 1116 題',exact=True).wait_for()
+            assert page.locator('.stat-tile strong').nth(1).inner_text()=='1'
+        install()
+        tab(page,'練習')
+        for name in ['自訂題組','自訂科目','所有章節','基本運算','開始練習']:
+            tap(page,name)
+        page.locator('.choice[data-id="b"]').click()
+        tap(page,'確認答案')
+        tap(page,'下一題 →')
+        back(page)
+        verify()
+        pack['version']='1.1.0'
+        pack['questions'][0]['revision']=2
+        pack['questions'][0]['solution']='一加一等於二。'
+        install()
+        verify()
+        tab(page,'設定')
+        page.locator('.bank-row').get_by_role('button',name='移除',exact=True).click()
+        page.get_by_text('尚無自訂題庫',exact=False).wait_for()
+        page.reload()
+        install()
+        verify()
+    print('Custom bank revision, removal and reinstall retained one correct attempt')
+
+def check_return_paths(browser):
+    with browser.new_context(service_workers='block') as context:
+        page=context.new_page()
+        page.on('dialog', lambda d:d.accept())
+        page.goto('http://127.0.0.1:8765/')
+        tap(page,'自然')
+        tap(page,'分科物理')
+        tap(page,'運動與力')
+        page.get_by_text('直線運動',exact=True).wait_for()
+        assert page.get_by_role('navigation').count()==1
+        page.go_back()
+        page.get_by_text('動量與能量',exact=True).wait_for()
+        assert page.get_by_role('navigation').count()==1
+        page.get_by_role('button',name='返回',exact=True).click()
+        page.get_by_text('學測自然',exact=True).wait_for()
+        year(page,115)
+        tap(page,'開始練習')
+        tap(page,'跳過')
+        page.get_by_role('button',name='下一題',exact=True).click()
+        page.get_by_text('115 學測・第 2 題').wait_for()
+        back(page)
+        year(page,114)
+        page.evaluate('''()=>{
+          const original=window.originalQuestionFetch=window.fetch;
+          window.fetch=(url,...args)=>String(url).includes('/question-') ?
+            new Promise(resolve=>{window.releaseQuestion=()=>resolve(original(url,...args))}) :
+            original(url,...args);
+        }''')
+        tap(page,'開始練習')
+        page.get_by_text('正在載入題目…').wait_for()
+        page.go_back()
+        page.get_by_text('繼續練習',exact=True).wait_for()
+        page.evaluate('window.releaseQuestion()')
+        page.evaluate('window.fetch=window.originalQuestionFetch')
+        tap(page,'繼續練習')
+        page.get_by_text('115 學測・第 2 題').wait_for()
+    print('Outline back stack and interrupted replacement retained the original session')
+
 def check_same_slot(browser):
     with browser.new_context() as context:
         first,second=context.new_page(),context.new_page()
@@ -269,6 +380,9 @@ def check_migration(browser):
 
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--no-sandbox'])
+    check_report_cancel(b)
+    check_reinstall(b)
+    check_return_paths(b)
     check_same_slot(b)
     check_partial_credit(b)
     check_index_isolation(b)
@@ -470,9 +584,24 @@ with sync_playwright() as p:
     assert page.locator('.info-row .tree-row').count()==3
     tap(page,'查看所有公告')
     page.get_by_role('heading',name='所有公告').wait_for()
-    page.locator('.info-row .tree-row').nth(3).wait_for()
+    articles=page.locator('.info-row .tree-row')
+    articles.nth(3).wait_for()
+    assert articles.count()>=4
+    newest=articles.first.locator('summary').inner_text()
+    assert not articles.first.locator('summary.unread').count()
     page.go_back()
     page.get_by_text('查看所有公告',exact=True).wait_for()
+    assert page.locator('.info-row .tree-row summary.unread').count()==3
+    tap(page,'查看所有公告')
+    articles.nth(3).wait_for()
+    for article in articles.all():
+        if article.locator('summary.unread').count():
+            article.locator('summary').click()
+            article.locator('summary.unread').wait_for(state='detached')
+    page.go_back()
+    page.get_by_text('查看所有公告',exact=True).wait_for()
+    assert articles.count()==1
+    assert articles.first.locator('summary').inner_text()==newest
     nature=page.locator('.bank-list .browse-card').filter(has_text='自然')
     nature.wait_for()
     tap(page,'意見回饋')
