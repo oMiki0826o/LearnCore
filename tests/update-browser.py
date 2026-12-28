@@ -193,9 +193,13 @@ try:
         assert not math_requests,math_requests
         assert len(dialogs)==1 and '未完成' in dialogs[0], dialogs
         page.get_by_text('[更新驗證]',exact=False).wait_for()
+        # Keep image decoding pending to cover immediate skip on a slow device.
+        page.add_init_script("HTMLImageElement.prototype.decode = () => new Promise(() => {})")
         page.reload()
         for name in ['歷屆','學測歷屆','數學 B','115 學年度','開始練習']:
             page.get_by_text(name,exact=True).click()
+        page.locator('.question img').first.wait_for(state='attached')
+        page.locator('.answer-controls[hidden]').wait_for(state='attached')
         page.get_by_role('button',name='跳過').click()
         page.locator('.solution-body h3').wait_for()
         b.close()

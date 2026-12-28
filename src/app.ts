@@ -943,17 +943,8 @@ function practice(newSession=false, loaded?:Question) {
     persist();
   };
   const actions = el('footer', '', 'actions practice-footer');
-  const skip = button(
-    t('跳過'),
-    () => {
-      if (!available) {
-        next();
-        return;
-      }
-      reveal(true);
-    },
-    'skip-button',
-  );
+  // Skipping must show the same review even while an image or PDF is loading.
+  const skip = button(t('跳過'), () => reveal(true), 'skip-button');
   const confirm = button(
     t(r.type === 'manual' ? '查看評分原則' : '確認答案'),
     () => {
