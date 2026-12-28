@@ -19,6 +19,8 @@
 | answerPdfSha256、answerUrl | 核對所用 PDF 雜湊與題庫記錄的官方答案網址。自評題為 null |
 | source | kind 分為 answer-key 或 local-draft。origin 為資料來源說明，version 為來源題庫版本。author、license、reviewedAt 尚無明確證據時為 null |
 
+專案作者擁有權利的原創詳解統一適用 [README 的 MIT 授權](../README.md#授權)。單題來源欄位保留個別來源資料，第三方內容依各自授權。
+
 整包 SHA-256、版本、年度和題數都須符合 docs/answer-audit.json，該卷才會取得答案核對標記。來源不明的授權不能推定為 MIT 或 CC0。資料比對不提供外部簽章。瀏覽器缺少 Web Crypto 時可讀解答，但不顯示核對徽記。
 
 ## 離線草稿流程

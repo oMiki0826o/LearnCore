@@ -15,7 +15,7 @@
 
 在「設定」展開「＋ 匯入題庫」可選用 JSON、Markdown ZIP 或題庫網址。點內建科目進入詳情，下載後可離線讀取試卷、題圖與解答。展開科目下的章節樹可直接選擇練習範圍。
 
-本機備份可選 JSON 或 ZIP，兩者都未加密。ZIP 內含相同的 LearnCore.json，解壓後上限 64 MiB。更換裝置前請確認檔案已存妥。還原時先關閉其他分頁，預設合併，覆蓋還原會取代本機學習紀錄、偏好與自訂題庫。內建下載及個人原卷 PDF 需另行準備。
+在「設定」打開「本機備份與還原」，點「下載備份」即可，不必選格式或解壓縮。備份未加密，請妥善保管。更換裝置前請確認檔案已存妥。還原時先關閉其他分頁，點「從備份檔還原」選取原檔即可合併。「進階還原選項」中的覆蓋操作會取代本機學習紀錄、偏好與自訂題庫。內建下載及個人原卷 PDF 需另行準備。
 
 
 ### 目錄
@@ -74,7 +74,9 @@ GitHub Pages 部署請前往 Settings > Pages, 將 Source 設為 GitHub Actions.
 
 ### 授權
 
-本專案程式碼採用 MIT 授權, 詳見 [LICENSE](./LICENSE). 第三方試題與教材的權利依各自來源及適用條件處理, 不因程式碼授權而變更.
+LearnCore 的程式碼及所有由專案作者擁有權利的原創內容，包括文件、題目、詳解、分類與圖表，統一採用 [MIT 授權](./LICENSE)。
+
+大考中心試題、原卷、選文、第三方圖片、教材及套件依各自來源的條件使用。自行匯入的題庫保留原有授權。
 
 ---
 
@@ -136,7 +138,7 @@ For GitHub Pages, navigate to Settings > Pages and select GitHub Actions as the 
 
 ### License
 
-The project code is licensed under the MIT License, see [LICENSE](./LICENSE). Third-party exam questions and educational materials remain subject to their respective rights and terms.
+The [MIT License](./LICENSE) covers LearnCore code and all original content owned by the project author, including documentation, questions, explanations, classifications and illustrations. Third-party materials, including CEEC exams, source papers, passages, images, educational resources, libraries and imported banks, retain their respective terms.
 
 ## 適性練習 / Adaptive practice
 

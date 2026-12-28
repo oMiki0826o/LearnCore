@@ -172,35 +172,32 @@ export function backupPanel(panel:HTMLElement) {
   const status=document.createElement('p');
   status.setAttribute('role','status');
   const last=document.createElement('p');
-  try{last.textContent=localStorage.getItem('learncore:last-export')??'尚未要求匯出備份';}catch{}
+  try{last.textContent=localStorage.getItem('learncore:last-export')??'尚未下載過備份';}catch{}
   const save=document.createElement('button');
-  save.textContent='下載 JSON 備份';
-  const zip=document.createElement('button');
-  zip.textContent='下載 ZIP 備份';
-  const exportFile=async(compress:boolean)=>{
-    save.disabled=zip.disabled=open.disabled=overwriteButton.disabled=true;
+  save.textContent='下載備份';
+  save.className='primary backup-save';
+  save.onclick=async()=>{
+    save.disabled=open.disabled=overwriteButton.disabled=true;
     status.textContent='正在建立備份…';
     try{
       const file=await snapshot();
-      download(compress?await compressBackup(file):file,'LearnCore');
-      last.textContent='上次要求匯出 '+new Date().toLocaleString();
+      download(await compressBackup(file).catch(()=>file),'LearnCore');
+      last.textContent='上次點選下載 '+new Date().toLocaleString();
       try{localStorage.setItem('learncore:last-export',last.textContent);}catch{}
       status.textContent='已要求下載，請確認檔案已存至裝置。';
     }catch(error){status.textContent='匯出失敗 · '+String(error);}
-    finally{save.disabled=zip.disabled=open.disabled=overwriteButton.disabled=false;}
+    finally{save.disabled=open.disabled=overwriteButton.disabled=false;}
   };
-  save.onclick=()=>void exportFile(false);
-  zip.onclick=()=>void exportFile(true);
   const input=document.createElement('input');
   input.type='file';
   input.accept='.json,.zip';
   input.hidden=true;
   const open=document.createElement('button');
-  open.textContent='預覽並合併備份';
+  open.textContent='從備份檔還原';
   let replace=false;
   open.onclick=()=>{replace=false;input.click();};
   const overwriteButton=document.createElement('button');
-  overwriteButton.textContent='預覽並覆蓋還原';
+  overwriteButton.textContent='覆蓋目前資料';
   overwriteButton.onclick=()=>{replace=true;input.click();};
   const rescue=snapshotButton(status);
   input.onchange=async()=>{
@@ -208,7 +205,7 @@ export function backupPanel(panel:HTMLElement) {
     input.value='';
     if(!file)return;
     const replacing=replace;
-    open.disabled=overwriteButton.disabled=zip.disabled=save.disabled=true;
+    open.disabled=overwriteButton.disabled=save.disabled=true;
     let started=false;
     let recoveryRequired=false;
     const main=document.querySelector('main');
@@ -274,9 +271,17 @@ export function backupPanel(panel:HTMLElement) {
     }finally{
       if(!recoveryRequired){
         main?.removeAttribute('inert');
-        open.disabled=overwriteButton.disabled=zip.disabled=save.disabled=false;
+        open.disabled=overwriteButton.disabled=save.disabled=false;
       }
     }
   };
-  panel.append(last,save,zip,open,overwriteButton,rescue,input,status);
+  const hint=document.createElement('p');
+  hint.textContent='換裝置時，選擇先前下載的備份檔即可合併紀錄。現有資料會保留，重複的作答只算一次。';
+  const advanced=document.createElement('details');
+  const title=document.createElement('summary');
+  title.textContent='進階還原選項';
+  const caution=document.createElement('p');
+  caution.textContent='「覆蓋」會用備份取代目前的紀錄、設定與自訂題庫。若想復原，可下載上次還原前的副本，再用它覆蓋目前資料。';
+  advanced.append(title,caution,overwriteButton,rescue);
+  panel.append(save,last,open,hint,advanced,input,status);
 }

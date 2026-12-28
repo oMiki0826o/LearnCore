@@ -26,7 +26,15 @@ def fixture_pdf(year):
 import json, hashlib
 from pathlib import Path
 qa=Path('qa-screenshots'); qa.mkdir(exist_ok=True)
+def backup_payload(download):
+    import zipfile
+    with zipfile.ZipFile(download.value.path()) as z:
+        assert z.namelist()==['LearnCore.json']
+        return json.loads(json.loads(z.read('LearnCore.json'))['body'])
+
 def tap(page, text):
+    if text in ('覆蓋目前資料','下載上次還原前快照') and not page.get_by_text(text,exact=True).is_visible():
+        page.get_by_text('進階還原選項',exact=True).click()
     page.get_by_text(text,exact=True).click()
 def tab(page, text):
     page.get_by_role('navigation',name='主要導覽').get_by_role('button',name=text,exact=True).click()
@@ -253,8 +261,8 @@ def check_migration(browser):
         tab(page,'設定')
         tap(page,'本機備份與還原')
         with page.expect_download() as saved:
-            tap(page,'下載 JSON 備份')
-        local=json.loads(json.loads(saved.value.path().read_text())['body'])['local']
+            tap(page,'下載備份')
+        local=backup_payload(saved)['local']
         assert all(json.loads(local[key])==value for key,value in legacy.items())
         context.close()
     print('Legacy review, latest result and session migration passed',flush=True)
@@ -345,16 +353,20 @@ with sync_playwright() as p:
     page.locator('.solution-body h3').wait_for()
     page.get_by_text('答案已比對大考中心答案檔',exact=True).wait_for()
     tap(page,'來源與版本')
-    page.get_by_text('內容授權待確認',exact=True).wait_for()
+    assert not page.get_by_text('內容授權待確認',exact=True).count()
     assert 'LearnCore 題庫草稿' in page.locator('.solution-body details').inner_text()
     tap(page,'來源與版本')
     assert any('/solution-' in u for u in requests)
     page.screenshot(path=str(qa/'04-result.png'),animations='disabled')
     tap(page,'回報題目或詳解問題')
-    assert 'tw-gsat-math-a' in page.get_by_label('回報內容預覽').input_value()
+    assert page.get_by_label('回報內容預覽').input_value()==''
+    page.get_by_label('回報內容預覽').fill('選項沒有顯示')
+    assert 'tw-gsat-math-a' in page.get_by_text('前往 GitHub 預覽').get_attribute('href')
     with page.expect_download() as report:
         tap(page,'下載 TXT')
-    assert 'tw-gsat-math-a' in report.value.path().read_text()
+    exported=report.value.path().read_text()
+    assert all(part in exported for part in ['選項沒有顯示','tw-gsat-math-a','瀏覽器','LearnCore '])
+    assert page.get_by_label('回報內容預覽').input_value()=='選項沒有顯示'
     tap(page,'回報題目或詳解問題')
     page.get_by_role('button',name='手寫草稿 / 公式').click()
     assert page.locator('canvas[aria-label="手寫草稿"]').is_visible()
@@ -432,9 +444,17 @@ with sync_playwright() as p:
     assert not any('/announcements/2026-12-27.md' in u for u in requests)
     page.locator('.info-row .tree-row summary').first.click()
     page.get_by_text('本次更新',exact=True).wait_for()
+    nature=page.locator('.bank-list .browse-card').filter(has_text='自然')
+    nature.wait_for()
+    tap(page,'意見回饋')
+    assert page.get_by_label('回報內容預覽').input_value()==''
+    tap(page,'意見回饋')
+    assert page.locator('.bank-tree,.overview-panel').count()==0
+    nature.click()
     tap(page,'自然 章節')
     page.locator('.bank-tree summary').filter(has_text='物理 ·').first.click()
     page.get_by_role('button',name='練習整個單元').first.wait_for()
+    page.get_by_role('button',name='返回',exact=True).click()
     tap(page,'＋ 匯入題庫')
     upload=page.get_by_label('匯入 JSON 或 ZIP 題庫')
     upload.set_input_files({'name':'bad.json','mimeType':'application/json','buffer':b'{'})
@@ -447,7 +467,7 @@ with sync_playwright() as p:
     upload.set_input_files({'name':'sample.zip','mimeType':'application/zip','buffer':archive})
     page.get_by_role('button',name='確認匯入').wait_for()
     page.get_by_role('button',name='確認匯入').click()
-    page.get_by_text('example-custom-bank · v1.0.0 · 1 題').wait_for()
+    page.locator('.bank-list .browse-card').filter(has_text='自訂科目').wait_for()
     page.reload()
     page.get_by_role('heading',name='選擇科目',exact=True).wait_for()
     tab(page,'設定')
@@ -476,17 +496,13 @@ with sync_playwright() as p:
     tab(page,'設定')
     tap(page,'本機備份與還原')
     with page.expect_download() as saved:
-        tap(page,'下載 JSON 備份')
-    archive=saved.value.path()
-    payload=json.loads(json.loads(archive.read_text())['body'])
+        tap(page,'下載備份')
+    zipped=saved.value.path()
+    payload=backup_payload(saved)
     assert len(payload['events'])>=4 and len(payload['banks'])==1
-    with page.expect_download() as compressed:
-        tap(page,'下載 ZIP 備份')
-    zipped=compressed.value.path()
     import zipfile
     with zipfile.ZipFile(zipped) as z:
-        assert z.namelist()==['LearnCore.json']
-        assert json.loads(json.loads(z.read('LearnCore.json'))['body'])==payload
+        archive=dict(name='legacy.json',mimeType='application/json',buffer=z.read('LearnCore.json'))
     restore_context=b.new_context(service_workers='block')
     restored=restore_context.new_page()
     restored.goto('http://127.0.0.1:8765/')
@@ -532,12 +548,12 @@ with sync_playwright() as p:
           };
         }""",fail_at)
         with restored.expect_file_chooser() as chooser:
-            tap(restored,'預覽並覆蓋還原')
+            tap(restored,'覆蓋目前資料')
         chooser.value.set_files(quota_file)
         restored.get_by_text('已恢復還原前狀態' if fail_at==2 else '儲存空間不足',exact=False).wait_for()
         with restored.expect_download() as unchanged:
-            tap(restored,'下載 JSON 備份')
-        assert json.loads(json.loads(unchanged.value.path().read_text())['body'])==payload
+            tap(restored,'下載備份')
+        assert backup_payload(unchanged)==payload
     for persistent in (False,True):
         restored.evaluate("""persistent=>{
           const original=Storage.prototype.setItem;
@@ -550,7 +566,7 @@ with sync_playwright() as p:
           };
         }""",persistent)
         with restored.expect_file_chooser() as chooser:
-            tap(restored,'預覽並覆蓋還原')
+            tap(restored,'覆蓋目前資料')
         chooser.value.set_files(quota_file)
         if persistent:
             restored.get_by_text('回復尚未完成',exact=False).wait_for()
@@ -580,12 +596,12 @@ with sync_playwright() as p:
             restored.get_by_text('已恢復還原前狀態',exact=False).wait_for()
             assert not restored.locator('main').evaluate('node=>node.inert')
         with restored.expect_download() as again:
-            tap(restored,'下載 JSON 備份')
-        assert json.loads(json.loads(again.value.path().read_text())['body'])==payload
+            tap(restored,'下載備份')
+        assert backup_payload(again)==payload
     print('ZIP round trip, quota rollback and recovery after repeated failure passed')
     def overwrite(backup):
         with restored.expect_file_chooser() as chooser:
-            tap(restored,'預覽並覆蓋還原')
+            tap(restored,'覆蓋目前資料')
         with restored.expect_navigation():
             chooser.value.set_files(backup)
         tab(restored,'統計')
@@ -619,7 +635,7 @@ with sync_playwright() as p:
     tap(restored,'本機備份與還原')
     envelope['body']=empty
     with restored.expect_file_chooser() as chooser:
-        tap(restored,'預覽並覆蓋還原')
+        tap(restored,'覆蓋目前資料')
     chooser.value.set_files(dict(name='interrupted.json',mimeType='application/json',buffer=json.dumps(envelope).encode()))
     from playwright.sync_api import expect
     expect(restored).to_have_title('paused-restore')
@@ -633,8 +649,8 @@ with sync_playwright() as p:
     tab(recovered,'設定')
     tap(recovered,'本機備份與還原')
     with recovered.expect_download() as recovered_file:
-        tap(recovered,'下載 JSON 備份')
-    after=json.loads(json.loads(recovered_file.value.path().read_text())['body'])
+        tap(recovered,'下載備份')
+    after=backup_payload(recovered_file)
     assert after['local']==payload['local']
     assert after['events']==payload['events']
     assert after['banks']==payload['banks']

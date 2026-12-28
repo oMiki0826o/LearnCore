@@ -1036,8 +1036,7 @@ function practice(newSession=false, loaded?:Question) {
           const check=metadata.checked?'答案已比對大考中心答案檔':
             q.response.type==='manual'?'自評題，請參照評分原則':'答案尚未核對';
           const details=el('details','','muted');
-          details.append(el('summary','來源與版本'),el('p',metadata.origin+' · 版本 '+metadata.version.slice(0,12)),
-            el('p',metadata.license??'內容授權待確認'));
+          details.append(el('summary','來源與版本'),el('p',metadata.origin+' · 版本 '+metadata.version.slice(0,12)));
           explanation.append(el('p',check,'muted'),details);
         }
         typeset(explanation);

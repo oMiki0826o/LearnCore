@@ -74,3 +74,7 @@ body{background:var(--bg)}main{max-width:680px;padding:0 16px 24px}.browse-scree
 .bank-list summary,.import-panel summary{cursor:pointer;padding:12px 0;font-weight:600}
 .bank-tree{padding-inline-start:12px;border-inline-start:1px solid var(--line);margin:4px 0 8px 10px}
 .bank-tree button{display:block;text-align:left;width:100%;margin-bottom:6px}
+
+.info-row .backup-save{display:block;width:100%;margin:12px 0 0;min-height:46px}
+.info-row .backup-save+p{margin:5px 0 18px;font-size:.85rem}
+.info-row details:not(.tree-row){border-top:1px solid var(--line);padding-top:8px}

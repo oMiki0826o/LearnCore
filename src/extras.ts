@@ -76,22 +76,32 @@ export function information(root:HTMLElement){
     finally{check.disabled=false;}
   });
   about.append(check);
-  const backup=section('本機備份與還原','JSON 或 ZIP 備份含作答、練習進度、設定、手寫與自訂題庫。未加密，不含原卷與內建快取，請妥善保管。');
+  const backup=section('本機備份與還原','點一下就能把紀錄、進度、設定、手寫草稿和自訂題庫存成一個檔案。請妥善保管，檔案沒有加密。原卷與離線題庫需另行下載。');
   backupPanel(backup);
-  const storage=section('儲存空間','可在題庫管理查看及清除個別科目的離線內容。');
+  const storage=section('儲存空間','空間不足時，到「題庫管理」點選科目，清除離線內容即可保留學習紀錄。若直接清除瀏覽器的網站資料，紀錄也會被刪除。');
   const space=document.createElement('p');
   storage.append(space);
   storage.ontoggle=async()=>{
     if(!storage.open)return;
     try{
       const {usage,quota}=await navigator.storage.estimate();
-      space.textContent='此網站約使用 '+((usage??0)/1048576).toFixed(1)+' MiB，配額約 '+((quota??0)/1048576).toFixed(0)+' MiB';
+      const size=(bytes:number)=>bytes>=1e9?(bytes/1e9).toFixed(1)+' GB':(bytes/1e6).toFixed(1)+' MB';
+      space.textContent=usage===undefined?'無法估算已用空間。':'本站已使用約 '+size(usage);
+      if(quota) space.textContent+='\n瀏覽器允許本站使用的上限約為 '+size(quota)+'，實際可用空間依裝置狀況而定。';
     }catch{space.textContent='此瀏覽器無法提供容量估計。';}
   };
-  if(navigator.storage?.persist)storage.append(action('申請持久化儲存',async()=>{
-    try{space.textContent=await navigator.storage.persist()?'已取得持久化儲存，仍建議定期備份。':'未取得持久化儲存，請定期備份。';}
-    catch{space.textContent='無法申請，請定期備份。';}
-  }));
+  if(navigator.storage?.persist){
+    const hint=document.createElement('p');
+    hint.textContent='可請瀏覽器優先保留本站資料，降低空間不足時被自動清除的機會。仍建議定期備份。';
+    const keep=action('申請保留本站資料',async()=>{
+      keep.disabled=true;
+      try{
+        keep.disabled=await navigator.storage.persist();
+        hint.textContent=keep.disabled?'瀏覽器已同意保留資料。手動清除網站資料仍會刪除紀錄。':'瀏覽器未同意保留資料，請定期下載備份。';
+      }catch{keep.disabled=false;hint.textContent='無法申請，請定期下載備份。';}
+    });
+    storage.append(hint,keep);
+  }
   for(const [text,url] of [['GitHub 專案',''],['開源授權','/blob/main/LICENSE'],['已知問題','/issues']]){
     const link=document.createElement('a');
     link.href='https://github.com/oMiki0826o/LearnCore'+url;
@@ -105,24 +115,29 @@ export function information(root:HTMLElement){
 
 export function reportPanel(context?:{bank:string;version:string;question:string}){
   const panel=section(context?'回報題目或詳解問題':'意見回饋',
-    '送出前請確認以下內容。GitHub 發文可能需要帳號，複製或下載不會送出。');
+    '複製、下載或前往 GitHub 時，會自動附上網站和瀏覽器版本。'+(context?'也會附上題庫版本和題號。':'')+'前往 GitHub 後，由你確認是否公開送出。');
   const type=document.createElement('select');
   type.setAttribute('aria-label','回報類型');
   for(const name of ['程式','答案','題幹','分類','解析','效能','相容性','建議']) type.add(new Option(name,name));
   if(context) type.value='解析';
   const preview=document.createElement('textarea');
   preview.setAttribute('aria-label','回報內容預覽');
-  preview.rows=8;
-  preview.value=[
-    '請描述問題及重現步驟：','',
+  preview.rows=4;
+  preview.placeholder='請描述遇到的問題，例如「點選數學 A 後，畫面跳回最上方」。';
+  const ua=navigator.userAgent;
+  const match=ua.match(/(EdgiOS|EdgA|Edg|Firefox|FxiOS|CriOS|Chrome|Version)\/(\d+)/);
+  const names:Record<string,string>={EdgiOS:'Edge',EdgA:'Edge',Edg:'Edge',FxiOS:'Firefox',CriOS:'Chrome',Version:'Safari'};
+  const browser=ua.match(/Edg(?:iOS|A)?\/(\d+)/)?.[1];
+  const diagnostic=[
     ...(context?['題庫 '+context.bank+' · '+context.version,'題目 '+context.question]:[]),
-    'LearnCore '+(document.querySelector<HTMLMetaElement>('meta[name=learncore-version]')?.content??'開發版'),
-    '瀏覽器 '+(navigator.userAgent.match(/(?:Edg|Firefox|CriOS|Chrome|Version)\/\d+/)?.[0]??'未辨識')
-  ].join('\n');
-  const text=()=>type.value+'\n'+preview.value;
+    'LearnCore '+(document.querySelector<HTMLMetaElement>('meta[name=learncore-version]')?.content??'開發版').replace(/^learncore-/,''),
+    '瀏覽器 '+(browser?'Edge '+browser:match?(names[match[1]]??match[1])+' '+match[2]:'未辨識')
+  ];
+  const body=()=>[preview.value.trim(),...diagnostic].join('\n\n').trim();
+  const text=()=>type.value+'\n'+body();
   const copy=action('複製',async()=>{
     try{await navigator.clipboard.writeText(text());copy.textContent='已複製';}
-    catch{preview.select();copy.textContent='請手動複製';}
+    catch{copy.textContent='複製失敗，請下載 TXT';}
   });
   const save=action('下載 TXT',()=>{
     const url=URL.createObjectURL(new Blob([text()],{type:'text/plain;charset=utf-8'}));
@@ -138,7 +153,7 @@ export function reportPanel(context?:{bank:string;version:string;question:string
   link.rel='noopener noreferrer';
   const update=()=>{
     link.href='https://github.com/oMiki0826o/LearnCore/issues/new?'+
-      new URLSearchParams({title:'['+type.value+'] LearnCore',body:preview.value});
+      new URLSearchParams({title:'['+type.value+'] LearnCore',body:body()});
     copy.textContent='複製';
   };
   type.onchange=preview.oninput=update;

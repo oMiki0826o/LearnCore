@@ -1004,11 +1004,28 @@ export function createNavigation(p: Ports) {
       p.root.append(el('p','已有詳解（含草稿） '+(draft+reviewed)+' / '+qs.length+' 題 · 已核對答案 '+checkedAnswers(bank.id)+' 題','muted'));
       p.root.append(el('p','含題圖及解答 · '+(bankBytes(bank.id)/1048576).toFixed(1)+' MiB','muted'),offlineControls(bank.id));
     }
+    if (!bundled(bank.id)) {
+      p.root.append(
+        btn(t('匯出題庫'), () => {
+          const blob = new Blob([JSON.stringify(bank)], { type: 'application/json' });
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.download = bank.id + '.json';
+          link.click();
+          setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+        }),
+      );
+    }
+    paperManager(qs);
     for(const subject of bank.subjects){
       p.root.append(card(subject.name,'選擇章節與練習模式',()=>{
         p.activate(bank);
         go({tab:'study',subject:subject.id});
       },subject.id));
+      p.root.append(chapterBrowser(subject,qs.filter(q=>q.subject===subject.id),topic=>{
+        p.activate(bank);
+        go({tab:'study',subject:subject.id,topic});
+      }));
     }
     nav();
   }
@@ -1122,35 +1139,6 @@ export function createNavigation(p: Ports) {
       langs.append(b);
     }
     p.root.append(theme, langs, info.data,info.backup,info.storage,el('h2', t('題庫管理'), 'section-label'));
-    const current = el('section', '', 'overview-panel');
-    current.append(
-      el(
-        'strong',
-        p
-          .pack()
-          .subjects.map((s) => s.name)
-          .join('、'),
-      ),
-      el(
-        'p',
-        p.pack().id + ' · v' + p.pack().version + ' · ' + t('{n} 題', { n: p.pack().questions.length }),
-        'muted',
-      ),
-    );
-    if (!bundled(p.pack().id)) {
-      current.append(
-        btn(t('匯出題庫'), () => {
-          const blob = new Blob([JSON.stringify(p.pack())], { type: 'application/json' });
-          const link = document.createElement('a');
-          link.href = URL.createObjectURL(blob);
-          link.download = p.pack().id + '.json';
-          link.click();
-          setTimeout(() => URL.revokeObjectURL(link.href), 10000);
-        }),
-      );
-    }
-    p.root.append(current);
-    paperManager(p.pack().questions);
     const panel = el('details', '', 'import-panel');
     panel.append(
       el('summary', '＋ '+t('匯入題庫')),
@@ -1275,10 +1263,7 @@ export function createNavigation(p: Ports) {
             const items=bank.questions.filter(q=>q.subject===subject.id&&examFamily(q.source)===family);
             if(!items.length)continue;
             container.append(card(subject.name,t('內建題庫')+' · '+items.length+' 題 · v'+bank.version,()=>bankDetails(bank),subject.id));
-            container.append(chapterBrowser(subject,items,topic=>{
-              p.activate(bank);
-              go({tab:'study',subject:subject.id,topic,family});
-            }));
+
           }
         }
       }
@@ -1327,10 +1312,7 @@ export function createNavigation(p: Ports) {
               ),
             );
           custom.append(row);
-          for(const subject of bank.subjects)custom.append(chapterBrowser(subject,bank.questions.filter(q=>q.subject===subject.id),topic=>{
-            p.activate(bank);
-            go({tab:'study',subject:subject.id,topic});
-          }));
+
         }
       })
       .catch((e) => {
