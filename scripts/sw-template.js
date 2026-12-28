@@ -142,6 +142,7 @@ async function download(path,port) {
   // A user-selected offline pack includes the shared math engine and input fonts.
   for(const asset of mathAssets) data.files.push({path:asset,integrity:INTEGRITY[asset]});
   let done=0;
+  port?.postMessage({done,total:data.files.length});
   for(let i=0;i<data.files.length;i+=3){
     const batch=await Promise.allSettled(data.files.slice(i,i+3).map(async file=>{
       if(!INTEGRITY[file.path] || INTEGRITY[file.path]!==file.integrity)throw Error(file.path);
@@ -161,7 +162,7 @@ self.addEventListener('fetch', event => {
     ? './index.html' : paths.get(url.href);
   if (path) event.respondWith(serve(path));
 });
-const busy = new Set();
+const busy = new Map();
 async function manageBank(id, type, port) {
   const shellCache = await caches.open(NAME);
   const registry = await (await shellCache.match(absolute('./packs/index.json'))).json();
@@ -219,19 +220,35 @@ self.addEventListener('message', event => {
   const {id} = event.data;
   const port = event.ports[0];
   event.waitUntil((async () => {
-    if (busy.has(id) && type !== 'status') return port.postMessage({busy:true});
-    if (type !== 'status') busy.add(id);
+    // A returning view joins the live transfer, including after switching tabs.
+    const active=busy.get(id);
+    if(active){
+      if(type==='remove' || active.type!=='download') return port.postMessage({busy:true});
+      active.ports.add(port);
+      port.postMessage(active.latest);
+      return;
+    }
+    if(type==='status'){
+      try {await manageBank(id,type,port);}
+      catch {port.postMessage({error:true});}
+      return;
+    }
+    const job={type,ports:new Set([port]),latest:{done:0,total:0}};
+    busy.set(id,job);
+    const notify={postMessage(data){
+      job.latest=data;
+      for(const client of job.ports) client.postMessage(data);
+    }};
     try {
-      if(type==='status') return await manageBank(id,type,port);
       await withReleaseLock('shared',async()=>{
         if(self.registration.installing || self.registration.waiting){
-          port.postMessage({updating:true});
+          notify.postMessage({updating:true});
           return;
         }
-        await manageBank(id,type,port);
+        await manageBank(id,type,notify);
       });
     }
-    catch (error) { port.postMessage({error:true,quota:error?.name==='QuotaExceededError'}); }
-    finally { if (type !== 'status') busy.delete(id); }
+    catch (error) { notify.postMessage({error:true,quota:error?.name==='QuotaExceededError'}); }
+    finally { busy.delete(id); }
   })());
 });

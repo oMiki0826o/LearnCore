@@ -254,7 +254,6 @@ function home() {
 function activate(p: Pack | null) {
   selectBank(p ?? builtin);
   save('learncore:active-bank', pack.id);
-  navigatorUI.reset();
 }
 function start(scope: Scope, mode: Mode, count: number) {
   const a: Record<string, boolean> = {},
@@ -280,6 +279,7 @@ function start(scope: Scope, mode: Mode, count: number) {
   partialCount=0;
   sessionMode = mode;
   deadline = mode === 'timed' ? Date.now() + 15 * 60_000 : 0;
+  navigatorUI.enterPractice();
   practice(true);
   return true;
 }
@@ -324,7 +324,7 @@ async function resumeSaved(){
   const token=sessionId;
   clear();
   const status=el('p','正在核對練習進度…','notice');
-  root.append(status,button('返回',home));
+  root.append(status,button('返回',home,'back-button'));
   try{
     const saved=await sessionEvents(token);
     if(!status.isConnected || pending!==queue || token!==sessionId) return;
@@ -372,6 +372,7 @@ const navigatorUI = createNavigation({
   start,
   resume: () => {
     if (!queue[pos]) return false;
+    navigatorUI.enterPractice();
     void resumeSaved();
     return true;
   },
@@ -620,7 +621,7 @@ function practice(newSession=false, loaded?:Question) {
   if(!loaded && queue[pos] && !queue[pos].response){
     clear();
     const status=el('p','正在載入題目…','notice');
-    root.append(status,button('返回',()=>{selectBank(current);home();}));
+    root.append(status,button('返回',()=>{selectBank(current);home();},'back-button'));
     const index=pos;
     void loadQuestion(current,pending[index]).then(question=>{
       if(!status.isConnected || pending!==queue || index!==pos) return;

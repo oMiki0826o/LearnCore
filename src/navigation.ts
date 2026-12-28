@@ -1,3 +1,5 @@
+import {pageHistory,swipeBack} from './page-history.js';
+import {announcements} from './announcements.js';
 import {chapterBrowser} from './chapter-browser.js';
 import {installGuide,information} from './extras.js';
 import {offlineControls,bankBytes,checkedAnswers} from './collection.js';
@@ -51,6 +53,10 @@ const btn = (text: string, fn: () => void, cls = '') => {
 type Tab = 'study' | 'years' | 'stats' | 'settings';
 type Route = {
   tab: Tab;
+  details?:Pack;
+  news?:boolean;
+  outline?:{subject:string;title:string;parent?:string};
+  expandedNews?:boolean;
   subject?: string;
   group?: string;
   topic?: string;
@@ -182,7 +188,45 @@ export function createNavigation(p: Ports) {
   let route: Route = { tab: 'study' };
   let renderId = 0;
   let notice = '';
+  let displayed=p.pack();
+  let inPractice=false;
+  let restoring=false;
+  const pages=pageHistory(p.root,()=>render(),()=>inPractice?undefined:capture());
+  function capture(){
+    const previous=route;
+    const bank=displayed;
+    const y=window.scrollY;
+    const opened=[...p.root.querySelectorAll('details[open]>summary')].map(el=>el.textContent);
+    return ()=>{
+      if(inPractice){
+        restoring=true;
+        p.root.querySelector<HTMLButtonElement>('.back-button')?.click();
+        restoring=false;
+        inPractice=false;
+      }
+      route=previous;
+      if(bank && bank.id!==p.pack().id && (route.subject||route.course))p.activate(bank);
+      render();
+      const token=renderId;
+      const resume=()=>{
+        if(renderId!==token)return;
+        for(const summary of p.root.querySelectorAll('details>summary')){
+          if(opened.includes(summary.textContent)) (summary.parentElement as HTMLDetailsElement).open=true;
+        }
+        window.scrollTo(0,y);
+      };
+      requestAnimationFrame(resume);
+      if(route.tab==='settings'||route.tab==='stats')setTimeout(resume,100);
+    };
+  }
+  function remember(){pages.push(capture());}
+  swipeBack(p.root,()=>{
+    const button=p.root.querySelector<HTMLButtonElement>('.page-head .icon-button,.back-button,.finish-panel .big-action');
+    if(button)button.click();
+    else if(!inPractice)pages.back();
+  });
   const go = (r: Route) => {
+    if(!restoring && !(r.tab===route.tab && Object.keys(r).length===1 && Object.keys(route).length===1))remember();
     route = r;
     render();
   };
@@ -225,7 +269,7 @@ export function createNavigation(p: Ports) {
     const h = el('header', '', 'page-head');
     const row = el('div', '', 'page-title');
     if (back) {
-      const b = btn('', back, 'icon-button');
+      const b = btn('', () => { if(!pages.back())back(); }, 'icon-button');
       b.setAttribute('aria-label', t('返回'));
       b.append(icon('back'));
       row.append(b);
@@ -433,7 +477,7 @@ export function createNavigation(p: Ports) {
     p.root.append(grid);
     installGuide(p.root,true);
   }
-  function outline(subject: string, title: string, back: () => void) {
+  function outline(subject: string, title: string, parent?:string) {
     const topics = outlines[subject];
     if (!Array.isArray(topics)) {
       go({ tab: 'settings' });
@@ -445,19 +489,19 @@ export function createNavigation(p: Ports) {
       p.clear();
       top(
         parent ? tree.nodes.get(parent)!.name : title,
-        parent ? () => show(tree.nodes.get(parent)!.parentId) : back,
+        () => go({tab:'study',category:route.category}),
         t('尚未安裝題庫'),
       );
       p.root.append(el('p', t('可瀏覽章節，安裝題庫後即可練習。'), 'muted'));
       for (const child of tree.children.get(parent) ?? []) {
-        const button = card(child.name, t('尚未安裝題庫'), () => show(child.id), 'exam');
+        const button = card(child.name, t('尚未安裝題庫'), () => go({...route,outline:{subject,title,parent:child.id}}), 'exam');
         button.disabled = !tree.children.has(child.id);
         p.root.append(button);
       }
       p.root.append(btn(t('前往題庫管理'), () => go({ tab: 'settings' }), 'setting-row'));
       nav();
     };
-    show();
+    show(parent);
   }
   function bankList(category: Category | undefined, family?: ExamFamily) {
     const list = el('div');
@@ -486,7 +530,7 @@ export function createNavigation(p: Ports) {
           for (const s of cfg.subjects) {
             const matches = candidates.filter((x) => x.subject.id === s.id);
             if (!matches.length) {
-              const row = card(t(s.label), t('尚未安裝題庫'), () => outline(s.id, t(s.label), render), s.id);
+              const row = card(t(s.label), t('尚未安裝題庫'), () => go({...route,outline:{subject:s.id,title:t(s.label)}}), s.id);
               list.append(row);
             } else
               for (const { bank, subject } of matches)
@@ -602,11 +646,15 @@ export function createNavigation(p: Ports) {
           go({ tab: 'study', category, course: course.id, family: course.family, subject: s.id, group });
         };
         if (!course.integrated && !matches.length && course.disciplines.length === 1) {
-          outline(course.disciplines[0], t(course.label), () => go({ tab: 'study', category }));
+          route={...route,outline:{subject:course.disciplines[0],title:t(course.label)}};
+          render();
           return;
         }
         if (!course.integrated && matches.length === 1) {
-          open(matches[0].bank, matches[0].subject);
+          const {bank,subject}=matches[0];
+          if(p.pack().id!==bank.id)p.activate(bank);
+          route={tab:'study',category,course:course.id,family:course.family,subject:subject.id};
+          render();
           return;
         }
         if (course.integrated) {
@@ -946,7 +994,8 @@ export function createNavigation(p: Ports) {
     }
     const subject = p.pack().subjects.find((s) => s.id === route.subject);
     if (!subject) {
-      go({ tab: 'years', family: route.family });
+      route={tab:'years',family:route.family};
+      render();
       return;
     }
     const family = route.family,
@@ -988,8 +1037,7 @@ export function createNavigation(p: Ports) {
     if (!exams.length) p.root.append(el('p', t('此題庫未提供年份資訊。'), 'muted'));
   }
   function bankDetails(bank:Pack){
-    const y=window.scrollY;
-    const back=()=>{render();requestAnimationFrame(()=>window.scrollTo(0,y));};
+    const back=()=>go({tab:'settings'});
     ++renderId;
     p.clear();
     window.scrollTo(0,0);
@@ -1115,7 +1163,10 @@ export function createNavigation(p: Ports) {
   }
   function settings(id: number) {
     top(t('設定'));
-    const info=information(p.root);
+    const info=information(p.root,()=>{
+      route={...route,expandedNews:true};
+      go({tab:'settings',news:true});
+    },!!route.expandedNews);
     const theme = btn(
       t(p.theme() === 'dark' ? '切換淺色' : '切換深色'),
       () => {
@@ -1186,6 +1237,7 @@ export function createNavigation(p: Ports) {
             void putBank(candidate)
               .then(() => {
                 if (id === renderId) {
+                  pages.invalidate();
                   p.activate(candidate);
                   go({ tab: 'settings' });
                 }
@@ -1262,7 +1314,7 @@ export function createNavigation(p: Ports) {
           for(const subject of bank.subjects){
             const items=bank.questions.filter(q=>q.subject===subject.id&&examFamily(q.source)===family);
             if(!items.length)continue;
-            container.append(card(subject.name,t('內建題庫')+' · '+items.length+' 題 · v'+bank.version,()=>bankDetails(bank),subject.id));
+            container.append(card(subject.name,t('內建題庫')+' · '+items.length+' 題 · v'+bank.version,()=>go({tab:'settings',details:bank}),subject.id));
 
           }
         }
@@ -1281,13 +1333,14 @@ export function createNavigation(p: Ports) {
             card(
               bank.subjects.map((s) => s.name).join('、'),
               t('{n} 題', { n: bank.questions.length }) + ' · ' + bank.version,
-              () => bankDetails(bank),
+              () => go({tab:'settings',details:bank}),
               '▤',
             ),
             btn(t('移除'), () => {
               if (confirm(t('移除此題庫？學習紀錄仍會保留。')))
                 void deleteBank(bank.id)
                   .then(() => {
+                    pages.invalidate();
                     if (p.pack().id === bank.id) p.activate(null);
                     if (id === renderId) render();
                   })
@@ -1303,6 +1356,7 @@ export function createNavigation(p: Ports) {
                 () =>
                   void rollbackBank(bank.id)
                     .then((restored) => {
+                      pages.invalidate();
                       if (p.pack().id === bank.id) p.activate(restored);
                       if (id === renderId) go({ tab: 'settings' });
                     })
@@ -1320,6 +1374,7 @@ export function createNavigation(p: Ports) {
       });
   }
   function render() {
+    displayed=p.pack();
     const id = ++renderId;
     p.clear();
     p.root.classList.remove('practice-screen');
@@ -1327,7 +1382,8 @@ export function createNavigation(p: Ports) {
     window.scrollTo(0, 0);
     switch (route.tab) {
       case 'study':
-        study();
+        if(route.outline)outline(route.outline.subject,route.outline.title,route.outline.parent);
+        else study();
         break;
       case 'years':
         years();
@@ -1336,7 +1392,11 @@ export function createNavigation(p: Ports) {
         void stats().catch(()=>warning('無法取得全科統計'));
         break;
       case 'settings':
-        settings(id);
+        if(route.details)return bankDetails(route.details);
+        if(route.news){
+          top('所有公告',()=>go({tab:'settings',expandedNews:true}));
+          p.root.append(announcements());
+        }else settings(id);
         break;
     }
     if (notice) {
@@ -1348,7 +1408,18 @@ export function createNavigation(p: Ports) {
     nav();
   }
   return {
-    render,
+    render:()=>{
+      if(restoring)return;
+      if(inPractice){
+        inPractice=false;
+        if(pages.back())return;
+      }
+      render();
+    },
+    enterPractice:()=>{
+      if(!inPractice)remember();
+      inPractice=true;
+    },
     preview: (source: string) => {
       go({ tab: 'settings' });
       const field = p.root.querySelector<HTMLInputElement>('input[type=url]');
@@ -1360,8 +1431,6 @@ export function createNavigation(p: Ports) {
       }
     },
     home: () => go({ tab: 'study' }),
-    reset: () => {
-      route = { tab: 'study' };
-    },
+
   };
 }

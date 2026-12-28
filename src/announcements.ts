@@ -1,13 +1,15 @@
 import {readResource} from './resource.js';
 import {reading} from './reading.js';
-type Announcement={id:string;title:string;date:string;type:string;file:string;hash:string};
-export function announcements(){
-  const news=document.createElement('details');
+type Announcement={id:string;title:string;date:string;type:string;commit?:string;file:string;hash:string};
+export function announcements(viewAll?:()=>void,expanded=false){
+  const news=document.createElement(viewAll?'details':'section');
   news.className='info-row';
+  if(news instanceof HTMLDetailsElement)news.open=expanded;
   const label=document.createElement('summary');
   label.textContent='公告';
   const list=document.createElement('div');
-  news.append(label,list);
+  if(viewAll)news.append(label,list);
+  else news.append(list);
   async function load(){
     list.textContent='讀取公告中…';
     try{
@@ -21,7 +23,7 @@ export function announcements(){
       };
       mark();
       list.textContent=entries.length?'':'目前沒有公告';
-      for(const entry of entries){
+      for(const entry of viewAll?entries.slice(0,3):entries){
         const item=document.createElement('details');
         item.className='tree-row';
         const title=document.createElement('summary');
@@ -29,6 +31,11 @@ export function announcements(){
         title.textContent=entry.date+' · '+entry.title;
         const body=document.createElement('div');
         item.append(title,body);
+        if(entry.commit){
+          const version=document.createElement('small');
+          version.textContent='版本 '+entry.commit;
+          item.append(version);
+        }
         let loaded=false;
         item.ontoggle=async()=>{
           if(!item.open||loaded)return;
@@ -43,6 +50,13 @@ export function announcements(){
           }catch{loaded=false;body.textContent='公告尚未下載，請連線後重新展開。';}
         };
         list.append(item);
+      }
+      if(viewAll){
+        const link=document.createElement('a');
+        link.href='#announcements';
+        link.textContent='查看所有公告';
+        link.onclick=e=>{e.preventDefault();viewAll();};
+        list.append(link);
       }
     }catch{
       const retry=document.createElement('button');

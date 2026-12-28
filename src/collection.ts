@@ -102,7 +102,21 @@ export function offlineControls(id:string) {
   const remove=document.createElement('button');
   remove.textContent='清除此科離線內容';
   remove.hidden=true;
-  panel.append(status,download,remove);
+  panel.className='offline-controls';
+  const meter=document.createElement('progress');
+  meter.max=100;
+  meter.setAttribute('aria-label','離線下載進度');
+  meter.hidden=true;
+  const actions=document.createElement('div');
+  actions.append(download,remove);
+  panel.append(status,meter,actions);
+  function progress(done:number,total:number,complete=false){
+    const percent=complete?100:total?Math.min(99,Math.floor(done*100/total)):0;
+    meter.hidden=false;
+    meter.value=percent;
+    status.textContent='下載中 '+percent+'%'+(total?' · '+done+' / '+total+' 個檔案':'');
+    download.disabled=remove.disabled=true;
+  }
 
   let generation=0;
   function run(type:'status'|'download'|'remove'){
@@ -113,7 +127,8 @@ export function offlineControls(id:string) {
     }
     const token=++generation;
     const channel=new MessageChannel();
-    if(type!=='status') download.disabled=remove.disabled=true;
+    if(type==='download') progress(0,0);
+    if(type==='remove') download.disabled=remove.disabled=true;
     const close=()=>{
       clearTimeout(timer);
       channel.port1.close();
@@ -126,10 +141,10 @@ export function offlineControls(id:string) {
     let timer=timeout();
     channel.port1.onmessage=({data})=>{
       if(token!==generation) return close();
-      if(data.done){
+      if(typeof data.done==='number'){
         clearTimeout(timer);
         timer=timeout();
-        status.textContent='下載中 '+data.done+' / '+data.total;
+        progress(data.done,data.total);
         return;
       }
       close();
@@ -139,8 +154,8 @@ export function offlineControls(id:string) {
         return;
       }
       if(data.busy || data.error){
-        if(type==='download' && !data.busy) remove.hidden=false;
-        status.textContent=data.busy?'另一個分頁正在處理此題庫，請稍後重試。':
+        if(!meter.hidden && !data.busy) remove.hidden=false;
+        status.textContent=data.busy?'正在整理離線內容，請稍後重試。':
           data.quota?'儲存空間不足，請清除不需要的離線內容後重試。已下載的檔案可以續用。':
           '操作失敗，請檢查連線與可用空間後重試。';
         return;
@@ -148,6 +163,8 @@ export function offlineControls(id:string) {
       if(!data.state) return;
       remove.hidden=!data.hasStored;
       const complete=data.mathReady && data.total>0 && data.ready===data.total;
+      meter.hidden=!complete && !data.ready;
+      meter.value=complete?100:data.total?Math.min(99,Math.floor(data.ready*100/data.total)):0;
       const size=(data.bytes/1048576).toFixed(1)+' MiB';
       const missing=data.missing;
       const label=complete?'已下載，可離線練習':data.legacy?'已保留舊版完整題庫':
@@ -155,7 +172,7 @@ export function offlineControls(id:string) {
       status.replaceChildren();
       const title=document.createElement('strong');
       title.textContent=label;
-      status.append(title,' · 新版內容 '+size+' · '+data.ready+' / '+data.total+' 個檔案');
+      status.append(title,' · '+meter.value+'% · 已儲存 '+size+' · '+data.ready+' / '+data.total+' 個檔案');
       if(!complete) status.append('，尚缺 '+missing.papers+' 道題目、'+missing.solutions+' 份解答、'+missing.images+' 張圖片');
       if(!data.mathReady && data.ready) status.append('，尚缺共用公式工具');
       download.textContent=complete?'檢查並補齊下載':'下載此科供離線練習';

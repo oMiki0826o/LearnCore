@@ -290,6 +290,15 @@ with sync_playwright() as p:
     tap(page,'將 LearnCore 加入主畫面')
     page.get_by_text('iPhone 或 iPad',exact=False).wait_for()
     tap(page,'首頁不再提示')
+    tap(page,'數學')
+    tap(page,'數學 A')
+    page.get_by_text('總體進度',exact=True).wait_for()
+    page.go_back()
+    page.get_by_text('數學 B',exact=True).wait_for()
+    page.go_forward()
+    page.get_by_text('總體進度',exact=True).wait_for()
+    page.get_by_role('button',name='返回',exact=True).click()
+    page.get_by_text('數學 B',exact=True).wait_for()
     tab(page,'統計')
     page.locator('#app > .tree-row').first.wait_for()
     assert page.locator('#app > .tree-row').count()==6
@@ -395,7 +404,21 @@ with sync_playwright() as p:
     tab(page,'設定')
     page.locator('.bank-list .browse-card').filter(has_text='數學 A').first.click()
     tap(page,'下載此科供離線練習')
+    page.get_by_text('下載中 ',exact=False).first.wait_for()
+    page.get_by_text('選擇章節與練習模式').click()
+    page.get_by_text('總體進度').wait_for()
+    page.evaluate('''()=>{
+      const root=document.querySelector('#app');
+      for(const [type,x] of [['touchstart',270],['touchend',90]]){
+        const point=new Touch({identifier:1,target:root,clientX:x,clientY:210});
+        root.dispatchEvent(new TouchEvent(type,{bubbles:true,cancelable:true,
+          touches:type==='touchstart'?[point]:[],changedTouches:[point]}));
+      }
+    }''')
+    page.locator('.offline-controls progress').wait_for()
+    assert not page.get_by_text('另一個分頁正在處理',exact=False).count()
     page.get_by_text('已下載，可離線練習').wait_for(timeout=120000)
+    assert page.locator('.offline-controls progress').evaluate('p=>p.value')==100
     year(page,111)
     assert page.locator('.overview-number').inner_text()=='20 題收錄 · 20 題可練習'
     tap(page,'完整試卷')
@@ -444,6 +467,12 @@ with sync_playwright() as p:
     assert not any('/announcements/2026-12-27.md' in u for u in requests)
     page.locator('.info-row .tree-row summary').first.click()
     page.get_by_text('本次更新',exact=True).wait_for()
+    assert page.locator('.info-row .tree-row').count()==3
+    tap(page,'查看所有公告')
+    page.get_by_role('heading',name='所有公告').wait_for()
+    page.locator('.info-row .tree-row').nth(3).wait_for()
+    page.go_back()
+    page.get_by_text('查看所有公告',exact=True).wait_for()
     nature=page.locator('.bank-list .browse-card').filter(has_text='自然')
     nature.wait_for()
     tap(page,'意見回饋')

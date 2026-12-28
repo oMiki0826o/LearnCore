@@ -78,3 +78,10 @@ body{background:var(--bg)}main{max-width:680px;padding:0 16px 24px}.browse-scree
 .info-row .backup-save{display:block;width:100%;margin:12px 0 0;min-height:46px}
 .info-row .backup-save+p{margin:5px 0 18px;font-size:.85rem}
 .info-row details:not(.tree-row){border-top:1px solid var(--line);padding-top:8px}
+
+.offline-controls{margin:18px 0 24px}
+.offline-controls p{margin:0 0 10px;line-height:1.6}
+.offline-controls progress{width:100%;height:10px;margin:0 0 14px;accent-color:var(--solid)}
+.offline-controls>div{display:flex;flex-wrap:wrap;gap:12px}
+.offline-controls button{flex:1 1 155px;min-height:46px;margin:0}
+.offline-controls [hidden]{display:none}

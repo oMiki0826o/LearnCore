@@ -51,7 +51,7 @@ export function installGuide(root:HTMLElement,home=false){
   }));
   root.append(guide);
 }
-export function information(root:HTMLElement){
+export function information(root:HTMLElement,viewAll:()=>void,expanded:boolean){
   const version=document.querySelector<HTMLMetaElement>('meta[name=learncore-version]')?.content ?? '開發版';
   const group=(name:string)=>{
     const title=document.createElement('h2');
@@ -59,7 +59,7 @@ export function information(root:HTMLElement){
     title.textContent=name;
     return title;
   };
-  root.append(group('資訊'),announcements(),group('一般'));
+  root.append(group('資訊'),announcements(viewAll,expanded),group('一般'));
   installGuide(root);
   const feedback=reportPanel();
   const commit=document.querySelector<HTMLMetaElement>('meta[name=learncore-commit]')?.content??'本機版';

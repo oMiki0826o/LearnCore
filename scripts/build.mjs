@@ -74,7 +74,7 @@ for(const file of readdirSync('database/announcements').filter(n=>n.endsWith('.m
   news.push({...meta,file,hash:createHash('sha256').update(source).digest('hex')});
   writeFileSync('dist/announcements/'+file,body);
 }
-news.sort((a,b)=>Number(b.priority==='high')-Number(a.priority==='high')||b.date.localeCompare(a.date));
+news.sort((a,b)=>b.date.localeCompare(a.date)||b.file.localeCompare(a.file));
 writeFileSync('dist/announcements/index.json',JSON.stringify(news));
 const assets=walk('dist').filter(p=>!p.endsWith('sw.js')&&!p.endsWith('version.json')).sort();
 const template=solutionRecord.toString()+'\nconst PROOF='+JSON.stringify(proof)+';\n'+readFileSync('scripts/sw-template.js','utf8');
