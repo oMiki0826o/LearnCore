@@ -1,27 +1,147 @@
+from browser_wait import wait_until
 from pathlib import Path
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
+
+# Observe actual HTTP transfers, including the installing worker's requests.
+changed=[]
+math_requests=[]
+class Handler(SimpleHTTPRequestHandler):
+    def __init__(self,*args,**kwargs):
+        super().__init__(*args,directory='dist',**kwargs)
+    def log_message(self,*args):
+        pass
+    def do_GET(self):
+        # Multiple synthetic releases can share the HTTP Last-Modified second.
+        # Always serve the worker bytes for the current fixture.
+        if self.path=='/sw.js':
+            del self.headers['If-Modified-Since']
+        if '/vendor/mathlive/' in self.path or '/vendor/tex-svg.js' in self.path:
+            math_requests.append(self.path)
+        if '/packs/content/' in self.path:
+            changed.append(self.path)
+        super().do_GET()
+
+server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
+Thread(target=server.serve_forever,daemon=True).start()
 import base64, hashlib, json
 from playwright.sync_api import sync_playwright
 root=Path('dist')
 paths=[root/'index.html',root/'version.json',root/'sw.js']
+bank=root/'packs/content/tw-gsat-math-a'
+paths.extend([bank/'manifest.json',bank/'solution-tw-gsat-math-a-115-q01.json'])
 original={p:p.read_bytes() for p in paths}
 old=json.loads(original[paths[1]])['version']
 new='learncore-'+('1'*16 if old!='learncore-'+'1'*16 else '2'*16)
 def digest(b): return 'sha256-'+base64.b64encode(hashlib.sha256(b).digest()).decode()
 try:
+    # Test-only old worker. Fail one persistent write without exhausting host storage.
+    put="await content.put(key(path), response.clone());"
+    assert original[paths[2]].decode().count(put)==1
+    paths[2].write_text(original[paths[2]].decode().replace(put, """
+      if(path.includes('/tw-gsat-math-a/question-') && !self.quotaInjected){
+        self.quotaInjected=true;
+        throw new DOMException('Simulated quota', 'QuotaExceededError');
+      }
+      """+put))
     with sync_playwright() as p:
         b=p.chromium.launch(args=['--no-sandbox'])
-        page=b.new_page()
-        page.goto('http://127.0.0.1:8765/')
-        page.wait_for_function("navigator.serviceWorker.controller !== null",timeout=120000)
+        page=b.new_context().new_page()
+        page.goto(f'http://127.0.0.1:{server.server_port}/')
+        wait_until(page, "navigator.serviceWorker.controller !== null",timeout=120000)
         page.get_by_role('heading',name='選擇科目',exact=True).wait_for()
         page.evaluate("localStorage.setItem('learncore:update-test','preserved')")
         assert page.locator('meta[name=learncore-version]').get_attribute('content')==old
+        # Cache a full, pre-split pack. After the SW upgrade, use it offline.
+        page.goto(f'http://127.0.0.1:{server.server_port}/packs/gsat-math-b.json')
+        page.goto(f'http://127.0.0.1:{server.server_port}/')
+        page.get_by_role('navigation').get_by_text('設定').click()
+        page.locator('.bank-list .browse-card').filter(has_text='數學 A').first.click()
+        page.get_by_text('下載此科供離線練習').click()
+        page.get_by_text('儲存空間不足',exact=False).wait_for(timeout=60000)
+        assert page.get_by_text('清除此科離線內容').is_visible()
+        partial=page.evaluate("""async()=>{
+          const cache=await caches.open('learncore-content:'+location.origin+'/');
+          return (await cache.keys()).map(req=>new URL(req.url).pathname)
+            .filter(path=>path.includes('/tw-gsat-math-a/') && !path.endsWith('manifest.json'));
+        }""")
+        assert len(partial)==2, partial
+        changed.clear()
+        page.get_by_text('下載此科供離線練習').click()
+        page.get_by_text('已下載，可離線練習').wait_for(timeout=60000)
+        assert not set(partial).intersection(changed)
+        def solution_keys():
+            return page.evaluate("""async file=>{
+              const cache=await caches.open('learncore-content:'+location.origin+'/');
+              return (await cache.keys()).map(req=>req.url).filter(url=>url.includes('/'+file+'?hash='));
+            }""", paths[4].name)
+        first_keys=solution_keys()
+        assert len(first_keys)==1
+        other=page.context.new_page()
+        other.goto(page.url)
+        for name in ['歷屆','學測歷屆','數學 A','115 學年度','開始練習']:
+            other.get_by_text(name,exact=True).click()
+        other.get_by_role('button',name='跳過').wait_for()
+        changed.clear()
         # Publish a second consistent release, leaving the old active cache intact.
         index=original[paths[0]].replace(old.encode(),new.encode())
         paths[0].write_bytes(index)
         paths[1].write_text(json.dumps({'version':new}))
         sw=original[paths[2]].decode().replace(old,new).replace(digest(original[paths[0]]),digest(index))
+        solution=json.loads(original[paths[4]])
+        solution['solution']+=' [更新驗證]'
+        solution['solutionVersion']=hashlib.sha256(solution['solution'].encode()).hexdigest()
+        content=json.dumps(solution,ensure_ascii=False).encode()
+        paths[4].write_bytes(content)
+        manifest=json.loads(original[paths[3]])
+        for f in manifest['files']:
+            if f['path'].endswith(paths[4].name):
+                f.update(size=len(content),integrity=digest(content))
+        paths[3].write_text(json.dumps(manifest))
+        for path in paths[3:]:
+            sw=sw.replace(digest(original[path]),digest(path.read_bytes()))
+        # Simulate a pre-split shell that still owns the only copy of math B.
+        page.evaluate("""async old=>{
+          const scope=location.origin+'/';
+          const shell=await caches.open('learncore:'+scope+':'+old);
+          const content=await caches.open('learncore-content:'+scope);
+          const previous=(await content.keys()).find(req=>req.url.includes('/packs/gsat-math-b.json?hash='));
+          await shell.put(scope+'packs/gsat-math-b.json',await content.match(previous));
+          await content.delete(previous);
+          const tools=(await content.keys()).filter(req=>req.url.includes('/vendor/tex-svg.js')||req.url.includes('/vendor/mathlive/'));
+          if(tools.length<3) throw Error('offline tools missing');
+          for(const req of tools){
+            await shell.put(req.url.split('?')[0],await content.match(req));
+            await content.delete(req);
+          }
+        }""",old)
+        math_requests.clear()
+        migration_put='await content.put(key(path), response);'
+        assert sw.count(migration_put)==1
+        paths[2].write_text(sw.replace(migration_put,"throw new DOMException('Simulated migration quota','QuotaExceededError');"))
+        result=page.evaluate("""async ()=>{
+          const reg=await navigator.serviceWorker.ready;
+          return new Promise((resolve,reject)=>{
+            reg.addEventListener('updatefound',()=>{
+              const worker=reg.installing;
+              worker.addEventListener('statechange',()=>{
+                if(['installed','redundant'].includes(worker.state)) resolve(worker.state);
+              });
+            },{once:true});
+            reg.update().catch(reject);
+          });
+        }""")
+        assert result=='redundant', result
+        assert page.evaluate("""async old=>{
+          const scope=location.origin+'/';
+          const shell=await caches.open('learncore:'+scope+':'+old);
+          return !!(await shell.match(scope+'packs/gsat-math-b.json'));
+        }""",old)
+        assert solution_keys()==first_keys
+        print('Quota failure retained the old shell. Retrying installation.')
         paths[2].write_text(sw)
+        page.evaluate("async()=>await (await navigator.serviceWorker.ready).update().then(()=>true)")
+        wait_until(page, "async()=>!!(await navigator.serviceWorker.ready).waiting",timeout=30000)
         page.reload()
         page.get_by_text('有新版本可以使用',exact=True).wait_for(timeout=120000)
         assert page.locator('meta[name=learncore-version]').get_attribute('content')==old
@@ -30,14 +150,57 @@ try:
         page.reload()
         page.get_by_text('有新版本可以使用',exact=True).wait_for(timeout=120000)
         page.get_by_role('button',name='更新',exact=True).click()
-        page.wait_for_function("(v)=>document.querySelector('meta[name=learncore-version]')?.content===v",arg=new,timeout=120000)
+        page.get_by_text('請先關閉其他 LearnCore 分頁，再按更新',exact=True).wait_for()
+        # A change after the waiting worker has prepared its manifest must not undo the download.
+        for action in ['download','remove']:
+            result=page.evaluate("""action=>new Promise(resolve=>{
+                const channel=new MessageChannel();
+                channel.port1.onmessage=event=>resolve(event.data);
+                navigator.serviceWorker.controller.postMessage({type:action,id:'tw-gsat-math-a'},[channel.port2]);
+            })""",action)
+            assert result=={'updating':True}, result
+        assert other.locator('meta[name=learncore-version]').get_attribute('content')==old
+        assert len(solution_keys())==2 and first_keys[0] in solution_keys()
+        other.get_by_role('button',name='跳過').click()
+        other.locator('.solution-body h3').wait_for()
+        assert '[更新驗證]' not in other.locator('.solution-body').inner_text()
+        other.close()
+        page.get_by_role('button',name='更新',exact=True).click()
+        page.locator(f'meta[name="learncore-version"][content="{new}"]').wait_for(state="attached",timeout=120000)
         page.get_by_role('heading',name='選擇科目',exact=True).wait_for()
         assert page.evaluate("localStorage.getItem('learncore:update-test')")=='preserved'
+        wait_until(page, """async file=>{
+          const cache=await caches.open('learncore-content:'+location.origin+'/');
+          return (await cache.keys()).filter(req=>req.url.includes('/'+file+'?hash=')).length===1;
+        }""",arg=paths[4].name)
+        assert first_keys[0] not in solution_keys()
         page.context.set_offline(True)
         page.reload()
         page.get_by_role('heading',name='選擇科目',exact=True).wait_for()
         assert page.locator('meta[name=learncore-version]').get_attribute('content')==new
+        dialogs=[]
+        def replace_attempt(dialog):
+            dialogs.append(dialog.message)
+            dialog.accept()
+        page.once('dialog',replace_attempt)
+        assert {url.split('/')[-1] for url in changed}=={paths[3].name,paths[4].name},changed
+        for name in ['歷屆','學測歷屆','數學 A','115 學年度','開始練習']:
+            page.get_by_text(name,exact=True).click()
+        page.get_by_role('button',name='跳過').click()
+        page.locator('.question mjx-container').first.wait_for()
+        page.get_by_role('button',name='手寫草稿 / 公式').click()
+        page.locator('.scratch math-field').wait_for()
+        assert not math_requests,math_requests
+        assert len(dialogs)==1 and '未完成' in dialogs[0], dialogs
+        page.get_by_text('[更新驗證]',exact=False).wait_for()
+        page.reload()
+        for name in ['歷屆','學測歷屆','數學 B','115 學年度','開始練習']:
+            page.get_by_text(name,exact=True).click()
+        page.get_by_role('button',name='跳過').click()
+        page.locator('.solution-body h3').wait_for()
         b.close()
         print('Manual PWA update, later/reopen, persistence and offline regression passed')
 finally:
+    server.shutdown()
+    server.server_close()
     for path,data in original.items(): path.write_bytes(data)

@@ -10,7 +10,14 @@ export function setupUpdates(){
  if(!('serviceWorker' in navigator))return;
  const service=navigator.serviceWorker;let controlled=!!service.controller,reloading=false,checking=false,dismissed=false;let registration:ServiceWorkerRegistration|undefined;
  const current=document.querySelector<HTMLMetaElement>('meta[name="learncore-version"]')?.content;
- service.addEventListener('controllerchange',()=>{if(controlled&&!reloading){reloading=true;location.reload();}controlled=true;});
+ service.addEventListener('controllerchange',()=>{if(controlled&&!reloading){
+   reloading=true;
+   const wait=()=>{
+     if(document.querySelector('.practice-screen')){window.setTimeout(wait,1000);return;}
+     location.reload();
+   };
+   wait();
+ }controlled=true;});
  function offer(){
   const worker=registration?.waiting;if(!worker||!service.controller||dismissed||document.querySelector('.update-banner'))return;
   const bar=document.createElement('aside');bar.className='update-banner';bar.setAttribute('role','status');
@@ -19,11 +26,23 @@ export function setupUpdates(){
   const later=document.createElement('button');later.type='button';later.textContent=t('稍後');
   later.onclick=()=>{dismissed=true;bar.remove();};
   update.onclick=()=>{
-   if(document.querySelector('.practice-screen')&&!window.confirm(t('更新會重新載入頁面，尚未送出的答案可能遺失。確定更新？')))return;
+   if(document.querySelector('.practice-screen')){label.textContent='請先離開練習頁，再按更新';return;}
    const waiting=registration?.waiting;if(!waiting){bar.remove();void check();return;}
    update.disabled=true;later.disabled=true;label.textContent=t('正在更新…');
-   waiting.postMessage('ACTIVATE_UPDATE');
-   window.setTimeout(()=>{if(!bar.isConnected||reloading)return;label.textContent=t('更新未完成，請稍後再試');update.disabled=false;later.disabled=false;},15000);
+   const channel=new MessageChannel();
+   const retry=(message:string)=>{
+    channel.port1.close();
+    if(!bar.isConnected||reloading)return;
+    label.textContent=message;
+    update.disabled=false;
+    later.disabled=false;
+   };
+   const timeout=window.setTimeout(()=>retry(t('更新未完成，請稍後再試')),15000);
+   channel.port1.onmessage=()=>{
+    window.clearTimeout(timeout);
+    retry(t('請先關閉其他 LearnCore 分頁，再按更新'));
+   };
+   waiting.postMessage('ACTIVATE_UPDATE',[channel.port2]);
   };
   bar.append(label,update,later);document.body.append(bar);
  }
@@ -39,6 +58,7 @@ export function setupUpdates(){
  void service.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
   registration=reg;reg.addEventListener('updatefound',()=>watch(reg.installing));watch(reg.installing);offer();void check();
  }).catch(()=>{});
+ window.addEventListener('learncore-update',()=>{dismissed=false;offer();});
  window.addEventListener('pageshow',()=>void check());
  window.addEventListener('online',()=>void check());
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')void check();});

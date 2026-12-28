@@ -12,7 +12,13 @@ test('PDF is opt-in; wrong and adaptive modes honor limits and due dates',()=>{
  assert.equal(buildSession([a,b,c],{}, {},{...options,mode:'mixed',count:2}).length,2);
 });
 test('summary counts skips separately and groups do not duplicate topics',()=>{
- assert.deepEqual(summary([true,false,null]),{correct:1,wrong:1,skipped:1,total:3});
+ assert.deepEqual(summary([true,false,null]),{correct:1,wrong:1,partial:0,skipped:1,completed:2,total:3});
  const s={id:'math-a',name:'數學 A',topics:[{id:'trig',name:'三角'},{id:'new',name:'自訂'}]};
  assert.deepEqual(topicGroups(s).flatMap(g=>g.topics).sort(),['new','trig']);
+});
+
+test('partial credit counts once as completed while skips remain ungraded',()=>{
+ assert.deepEqual(summary([null,true,false,false],1),{correct:1,partial:1,wrong:1,skipped:1,completed:3,total:4});
+ assert.equal(summary([null,null]).completed,0);
+ for(const count of [-1,0.5,2]) assert.throws(()=>summary([true,false,null],count));
 });

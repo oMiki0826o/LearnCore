@@ -1,3 +1,7 @@
+import {chapterBrowser} from './chapter-browser.js';
+import {installGuide,information} from './extras.js';
+import {offlineControls,bankBytes,checkedAnswers} from './collection.js';
+import {historyRows,warning} from './learning.js';
 import {
   additionalCategories,
   outlines,
@@ -18,6 +22,7 @@ import { t, language, setLanguage } from './i18n.js';
 import { storePaper, removePaper } from './pdf.js';
 import { paperKey, type Pack, type Question, type Subject } from './core.js';
 import {
+  isPartial,
   eligible,
   scoped,
   scopeCounts,
@@ -30,7 +35,7 @@ import {
 import { fileImport, fetchImport, validateReplacement } from './bank-import.js';
 import { collection, bundled, bundledFamilies, bundledSubjects } from './collection.js';
 import { indexTopics, indexQuestions } from './curriculum.js';
-import { listBanks, putBank, deleteBank, rollbackIds, rollbackBank } from './bank-store.js';
+import { getBank, listBanks, putBank, deleteBank, rollbackIds, rollbackBank } from './bank-store.js';
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text = '', cls = '') => {
   const e = document.createElement(tag);
   e.textContent = text;
@@ -63,8 +68,10 @@ type Ports = {
   builtin: () => Pack;
   readyPapers: () => readonly string[];
   refreshPapers: () => Promise<void>;
-  known: (q: Question) => boolean | undefined;
-  due: (q: Question) => boolean;
+  credit:(q:Question,bank:string)=>number|undefined;
+  attempts:(q:Question,bank:string)=>number;
+  known: (q: Question,bank?:string) => boolean | undefined;
+  due: (q: Question,bank?:string) => boolean;
   start: (scope: Scope, mode: Mode, count: number) => boolean;
   resume: () => boolean;
   canResume: () => boolean;
@@ -165,9 +172,10 @@ function iconBox(name: string) {
 }
 export function createNavigation(p: Ports) {
   async function availableBanks(category?: Category) {
-    const local = await listBanks().catch(() => []);
+    const local = await listBanks().catch(() => {warning('無法讀取本機題庫');return [];});
+    if(category==='custom') return local.filter(b=>!bundled(b.id));
     const included = await collection(
-      (e) => !category || category === 'custom' || e.subjects.some((s) => belongs(category, s)),
+      (e) => !category || e.subjects.some((s) => belongs(category, s)),
     );
     return [...included, ...local.filter((b) => !bundled(b.id))];
   }
@@ -423,6 +431,7 @@ export function createNavigation(p: Ports) {
       grid.append(b);
     }
     p.root.append(grid);
+    installGuide(p.root,true);
   }
   function outline(subject: string, title: string, back: () => void) {
     const topics = outlines[subject];
@@ -978,47 +987,118 @@ export function createNavigation(p: Ports) {
     }
     if (!exams.length) p.root.append(el('p', t('此題庫未提供年份資訊。'), 'muted'));
   }
-  function stats() {
-    top(t('學習紀錄'));
-    const qs = p.pack().questions,
-      c = counts(qs);
-    const grid = el('div', '', 'stat-grid');
-    for (const [n, label] of [
-      [c.seen, '已作答'],
-      [c.correct, '已答對'],
-      [c.wrong, '錯題'],
-      [qs.filter(p.due).length, '到期複習'],
-    ] as const) {
-      const d = el('div', '', 'stat-tile');
-      d.append(el('strong', String(n)), el('span', t(label), 'muted'));
-      grid.append(d);
+  function bankDetails(bank:Pack){
+    const y=window.scrollY;
+    const back=()=>{render();requestAnimationFrame(()=>window.scrollTo(0,y));};
+    ++renderId;
+    p.clear();
+    window.scrollTo(0,0);
+    top(bank.subjects.map(s=>s.name).join('、'),back,bank.id+' · v'+bank.version);
+    const qs=bank.questions;
+    const reviewed=qs.filter(q=>q.solutionStatus==='reviewed').length;
+    const draft=qs.filter(q=>q.solutionStatus==='draft').length;
+    p.root.append(el('p',qs.length+' 題 · 已複核詳解 '+reviewed+' 題 · 草稿 '+draft+' 題'));
+    p.root.append(el('p','已複核覆蓋率 '+(100*reviewed/qs.length).toFixed(1)+'% · '+
+      (bundled(bank.id)?'試題來源：大考中心。素材依原來源條件使用。':'本機匯入，授權依原作者說明。'),'muted'));
+    if(bundled(bank.id)){
+      p.root.append(el('p','已有詳解（含草稿） '+(draft+reviewed)+' / '+qs.length+' 題 · 已核對答案 '+checkedAnswers(bank.id)+' 題','muted'));
+      p.root.append(el('p','含題圖及解答 · '+(bankBytes(bank.id)/1048576).toFixed(1)+' MiB','muted'),offlineControls(bank.id));
     }
-    p.root.append(grid);
-    for (const s of p.pack().subjects) {
-      p.root.append(el('h2', s.name, 'section-label'));
-      const byTopic = indexQuestions(s, all(scopeOf(s)));
-      for (const topic of s.topics) {
-        const items = byTopic.get(topic.id) ?? [];
-        p.root.append(
-          card(
-            topic.name,
-            t('{seen} / {total} 題已作答', { seen: counts(items).seen, total: items.length }),
-            () =>
-              go({
-                tab: 'study',
-                subject: s.id,
-                group: topicGroups(s).find((g) => g.topics.includes(topic.id))?.id,
-                topic: topic.id,
-              }),
-            topicIcons[topic.id] ?? 'exam',
-            items,
-          ),
-        );
+    for(const subject of bank.subjects){
+      p.root.append(card(subject.name,'選擇章節與練習模式',()=>{
+        p.activate(bank);
+        go({tab:'study',subject:subject.id});
+      },subject.id));
+    }
+    nav();
+  }
+  async function stats(){
+    const id=renderId;
+    top(t('學習紀錄'));
+    const pending=el('p','讀取全科紀錄中…','muted');
+    p.root.append(pending);
+    const banks=await availableBanks();
+    if(id!==renderId) return;
+    pending.remove();
+    const rows=banks.flatMap(bank=>bank.questions.map(q=>({bank,q})));
+    const seen=rows.filter(({bank,q})=>typeof p.known(q,bank.id)==='boolean');
+    const grid=el('div','','stat-grid');
+    const detail=el('section');
+    function show(label:string,items:typeof rows){
+      detail.replaceChildren(el('h2',label+' · '+items.length+' 題'));
+      if(!items.length) detail.append(el('p','目前沒有符合的紀錄','muted'));
+      let offset=0;
+      const more=btn('顯示更多',append);
+      function append(){
+        more.remove();
+        for(const {bank,q} of items.slice(offset,offset+25)){
+          const subject=bank.subjects.find(s=>s.id===q.subject);
+          const name=(subject?.name??q.subject)+' · '+(q.source.year??'')+' 第 '+q.source.number+' 題';
+          const row=el('details','','tree-row');
+          const credit=p.credit(q,bank.id);
+          const mark=p.known(q,bank.id)?'答對':isPartial(credit)?'部分得分 '+Math.round(100*credit!)+'%':
+            credit===undefined?'未全對':'答錯';
+          row.append(el('summary',name+' · '+mark));
+          row.ontoggle=async()=>{
+            if(!row.open||row.childElementCount>1) return;
+            const info=el('p','讀取中…','muted');
+            row.append(info,btn('重新練習此題',()=>{
+              p.activate(bank);
+              if(!p.start({subject:q.subject,questionId:q.id},'exam',1)) warning('此題需要先匯入原卷。');
+            }));
+            try{
+              const history=(await historyRows()).filter(e=>e.bank===bank.id&&e.question===q.id).sort((a,b)=>b.at-a.at);
+              info.classList.add('solution-body');
+              info.textContent=history.map(e=>new Date(e.at).toLocaleString()+' · '+Math.round(100*e.credit)+'%').join('\n')||'舊版紀錄僅保留摘要';
+            }catch{info.textContent='無法讀取歷史';}
+          };
+          detail.append(row);
+        }
+        offset+=25;
+        if(offset<items.length) detail.append(more);
       }
+      append();
+      detail.scrollIntoView({block:'nearest'});
+    }
+    for(const [label,items] of [
+      ['已作答',seen],['已答對',seen.filter(({bank,q})=>p.known(q,bank.id))],
+      ['錯題',seen.filter(({bank,q})=>!p.known(q,bank.id))],
+      ['到期複習',rows.filter(({bank,q})=>p.due(q,bank.id))]
+    ] as const){
+      const tile=btn('',()=>show(t(label),items),'stat-tile');
+      tile.append(el('strong',String(items.length)),el('span',t(label),'muted'));
+      grid.append(tile);
+    }
+    const partial=seen.filter(({bank,q})=>isPartial(p.credit(q,bank.id))).length;
+    if(partial) p.root.append(el('p',t('錯題含 {n} 題部分得分',{n:partial}),'muted'));
+    const totals=rows.reduce((n,{bank,q})=>n+p.attempts(q,bank.id),0);
+    p.root.append(el('p','累計作答 '+totals+' 次 · 已完成 '+seen.length+' / '+rows.length+' 題','muted'),grid,detail);
+    for(const bank of banks) for(const subject of bank.subjects){
+      const qs=bank.questions.filter(q=>q.subject===subject.id);
+      const tree=indexTopics(subject.topics);
+      const map=indexQuestions(subject,qs);
+      function branch(name:string,items:Question[],parent?:string){
+        const node=el('details','','tree-row');
+        const done=items.filter(q=>typeof p.known(q,bank.id)==='boolean');
+        const correct=done.filter(q=>p.known(q,bank.id)).length;
+        node.append(el('summary',name+' · '+done.length+' / '+items.length));
+        node.ontoggle=()=>{
+          if(!node.open||node.childElementCount>1)return;
+          const total=items.reduce((n,q)=>n+p.attempts(q,bank.id),0);
+          node.append(el('p','作答 '+total+' 次'+(items.length?' · 完成率 '+Math.round(done.length*100/items.length)+'%':''),'muted'));
+          node.append(el('p',done.length?'最近正確率 '+Math.round(100*correct/done.length)+'%':'尚未練習','muted'),
+            btn('查看紀錄',()=>show(name,done.map(q=>({bank,q})))),
+            btn('練習',()=>{p.activate(bank);go({tab:'study',subject:subject.id,topic:parent});}));
+          for(const child of tree.children.get(parent)??[]) node.append(branch(child.name,map.get(child.id)??[],child.id));
+        };
+        return node;
+      }
+      p.root.append(branch(subject.name+(bundled(bank.id)?'':' · '+bank.id),qs));
     }
   }
   function settings(id: number) {
     top(t('設定'));
+    const info=information(p.root);
     const theme = btn(
       t(p.theme() === 'dark' ? '切換淺色' : '切換深色'),
       () => {
@@ -1041,7 +1121,7 @@ export function createNavigation(p: Ports) {
       b.setAttribute('aria-pressed', String(language() === id));
       langs.append(b);
     }
-    p.root.append(theme, langs, el('h2', t('題庫管理'), 'section-label'));
+    p.root.append(theme, langs, info.data,info.backup,info.storage,el('h2', t('題庫管理'), 'section-label'));
     const current = el('section', '', 'overview-panel');
     current.append(
       el(
@@ -1071,9 +1151,9 @@ export function createNavigation(p: Ports) {
     }
     p.root.append(current);
     paperManager(p.pack().questions);
-    const panel = el('section', '', 'import-panel');
+    const panel = el('details', '', 'import-panel');
     panel.append(
-      el('h2', t('匯入題庫')),
+      el('summary', '＋ '+t('匯入題庫')),
       el('p', t('支援 JSON 或 ZIP（含 Markdown 題目）。先驗證預覽，再確認儲存。'), 'muted'),
     );
     const file = el('input');
@@ -1094,7 +1174,7 @@ export function createNavigation(p: Ports) {
       status.textContent = t('驗證中…');
       try {
         const candidate = await load();
-        const previous = (await listBanks()).find((b) => b.id === candidate.id);
+        const previous = await getBank(candidate.id);
         if (bundled(candidate.id)) throw Error(t('不可覆蓋內建題庫'));
         validateReplacement(candidate, previous);
         if (seq !== request || id !== renderId) return;
@@ -1167,36 +1247,56 @@ export function createNavigation(p: Ports) {
       preview,
     );
     p.root.append(panel);
-    p.root.append(el('h2', t('本機題庫'), 'section-label'));
-    const list = el('div', '', 'bank-list');
-    list.append(
-      card(
-        t('內建題庫'),
-        p
-          .builtin()
-          .subjects.map((s) => s.name)
-          .join('、'),
-        () => {
-          p.activate(null);
-          go({ tab: 'settings' });
-        },
-        '∑',
-      ),
-    );
-    p.root.append(list);
+    const list=el('section','','bank-list');
+    const builtins=el('div');
+    const custom=el('div');
+    const trouble=el('p','','muted');
+    trouble.setAttribute('role','status');
+    list.append(el('h3',t('內建題庫')),builtins,el('h3',t('自訂題庫')),custom,trouble);
+    p.root.append(list,info.other,info.feedback,info.about);
+    void collection().then(banks=>{
+      if(id!==renderId)return;
+      const groups=new Map<string,HTMLDetailsElement>();
+      const group=(family:string)=>{
+        let node=groups.get(family);
+        if(!node){
+          node=el('details');
+          node.open=family==='gsat';
+          node.append(el('summary',t(families.find(f=>f.id===family)?.label??family)));
+          groups.set(family,node);
+          builtins.append(node);
+        }
+        return node;
+      };
+      for(const bank of banks){
+        for(const family of new Set(bank.questions.map(q=>examFamily(q.source)))){
+          const container=group(family);
+          for(const subject of bank.subjects){
+            const items=bank.questions.filter(q=>q.subject===subject.id&&examFamily(q.source)===family);
+            if(!items.length)continue;
+            container.append(card(subject.name,t('內建題庫')+' · '+items.length+' 題 · v'+bank.version,()=>bankDetails(bank),subject.id));
+            container.append(chapterBrowser(subject,items,topic=>{
+              p.activate(bank);
+              go({tab:'study',subject:subject.id,topic,family});
+            }));
+          }
+        }
+      }
+      for(const family of families.filter(f=>f.id==='ast')){
+        if(!groups.has(family.id))group(family.id).append(el('p','尚未安裝此考試題庫','muted'));
+      }
+    });
     void Promise.all([listBanks(), rollbackIds()])
       .then(([banks, restorable]) => {
         if (id !== renderId) return;
+        if(!banks.length)custom.append(el('p','尚無自訂題庫，請使用「＋ 匯入題庫」。','muted'));
         for (const bank of banks) {
           const row = el('div', '', 'bank-row');
           row.append(
             card(
               bank.subjects.map((s) => s.name).join('、'),
               t('{n} 題', { n: bank.questions.length }) + ' · ' + bank.version,
-              () => {
-                p.activate(bank);
-                go({ tab: 'settings' });
-              },
+              () => bankDetails(bank),
               '▤',
             ),
             btn(t('移除'), () => {
@@ -1207,7 +1307,7 @@ export function createNavigation(p: Ports) {
                     if (id === renderId) render();
                   })
                   .catch((e) => {
-                    status.textContent = String(e);
+                    trouble.textContent = String(e);
                   });
             }),
           );
@@ -1222,15 +1322,19 @@ export function createNavigation(p: Ports) {
                       if (id === renderId) go({ tab: 'settings' });
                     })
                     .catch((e) => {
-                      status.textContent = String(e);
+                      trouble.textContent = String(e);
                     }),
               ),
             );
-          list.append(row);
+          custom.append(row);
+          for(const subject of bank.subjects)custom.append(chapterBrowser(subject,bank.questions.filter(q=>q.subject===subject.id),topic=>{
+            p.activate(bank);
+            go({tab:'study',subject:subject.id,topic});
+          }));
         }
       })
       .catch((e) => {
-        if (id === renderId) status.textContent = t('無法讀取本機題庫') + ': ' + String(e.message ?? e);
+        if (id === renderId) trouble.textContent = t('無法讀取本機題庫') + ': ' + String(e.message ?? e);
       });
   }
   function render() {
@@ -1247,7 +1351,7 @@ export function createNavigation(p: Ports) {
         years();
         break;
       case 'stats':
-        stats();
+        void stats().catch(()=>warning('無法取得全科統計'));
         break;
       case 'settings':
         settings(id);
@@ -1267,6 +1371,8 @@ export function createNavigation(p: Ports) {
       go({ tab: 'settings' });
       const field = p.root.querySelector<HTMLInputElement>('input[type=url]');
       if (field) {
+        const panel=field.closest('details');
+        if(panel) panel.open=true;
         field.value = source;
         field.focus();
       }

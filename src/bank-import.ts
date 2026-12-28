@@ -1,11 +1,10 @@
+import {safeId} from './identifiers.js';
 import { parseMarkdown } from './markdown.js';
 import { encodeImage, validateAssets } from './asset-library.js';
 import { unzip } from 'fflate';
 import { parsePack, type Pack } from './core.js';
 export const MAX_BYTES = 12 * 1024 * 1024;
 const reserved = new Set(['tw-gsat-math-a', 'demo']);
-const safeId = (x: string) =>
-  /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(x) && !['constructor', 'prototype', '__proto__'].includes(x);
 export function parseImport(raw: string, bundled = false): Pack {
   if (new TextEncoder().encode(raw).byteLength > MAX_BYTES) throw Error('題庫超過 12 MB');
   let data: unknown;

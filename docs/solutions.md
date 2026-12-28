@@ -1,0 +1,29 @@
+# LearnCore 逐題解答與審閱
+
+## 建置與核對
+
+建置時由 scripts/build.mjs 將每道題的題幹與解答分開。題庫頁分列已有詳解、已複核詳解和已比對官方答案的數量。作答後只要求當題的解答。自訂題庫保留原作者內嵌的解答，不套用內建核對結果。
+
+核對來源是工作區保存的大考中心答案 PDF。先建置，再執行 `python scripts/verify-ceec.py <本機原卷目錄> docs/answer-audit.json`，最後重新建置與執行 `node --test tests/split-content.mjs`。核對腳本需要 pdfplumber。原卷目錄僅供本機使用，部署保留核對報告。答案有差異時應先對照原卷與勘誤，未釐清前不得手工補上核對標記。
+
+## 解答檔 v1
+
+路徑為 `packs/content/<bank>/solution-<questionId>.json`。舊版整包離線轉換與建置共用 scripts/solution-record.mjs 的資料生成函式。
+
+| 欄位 | 定義 |
+| --- | --- |
+| schemaVersion、bank、questionId、revision | 格式版本、題庫、題目與題目修訂。id 為相容舊檔的題號別名 |
+| solution、solutionVersion | Markdown 正文及其 UTF-8 SHA-256。內容變更會更新版本，題目 ID 保留 |
+| status | answer-key 表示僅答案。draft 表示未複核的詳解。核對答案不會改變此狀態 |
+| answerVerified | 客觀題答案欄位與該年度核對報告相符。自評題為 false。未驗證內文推導與最新勘誤 |
+| answerPdfSha256、answerUrl | 核對所用 PDF 雜湊與題庫記錄的官方答案網址。自評題為 null |
+| source | kind 分為 answer-key 或 local-draft。origin 為資料來源說明，version 為來源題庫版本。author、license、reviewedAt 尚無明確證據時為 null |
+
+整包 SHA-256、版本、年度和題數都須符合 docs/answer-audit.json，該卷才會取得答案核對標記。來源不明的授權不能推定為 MIT 或 CC0。資料比對不提供外部簽章。瀏覽器缺少 Web Crypto 時可讀解答，但不顯示核對徽記。
+
+## 離線草稿流程
+
+1. 在建置後執行 `node scripts/solution-tasks.mjs missing`。可改用 review 重新獨立解題，或於模式後加上題庫 ID。標準輸出為 JSONL，任務含題圖雜湊，排除原有答案與詳解欄位。
+2. 每筆結果保留 packId、packVersion、questionId、revision、inputHash，新增 answer 與 solution。客觀題 answer 使用字串陣列，自評題可留空。solution 為非空白繁體中文 Markdown。每筆一行。
+3. 使用 `node scripts/check-solutions.mjs < drafts.jsonl > checked.jsonl`。資料留在本機，不會寫回正式題庫。題號重複、輸入雜湊不符或缺少正文會拒絕整批。多選忽略順序，選填依欄位順序核對。
+4. 結論不同標為 disputed。相同或自評題保留 draft。matchesBank 僅指與題庫的答案欄位比對，自評題為 null。工具一律保留 answerVerified 為 false。人工核對公式、單位、圖表、選項推導、結論及授權後再決定是否更新原始 Markdown。

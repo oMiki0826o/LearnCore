@@ -29,6 +29,9 @@ const en: Record<string, string> = {
   還原上一版: 'Restore previous version',
   不可覆蓋內建題庫: 'Cannot overwrite a bundled bank',
   部分得分: 'Partial credit',
+  '錯題含 {n} 題部分得分': 'Review includes {n} partially correct answers',
+  '略過自評並前往下一題': 'Skip self-assessment and continue',
+  '尚未進入 {n} 題': '{n} questions not reached',
   練習得分: 'Practice score',
 
   學測自然: 'GSAT Science',
@@ -40,6 +43,7 @@ const en: Record<string, string> = {
   分科地理: 'AST Geography',
   分科公民與社會: 'AST Civics',
   全部練習: 'All questions',
+  '請先關閉其他 LearnCore 分頁，再按更新': 'Close other LearnCore tabs, then select Update again.',
   '正在更新…': 'Updating…',
   '更新未完成，請稍後再試': 'Update not completed. Try again later.',
   '更新會重新載入頁面，尚未送出的答案可能遺失。確定更新？':
@@ -224,9 +228,12 @@ const en: Record<string, string> = {
   所有章節: 'All chapters',
 };
 let locale: Locale = 'zh-Hant';
-try {
-  if (localStorage.getItem('learncore:locale') === 'en') locale = 'en';
-} catch {}
+export function restoreLanguage(){
+  try {
+    locale=localStorage.getItem('learncore:locale')==='en'?'en':'zh-Hant';
+  } catch {}
+  if(typeof document!=='undefined') document.documentElement.lang=locale;
+}
 export function translate(lang: Locale, key: string, args: Record<string, string | number> = {}): string {
   return (lang === 'en' ? (en[key] ?? key) : key).replace(/\{(\w+)\}/g, (m, k: string) =>
     Object.hasOwn(args, k) ? String(args[k]) : m,

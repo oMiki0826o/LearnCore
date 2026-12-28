@@ -1,0 +1,192 @@
+import {compactIndex,expandIndex} from '../dist/src/pack-index.js';
+import {answerProof} from '../scripts/solution-record.mjs';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+const read = path => JSON.parse(readFileSync('dist/'+path,'utf8'));
+
+// compile-bank creates the raw packs; the deployment build creates split files.
+test('deployment manifests reproduce all original questions and solutions', () => {
+  const entries=read('packs/index.json');
+  let count=0;
+  for(const entry of entries){
+    const pack=read('packs/'+entry.file);
+    let checked=0;
+    const root='packs/content/'+entry.id+'/';
+    const manifest=read(root+'manifest.json');
+    const remaining=new Map(pack.questions.map(q=>[q.id,q]));
+    assert.equal(manifest.version,entry.version);
+    assert.equal(entry.bytes,manifest.files.reduce((n,f)=>n+f.size,0));
+    assert.equal(new Set(manifest.files.map(f=>f.path)).size,manifest.files.length);
+    for(const file of manifest.files){
+      const bytes=readFileSync('dist/'+file.path);
+      assert.equal(file.size,bytes.length);
+      assert.equal(file.integrity,'sha256-'+createHash('sha256').update(bytes).digest('base64'));
+      if(!file.path.startsWith('./'+root+'question-'))continue;
+      {
+        const {id,version,question:q}=JSON.parse(bytes);
+        assert.equal(id,entry.id);
+        assert.equal(version,entry.version);
+        assert.equal(file.path,'./'+root+'question-'+q.id+'.json');
+        assert.ok(!('solution' in q));
+        const solution=read(root+'solution-'+q.id+'.json');
+        assert.equal(solution.schemaVersion,1);
+        assert.equal(solution.bank,entry.id);
+        assert.equal(solution.questionId,q.id);
+        assert.equal(solution.solutionVersion,createHash('sha256').update(solution.solution).digest('hex'));
+        assert.equal(solution.source.version,entry.version);
+        assert.equal(solution.source.kind,q.solutionStatus==='answer-key'?'answer-key':'local-draft');
+        assert.equal(solution.answerVerified,q.response.type!=='manual');
+        if(solution.answerVerified){
+          assert.match(solution.answerPdfSha256,/^[0-9a-f]{64}$/);
+          assert.equal(solution.answerPdfSha256,entry.answerProof[q.source.year]);
+          assert.equal(solution.answerUrl,q.source.answerUrl);
+          checked++;
+        }else assert.equal(solution.answerPdfSha256,null);
+        assert.equal(solution.id,q.id);
+        assert.equal(solution.revision,q.revision);
+        assert.equal(solution.status,q.solutionStatus);
+        assert.deepEqual({...q,solution:solution.solution},remaining.get(q.id));
+        remaining.delete(q.id);
+        count++;
+      }
+    }
+    assert.equal(remaining.size,0);
+    assert.equal(entry.checked,checked);
+  }
+  assert.equal(count,1115);
+});
+
+test('111–115 English vocabulary prompts retain blanks and matching draft explanations', () => {
+  const {questions}=read('packs/gsat-english.json');
+  for(let year=111;year<=115;year++){
+    for(let number=1;number<=10;number++){
+      const q=questions.find(q=>Number(q.source.year)===year && Number(q.source.number)===number);
+      assert.ok(q, year+' #'+number);
+      assert.equal(q.content.match(/_{3,}/g)?.length,1,q.id);
+      const [answer]=q.response.answer;
+      const word=q.response.options.find(o=>o.id===answer).text;
+      assert.ok(q.solution.includes('選 '+answer+'，填入「'+word+'」'),q.id);
+      assert.ok(q.solution.split('\n\n')[1]?.length>20,q.id);
+      assert.notEqual(q.solutionStatus,'answer-key',q.id);
+    }
+  }
+});
+
+import {solutionTasks} from '../scripts/solution-tasks.mjs';
+
+test('independent solution batches omit answers and separate missing from draft',()=>{
+  const remaining=new Map();
+  for(const entry of read('packs/index.json')){
+    for(const q of read('packs/'+entry.file).questions) remaining.set(entry.id+'/'+q.id,q);
+  }
+  for(const [mode,status] of [['missing','answer-key'],['review','draft']]){
+    for(const task of solutionTasks(mode)){
+      const line=JSON.stringify(task);
+      const key=task.packId+'/'+task.questionId;
+      const original=remaining.get(key);
+      assert.equal(original.solutionStatus,status);
+      for(const field of ['content','material','assets','figure','visualOptions'])
+        assert.deepEqual(task[field],original[field],key+' '+field);
+      assert.deepEqual(task.options,original.response.options);
+      remaining.delete(key);
+      assert.doesNotMatch(line,/"(?:answer|answerUrl|response|solution|solutionStatus)":/);
+      assert.match(task.inputHash,/^[0-9a-f]{64}$/);
+      for(const file of [...(task.assets??[]),...(task.material?.assets??[])])
+        assert.ok(readFileSync('dist/'+task.assetRoot+file).length>0);
+    }
+  }
+  assert.ok([...remaining.values()].every(q=>q.solutionStatus==='reviewed'));
+});
+
+test('answer evidence is invalidated by content, version or question-count changes',()=>{
+  const pack=read('packs/gsat-english.json');
+  const audit=JSON.parse(readFileSync('docs/answer-audit.json','utf8'));
+  const hash=createHash('sha256').update(readFileSync('dist/packs/gsat-english.json')).digest('hex');
+  assert.equal(Object.keys(answerProof(pack,hash,audit)).length,5);
+  assert.deepEqual(answerProof(pack,'stale',audit),{});
+  assert.deepEqual(answerProof({...pack,version:'changed'},hash,audit),{});
+  const year=pack.questions.pop().source.year;
+  assert.equal(answerProof(pack,hash,audit)[year],undefined);
+});
+
+import {checkSolutions} from '../scripts/check-solutions.mjs';
+test('draft comparison preserves slot order, ignores choice order and never promotes to verified',()=>{
+  const tasks=[...solutionTasks('missing'),...solutionTasks('review')];
+  const rows=[];
+  for(const type of ['single','multiple','slots','manual']){
+    const task=tasks.find(t=>t.type===type);
+    const path='packs/content/'+task.packId+'/question-'+task.questionId+'.json';
+    const {answer}=read(path).question.response;
+    rows.push({...task,answer:type==='multiple'?[...answer].reverse():answer,solution:'待複查'});
+  }
+  assert.deepEqual(checkSolutions(rows).map(r=>[r.status,r.matchesBank,r.answerVerified]),
+    [['draft',true,false],['draft',true,false],['draft',true,false],['draft',null,false]]);
+  const slots=tasks.find(t=>t.type==='slots' && new Set(read('packs/content/'+t.packId+'/question-'+t.questionId+'.json').question.response.answer).size>1);
+  const answer=read('packs/content/'+slots.packId+'/question-'+slots.questionId+'.json').question.response.answer;
+  const rotated=[...answer.slice(1),answer[0]];
+  assert.equal(checkSolutions([{...slots,answer:rotated,solution:'結論有疑義'}])[0].status,'disputed');
+  assert.throws(()=>checkSolutions([{...rows[0],inputHash:'old'}]),/版本/);
+  assert.throws(()=>checkSolutions([rows[0],rows[0]]),/重複/);
+});
+
+test('compact registry preserves every question association and original paper order',()=>{
+  const entries=read('packs/index.json');
+  const legacy=[];
+  for(const entry of entries){
+    const {headers,indexVersion,...meta}=entry;
+    const {questions}=read('packs/'+entry.file);
+    const expected=questions.map(({id,revision,subject,topics,contentMode,solutionStatus,source})=>{
+      const {family,examId,examQuestionCount,exam,year,number,groupId,objectiveOnly,url}=source;
+      return {id,revision,subject,topics,contentMode,solutionStatus,
+        source:{family,examId,examQuestionCount,exam,year,number,groupId,objectiveOnly,url:contentMode==='pdf'?url:undefined}};
+    });
+    const original=JSON.parse(JSON.stringify({...meta,questions:expected}));
+    legacy.push(original);
+    assert.equal(indexVersion,2);
+    assert.deepEqual(JSON.parse(JSON.stringify(expandIndex(original))),original.questions);
+    const decoded=expandIndex(entry);
+    for(const [i,q] of decoded.entries()){
+      assert.equal(q.source.kind,questions[i].source.kind);
+      delete q.source.kind;
+    }
+    assert.deepEqual(JSON.parse(JSON.stringify(decoded)),original.questions);
+    const broken=structuredClone(entry);
+    broken.questions[0][2]=headers.length;
+    assert.throws(()=>expandIndex(broken),/試卷索引/);
+    broken.questions[0]=broken.questions[1];
+    assert.throws(()=>expandIndex(broken),/索引格式/);
+  }
+  const size=value=>Buffer.byteLength(JSON.stringify(value));
+  assert.ok(size(entries)<size(legacy)/2);
+});
+
+test('compact index retains PDF URLs, mixed subjects and shuffled group members',()=>{
+  const base=read('packs/gsat-english.json').questions[0];
+  const questions=['x','y','x'].map((subject,i)=>({...base,id:'mixed-'+i,subject,topics:['t'],contentMode:'pdf',
+    source:{...base.source,number:String(3-i),groupId:'shared',url:'https://example.org/paper.pdf'}}));
+  const entry={count:3,subjects:['x','y'].map(id=>({id,name:id,topics:[{id:'t',name:'t'}]})),...compactIndex(questions)};
+  assert.equal(entry.headers.length,2);
+  const decoded=expandIndex(entry);
+  assert.deepEqual(decoded.map(q=>q.source.number),['3','2','1']);
+  assert.deepEqual(decoded.map(q=>q.subject),['x','y','x']);
+  assert.ok(decoded.every(q=>q.source.groupId==='shared'&&q.source.url==='https://example.org/paper.pdf'));
+});
+
+test('neither registry format can supply answer data or malformed topic IDs',()=>{
+  const compact=read('packs/index.json')[0];
+  const legacy={questions:expandIndex(compact),subjects:compact.subjects,count:compact.count};
+  for(const entry of [compact,legacy]){
+    const target=entry.headers?.[entry.questions[0][2]]??entry.questions[0];
+    Object.assign(target,{response:{answer:['A']},solution:'embedded',content:'stale'});
+    target.source.regions=[{}];
+    const [q]=expandIndex(entry);
+    for(const field of ['response','solution','content']) assert.ok(!(field in q));
+    assert.ok(!('regions' in q.source));
+    const broken=structuredClone(entry);
+    broken.subjects[0].topics[0].id=10;
+    assert.throws(()=>expandIndex(broken),/科目/);
+  }
+});

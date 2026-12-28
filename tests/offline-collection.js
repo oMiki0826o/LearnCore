@@ -24,22 +24,27 @@ async () => {
   }
   const counts = { exams: 0, graded: 0, skipped: 0 }
   expect(!navigator.onLine, 'This test must be offline')
-  const entries = await (await fetch('./packs/registry.json')).json()
+  const {expandIndex}=await import('./src/pack-index.js')
+  const entries = await (await fetch('./packs/index.json')).json()
   for (const entry of entries.filter((e) =>
     /^tw-gsat-(chinese|english|math-a|math-b|science|social)$/.test(e.id),
   )) {
-    const pack = await (await fetch('./packs/' + entry.file)).json()
+
+    const questions=expandIndex(entry)
     for (let year = 111; year <= 115; year++) {
       await click('歷屆')
       await click('學測歷屆')
-      await click(pack.subjects[0].name)
+      await click(entry.subjects[0].name)
       await click(year + ' 學年度')
-      const rows = pack.questions
+      const rows = questions
         .filter((q) => q.source.year === year)
         .sort((a, b) => Number(a.source.number) - Number(b.source.number))
       await click(rows[0].source.objectiveOnly ? '全部客觀題' : '完整試卷')
+      await waitFor(() => document.querySelector('.session-count'), 'first question')
       let skipped = 0
-      for (const [i, q] of rows.entries()) {
+      for (const [i, summary] of rows.entries()) {
+        await waitFor(() => document.querySelector('.session-count')?.textContent === (i+1)+' / '+rows.length, summary.id+' loaded')
+        const {question:q} = await (await fetch('./packs/content/'+entry.id+'/question-'+summary.id+'.json')).json()
         const counter = document.querySelector('.session-count')
         expect(counter?.textContent === i + 1 + ' / ' + rows.length, q.id + ' position')
         expect(
@@ -78,6 +83,8 @@ async () => {
           await click('確認答案')
           expect(document.querySelector('h2.correct')?.textContent === '答對了', q.id + ' grading')
         }
+        await waitFor(() => document.querySelector('.solution-body h3'),q.id+' solution')
+        await waitFor(() => button('下一題')?.disabled === false, 'Answer was not saved')
         await click('下一題')
       }
       const totals = [...document.querySelectorAll('.finish-panel .stat-tile strong')].map((node) =>

@@ -1,14 +1,18 @@
+import {reading} from './reading.js';
+import {recoverInterrupted,showRecovery} from './backup.js';
+import {reportPanel} from './extras.js';
+import {revisionKeys,identity,progress,record,refreshProgress,sessionEvents,validEvent,validReview,warning} from './learning.js';
 import { setupUpdates } from './update.js';
 import { appendContent } from './materials.js';
 import { scatterFigure } from './figure.js';
-import { t } from './i18n.js';
-import { buildSession, questionKey, summary, type Scope, type Mode } from './session.js';
+import { t, restoreLanguage } from './i18n.js';
+import { buildSession, questionKey, summary, validResults, isPartial, type Scope, type Mode } from './session.js';
 import { createNavigation } from './navigation.js';
-import { listBanks } from './bank-store.js';
+import { getBank } from './bank-store.js';
 
 import { recordReview, type ReviewState } from './adaptive.js';
 import { paperPanel, paperUrls } from './pdf.js';
-import { collection, loadDefault } from './collection.js';
+import { collection, loadDefault, loadQuestion, loadSolution } from './collection.js';
 import { score, paperKey, sourceLabel, type Pack, type Question } from './core.js';
 const root = document.querySelector<HTMLElement>('#app')!;
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text = '', cls = '') => {
@@ -38,17 +42,39 @@ type MJ = {
 function mathJax() {
   return (window as unknown as { MathJax?: MJ }).MathJax;
 }
-function typeset(node: HTMLElement) {
-  const run = () => {
-    if (node.isConnected)
-      void mathJax()
-        ?.typesetPromise?.([node])
-        .catch(() => {});
-  };
-  const m = mathJax();
-  if (m?.startup?.promise) void m.startup.promise.then(run).catch(() => {});
-  else if (m?.typesetPromise) run();
-  else window.addEventListener('load', run, { once: true });
+const scripts=new Map<string,Promise<void>>();
+function loadScript(src:string){
+  let pending=scripts.get(src);
+  if(!pending){
+    pending=new Promise<void>((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src=src;
+      const fail=()=>{clearTimeout(timer);script.remove();reject(Error(src));};
+      const timer=window.setTimeout(fail,20000);
+      script.onload=()=>{clearTimeout(timer);resolve();};
+      script.onerror=fail;
+      document.head.append(script);
+    });
+    scripts.set(src,pending);
+    pending.catch(()=>scripts.delete(src));
+  }
+  return pending;
+}
+let mathQueue=Promise.resolve();
+function typeset(node:HTMLElement){
+  if(!/\$[^$]+\$|\\[([]/.test(node.textContent??'')) return;
+  mathQueue=mathQueue.then(async()=>{
+    if(!node.isConnected) return;
+    await loadScript('./vendor/tex-svg.js');
+    const engine=mathJax();
+    await engine?.startup?.promise;
+    if(!engine?.typesetPromise) throw Error('MathJax');
+    if(node.isConnected) await engine.typesetPromise([node]);
+  }).catch(()=>{
+    if(!node.isConnected) return;
+    const retry=button('公式暫以原文顯示，重試排版',()=>{retry.remove();typeset(node);});
+    node.append(retry);
+  });
 }
 function clear() {
   mathJax()?.typesetClear?.([root]);
@@ -59,6 +85,7 @@ function stored<T>(k: string, fallback: T): T {
   try {
     return JSON.parse(localStorage.getItem(k) ?? 'null') ?? fallback;
   } catch {
+    warning('無法讀取本機資料，原始紀錄已保留。');
     return fallback;
   }
 }
@@ -67,35 +94,45 @@ function save(k: string, v: unknown) {
     localStorage.setItem(k, JSON.stringify(v));
     return true;
   } catch {
+    warning('本機儲存失敗，請確認剩餘空間及瀏覽器權限。',()=>save(k,v));
     return false;
   }
 }
-let attempts = stored<Record<string, boolean>>(key, {});
-if (typeof attempts !== 'object' || Array.isArray(attempts)) attempts = {};
-const reviewKey = 'learncore:review:v1';
-let reviews = stored<ReviewState>(reviewKey, {});
-if (!reviews || typeof reviews !== 'object' || Array.isArray(reviews)) reviews = {};
-for (const [id, r] of Object.entries(reviews)) {
-  if (
-    !r ||
-    ![r.attempts, r.correct, r.streak, r.lastAt, r.dueAt].every(Number.isFinite) ||
-    r.attempts < 1 ||
-    r.correct < 0 ||
-    r.correct > r.attempts ||
-    r.streak < 0 ||
-    r.streak > r.correct
-  )
-    delete reviews[id];
+let attempts:Record<string,boolean>={};
+let reviews:ReviewState={};
+let attemptKeys=new Map<string,string>();
+let reviewKeys=new Map<string,string>();
+
+function loadLocalState(){
+  attempts = stored<Record<string, boolean>>(key, {});
+  if (typeof attempts !== 'object' || Array.isArray(attempts)) attempts = {};
+  const reviewKey = 'learncore:review:v1';
+  reviews = stored<ReviewState>(reviewKey, {});
+  if (!reviews || typeof reviews !== 'object' || Array.isArray(reviews)) reviews = {};
+  for (const [id, r] of Object.entries(reviews)) {
+    if(!validReview(r))
+      delete reviews[id];
+  }
+  attemptKeys=revisionKeys(Object.keys(attempts));
+  reviewKeys=revisionKeys(Object.keys(reviews));
+  restoreLanguage();
+  theme=stored<string>(themeKey,'light');
+  if(!['light','dark','system'].includes(theme)) theme='light';
+  applyTheme();
 }
 let pack: Pack,
   builtin: Pack,
   queue: Question[] = [];
 let pos = 0;
+let partialCount=0;
 let sessionMode: Mode = 'exam',
   results: (boolean | null)[] = [];
 let deadline = 0,
   timer: number | undefined;
-const sessionKey = 'learncore:session:v2';
+const newSessionId=()=>crypto.randomUUID?.() ?? Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
+let sessionId='';
+const legacySession = 'learncore:session:v2';
+const sessionKey = () => 'learncore:session:v3:'+pack.id;
 let readyPapers: string[] = [];
 async function refreshPapers() {
   try {
@@ -105,11 +142,35 @@ async function refreshPapers() {
   }
 }
 const qkey = (q: Question) => pack.id + ':' + q.id + ':' + q.revision;
-const known = (q: Question) => attempts[qkey(q)];
+const oldKey=(bank:string,q:Question)=>reviewKeys.get(bank+':'+q.id)??bank+':'+questionKey(q);
+const known = (q: Question, bank=pack.id) =>
+  progress.get(identity(bank,q.id))?.ok ?? attempts[attemptKeys.get(bank+':'+q.id)??bank+':'+questionKey(q)];
+function review(q:Question, bank=pack.id) {
+  const old=reviews[oldKey(bank,q)];
+  const ok=known(q,bank);
+  return progress.get(identity(bank,q.id))?.review ?? old ??
+    (typeof ok==='boolean' ? {...recordReview(undefined,ok,0),dueAt:0} : undefined);
+}
+function selectBank(next:Pack){
+  stopTimer();
+  pack=next;
+  queue=[];
+  results=[];
+  partialCount=0;
+  pos=deadline=0;
+  const old=stored<{pack:string}|null>(legacySession,null);
+  if(old?.pack===pack.id && !stored(sessionKey()+':migrated',false)){
+    // An explicit null records a finished session. Never resurrect the v2 copy.
+    try{
+      if(localStorage.getItem(sessionKey())!==null || save(sessionKey(),old))
+        save(sessionKey()+':migrated',true);
+    }catch{warning('無法讀取舊版練習，已保留原始進度。');}
+  }
+  restoreSession();
+}
 const themeKey = 'learncore:theme';
 const preferred = () => (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-let theme = stored<string>(themeKey, 'light');
-if (!['light', 'dark'].includes(theme)) theme = 'light';
+let theme='light';
 function applyTheme() {
   const appearance = theme === 'system' ? preferred() : theme;
   document.documentElement.dataset.theme = appearance;
@@ -117,7 +178,6 @@ function applyTheme() {
     .querySelector('meta[name=theme-color]')
     ?.setAttribute('content', appearance === 'dark' ? '#1d2730' : '#f2f1ed');
 }
-applyTheme();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
 function stopTimer() {
   if (timer !== undefined) {
@@ -126,12 +186,13 @@ function stopTimer() {
   }
 }
 function sessionSave(nextPos = pos) {
-  save(sessionKey, {
+  save(sessionKey(), {
+    sessionId,
     pack: pack.id,
     version: pack.version,
     ids: queue.map(questionKey),
     pos: nextPos,
-    results,
+    results,partialCount,
     mode: sessionMode,
     deadline,
   });
@@ -140,31 +201,33 @@ function sessionClear() {
   queue = [];
   pos = 0;
   results = [];
+  partialCount=0;
   deadline = 0;
   stopTimer();
-  save(sessionKey, null);
+  save(sessionKey(), null);
 }
 function restoreSession() {
   const s = stored<{
+    sessionId?:string;
     pack: string;
     version: string;
     ids: string[];
     pos: number;
     results: (boolean | null)[];
+    partialCount?:number;
     mode: Mode;
     deadline: number;
-  } | null>(sessionKey, null);
+  } | null>(sessionKey(), null);
   if (
     !s ||
     s.pack !== pack.id ||
-    s.version !== pack.version ||
     !Array.isArray(s.ids) ||
     !Array.isArray(s.results) ||
     !Number.isInteger(s.pos) ||
     s.pos < 0 ||
     s.pos >= s.ids.length ||
     s.results.length !== s.pos ||
-    !s.results.every((x) => x === null || typeof x === 'boolean') ||
+    !validResults(s.results,s.partialCount) ||
     !Number.isFinite(s.deadline) ||
     !['exam', 'mixed', 'adaptive', 'wrong', 'timed', 'streak'].includes(s.mode)
   )
@@ -176,9 +239,11 @@ function restoreSession() {
     new Set(s.ids).size !== s.ids.length
   )
     return;
+  sessionId=typeof s.sessionId==='string' && /^[a-f0-9-]{7,64}$/.test(s.sessionId) ? s.sessionId : '';
   queue = qs as Question[];
   pos = s.pos;
   results = s.results;
+  partialCount=s.partialCount??0;
   sessionMode = s.mode;
   deadline = s.deadline;
 }
@@ -187,8 +252,7 @@ function home() {
   navigatorUI.render();
 }
 function activate(p: Pack | null) {
-  sessionClear();
-  pack = p ?? builtin;
+  selectBank(p ?? builtin);
   save('learncore:active-bank', pack.id);
   navigatorUI.reset();
 }
@@ -198,7 +262,8 @@ function start(scope: Scope, mode: Mode, count: number) {
   for (const q of pack.questions) {
     const k = questionKey(q);
     if (typeof known(q) === 'boolean') a[k] = known(q)!;
-    if (reviews[qkey(q)]) r[k] = reviews[qkey(q)];
+    const state=review(q);
+    if (state) r[k]=state;
   }
   const qs = buildSession(pack.questions, a, r, {
     scope: { ...scope, readyPapers },
@@ -207,18 +272,20 @@ function start(scope: Scope, mode: Mode, count: number) {
     now: Date.now(),
   });
   if (!qs.length) return false;
+  if(queue[pos] && !confirm("已有未完成的練習。要以新練習取代嗎？")) return true;
+  sessionId=newSessionId();
   queue = qs;
   pos = 0;
   results = [];
+  partialCount=0;
   sessionMode = mode;
   deadline = mode === 'timed' ? Date.now() + 15 * 60_000 : 0;
-  sessionSave();
-  practice();
+  practice(true);
   return true;
 }
 function finish() {
   stopTimer();
-  const s = summary(results),
+  const s = summary(results,partialCount),
     total = queue.length;
   sessionClear();
   clear();
@@ -228,20 +295,69 @@ function finish() {
   box.append(
     el('div', '✓', 'finish-icon'),
     el('h1', t('本次練習結束')),
-    el('p', t('{done} / {total} 題已完成', { done: s.total, total }), 'muted'),
+    el('p', t('{done} / {total} 題已完成', { done: s.completed, total }), 'muted'),
   );
   const grid = el('div', '', 'stat-grid');
   for (const [n, label] of [
     [s.correct, '答對'],
+    [s.partial, '部分得分'],
     [s.wrong, '答錯'],
     [s.skipped, '跳過'],
   ] as const) {
+    if(label==='部分得分' && !n) continue;
     const d = el('div', '', 'stat-tile');
     d.append(el('strong', String(n)), el('span', t(label), 'muted'));
     grid.append(d);
   }
+  if(total>s.total) box.append(el('p',t('尚未進入 {n} 題',{n:total-s.total}),'muted'));
   box.append(grid, button(t('返回題庫'), home, 'primary big-action'));
   root.append(box);
+}
+async function resumeSaved(){
+  if(!sessionId){
+    sessionId=newSessionId();
+    sessionSave();
+    practice();
+    return;
+  }
+  const pending=queue;
+  const token=sessionId;
+  clear();
+  const status=el('p','正在核對練習進度…','notice');
+  root.append(status,button('返回',home));
+  try{
+    const saved=await sessionEvents(token);
+    if(!status.isConnected || pending!==queue || token!==sessionId) return;
+    const byPosition=new Map<number,(typeof saved)[number]>();
+    let last=pos-1;
+    for(const row of saved){
+      if(!validEvent(row)) throw Error("作答紀錄不一致");
+      const index=Number(row.id.split(':')[1]);
+      if(!Number.isSafeInteger(index) || index<0 || row.bank!==pack.id ||
+        row.question!==queue[index]?.id) throw Error('場次不符');
+      const previous=byPosition.get(index);
+      if(!previous || row.at>=previous.at) byPosition.set(index,row);
+      last=Math.max(last,index);
+    }
+    // A later saved answer proves the intervening positions were passed.
+    // Unrecorded positions carry no grade and must not count as incorrect.
+    if(last>=pos){
+      while(pos<=last){
+        const event=byPosition.get(pos);
+        const outcome=event?.ok??null;
+        if(isPartial(event?.credit)) partialCount++;
+        results.push(outcome);
+        pos++;
+        if(sessionMode==='streak' && outcome===false) return finish();
+      }
+      sessionSave();
+    }
+    practice();
+  }catch{
+    if(!status.isConnected) return;
+    status.textContent='無法核對練習紀錄，請重試或返回題庫。';
+    root.append(button('重試',()=>void resumeSaved()));
+  }
 }
 const navigatorUI = createNavigation({
   root,
@@ -250,11 +366,13 @@ const navigatorUI = createNavigation({
   readyPapers: () => readyPapers,
   refreshPapers,
   known,
-  due: (q) => !!reviews[qkey(q)] && reviews[qkey(q)].dueAt <= Date.now(),
+  credit:(q,bank)=>progress.get(identity(bank,q.id))?.credit,
+  attempts:(q,bank)=>review(q,bank)?.attempts??0,
+  due: (q,bank) => (review(q,bank)?.dueAt ?? Infinity) <= Date.now(),
   start,
   resume: () => {
     if (!queue[pos]) return false;
-    practice();
+    void resumeSaved();
     return true;
   },
   canResume: () => !!queue[pos],
@@ -349,8 +467,32 @@ function mathInput(label: string) {
     k.onpointerdown = (e) => e.preventDefault();
     nums.append(k);
   }
-  wrap.append(input, kb, nums);
-  return { wrap, input };
+  const status=el('p','正在載入公式鍵盤…','muted');
+  wrap.append(status);
+  let field:MathField|HTMLInputElement=input;
+  function mount(...children:HTMLElement[]){
+    wrap.replaceChildren(...children);
+    if(wrap.dataset.locked){
+      field.readOnly=true;
+      wrap.querySelectorAll('button').forEach(k=>k.disabled=true);
+    }
+  }
+  void loadScript('./vendor/mathlive/mathlive.min.js').then(()=>{
+    if(!customElements.get('math-field')) throw Error('MathLive');
+    if(!wrap.isConnected) return;
+    mount(input,kb,nums);
+  }).catch(()=>{
+    const plain=el('input');
+    plain.setAttribute('aria-label',label);
+    plain.placeholder='輸入 LaTeX';
+    field=plain;
+    status.textContent='公式鍵盤無法載入，請直接輸入 LaTeX。';
+    mount(status,plain);
+  });
+  return {wrap,value:()=>field.value??'',reset:()=>{
+    field.value='';
+    field.dispatchEvent(new Event('input'));
+  }};
 }
 function scratch(q: Question) {
   const box = el('section', '', 'scratch');
@@ -430,7 +572,7 @@ function scratch(q: Question) {
       persist();
     }),
   );
-  const { wrap, input } = mathInput(t('草稿公式'));
+  const {wrap,value,reset}=mathInput(t('草稿公式'));
   const formulas = el('div', '', 'formula-notes');
   let items = stored<string[]>(fid, []);
   if (!Array.isArray(items)) items = [];
@@ -459,12 +601,11 @@ function scratch(q: Question) {
     el('p', t('公式筆記（不影響正式作答）'), 'muted'),
     wrap,
     button(t('加入公式筆記'), () => {
-      const v = input.value.trim();
+      const v = value().trim();
       if (v) {
         items.push(v.slice(0, 250));
         save(fid, items);
-        input.value = '';
-        input.dispatchEvent(new Event('input'));
+        reset();
         renderNotes();
       }
     }),
@@ -472,9 +613,27 @@ function scratch(q: Question) {
   );
   return box;
 }
-function practice() {
+function practice(newSession=false, loaded?:Question) {
   stopTimer();
-  const q = queue[pos];
+  const current=pack;
+  const pending=queue;
+  if(!loaded && queue[pos] && !queue[pos].response){
+    clear();
+    const status=el('p','正在載入題目…','notice');
+    root.append(status,button('返回',()=>{selectBank(current);home();}));
+    const index=pos;
+    void loadQuestion(current,pending[index]).then(question=>{
+      if(!status.isConnected || pending!==queue || index!==pos) return;
+      practice(newSession,question);
+    }).catch(()=>{
+      if(!status.isConnected) return;
+      status.textContent='題庫尚未下載或版本不符，請連線後重試。';
+      root.append(button('重試',()=>practice(newSession)));
+    });
+    return;
+  }
+  if(newSession) sessionSave();
+  const q = loaded ?? queue[pos];
   if (!q || (sessionMode === 'timed' && Date.now() >= deadline)) {
     finish();
     return;
@@ -485,6 +644,7 @@ function practice() {
   root.classList.add('practice-screen');
   const h = el('header', '', 'practice-header'),
     nav = el('div', '', 'practice-nav');
+  let awaitingWrite=false;
   const back = button(
     '×',
     () => {
@@ -516,7 +676,7 @@ function practice() {
         (pos + 1) +
         '/' +
         queue.length;
-      if (!secs) finish();
+      if (!secs && !awaitingWrite) finish();
     };
     timer = window.setInterval(tick, 1000);
   }
@@ -553,6 +713,7 @@ function practice() {
     submitted = false,
     committed = false;
   let outcome: boolean | null = null;
+  let partial=false;
   if (q.contentMode === 'pdf') {
     const panel = paperPanel(q);
     panel.addEventListener('paper-state', (e) => {
@@ -570,10 +731,14 @@ function practice() {
     original.className = 'source-link original-link';
     card.append(original);
   }
-  const board = scratch(q),
-    scratchToggle = button(
+  let board:HTMLElement|undefined;
+  const scratchToggle = button(
       t('草稿'),
       () => {
+        if(!board){
+          board=scratch(q);
+          toolbar.after(board);
+        }
         board.hidden = !board.hidden;
         scratchToggle.setAttribute('aria-expanded', String(!board.hidden));
       },
@@ -588,7 +753,7 @@ function practice() {
   }
   const toolbar = el('div', '', 'question-tools');
   toolbar.append(scratchToggle);
-  card.append(toolbar, board);
+  card.append(toolbar);
   const controls = el('div', '', 'answer-controls');
   controls.hidden = !available;
   let chosen: string[] = [];
@@ -691,11 +856,11 @@ function practice() {
     controls.append(input);
     ready = () => true;
   } else {
-    const { wrap, input } = mathInput(t('答案'));
+    const {wrap,value}=mathInput(t('答案'));
     controls.append(wrap);
-    getAnswer = () => input.value;
-    ready = () => !!input.value.trim();
-    input.addEventListener('input', () => update());
+    getAnswer=value;
+    ready=()=>!!value().trim();
+    wrap.addEventListener('input', () => update());
     controls.addEventListener('click', () => update());
   }
   card.append(controls, result);
@@ -704,10 +869,12 @@ function practice() {
     if (committed) return;
     committed = true;
     results.push(outcome);
-    if (sessionMode === 'streak' && outcome === false) save(sessionKey, null);
+    if(partial) partialCount++;
+    if (sessionMode === 'streak' && outcome === false) save(sessionKey(), null);
     else sessionSave(pos + 1);
   };
   const next = () => {
+    if(awaitingWrite) return;
     commitOutcome();
     pos++;
     if (sessionMode === 'streak' && outcome === false) {
@@ -716,13 +883,64 @@ function practice() {
     }
     practice();
   };
-  const setResult = (ok: boolean) => {
+  const setResult = (ok: boolean, credit?:number|null) => {
+    if(committed||awaitingWrite) return;
     outcome = ok;
-    attempts[qkey(q)] = ok;
-    save(key, attempts);
-    reviews[qkey(q)] = recordReview(reviews[qkey(q)], ok, Date.now());
-    save(reviewKey, reviews);
-    commitOutcome();
+    const bank=pack.id;
+    const prior=reviews[oldKey(bank,q)];
+    const at=Date.now();
+    const row={id:sessionId+':'+pos+':'+newSessionId(),bank,question:q.id,revision:q.revision,ok,at,
+      credit:credit ?? Number(ok)};
+    const pending='learncore:pending:'+row.id;
+    const protect=(event:BeforeUnloadEvent)=>{
+      event.preventDefault();
+      event.returnValue=true;
+    };
+    const lockControls=(locked:boolean)=>{
+      awaitingWrite=locked;
+      back.disabled=locked;
+      actions.querySelectorAll('button').forEach(control=>control.disabled=locked);
+      result.querySelectorAll<HTMLButtonElement>('.row button').forEach(control=>control.disabled=locked);
+    };
+    const status=el('div','','notice');
+    status.setAttribute('role','alert');
+    lockControls(true);
+    let journaled=false;
+    try {
+      localStorage.setItem(pending,JSON.stringify({row,prior}));
+      journaled=true;
+    } catch {
+      window.addEventListener('beforeunload',protect);
+      status.textContent='正在儲存作答，請勿離開。';
+      result.prepend(status);
+    }
+    const persist=()=>void record(row,prior).then(conflict=>{
+      try{localStorage.removeItem(pending);}catch{}
+      window.removeEventListener('beforeunload',protect);
+      if(conflict){
+        status.replaceChildren('其他分頁已提交本題，已保留先送出的答案。',button('重新載入進度',()=>location.reload()));
+        result.prepend(status);
+        return;
+      }
+      status.remove();
+      lockControls(false);
+      commitOutcome();
+      if(q.response.type==='manual') next();
+    }).catch(error=>{
+      const reason=error?.name==='QuotaExceededError'?'儲存空間不足。':'作答資料庫寫入失敗。';
+      if(journaled){
+        warning(reason+'已保留暫存，可重試或重新開啟後恢復。',persist);
+        return;
+      }
+      const retry=button('重試儲存',()=>{
+        retry.disabled=true;
+        status.textContent='正在儲存作答，請勿離開。';
+        persist();
+      });
+      status.replaceChildren(reason+'本題尚未儲存，請勿關閉頁面。釋出空間或恢復儲存權限後再試。',retry);
+      retry.focus();
+    });
+    persist();
   };
   const actions = el('footer', '', 'actions practice-footer');
   const skip = button(
@@ -752,12 +970,14 @@ function practice() {
     if (submitted) return;
     submitted = true;
     update();
+    controls.querySelectorAll<HTMLElement>('.math-input').forEach(w=>w.dataset.locked='true');
     controls.querySelectorAll('math-field').forEach((x) => ((x as MathField).readOnly = true));
     controls
       .querySelectorAll('button,input,textarea')
       .forEach((x) => ((x as HTMLButtonElement | HTMLInputElement | HTMLTextAreaElement).disabled = true));
     const credit = skipped ? null : score(q, getAnswer());
     const ok = credit === 1;
+    partial=isPartial(credit);
     if (r.type === 'manual' && !skipped) {
       result.append(el('h2', t('自行評閱')));
       if (q.source.rubricUrl) result.append(link(t('官方評分原則'), q.source.rubricUrl));
@@ -773,19 +993,18 @@ function practice() {
         }),
       );
       result.append(row);
-      actions.replaceChildren(button(t('下一題'), next, 'primary'));
+      actions.replaceChildren(button(t('略過自評並前往下一題'), next, 'primary'));
     } else {
-      if (!skipped) setResult(ok);
-      else commitOutcome();
+      if (skipped) commitOutcome();
       result.append(
         el(
           'h2',
-          t(skipped ? '已跳過' : ok ? '答對了' : '答錯了'),
-          skipped ? '' : ok ? 'correct' : 'incorrect',
+          t(skipped ? '已跳過' : ok ? '答對了' : partial ? '部分得分' : '答錯了'),
+          skipped || partial ? '' : ok ? 'correct' : 'incorrect',
         ),
       );
       if (credit !== null && credit > 0 && credit < 1)
-        result.append(el('p', t('部分得分') + ' · ' + Math.round(credit * 100) + '%'));
+        result.append(el('p', Math.round(credit * 100) + '%'));
       if (r.type === 'single' || r.type === 'multiple') {
         for (const b of choiceButtons) {
           const id = b.dataset.id!;
@@ -810,9 +1029,35 @@ function practice() {
       if (q.source.answerUrl) result.append(link(t('官方答案'), q.source.answerUrl));
       actions.replaceChildren(button(t('下一題 →'), next, 'primary'));
       actions.firstElementChild?.setAttribute('aria-label', t('下一題'));
+      if (!skipped) setResult(ok,credit);
     }
     const keyOnly = q.solutionStatus === 'answer-key';
-    result.append(el('h3', t(keyOnly ? '答案核對' : '解析')), el('p', q.solution));
+    const explanation=el('section','載入解答中…','solution-body');
+    const bank=pack;
+    const showSolution=async()=>{
+      explanation.textContent='載入解答中…';
+      try{
+        const {body,metadata}=await loadSolution(bank,q);
+        if(!explanation.isConnected) return;
+        explanation.replaceChildren(el('h3',keyOnly?'答案核對':t('解析')),reading(body,name=>bank.images?.[name]));
+        if(keyOnly) explanation.append(el('p','此題尚無逐步詳解。','muted'));
+        if(metadata){
+          const check=metadata.checked?'答案已比對大考中心答案檔':
+            q.response.type==='manual'?'自評題，請參照評分原則':'答案尚未核對';
+          const details=el('details','','muted');
+          details.append(el('summary','來源與版本'),el('p',metadata.origin+' · 版本 '+metadata.version.slice(0,12)),
+            el('p',metadata.license??'內容授權待確認'));
+          explanation.append(el('p',check,'muted'),details);
+        }
+        typeset(explanation);
+      }catch{
+        explanation.replaceChildren(el('p',navigator.onLine?'解答載入失敗':'離線時找不到本題解答'),
+          button('重試載入解答',showSolution));
+      }
+    };
+    result.append(explanation);
+    void showSolution();
+    result.append(reportPanel({bank:pack.id,version:pack.version,question:q.id}));
     if (!keyOnly && q.solutionStatus === 'draft') result.append(el('p', t('解析尚待複核'), 'muted'));
     typeset(result);
     result.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -838,6 +1083,16 @@ function practice() {
 const url = new URLSearchParams(location.search).get('pack');
 loadDefault()
   .then(async (p) => {
+    try{
+      if(await recoverInterrupted()){
+        location.reload();
+        return;
+      }
+    }catch(error){
+      showRecovery(error);
+      return;
+    }
+    loadLocalState();
     builtin = p;
     pack = p;
     try {
@@ -845,21 +1100,26 @@ loadDefault()
       if (active && active !== p.id)
         pack =
           (await collection((e) => e.id === active))[0] ??
-          (await listBanks()).find((b) => b.id === active) ??
+          (await getBank(active)) ??
           p;
     } catch (e) {
-      console.warn('Using bundled bank', e);
+      warning('無法讀取上次使用的題庫，已改用內建題庫。');
     }
     await refreshPapers();
-    restoreSession();
-    const now = Date.now();
-    for (const q of pack.questions) {
-      const id = qkey(q);
-      if (!reviews[id] && typeof attempts[id] === 'boolean') {
-        reviews[id] = { ...recordReview(undefined, attempts[id], now), dueAt: now };
+    const refresh=()=>refreshProgress().catch(()=>warning('無法讀取作答資料庫，請檢查瀏覽器權限。'));
+    try {
+      for(const key of Object.keys(localStorage).filter(k=>k.startsWith('learncore:pending:'))){
+        try {
+          const {row,prior}=JSON.parse(localStorage.getItem(key)!);
+          if(!validEvent(row) || key!=='learncore:pending:'+row.id || (prior!==undefined && !validReview(prior))) throw Error();
+          if(await record(row,prior)) warning('本題已有作答，已保留先送出的答案。');
+          localStorage.removeItem(key);
+        }catch{warning('有未能恢復的作答，已保留暫存。');}
       }
-    }
-    save(reviewKey, reviews);
+    }catch{warning('瀏覽器禁止使用本機暫存。');}
+    await refresh();
+    window.addEventListener('focus',()=>void refresh());
+    selectBank(pack);
     if (url) navigatorUI.preview(url);
     else home();
   })

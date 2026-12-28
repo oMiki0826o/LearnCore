@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 1,
+  "papers": [
+    {
+      "pack": "tw-gsat-chinese",
+      "version": "1.0.0",
+      "year": 111,
+      "objective": 34,
+      "manual": 0,
+      "answerPdfSha256": "2510fe51e3130ef6b259635e5814acd6ebc7af3e30d7346a9521fd3cfe3a63dd",
+      "paperSha256": "b798418f7d09ffe0ee529bfa1fd6a6568b25105deb0b23101a8a40698506d1e6",
+      "registeredPaperHashes": 34,
+      "compiledPackSha256": "983a935d1bb6a433b39050a2f2fec1b93a01df2a66f53ad5fbb5fd794cdf9d47",
+      "solutionStatus": {
+        "answer-key": 34
+      }
+    },
+    {
+      "pack": "tw-gsat-chinese",
+      "version": "1.0.0",
+      "year": 112,
+      "objective": 34,
+      "manual": 0,
+      "answerPdfSha256": "97d6766a70a457c364bec496bc693589890000cd9e5bf799df4a46d6bbe3a672",
+      "paperSha256": "b5a3cef4fe9de7fab6195c02655bd2ae452a4215375e9b7a85ab5a10707dcb46",
+      "registeredPaperHashes": 34,
+      "compiledPackSha256": "983a935d1bb6a433b39050a2f2fec1b93a01df2a66f53ad5fbb5fd794cdf9d47",
+      "solutionStatus": {
+        "answer-key": 34
+      }
+    },
+    {
+      "pack": "tw-gsat-chinese",
+      "version": "1.0.0",
+      "year": 113,
+      "objective": 33,
+      "manual": 0,
+      "answerPdfSha256": "a7f91efc0a38016afb8ef749b981f79e5b63498947b95194a65d02405a30a2f3",
+      "paperSha256": "f0a9043fca96e76b4e01cc532a64df58f447a3773f6dae54bdf940cc63229783",
+      "registeredPaperHashes": 33,
+      "compiledPackSha256": "983a935d1bb6a433b39050a2f2fec1b93a01df2a66f53ad5fbb5fd794cdf9d47",
+      "solutionStatus": {
+        "answer-key": 33
+      }
+    },
+    {
+      "pack": "tw-gsat-chinese",
+      "version": "1.0.0",
+      "year": 114,
+      "objective": 33,
+      "manual": 0,
+      "answerPdfSha256": "214f283160ab61a711349cd6b24643fb79aec20300b4cbf5bb454bcdf03a1c67",
+      "paperSha256": "ad9878a480fb11e6c6a386b42deff9db52481e3a4f30542b94b4895a7388cd02",
+      "registeredPaperHashes": 33,
+      "compiledPackSha256": "983a935d1bb6a433b39050a2f2fec1b93a01df2a66f53ad5fbb5fd794cdf9d47",
+      "solutionStatus": {
+        "answer-key": 33
+      }
+    },
+    {
+      "pack": "tw-gsat-chinese",
+      "version": "1.0.0",
+      "year": 115,
+      "objective": 33,
+      "manual": 0,
+      "answerPdfSha256": "d371d9539c7cb7bce7e51e561bca91af4b3e8199dddcddb67f82fd2607a114f5",
+      "paperSha256": "9cee75fa62ccaf13e1eb41804b8da1e35ccb9ef73c57651079f0def73e13e1e7",
+      "registeredPaperHashes": 33,
+      "compiledPackSha256": "983a935d1bb6a433b39050a2f2fec1b93a01df2a66f53ad5fbb5fd794cdf9d47",
+      "solutionStatus": {
+        "answer-key": 33
+      }
+    },
+    {
+      "pack": "tw-gsat-english",
+      "version": "1.0.1",
+      "year": 111,
+      "objective": 47,
+      "manual": 0,
+      "answerPdfSha256": "e3c22802d10fbf5225674eafc480200ad65bcdab46635f323d6e4f9f38808f03",
+      "paperSha256": "5877adb44710601bd1e9580e063d00f702acd7229a0fa97425290fe90044c358",
+      "registeredPaperHashes": 47,
+      "compiledPackSha256": "461ede140f18188ef8e8bfe8b2e686a70a79a71c579826a7696c4c2217e5a8a9",
+      "solutionStatus": {
+        "answer-key": 37,
+        "draft": 10
+      }
+    },
+    {
+      "pack": "tw-gsat-english",
+      "version": "1.0.1",
+      "year": 112,
+      "objective": 47,
+      "manual": 0,
+      "answerPdfSha256": "89b0cc3c35ffa589167d74b62fa427258abba9571331eb75097b46d2e30f45a7",
+      "paperSha256": "79f8f0a5822b9fbdc424cccbf88fdff124c80b9cf0bd8a56913901cd1bb0f741",
+      "registeredPaperHashes": 47,
+      "compiledPackSha256": "461ede140f18188ef8e8bfe8b2e686a70a79a71c579826a7696c4c2217e5a8a9",
+      "solutionStatus": {
+        "answer-key": 37,
+        "draft": 10
+      }
+    },
+    {
+      "pack": "tw-gsat-english",
+      "version": "1.0.1",
+      "year": 113,
+      "objective": 47,
+      "manual": 0,
+      "answerPdfSha256": "f6389b547afd21b819452dcfadb2382818e561149c67364586a9e931c1a1dd57",
+      "paperSha256": "09d35c2ed8561e0845dbbe305e12f5342b27f209fb44d801ff7f9f1f9e519ecf",
+      "registeredPaperHashes": 47,
+      "compiledPackSha256": "461ede140f18188ef8e8bfe8b2e686a70a79a71c579826a7696c4c2217e5a8a9",
+      "solutionStatus": {
+        "answer-key": 37,
+        "draft": 10
+      }
+    },
+    {
+      "pack": "tw-gsat-english",
+      "version": "1.0.1",
+      "year": 114,
+      "objective": 47,
+      "manual": 0,
+      "answerPdfSha256": "f96658a07c24ef878493e9c40fea26f3497884dd621427ddb7d9cac3c6f0206f",
+      "paperSha256": "51c8d9f7c2715adf74cae808bde4906cfadee19d0ec379df3b33881c35960a78",
+      "registeredPaperHashes": 47,
+      "compiledPackSha256": "461ede140f18188ef8e8bfe8b2e686a70a79a71c579826a7696c4c2217e5a8a9",
+      "solutionStatus": {
+        "answer-key": 37,
+        "draft": 10
+      }
+    },
+    {
+      "pack": "tw-gsat-english",
+      "version": "1.0.1",
+      "year": 115,
+      "objective": 47,
+      "manual": 0,
+      "answerPdfSha256": "f8edda8733240b7d26cba9f80f89b4ffb42a58449319121fad9466d008811b11",
+      "paperSha256": "e5a644f0133482a86f0befb3dfd9aaa2161be2685a00620950581db7ad6bc3f2",
+      "registeredPaperHashes": 47,
+      "compiledPackSha256": "461ede140f18188ef8e8bfe8b2e686a70a79a71c579826a7696c4c2217e5a8a9",
+      "solutionStatus": {
+        "answer-key": 37,
+        "draft": 10
+      }
+    },
+    {
+      "pack": "tw-gsat-math-a",
+      "version": "0.4.0",
+      "year": 111,
+      "objective": 18,
+      "manual": 2,
+      "answerPdfSha256": "176497242f9910d56ba0441bddae22ea9be597e48b6a3239ebb19860b11b6c1c",
+      "paperSha256": "01ceb21ac453e1b8f1e2cdbc015f0d648f3b63c72d5d0c64555d6fd085c5aa9f",
+      "registeredPaperHashes": 0,
+      "compiledPackSha256": "0f91c5740c6e82d3783b0858119b8c6a1818af9b555199bcc88f14db04949a71",
+      "solutionStatus": {
+        "draft": 20
+      }
+    },
+    {
+      "pack": "tw-gsat-math-a",
+      "version": "0.4.0",
+      "year": 112,
+      "objective": 18,
+      "manual": 2,
+      "answerPdfSha256": "d096806d2441209d715f16eec62e4834760032a830ffa30818d473dff5b3202d",
+      "paperSha256": "fd0d3aebd2ff9cd3b775db0642326ce0d5be0f5bf2bb3176294082fabe6b13cc",
+      "registeredPaperHashes": 0,
+      "compiledPackSha256": "0f91c5740c6e82d3783b0858119b8c6a1818af9b555199bcc88f14db04949a71",
+      "solutionStatus": {
+        "draft": 20
+      }
+    },
+    {
+      "pack": "tw-gsat-math-a",
+      "version": "0.4.0",
+      "year": 113,
+      "objective": 18,
+      "manual": 2,
+      "answerPdfSha256": "eecb107883266a831db61b4e2129bc6ca51862e502623bcea6180e3eabe73169",
+      "paperSha256": "c0dbc1bd50a8bedcf48ead6bf8e1fb0deef03d92113015e37dc20bb097be8e50",
+      "registeredPaperHashes": 0,
+      "compiledPackSha256": "0f91c5740c6e82d3783b0858119b8c6a1818af9b555199bcc88f14db04949a71",
+      "solutionStatus": {
+        "draft": 20
+      }
+    },
+    {
+      "pack": "tw-gsat-math-a",
+      "version": "0.4.0",
+      "year": 114,
+      "objective": 18,
+      "manual": 2,
+      "answerPdfSha256": "65666aea83fd2c71cb177fcc50852e0c69d0eb8cea8434dceed6e9ff0620803d",
+      "paperSha256": "265a18f8de05f24d13a503229943414ca50ad9441f056318d21850386427a290",
+      "registeredPaperHashes": 0,
+      "compiledPackSha256": "0f91c5740c6e82d3783b0858119b8c6a1818af9b555199bcc88f14db04949a71",
+      "solutionStatus": {
+        "draft": 20
+      }
+    },
+    {
+      "pack": "tw-gsat-math-a",
+      "version": "0.4.0",
+      "year": 115,
+      "objective": 18,
+      "manual": 2,
+      "answerPdfSha256": "0308d00e554aa2b1a1f68215df8c93943d4aa2ecd326127c3828b971867f67c0",
+      "paperSha256": "e867988978a81ecf07e58d9e6bf9164afae7be20590cf023fb618efae275c2e3",
+      "registeredPaperHashes": 0,
+      "compiledPackSha256": "0f91c5740c6e82d3783b0858119b8c6a1818af9b555199bcc88f14db04949a71",
+      "solutionStatus": {
+        "draft": 20
+      }
+    },
+    {
+      "pack": "tw-gsat-math-b",
+      "version": "1.0.0",
+      "year": 111,
+      "objective": 18,
+      "manual": 0,
+      "answerPdfSha256": "bbcc536620e410692235de6c92896e7a1c8afde85da13380d540e2d5aa9b22a2",
+      "paperSha256": "8752c7cb744419c301f1b495e5880143cd115163ea3275560de31acead73772b",
+      "registeredPaperHashes": 18,
+      "compiledPackSha256": "ea247223e1de4f9a5a9d68fdf89c11a301f3284ebae2a92b027e0babe0a8bb51",
+      "solutionStatus": {
+        "answer-key": 18
+      }
+    },
+    {
+      "pack": "tw-gsat-math-b",
+      "version": "1.0.0",
+      "year": 112,
+      "objective": 18,
+      "manual": 0,
+      "answerPdfSha256": "3214ac3c724d2ff68b960e3df53b214f67f29893f2319cd50394aea64c65e221",
+      "paperSha256": "958c9ad0e1618062aa43199ea6728e5711a7bc22e30decd39a60b093411a0fee",
+      "registeredPaperHashes": 18,
+      "compiledPackSha256": "ea247223e1de4f9a5a9d68fdf89c11a301f3284ebae2a92b027e0babe0a8bb51",
+      "solutionStatus": {
+        "answer-key": 18
+      }
+    },
+    {
+      "pack": "tw-gsat-math-b",
+      "version": "1.0.0",
+      "year": 113,
+      "objective": 18,
+      "manual": 0,
+      "answerPdfSha256": "adb3532af49ca9cf6735a54009e0d543efd66b3d1e4c5c1beb50d21f830ab48e",
+      "paperSha256": "c378a43ffedb0aefc433152ea394570b6af5c9df97e654d9003a8ae82eb48feb",
+      "registeredPaperHashes": 18,
+      "compiledPackSha256": "ea247223e1de4f9a5a9d68fdf89c11a301f3284ebae2a92b027e0babe0a8bb51",
+      "solutionStatus": {
+        "answer-key": 18
+      }
+    },
+    {
+      "pack": "tw-gsat-math-b",
+      "version": "1.0.0",
+      "year": 114,
+      "objective": 18,
+      "manual": 0,
+      "answerPdfSha256": "3d3d916619a189b9fd0403460b8b30254929f3a8ce49ba58aadf0b7a3e35a3aa",
+      "paperSha256": "ad6ed7218a4f93cf9474afa14b5fc875ca7a7d3ccf84292aa5ceee3d390fda67",
+      "registeredPaperHashes": 18,
+      "compiledPackSha256": "ea247223e1de4f9a5a9d68fdf89c11a301f3284ebae2a92b027e0babe0a8bb51",
+      "solutionStatus": {
+        "answer-key": 18
+      }
+    },
+    {
+      "pack": "tw-gsat-math-b",
+      "version": "1.0.0",
+      "year": 115,
+      "objective": 18,
+      "manual": 0,
+      "answerPdfSha256": "ff1337781df5ee183f8e0a4b49f4690b297bbc547fefcb8f1669d01bdde610b3",
+      "paperSha256": "84ac78e7a8b2fc3dcf6bd6838348a42479b7e57f7067ea94a0ca634fcfcdf205",
+      "registeredPaperHashes": 18,
+      "compiledPackSha256": "ea247223e1de4f9a5a9d68fdf89c11a301f3284ebae2a92b027e0babe0a8bb51",
+      "solutionStatus": {
+        "answer-key": 11,
+        "draft": 7
+      }
+    },
+    {
+      "pack": "tw-gsat-social",
+      "version": "1.0.0",
+      "year": 111,
+      "objective": 57,
+      "manual": 0,
+      "answerPdfSha256": "d99e85d32f48b1f5dfbcbd1a5b181864febc45e31b1c7849f4dfd11749debe85",
+      "paperSha256": "434fcf740bad86eb9da73f28b85c9a6f740401eb2074b64ff36c45e7ffbf8937",
+      "registeredPaperHashes": 57,
+      "compiledPackSha256": "8f670aa63fb4c0924d0fc3ac8877e70d67931ce913f89a7df6a2c19376f01279",
+      "solutionStatus": {
+        "answer-key": 57
+      }
+    },
+    {
+      "pack": "tw-gsat-social",
+      "version": "1.0.0",
+      "year": 112,
+      "objective": 56,
+      "manual": 0,
+      "answerPdfSha256": "175e0fe6dd12b665b583b150d0068b99d604828a2413f22302ced0771a655b02",
+      "paperSha256": "1f657289579fdd7ffbc1e792e6d94aeb7548049567dbd774e6256c28cfdb1fe6",
+      "registeredPaperHashes": 56,
+      "compiledPackSha256": "8f670aa63fb4c0924d0fc3ac8877e70d67931ce913f89a7df6a2c19376f01279",
+      "solutionStatus": {
+        "answer-key": 56
+      }
+    },
+    {
+      "pack": "tw-gsat-social",
+      "version": "1.0.0",
+      "year": 113,
+      "objective": 54,
+      "manual": 0,
+      "answerPdfSha256": "bb63cf9b1ece3980e22d9f136a22769a362d4e0750b6b62963d68f40a4b8a2c0",
+      "paperSha256": "74a0026042bb4ad13044dfebb468e909b4293ebffc5b0e7f0d49a2b5ae6aa06c",
+      "registeredPaperHashes": 54,
+      "compiledPackSha256": "8f670aa63fb4c0924d0fc3ac8877e70d67931ce913f89a7df6a2c19376f01279",
+      "solutionStatus": {
+        "answer-key": 54
+      }
+    },
+    {
+      "pack": "tw-gsat-social",
+      "version": "1.0.0",
+      "year": 114,
+      "objective": 54,
+      "manual": 0,
+      "answerPdfSha256": "ff04e289ede3b49329406f393427b3d78c57e76cda3dd31445fabf7d215f67f8",
+      "paperSha256": "1d1340c4aa079aa5afd9b37f7ac564d9b13b99c2e629238d6f6c17179d47a505",
+      "registeredPaperHashes": 54,
+      "compiledPackSha256": "8f670aa63fb4c0924d0fc3ac8877e70d67931ce913f89a7df6a2c19376f01279",
+      "solutionStatus": {
+        "answer-key": 54
+      }
+    },
+    {
+      "pack": "tw-gsat-social",
+      "version": "1.0.0",
+      "year": 115,
+      "objective": 54,
+      "manual": 0,
+      "answerPdfSha256": "e09b526002c315609663e423429ecf747dc7a83762f09f536c2ae3d9d63fb212",
+      "paperSha256": "e4af275a5fbea2493a37181f6b885cb9c10af2aa9f4bec3e13c6e9dff1771fe0",
+      "registeredPaperHashes": 54,
+      "compiledPackSha256": "8f670aa63fb4c0924d0fc3ac8877e70d67931ce913f89a7df6a2c19376f01279",
+      "solutionStatus": {
+        "answer-key": 54
+      }
+    },
+    {
+      "pack": "tw-gsat-science",
+      "version": "1.0.0",
+      "year": 111,
+      "objective": 52,
+      "manual": 0,
+      "answerPdfSha256": "ab945453dd47e9467ba5909f4d4f18f982e0c588d51ef18a553b36ef32a48709",
+      "paperSha256": "68f14585f9bdfa659579dbcdfe8ee26e48226ecbf069c84b3ff575d3ba46e857",
+      "registeredPaperHashes": 52,
+      "compiledPackSha256": "b586b30a7f6b4eae4cf6af0aa8aa34a9d97f03bbab49433bac5c24af56ccec20",
+      "solutionStatus": {
+        "answer-key": 52
+      }
+    },
+    {
+      "pack": "tw-gsat-science",
+      "version": "1.0.0",
+      "year": 112,
+      "objective": 52,
+      "manual": 0,
+      "answerPdfSha256": "be3cc952ad1d75650ef094661156a65c76723ac84e0dff1e724959e2a9531e0e",
+      "paperSha256": "32e11be7ffbe9dda7a5b4e331b3c9b8e72385fc25bbb93d82f084531b5112b1d",
+      "registeredPaperHashes": 52,
+      "compiledPackSha256": "b586b30a7f6b4eae4cf6af0aa8aa34a9d97f03bbab49433bac5c24af56ccec20",
+      "solutionStatus": {
+        "answer-key": 52
+      }
+    },
+    {
+      "pack": "tw-gsat-science",
+      "version": "1.0.0",
+      "year": 113,
+      "objective": 48,
+      "manual": 0,
+      "answerPdfSha256": "7beeea0aba1a060736cc5a944f2aa26abdaec0e6c0586dec8d5cc901dc31851a",
+      "paperSha256": "479080cff932826975e9490218281b746e6740156f98b65637d1a43aeb0f8562",
+      "registeredPaperHashes": 48,
+      "compiledPackSha256": "b586b30a7f6b4eae4cf6af0aa8aa34a9d97f03bbab49433bac5c24af56ccec20",
+      "solutionStatus": {
+        "answer-key": 48
+      }
+    },
+    {
+      "pack": "tw-gsat-science",
+      "version": "1.0.0",
+      "year": 114,
+      "objective": 48,
+      "manual": 0,
+      "answerPdfSha256": "217816174af6528a190fb31e2cde3c11df16380ae02aa4ed09f3284b3e8360c9",
+      "paperSha256": "62b238bd109907dac0efb5dd4e019de1a59a3b283f031e90ae50fb32aafff136",
+      "registeredPaperHashes": 48,
+      "compiledPackSha256": "b586b30a7f6b4eae4cf6af0aa8aa34a9d97f03bbab49433bac5c24af56ccec20",
+      "solutionStatus": {
+        "answer-key": 48
+      }
+    },
+    {
+      "pack": "tw-gsat-science",
+      "version": "1.0.0",
+      "year": 115,
+      "objective": 48,
+      "manual": 0,
+      "answerPdfSha256": "ba42c71786f7e34af2671bb5d18367aa80487b93afe668e12035594f571770c2",
+      "paperSha256": "9381c4030a413dc47c2e5072f6955b67e0aef6098e3fee8cf13ca3b81feabd41",
+      "registeredPaperHashes": 48,
+      "compiledPackSha256": "b586b30a7f6b4eae4cf6af0aa8aa34a9d97f03bbab49433bac5c24af56ccec20",
+      "solutionStatus": {
+        "answer-key": 46,
+        "draft": 2
+      }
+    }
+  ]
+}

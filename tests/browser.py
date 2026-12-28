@@ -1,3 +1,4 @@
+from browser_wait import wait_until
 from playwright.sync_api import sync_playwright
 def fixture_pdf(year):
     # Original synthetic 8-page PDF, no exam content. Exercise PDF.js and IndexedDB.
@@ -22,7 +23,7 @@ def fixture_pdf(year):
     return bytes(out)
 
 
-import json
+import json, hashlib
 from pathlib import Path
 qa=Path('qa-screenshots'); qa.mkdir(exist_ok=True)
 def tap(page, text):
@@ -42,12 +43,249 @@ def year(page, n):
     tap(page,str(n)+' 學年度')
 def back(page):
     page.get_by_role('button',name='返回題庫',exact=True).click()
+def check_same_slot(browser):
+    with browser.new_context() as context:
+        first,second=context.new_page(),context.new_page()
+        first.goto('http://127.0.0.1:8765/')
+        year(first,115)
+        tap(first,'開始練習')
+        first.get_by_role('button',name='(2) 30 元').click()
+        second.goto(first.url)
+        tap(second,'數學')
+        tap(second,'數學 A')
+        tap(second,'繼續練習')
+        second.locator('.choice[data-id="1"]').click()
+        tap(first,'確認答案')
+        wait_until(first, "!document.querySelector('.practice-footer button').disabled")
+        tap(second,'確認答案')
+        tap(second,'重新載入進度')
+        tap(second,'數學')
+        tap(second,'數學 A')
+        tap(second,'繼續練習')
+        second.get_by_text('115 學測・第 2 題').wait_for()
+        assert second.evaluate('''async()=>{
+          const {historyRows,progress,mergeEvents}=await import('./src/learning.js');
+          const [local]=await historyRows();
+          const other={...local,id:local.id.split(':').slice(0,2).join(':')+':abc12345',ok:false,credit:0};
+          if(await mergeEvents([other],{})!==0) throw Error('duplicate slot merged');
+          const rows=await historyRows();
+          return [rows.length,rows[0].ok,[...progress.values()][0].review.attempts,
+            JSON.parse(localStorage.getItem('learncore:session:v3:tw-gsat-math-a')).results];
+        }''')==[1,True,1,[True]]
+    print('Two tabs retained one grade and resumed at question two')
+
+def check_answer_storage(browser):
+    for journal_fails,skip_first in ((False,False),(True,False),(True,True)):
+        page=browser.new_page()
+        page.goto('http://127.0.0.1:8765/')
+        year(page,115)
+        tap(page,'開始練習')
+        page.get_by_role('button',name='(2) 30 元').wait_for()
+        page.evaluate("""failJournal=>{
+          const write=Storage.prototype.setItem, transaction=IDBDatabase.prototype.transaction;
+          const quota=()=>{throw new DOMException('test quota','QuotaExceededError')};
+          Storage.prototype.setItem=function(key,value){
+            if(failJournal && (key.startsWith('learncore:pending:') || key.startsWith('learncore:session:'))) quota();
+            return write.call(this,key,value);
+          };
+          IDBDatabase.prototype.transaction=function(stores,mode,...rest){
+            if(this.name==='learncore-learning' && mode==='readwrite') quota();
+            return transaction.call(this,stores,mode,...rest);
+          };
+          window.restoreStorage=()=>{
+            // Session storage remains full until reload. Only IndexedDB recovers.
+            IDBDatabase.prototype.transaction=transaction;
+          };
+        }""",journal_fails)
+        if skip_first:
+            tap(page,'跳過')
+            page.get_by_role('button',name='下一題',exact=True).click()
+            page.get_by_text('115 學測・第 2 題').wait_for()
+            page.locator('.choice[data-id="1"]').click()
+        else:
+            page.get_by_role('button',name='(2) 30 元').click()
+        tap(page,'確認答案')
+        page.get_by_text('儲存空間不足',exact=False).wait_for()
+        pending="Object.keys(localStorage).filter(k=>k.startsWith('learncore:pending:')).length"
+        assert page.evaluate(pending)==int(not journal_fails)
+        if journal_fails:
+            advance=page.get_by_role('button',name='下一題',exact=True)
+            assert advance.is_disabled()
+            assert page.get_by_role('button',name='返回題庫').is_disabled()
+            tap(page,'重試儲存')
+            page.get_by_text('重試儲存',exact=True).wait_for()
+            assert advance.is_disabled()
+            page.evaluate('window.restoreStorage()')
+            tap(page,'重試儲存')
+            wait_until(page, "!document.querySelector('.practice-footer button').disabled")
+            assert advance.is_enabled()
+            assert page.evaluate("JSON.parse(localStorage.getItem('learncore:session:v3:tw-gsat-math-a')).pos")==0
+        page.reload()
+        page.get_by_role('heading',name='選擇科目',exact=True).wait_for()
+        assert page.evaluate(pending)==0
+        assert page.evaluate("""async()=>{
+          const {historyRows,progress}=await import('./src/learning.js');
+          const rows=await historyRows();
+          return [rows.length,rows[0]?.ok,[...progress.values()][0]?.review.attempts];
+        }""")==[1,True,1]
+        tap(page,'數學')
+        tap(page,'數學 A')
+        tap(page,'繼續練習')
+        page.get_by_text('115 學測・第 '+('3' if skip_first else '2')+' 題').wait_for()
+        checkpoint=page.evaluate("JSON.parse(localStorage.getItem('learncore:session:v3:tw-gsat-math-a'))")
+        assert checkpoint['results']==([None,True] if skip_first else [True])
+        assert checkpoint['pos']==len(checkpoint['results'])
+        page.close()
+    print('Answer quota recovery and repeated retry preserved one event and one attempt')
+
+def check_index_isolation(browser):
+    context=browser.new_context(service_workers='block')
+    page=context.new_page()
+    entries=json.loads(Path('dist/packs/index.json').read_text())
+    english=next(e for e in entries if e['id']=='tw-gsat-english')
+    english['questions'][0][2]=len(english['headers'])
+    page.route('**/packs/index.json',lambda route:route.fulfill(json=entries))
+    page.goto('http://127.0.0.1:8765/')
+    page.get_by_text('部分題庫索引損壞',exact=False).wait_for()
+    tap(page,'知道了')
+    year(page,115)
+    tap(page,'開始練習')
+    page.get_by_role('button',name='(2) 30 元').wait_for()
+    context.close()
+    print('Corrupt English index isolated, math A still available')
+
+def check_lazy_math(browser):
+    context=browser.new_context(service_workers='block')
+    page=context.new_page()
+    attempts=[]
+    def transient(route):
+        attempts.append(route.request.url)
+        if len(attempts)==1:
+            route.fulfill(status=503,body='temporarily unavailable')
+        else:
+            route.continue_()
+    page.route('**/packs/index.json',transient)
+    page.route('**/vendor/tex-svg.js',lambda route:route.abort())
+    page.route('**/vendor/mathlive/mathlive.min.js',lambda route:route.abort())
+    page.goto('http://127.0.0.1:8765/')
+    year(page,115)
+    assert len(attempts)==2
+    tap(page,'開始練習')
+    page.get_by_text('公式暫以原文顯示，重試排版',exact=True).wait_for()
+    page.unroute('**/vendor/tex-svg.js')
+    tap(page,'公式暫以原文顯示，重試排版')
+    page.locator('.question mjx-container').first.wait_for()
+    page.get_by_role('button',name='手寫草稿 / 公式').click()
+    page.get_by_placeholder('輸入 LaTeX').fill('x^2')
+    tap(page,'加入公式筆記')
+    page.locator('.formula-notes mjx-container').wait_for()
+    context.close()
+    print('Index retry, formula retry and plain LaTeX fallback passed')
+
+def check_partial_credit(browser):
+    page=browser.new_page()
+    page.goto('http://127.0.0.1:8765/')
+    year(page,115)
+    tap(page,'開始練習')
+    def skip():
+        page.get_by_role('button',name='跳過',exact=True).click()
+        page.get_by_role('button',name='下一題',exact=True).click()
+    for _ in range(6):
+        skip()
+    page.get_by_text('115 學測・第 7 題').wait_for()
+    page.locator('.choice[data-id="3"]').click()
+    tap(page,'確認答案')
+    page.get_by_role('heading',name='部分得分',exact=True).wait_for()
+    page.get_by_text('60%',exact=True).wait_for()
+    page.reload()
+    tap(page,'數學')
+    tap(page,'數學 A')
+    tap(page,'繼續練習')
+    page.get_by_text('115 學測・第 8 題').wait_for()
+    for _ in range(11):
+        skip()
+    tap(page,'查看評分原則')
+    tap(page,'略過自評並前往下一題')
+    tap(page,'查看評分原則')
+    tap(page,'已掌握')
+    page.get_by_text('2 / 20 題已完成',exact=True).wait_for()
+    assert page.locator('.finish-panel .stat-tile strong').all_text_contents()==['1','1','0','18']
+    tap(page,'返回題庫')
+    tab(page,'統計')
+    page.get_by_text('累計作答 2 次 · 已完成 2 / 1115 題',exact=True).wait_for()
+    page.get_by_text('錯題含 1 題部分得分',exact=True).wait_for()
+    tap(page,'錯題')
+    page.get_by_text('第 7 題 · 部分得分 60%',exact=False).wait_for()
+    page.close()
+    print('Partial credit, resume, skips and manual grading agree with global statistics')
+
+def check_migration(browser):
+    # Independent legacy keys may refer to different revisions after a partial v1 save.
+    bank='tw-gsat-math-a'
+    question=bank+'-111-q01'
+    legacy={
+        'learncore:attempts:v1':{bank+':'+question+':1':False},
+        'learncore:review:v1':{bank+':'+question+':2':dict(attempts=8,correct=4,streak=0,lastAt=1,dueAt=2)},
+        'learncore:session:v2':dict(pack=bank,version='0.8.0',ids=[question+':2',bank+'-111-q02:2'],
+                                    pos=1,results=[False],mode='exam',deadline=0)
+    }
+    origin='http://127.0.0.1:8765'
+    for finished in [False,True]:
+        seed=dict(legacy)
+        if finished:seed['learncore:session:v3:'+bank]=None
+        state={'origins':[{'origin':origin,'localStorage':[{'name':k,'value':json.dumps(v)} for k,v in seed.items()]}]}
+        context=browser.new_context(storage_state=state,service_workers='block')
+        page=context.new_page()
+        page.goto(origin)
+        tab(page,'統計')
+        page.get_by_text('累計作答 8 次 · 已完成 1 / 1115 題',exact=True).wait_for()
+        assert page.locator('.stat-tile strong').nth(2).inner_text()=='1'
+        page.reload()
+        tap(page,'數學')
+        tap(page,'數學 A')
+        page.get_by_text('幾何與三角函數',exact=True).wait_for()
+        if finished:
+            assert page.get_by_text('繼續練習',exact=True).count()==0
+        else:
+            tap(page,'繼續練習')
+            page.get_by_text('111 學測・第 2 題').wait_for()
+            back(page)
+        tab(page,'設定')
+        tap(page,'本機備份與還原')
+        with page.expect_download() as saved:
+            tap(page,'下載 JSON 備份')
+        local=json.loads(json.loads(saved.value.path().read_text())['body'])['local']
+        assert all(json.loads(local[key])==value for key,value in legacy.items())
+        context.close()
+    print('Legacy review, latest result and session migration passed',flush=True)
+
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--no-sandbox'])
+    check_same_slot(b)
+    check_partial_credit(b)
+    check_index_isolation(b)
+    check_lazy_math(b)
+    check_answer_storage(b)
+    check_migration(b)
     page=b.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,color_scheme='dark')
+    page.on('dialog', lambda d: d.accept() if '已有未完成' in d.message or '清除此科離線內容' in d.message else d.dismiss())
+    requests=[]
+    page.context.on('request',lambda r: requests.append(r.url))
     page.goto('http://127.0.0.1:8765')
     page.get_by_role('heading',name='選擇科目',exact=True).wait_for()
     assert page.locator('.subject-tile').count()==6
+    wait_until(page, 'navigator.serviceWorker.controller !== null',timeout=60000)
+    assert not [u for u in requests if '/packs/' in u and not u.endswith('/index.json')]
+    assert not any('/vendor/mathlive/' in u or '/vendor/tex-svg.js' in u for u in requests)
+    assert page.evaluate(r"""async()=>!(await Promise.all((await caches.keys()).map(async name=>
+        (await (await caches.open(name)).keys()).some(r=>/vendor\/(mathlive\/|tex-svg)/.test(r.url))))).some(Boolean)""")
+    tap(page,'將 LearnCore 加入主畫面')
+    page.get_by_text('iPhone 或 iPad',exact=False).wait_for()
+    tap(page,'首頁不再提示')
+    tab(page,'統計')
+    page.locator('#app > .tree-row').first.wait_for()
+    assert page.locator('#app > .tree-row').count()==6
+    tab(page,'練習')
     tap(page,'自然')
     page.get_by_text('分科物理',exact=True).wait_for()
     tap(page,'學測自然')
@@ -92,18 +330,38 @@ with sync_playwright() as p:
     year(page,115)
     tap(page,'開始練習')
     page.get_by_text('115 學測・第 1 題').wait_for()
+    assert len(set(u for u in requests if '/question-' in u)) == 1
+    assert not any('/questions-' in u for u in requests)
+    assert not any('/solution-' in u for u in requests)
     assert page.get_by_role('button',name='確認答案').is_disabled()
-    page.wait_for_function("document.querySelector('.question mjx-container') !== null || !document.querySelector('.question').textContent.includes(String.fromCharCode(36))")
+    wait_until(page, "document.querySelector('.question mjx-container') !== null || !document.querySelector('.question').textContent.includes(String.fromCharCode(36))")
+    assert any('/vendor/tex-svg.js' in u for u in requests)
+    assert not any('/vendor/mathlive/' in u for u in requests)
+    assert page.locator('.scratch canvas').count()==0
     page.screenshot(path=str(qa/'03-practice.png'),animations='disabled')
     page.get_by_role('button',name='(2) 30 元').click()
     page.get_by_role('button',name='確認答案').click()
     page.get_by_text('答對了').wait_for()
+    page.locator('.solution-body h3').wait_for()
+    page.get_by_text('答案已比對大考中心答案檔',exact=True).wait_for()
+    tap(page,'來源與版本')
+    page.get_by_text('內容授權待確認',exact=True).wait_for()
+    assert 'LearnCore 題庫草稿' in page.locator('.solution-body details').inner_text()
+    tap(page,'來源與版本')
+    assert any('/solution-' in u for u in requests)
     page.screenshot(path=str(qa/'04-result.png'),animations='disabled')
+    tap(page,'回報題目或詳解問題')
+    assert 'tw-gsat-math-a' in page.get_by_label('回報內容預覽').input_value()
+    with page.expect_download() as report:
+        tap(page,'下載 TXT')
+    assert 'tw-gsat-math-a' in report.value.path().read_text()
+    tap(page,'回報題目或詳解問題')
     page.get_by_role('button',name='手寫草稿 / 公式').click()
     assert page.locator('canvas[aria-label="手寫草稿"]').is_visible()
-    page.wait_for_function("customElements.get('math-field') !== undefined")
+    wait_until(page, "customElements.get('math-field') !== undefined")
+    assert any('/vendor/mathlive/mathlive.min.js' in u for u in requests)
     page.get_by_role('button',name='√',exact=True).click()
-    page.wait_for_function("document.querySelector('math-field').value.includes('sqrt')")
+    wait_until(page, "document.querySelector('math-field').value.includes('sqrt')")
     page.get_by_role('button',name='加入公式筆記').click()
     assert page.get_by_role('button',name='移除').is_visible()
     back(page)
@@ -121,7 +379,11 @@ with sync_playwright() as p:
     page.get_by_role('button',name='確認答案').click()
     page.get_by_text('答對了').wait_for()
     back(page)
-    # All built-in questions, including former PDF-only items, work offline.
+    # Explicitly pin this subject before attempting another year offline.
+    tab(page,'設定')
+    page.locator('.bank-list .browse-card').filter(has_text='數學 A').first.click()
+    tap(page,'下載此科供離線練習')
+    page.get_by_text('已下載，可離線練習').wait_for(timeout=120000)
     year(page,111)
     assert page.locator('.overview-number').inner_text()=='20 題收錄 · 20 題可練習'
     tap(page,'完整試卷')
@@ -134,12 +396,17 @@ with sync_playwright() as p:
     page.locator('.choice[data-id="5"]').click()
     page.get_by_role('button',name='確認答案').click()
     page.get_by_text('答對了').wait_for()
-    page.wait_for_function("navigator.serviceWorker.controller !== null",timeout=60000)
+    wait_until(page, "navigator.serviceWorker.controller !== null",timeout=60000)
     page.context.set_offline(True)
     page.reload()
     page.get_by_role('heading',name='選擇科目',exact=True).wait_for()
     year(page,112)
     tap(page,'完整試卷')
+    page.get_by_role('button',name='手寫草稿 / 公式').click()
+    page.locator('.scratch math-field').wait_for()
+    page.get_by_role('button',name='√',exact=True).click()
+    wait_until(page, "document.querySelector('math-field').value.includes('sqrt')")
+    page.get_by_role('button',name='手寫草稿 / 公式').click()
     for _ in range(2):
         page.get_by_role('button',name='跳過').click()
         page.get_by_role('button',name='下一題').click()
@@ -161,6 +428,14 @@ with sync_playwright() as p:
     back(page)
     # Import invalid, preview valid, commit, reload, and practice nonnumeric option ids.
     tab(page,'設定')
+    tap(page,'公告')
+    assert not any('/announcements/2026-12-27.md' in u for u in requests)
+    page.locator('.info-row .tree-row summary').first.click()
+    page.get_by_text('本次更新',exact=True).wait_for()
+    tap(page,'自然 章節')
+    page.locator('.bank-tree summary').filter(has_text='物理 ·').first.click()
+    page.get_by_role('button',name='練習整個單元').first.wait_for()
+    tap(page,'＋ 匯入題庫')
     upload=page.get_by_label('匯入 JSON 或 ZIP 題庫')
     upload.set_input_files({'name':'bad.json','mimeType':'application/json','buffer':b'{'})
     page.get_by_text('不是有效的 JSON 題庫').wait_for()
@@ -175,6 +450,17 @@ with sync_playwright() as p:
     page.get_by_text('example-custom-bank · v1.0.0 · 1 題').wait_for()
     page.reload()
     page.get_by_role('heading',name='選擇科目',exact=True).wait_for()
+    tab(page,'設定')
+    page.locator('.bank-list .browse-card').filter(has_text='自訂科目').click()
+    page.get_by_role('heading',name='自訂科目',exact=True).wait_for()
+    page.get_by_role('button',name='返回',exact=True).click()
+    tab(page,'統計')
+    page.locator('#app > .tree-row').first.wait_for()
+    assert page.locator('#app > .tree-row').count()==7
+    tap(page,'已作答')
+    page.locator('section .tree-row summary').first.click()
+    page.get_by_text('重新練習此題').wait_for()
+    tab(page,'練習')
     tap(page,'自訂題組')
     tap(page,'自訂科目')
     tap(page,'所有章節')
@@ -188,7 +474,182 @@ with sync_playwright() as p:
     page.get_by_role('heading',name='本次練習結束').wait_for()
     back(page)
     tab(page,'設定')
-    tap(page,'內建題庫')
+    tap(page,'本機備份與還原')
+    with page.expect_download() as saved:
+        tap(page,'下載 JSON 備份')
+    archive=saved.value.path()
+    payload=json.loads(json.loads(archive.read_text())['body'])
+    assert len(payload['events'])>=4 and len(payload['banks'])==1
+    with page.expect_download() as compressed:
+        tap(page,'下載 ZIP 備份')
+    zipped=compressed.value.path()
+    import zipfile
+    with zipfile.ZipFile(zipped) as z:
+        assert z.namelist()==['LearnCore.json']
+        assert json.loads(json.loads(z.read('LearnCore.json'))['body'])==payload
+    restore_context=b.new_context(service_workers='block')
+    restored=restore_context.new_page()
+    restored.goto('http://127.0.0.1:8765/')
+    restored.on('dialog',lambda d:d.accept())
+    tab(restored,'設定')
+    tap(restored,'本機備份與還原')
+    for count,source in ((len(payload['events']),zipped),(0,archive)):
+        restored.locator('.info-row input[type=file]').set_input_files(source)
+        restored.get_by_text('已新增 '+str(count)+' 筆作答',exact=False).wait_for()
+    restored.reload()
+    tab(restored,'統計')
+    restored.locator('#app > .tree-row').first.wait_for()
+    assert restored.locator('#app > .tree-row').count()==7
+    assert int(restored.locator('.stat-tile strong').first.inner_text())>0
+    # Exercise destructive restore only in this temporary, isolated browser.
+    tab(restored,'設定')
+    tap(restored,'本機備份與還原')
+    empty=json.dumps(dict(events=[],banks=[],local={}))
+    envelope=dict(version=1,body=empty,sha256=hashlib.sha256(empty.encode()).hexdigest())
+    upload=restored.locator('.info-row input[type=file]')
+    other=restored.context.new_page()
+    other.goto('http://127.0.0.1:8765/')
+    other.get_by_role('heading',name='選擇科目',exact=True).wait_for()
+    upload.set_input_files(archive)
+    restored.get_by_text('請先關閉其他 LearnCore 分頁',exact=False).wait_for()
+    other.close()
+    # Simulate local writes failing once (rollback succeeds) or repeatedly (restart required).
+    quota_body=json.dumps(dict(events=[],banks=[],local={'learncore:theme':'"light"'}))
+    quota_file=dict(name='quota.json',mimeType='application/json',buffer=json.dumps(dict(
+        version=1,body=quota_body,sha256=hashlib.sha256(quota_body.encode()).hexdigest())).encode())
+    # First write is the safety snapshot. Second is the learning transaction
+    # after the bank and local state have already been replaced.
+    for fail_at in (1,2):
+        restored.evaluate("""failAt=>{
+          const tx=IDBDatabase.prototype.transaction;
+          let writes=0;
+          IDBDatabase.prototype.transaction=function(stores,mode,...rest){
+            if(this.name==='learncore-learning' && mode==='readwrite' && ++writes===failAt){
+              IDBDatabase.prototype.transaction=tx;
+              throw new DOMException('Quota test','QuotaExceededError');
+            }
+            return tx.call(this,stores,mode,...rest);
+          };
+        }""",fail_at)
+        with restored.expect_file_chooser() as chooser:
+            tap(restored,'預覽並覆蓋還原')
+        chooser.value.set_files(quota_file)
+        restored.get_by_text('已恢復還原前狀態' if fail_at==2 else '儲存空間不足',exact=False).wait_for()
+        with restored.expect_download() as unchanged:
+            tap(restored,'下載 JSON 備份')
+        assert json.loads(json.loads(unchanged.value.path().read_text())['body'])==payload
+    for persistent in (False,True):
+        restored.evaluate("""persistent=>{
+          const original=Storage.prototype.setItem;
+          Storage.prototype.setItem=function(key,value){
+            if(key.startsWith('learncore:')){
+              if(!persistent) Storage.prototype.setItem=original;
+              throw new DOMException('Simulated restore quota','QuotaExceededError');
+            }
+            return original.call(this,key,value);
+          };
+        }""",persistent)
+        with restored.expect_file_chooser() as chooser:
+            tap(restored,'預覽並覆蓋還原')
+        chooser.value.set_files(quota_file)
+        if persistent:
+            restored.get_by_text('回復尚未完成',exact=False).wait_for()
+            assert restored.locator('main').evaluate('node=>node.inert')
+            with restored.expect_download() as snapshot:
+                restored.get_by_role('button',name='下載上次還原前快照').click()
+            assert json.loads(json.loads(snapshot.value.path().read_text())['body'])==payload
+            # Keep storage unavailable for exactly one more cold start.
+            restored.evaluate("sessionStorage.setItem('fail-next-recovery','yes')")
+            restored.add_init_script("""
+              if(sessionStorage.getItem('fail-next-recovery')){
+                sessionStorage.removeItem('fail-next-recovery');
+                Storage.prototype.setItem=function(){throw new DOMException('Still full','QuotaExceededError')};
+              }
+            """)
+            with restored.expect_navigation():
+                tap(restored,'重新開啟並回復')
+            restored.get_by_role('heading',name='回復尚未完成').wait_for()
+            with restored.expect_download() as retained:
+                restored.get_by_role('button',name='下載上次還原前快照').click()
+            assert retained.value.path().read_bytes()==snapshot.value.path().read_bytes()
+            tap(restored,'重新開啟並回復')
+            restored.get_by_role('heading',name='選擇科目',exact=True).wait_for()
+            tab(restored,'設定')
+            tap(restored,'本機備份與還原')
+        else:
+            restored.get_by_text('已恢復還原前狀態',exact=False).wait_for()
+            assert not restored.locator('main').evaluate('node=>node.inert')
+        with restored.expect_download() as again:
+            tap(restored,'下載 JSON 備份')
+        assert json.loads(json.loads(again.value.path().read_text())['body'])==payload
+    print('ZIP round trip, quota rollback and recovery after repeated failure passed')
+    def overwrite(backup):
+        with restored.expect_file_chooser() as chooser:
+            tap(restored,'預覽並覆蓋還原')
+        with restored.expect_navigation():
+            chooser.value.set_files(backup)
+        tab(restored,'統計')
+        restored.locator('#app > .tree-row').first.wait_for()
+    overwrite(dict(name='empty.json',mimeType='application/json',buffer=json.dumps(envelope).encode()))
+    assert restored.locator('#app > .tree-row').count()==6
+    assert restored.locator('.stat-tile strong').first.inner_text()=='0'
+    tab(restored,'設定')
+    tap(restored,'本機備份與還原')
+    with restored.expect_download() as recovery:
+        tap(restored,'下載上次還原前快照')
+    overwrite(recovery.value.path())
+    assert restored.locator('#app > .tree-row').count()==7
+    assert int(restored.locator('.stat-tile strong').first.inner_text())>0
+    tab(restored,'設定')
+    tap(restored,'本機備份與還原')
+    envelope['body']='{}'
+    upload.set_input_files(dict(name='corrupt.json',mimeType='application/json',buffer=json.dumps(envelope).encode()))
+    restored.get_by_text('完整性檢查失敗',exact=False).wait_for()
+    # Stop after committing the pack store, before committing the learning store.
+    # Only intercept this isolated test page, never modify the deployed files.
+    def pause_restore(route):
+        response=route.fetch()
+        point='await replaceBanks(data.packs, data.old);'
+        assert point in response.text()
+        route.fulfill(response=response,body=response.text().replace(point,point+
+            " document.title='paused-restore'; await new Promise(()=>{});"))
+    restored.route('**/src/backup.js',pause_restore)
+    restored.reload()
+    tab(restored,'設定')
+    tap(restored,'本機備份與還原')
+    envelope['body']=empty
+    with restored.expect_file_chooser() as chooser:
+        tap(restored,'預覽並覆蓋還原')
+    chooser.value.set_files(dict(name='interrupted.json',mimeType='application/json',buffer=json.dumps(envelope).encode()))
+    from playwright.sync_api import expect
+    expect(restored).to_have_title('paused-restore')
+    restored.close()
+    recovered=restore_context.new_page()
+    recovered.goto('http://127.0.0.1:8765/')
+    tab(recovered,'統計')
+    recovered.locator('#app > .tree-row').first.wait_for()
+    assert recovered.locator('#app > .tree-row').count()==7
+    assert int(recovered.locator('.stat-tile strong').first.inner_text())>0
+    tab(recovered,'設定')
+    tap(recovered,'本機備份與還原')
+    with recovered.expect_download() as recovered_file:
+        tap(recovered,'下載 JSON 備份')
+    after=json.loads(json.loads(recovered_file.value.path().read_text())['body'])
+    assert after['local']==payload['local']
+    assert after['events']==payload['events']
+    assert after['banks']==payload['banks']
+    restore_context.close()
+    print('Restoration, multi-tab exclusion and interrupted overwrite recovery passed',flush=True)
+    tab(page,'統計')
+    before=page.locator('.stat-tile strong').first.inner_text()
+    tab(page,'設定')
+    page.locator('.bank-list .browse-card').filter(has_text='數學 A').first.click()
+    page.get_by_text('已下載，可離線練習',exact=True).wait_for()
+    tap(page,'清除此科離線內容')
+    page.get_by_text('尚未下載',exact=True).wait_for()
+    page.reload()
+    tab(page,'統計')
+    assert page.locator('.stat-tile strong').first.inner_text()==before
     tab(page,'練習')
     page.get_by_role('heading',name='選擇科目',exact=True).wait_for()
     assert page.request.get('http://127.0.0.1:8765/apple-touch-icon-v2.png').body()[:8]==b'\x89PNG\r\n\x1a\n'
@@ -205,7 +666,13 @@ with sync_playwright() as playwright:
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.goto('http://127.0.0.1:8765/')
-        page.wait_for_function("navigator.serviceWorker.controller !== null", timeout=120000)
+        wait_until(page, "navigator.serviceWorker.controller !== null", timeout=120000)
+        tab(page,'設定')
+        for i in range(6):
+            page.locator('.bank-list .browse-card').filter(has_text='內建題庫').nth(i).click()
+            tap(page,'下載此科供離線練習')
+            page.get_by_text('已下載，可離線練習').wait_for(timeout=120000)
+            tab(page,'設定')
         page.context.set_offline(True)
         page.reload()
         page.get_by_role('heading', name='選擇科目', exact=True).wait_for()

@@ -51,3 +51,26 @@ body{background:var(--bg)}main{max-width:680px;padding:0 16px 24px}.browse-scree
 .question-sheet details p{white-space:pre-wrap}
 .progress-row progress{min-width:0;flex:1}
 .progress-row span{white-space:nowrap;font-size:12px}
+
+.info-row,.tree-row{border-bottom:1px solid var(--line);padding:12px 4px}
+.info-row summary,.tree-row summary{cursor:pointer;font-weight:600;min-height:32px;line-height:32px}
+.info-row p,.solution-body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85}
+.info-row p{color:var(--muted);font-size:.92rem}
+.info-row a{color:inherit}
+.install-guide{margin:14px 0;border:1px solid var(--line);border-radius:16px;padding:12px 16px;background:var(--soft)}
+.tree-row .tree-row{margin-inline-start:12px;border-bottom:0;border-inline-start:1px solid var(--line);padding-inline-start:12px}
+.tree-row button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#storage-warning{position:fixed;z-index:9999;top:env(safe-area-inset-top,0);left:3%;right:3%;padding:14px;background:var(--bg);border:2px solid var(--fg);border-radius:12px}
+#storage-warning button{margin-left:12px}
+.solution-body mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.info-row textarea{display:block;width:100%;box-sizing:border-box;padding:12px;margin:10px 0;background:var(--bg);color:var(--fg);font:inherit;border:1px solid var(--line);border-radius:10px}
+.info-row button,.info-row a{margin:4px 8px 4px 0;display:inline-block}
+.info-row select{font:inherit;color:inherit;background:var(--bg);padding:8px}
+.unread::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#db6359;margin-left:9px;vertical-align:middle}
+.table-scroll{overflow-x:auto;max-width:100%}
+.table-scroll table{width:100%;border-collapse:collapse}
+.table-scroll th,.table-scroll td{padding:8px;border-bottom:1px solid var(--line);text-align:start}
+.bank-list details{min-width:0}
+.bank-list summary,.import-panel summary{cursor:pointer;padding:12px 0;font-weight:600}
+.bank-tree{padding-inline-start:12px;border-inline-start:1px solid var(--line);margin:4px 0 8px 10px}
+.bank-tree button{display:block;text-align:left;width:100%;margin-bottom:6px}
