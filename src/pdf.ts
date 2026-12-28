@@ -2,7 +2,9 @@ import { t } from './i18n.js';
 import { paperKey, type PdfRegion, type Question } from './core.js';
 type PdfPage = {
   getViewport(p: { scale: number }): { width: number; height: number };
-  render(p: { canvasContext: CanvasRenderingContext2D; viewport: unknown }): { promise: Promise<unknown> };
+  render(p: { canvasContext: CanvasRenderingContext2D; viewport: unknown }): {
+    promise: Promise<unknown>;
+  };
   getTextContent(): Promise<{ items: { str?: string }[] }>;
   cleanup(): void;
 };
@@ -107,7 +109,8 @@ async function paint(doc: PdfDoc, r: PdfRegion) {
   const full = document.createElement('canvas');
   full.width = Math.ceil(vp.width);
   full.height = Math.ceil(vp.height);
-  await page.render({ canvasContext: full.getContext('2d', { alpha: false })!, viewport: vp }).promise;
+  await page.render({ canvasContext: full.getContext('2d', { alpha: false })!, viewport: vp })
+    .promise;
   const out = document.createElement('canvas');
   out.className = 'paper-crop';
   out.setAttribute('aria-label', '官方原卷第 ' + r.page + ' 頁裁切圖');

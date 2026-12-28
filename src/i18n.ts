@@ -30,7 +30,7 @@ const en: Record<string, string> = {
   不可覆蓋內建題庫: 'Cannot overwrite a bundled bank',
   部分得分: 'Partial credit',
   '錯題含 {n} 題部分得分': 'Review includes {n} partially correct answers',
-  '略過自評並前往下一題': 'Skip self-assessment and continue',
+  略過自評並前往下一題: 'Skip self-assessment and continue',
   '尚未進入 {n} 題': '{n} questions not reached',
   練習得分: 'Practice score',
 
@@ -152,7 +152,8 @@ const en: Record<string, string> = {
   移除: 'Remove',
   '移除此題庫？學習紀錄仍會保留。': 'Remove this bank? Your study history will be retained.',
   原卷管理: 'Original papers',
-  '在這裡一次匯入年度原卷，作答頁不顯示上傳欄位。': 'Import each annual paper here, not during practice.',
+  '在這裡一次匯入年度原卷，作答頁不顯示上傳欄位。':
+    'Import each annual paper here, not during practice.',
   下載官方原卷: 'Download official paper',
   尚未匯入: 'Not imported',
   已匯入: 'Imported',
@@ -228,13 +229,17 @@ const en: Record<string, string> = {
   所有章節: 'All chapters',
 };
 let locale: Locale = 'zh-Hant';
-export function restoreLanguage(){
+export function restoreLanguage() {
   try {
-    locale=localStorage.getItem('learncore:locale')==='en'?'en':'zh-Hant';
+    locale = localStorage.getItem('learncore:locale') === 'en' ? 'en' : 'zh-Hant';
   } catch {}
-  if(typeof document!=='undefined') document.documentElement.lang=locale;
+  if (typeof document !== 'undefined') document.documentElement.lang = locale;
 }
-export function translate(lang: Locale, key: string, args: Record<string, string | number> = {}): string {
+export function translate(
+  lang: Locale,
+  key: string,
+  args: Record<string, string | number> = {},
+): string {
   return (lang === 'en' ? (en[key] ?? key) : key).replace(/\{(\w+)\}/g, (m, k: string) =>
     Object.hasOwn(args, k) ? String(args[k]) : m,
   );

@@ -50,7 +50,10 @@ test('replacement requires revision bump for changed question and cannot shadow 
   const a = parseImport(JSON.stringify(pack));
   assert.throws(() => validateReplacement({ ...a, id: 'tw-gsat-math-a' }));
   assert.throws(() =>
-    validateReplacement({ ...a, version: '2', questions: [{ ...a.questions[0], content: 'changed' }] }, a),
+    validateReplacement(
+      { ...a, version: '2', questions: [{ ...a.questions[0], content: 'changed' }] },
+      a,
+    ),
   );
   assert.doesNotThrow(() =>
     validateReplacement(
@@ -69,10 +72,14 @@ test('ZIP accepts compiled JSON and independent Markdown sources', async () => {
   assert.deepEqual(await parseBytes(data), pack);
   const { questions, ...manifest } = pack;
   const { content, solution, ...meta } = questions[0];
-  const md = '---\n' + JSON.stringify(meta) + '\n---\n# 題目\n\n' + content + '\n\n# 解析\n\n' + solution;
+  const md =
+    '---\n' + JSON.stringify(meta) + '\n---\n# 題目\n\n' + content + '\n\n# 解析\n\n' + solution;
   assert.deepEqual(
     await parseArchive(
-      zipSync({ 'manifest.json': strToU8(JSON.stringify(manifest)), 'questions/q.md': strToU8(md) }),
+      zipSync({
+        'manifest.json': strToU8(JSON.stringify(manifest)),
+        'questions/q.md': strToU8(md),
+      }),
     ),
     pack,
   );

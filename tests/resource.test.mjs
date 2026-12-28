@@ -1,50 +1,59 @@
-import {test} from 'node:test';
+import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import {readResource} from '../dist/src/resource.js';
+import { readResource } from '../dist/src/resource.js';
 
-test('parallel text reads share work and completed reads do not pin stale data',async t=>{
-  let calls=0;
-  t.mock.method(globalThis,'fetch',async()=>new Response(String(++calls)));
-  const first=readResource('./question.json');
-  const second=readResource('./question.json');
-  assert.equal(first,second);
-  assert.deepEqual(await Promise.all([first,second]),['1','1']);
-  assert.equal(await readResource('./question.json'),'2');
+test('parallel text reads share work and completed reads do not pin stale data', async (t) => {
+  let calls = 0;
+  t.mock.method(globalThis, 'fetch', async () => new Response(String(++calls)));
+  const first = readResource('./question.json');
+  const second = readResource('./question.json');
+  assert.equal(first, second);
+  assert.deepEqual(await Promise.all([first, second]), ['1', '1']);
+  assert.equal(await readResource('./question.json'), '2');
 });
 
-test('text downloads cap retries and release failed entries for manual retry',async t=>{
-  let status=503;
-  const fetch=t.mock.method(globalThis,'fetch',async()=>new Response('test',{status}));
-  await assert.rejects(readResource('./paper.json'),/503/);
-  assert.equal(fetch.mock.callCount(),2);
-  status=404;
-  await assert.rejects(readResource('./paper.json'),/404/);
-  assert.equal(fetch.mock.callCount(),3);
-  status=200;
-  assert.equal(await readResource('./paper.json'),'test');
+test('text downloads cap retries and release failed entries for manual retry', async (t) => {
+  let status = 503;
+  const fetch = t.mock.method(globalThis, 'fetch', async () => new Response('test', { status }));
+  await assert.rejects(readResource('./paper.json'), /503/);
+  assert.equal(fetch.mock.callCount(), 2);
+  status = 404;
+  await assert.rejects(readResource('./paper.json'), /404/);
+  assert.equal(fetch.mock.callCount(), 3);
+  status = 200;
+  assert.equal(await readResource('./paper.json'), 'test');
 });
 
-test('timeout aborts a stalled body, drops the pending request and permits another read',async t=>{
+test('timeout aborts a stalled body, drops the pending request and permits another read', async (t) => {
   let expire;
-  t.mock.method(globalThis,'setTimeout',(callback,ms)=>{
-    assert.equal(ms,15000);
-    expire=callback;
+  t.mock.method(globalThis, 'setTimeout', (callback, ms) => {
+    assert.equal(ms, 15000);
+    expire = callback;
     return 1;
   });
-  t.mock.method(globalThis,'clearTimeout',()=>{});
+  t.mock.method(globalThis, 'clearTimeout', () => {});
   let started;
-  const waiting=new Promise(resolve=>{started=resolve;});
-  const fetch=t.mock.method(globalThis,'fetch',async(_url,{signal})=>new Response(new ReadableStream({
-    start(controller){
-      signal.addEventListener('abort',()=>controller.error(signal.reason));
-      started();
-    }
-  })));
-  const pending=readResource('./slow.json');
+  const waiting = new Promise((resolve) => {
+    started = resolve;
+  });
+  const fetch = t.mock.method(
+    globalThis,
+    'fetch',
+    async (_url, { signal }) =>
+      new Response(
+        new ReadableStream({
+          start(controller) {
+            signal.addEventListener('abort', () => controller.error(signal.reason));
+            started();
+          },
+        }),
+      ),
+  );
+  const pending = readResource('./slow.json');
   await waiting;
   expire();
-  await assert.rejects(pending,{name:'AbortError'});
-  assert.equal(fetch.mock.callCount(),1);
-  fetch.mock.mockImplementation(async()=>new Response('ready'));
-  assert.equal(await readResource('./slow.json'),'ready');
+  await assert.rejects(pending, { name: 'AbortError' });
+  assert.equal(fetch.mock.callCount(), 1);
+  fetch.mock.mockImplementation(async () => new Response('ready'));
+  assert.equal(await readResource('./slow.json'), 'ready');
 });

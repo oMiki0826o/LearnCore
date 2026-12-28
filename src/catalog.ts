@@ -38,11 +38,14 @@ export function examCollections(qs: Question[]) {
     e.questions.push(q);
   }
   return [...m.values()].sort(
-    (a, b) => (b.year ?? 0) - (a.year ?? 0) || a.label.localeCompare(b.label) || a.key.localeCompare(b.key),
+    (a, b) =>
+      (b.year ?? 0) - (a.year ?? 0) || a.label.localeCompare(b.label) || a.key.localeCompare(b.key),
   );
 }
 export function categoryMatches(category: Category, id: string) {
-  return category === 'custom' || subjectIds(category).some((x) => id === x || id.startsWith(x + '-'));
+  return (
+    category === 'custom' || subjectIds(category).some((x) => id === x || id.startsWith(x + '-'))
+  );
 }
 
 export type Course = {

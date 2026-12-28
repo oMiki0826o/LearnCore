@@ -1,4 +1,4 @@
-async () => {
+;async () => {
   const waitFor = async (probe, message) => {
     const deadline = performance.now() + 15000
     while (!probe()) {
@@ -24,13 +24,12 @@ async () => {
   }
   const counts = { exams: 0, graded: 0, skipped: 0 }
   expect(!navigator.onLine, 'This test must be offline')
-  const {expandIndex}=await import('./src/pack-index.js')
+  const { expandIndex } = await import('./src/pack-index.js')
   const entries = await (await fetch('./packs/index.json')).json()
   for (const entry of entries.filter((e) =>
     /^tw-gsat-(chinese|english|math-a|math-b|science|social)$/.test(e.id),
   )) {
-
-    const questions=expandIndex(entry)
+    const questions = expandIndex(entry)
     for (let year = 111; year <= 115; year++) {
       await click('歷屆')
       await click('學測歷屆')
@@ -43,20 +42,31 @@ async () => {
       await waitFor(() => document.querySelector('.session-count'), 'first question')
       let skipped = 0
       for (const [i, summary] of rows.entries()) {
-        await waitFor(() => document.querySelector('.session-count')?.textContent === (i+1)+' / '+rows.length, summary.id+' loaded')
-        const {question:q} = await (await fetch('./packs/content/'+entry.id+'/question-'+summary.id+'.json')).json()
+        await waitFor(
+          () =>
+            document.querySelector('.session-count')?.textContent === i + 1 + ' / ' + rows.length,
+          summary.id + ' loaded',
+        )
+        const { question: q } = await (
+          await fetch('./packs/content/' + entry.id + '/question-' + summary.id + '.json')
+        ).json()
         const counter = document.querySelector('.session-count')
         expect(counter?.textContent === i + 1 + ' / ' + rows.length, q.id + ' position')
         expect(
           document.querySelector('.source')?.textContent.endsWith('第 ' + q.source.number + ' 題'),
           q.id + ' number',
         )
-        await waitFor(() => document.querySelector('.answer-controls')?.hidden === false, q.id + ' controls')
+        await waitFor(
+          () => document.querySelector('.answer-controls')?.hidden === false,
+          q.id + ' controls',
+        )
         const images = [...document.querySelectorAll('.exam-illustration')]
         const refs = [...(q.material?.assets ?? []), ...(q.assets ?? [])]
         expect(
           images.length === refs.length &&
-            images.every((img, j) => img.complete && img.naturalWidth > 0 && img.src.endsWith('/' + refs[j])),
+            images.every(
+              (img, j) => img.complete && img.naturalWidth > 0 && img.src.endsWith('/' + refs[j]),
+            ),
           q.id + ' images',
         )
         const r = q.response
@@ -83,7 +93,7 @@ async () => {
           await click('確認答案')
           expect(document.querySelector('h2.correct')?.textContent === '答對了', q.id + ' grading')
         }
-        await waitFor(() => document.querySelector('.solution-body h3'),q.id+' solution')
+        await waitFor(() => document.querySelector('.solution-body h3'), q.id + ' solution')
         await waitFor(() => button('下一題')?.disabled === false, 'Answer was not saved')
         await click('下一題')
       }

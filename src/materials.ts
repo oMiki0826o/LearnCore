@@ -6,10 +6,17 @@ export function validAssets(value: unknown): value is string[] {
   return (
     Array.isArray(value) &&
     value.length <= 12 &&
-    value.every((name) => typeof name === 'string' && /^[a-zA-Z0-9_-]{1,120}\.(?:webp|png|jpg)$/.test(name))
+    value.every(
+      (name) => typeof name === 'string' && /^[a-zA-Z0-9_-]{1,120}\.(?:webp|png|jpg)$/.test(name),
+    )
   );
 }
-export function renderMaterial(container: HTMLElement, pack: Pack, material: Material, heading: boolean) {
+export function renderMaterial(
+  container: HTMLElement,
+  pack: Pack,
+  material: Material,
+  heading: boolean,
+) {
   const wrap = document.createElement('section');
   wrap.className = heading ? 'question' : 'reading-material';
   const images: HTMLImageElement[] = [];

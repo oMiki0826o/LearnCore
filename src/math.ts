@@ -1,32 +1,90 @@
 // Bounded arithmetic parser: no eval, variables, arbitrary functions or symbolic proofs.
-export function arithmetic(input:string):number|null{
- if(input.length>250)return null;
- let s=input.replace(/\s+/g,'').replace(/−/g,'-').replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/π/g,'pi').replace(/\\pi/g,'pi').replace(/\\times|\\cdot/g,'*').replace(/\\div/g,'/').replace(/\\left|\\right/g,'').replace(/²/g,'^2').replace(/³/g,'^3');
- // Expand innermost TeX fractions and radicals without executing input.
- for(let i=0;i<24;i++){
-  const next=s.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g,'(($1)/($2))').replace(/\\sqrt\{([^{}]+)\}/g,'sqrt($1)').replace(/\^\{([^{}]+)\}/g,'^($1)');
-  if(next===s)break;s=next;
- }
- s=s.replace(/√/g,'sqrt').replace(/sqrt(?=\d)(\d+(?:\.\d+)?)/g,'sqrt($1)');
- const tokens=s.match(/(?:\d+(?:\.\d*)?|\.\d+)|sqrt|pi|[()+\-*/^]/g)??[];
- if(tokens.join('')!==s||!tokens.length||tokens.length>180)return null;
- let p=0,depth=0;
- const take=(t:string)=>tokens[p]===t?(p++,true):false;
- function atom():number{
-  if(++depth>40)throw Error('depth');
-  let v:number;
-  if(take('(')){v=expr();if(!take(')'))throw Error('paren');}
-  else if(take('sqrt')){if(!take('('))throw Error('sqrt');v=Math.sqrt(expr());if(!take(')'))throw Error('paren');}
-  else if(take('pi'))v=Math.PI;
-  else{const t=tokens[p++];if(!t||!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(t))throw Error('number');v=Number(t);}
-  depth--;return v;
- }
- function power():number{const v=atom();return take('^')?Math.pow(v,unary()):v;}
- function unary():number{if(take('+'))return unary();if(take('-'))return -unary();return power();}
- function term():number{let v=unary();for(;;){if(take('*'))v*=unary();else if(take('/'))v/=unary();else if(['(','sqrt','pi'].includes(tokens[p]??''))v*=unary();else break;}return v;}
- function expr():number{let v=term();for(;;){if(take('+'))v+=term();else if(take('-'))v-=term();else return v;}}
- try{const v=expr();return p===tokens.length&&Number.isFinite(v)?v:null;}catch{return null;}
+export function arithmetic(input: string): number | null {
+  if (input.length > 250) return null;
+  let s = input
+    .replace(/\s+/g, '')
+    .replace(/−/g, '-')
+    .replace(/[×·]/g, '*')
+    .replace(/÷/g, '/')
+    .replace(/π/g, 'pi')
+    .replace(/\\pi/g, 'pi')
+    .replace(/\\times|\\cdot/g, '*')
+    .replace(/\\div/g, '/')
+    .replace(/\\left|\\right/g, '')
+    .replace(/²/g, '^2')
+    .replace(/³/g, '^3');
+  // Expand innermost TeX fractions and radicals without executing input.
+  for (let i = 0; i < 24; i++) {
+    const next = s
+      .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '(($1)/($2))')
+      .replace(/\\sqrt\{([^{}]+)\}/g, 'sqrt($1)')
+      .replace(/\^\{([^{}]+)\}/g, '^($1)');
+    if (next === s) break;
+    s = next;
+  }
+  s = s.replace(/√/g, 'sqrt').replace(/sqrt(?=\d)(\d+(?:\.\d+)?)/g, 'sqrt($1)');
+  const tokens = s.match(/(?:\d+(?:\.\d*)?|\.\d+)|sqrt|pi|[()+\-*/^]/g) ?? [];
+  if (tokens.join('') !== s || !tokens.length || tokens.length > 180) return null;
+  let p = 0,
+    depth = 0;
+  const take = (t: string) => (tokens[p] === t ? (p++, true) : false);
+  function atom(): number {
+    if (++depth > 40) throw Error('depth');
+    let v: number;
+    if (take('(')) {
+      v = expr();
+      if (!take(')')) throw Error('paren');
+    } else if (take('sqrt')) {
+      if (!take('(')) throw Error('sqrt');
+      v = Math.sqrt(expr());
+      if (!take(')')) throw Error('paren');
+    } else if (take('pi')) v = Math.PI;
+    else {
+      const t = tokens[p++];
+      if (!t || !/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(t)) throw Error('number');
+      v = Number(t);
+    }
+    depth--;
+    return v;
+  }
+  function power(): number {
+    const v = atom();
+    return take('^') ? Math.pow(v, unary()) : v;
+  }
+  function unary(): number {
+    if (take('+')) return unary();
+    if (take('-')) return -unary();
+    return power();
+  }
+  function term(): number {
+    let v = unary();
+    for (;;) {
+      if (take('*')) v *= unary();
+      else if (take('/')) v /= unary();
+      else if (['(', 'sqrt', 'pi'].includes(tokens[p] ?? '')) v *= unary();
+      else break;
+    }
+    return v;
+  }
+  function expr(): number {
+    let v = term();
+    for (;;) {
+      if (take('+')) v += term();
+      else if (take('-')) v -= term();
+      else return v;
+    }
+  }
+  try {
+    const v = expr();
+    return p === tokens.length && Number.isFinite(v) ? v : null;
+  } catch {
+    return null;
+  }
 }
-export function equivalent(a:string,b:string):boolean{
- const x=arithmetic(a),y=arithmetic(b);return x!==null&&y!==null&&Math.abs(x-y)<=1e-10*Math.max(1,Math.abs(x),Math.abs(y));
+export function equivalent(a: string, b: string): boolean {
+  const x = arithmetic(a),
+    y = arithmetic(b);
+  return (
+    x !== null && y !== null && Math.abs(x - y) <= 1e-10 * Math.max(1, Math.abs(x), Math.abs(y))
+  );
 }

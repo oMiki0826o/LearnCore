@@ -29,7 +29,12 @@ test('six collections cover the five GSAT years, including every objective key',
     for (const exam of exams) {
       const qs = exam.questions;
       assert.equal(qs.length, counts[exam.year - 111]);
-      const scope = { subject, examKey: exam.key, complete: true, readyPapers: [paperKey(qs[0].source)] };
+      const scope = {
+        subject,
+        examKey: exam.key,
+        complete: true,
+        readyPapers: [paperKey(qs[0].source)],
+      };
       assert.equal(
         buildSession(pack.questions, {}, {}, { scope, count: 500, mode: 'exam', now: 0 }).length,
         qs.length,
@@ -72,7 +77,13 @@ test('discover a new 21-question pack with 4 options and a custom exam family', 
   for (let i = 1; i <= 21; i++)
     md(
       folder + '/' + i + '.md',
-      { revision: 1, number: i, topics: ['b', 'c'], custom: i, response: { type: 'single', answer: ['B'] } },
+      {
+        revision: 1,
+        number: i,
+        topics: ['b', 'c'],
+        custom: i,
+        response: { type: 'single', answer: ['B'] },
+      },
       '# 題目\nQuestion\n## 選項\n- A. one\n- B. two\n- C. three\n- D. four\n## 解析\nSolution',
     );
   const [entry] = compileCollection(root + '/packs', root + '/out');
@@ -115,7 +126,9 @@ test('partial credit excludes blank, repeated and nonexistent responses', () => 
 
 test('unrecognized topics stay playable under a stable fallback', () => {
   const q = fixture.questions[0];
-  const pack = parseImport(JSON.stringify({ ...fixture, questions: [{ ...q, topics: ['unmapped'] }] }));
+  const pack = parseImport(
+    JSON.stringify({ ...fixture, questions: [{ ...q, topics: ['unmapped'] }] }),
+  );
   assert.deepEqual(pack.questions[0].topics, ['unclassified']);
   assert.equal(pack.subjects[0].topics.at(-1).id, 'unclassified');
 });
@@ -130,7 +143,8 @@ test('map question preserves the required illustration and all assets resolve', 
       for (const option of q.response.options ?? [])
         assert.doesNotMatch(option.text, /(?:背面[尚還]有試題| - \d+ -$)/);
     }
-    for (const image of refs) assert.ok(readFileSync('dist/packs/assets/' + entry.id + '/' + image).length);
+    for (const image of refs)
+      assert.ok(readFileSync('dist/packs/assets/' + entry.id + '/' + image).length);
   }
 });
 
@@ -148,6 +162,8 @@ test('uninstalled AST subjects expose independent, browsable chapter trees', asy
   ]) {
     const tree = indexTopics(outlines[name]);
     assert.ok(tree.children.get(undefined).length >= 5);
-    assert.ok(tree.children.get(undefined).every((node) => tree.children.get(node.id)?.length >= 2));
+    assert.ok(
+      tree.children.get(undefined).every((node) => tree.children.get(node.id)?.length >= 2),
+    );
   }
 });

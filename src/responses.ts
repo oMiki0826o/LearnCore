@@ -82,12 +82,16 @@ const registry = new Map<string, Handler>([
     'expression',
     {
       valid: (r) =>
-        r.type === 'expression' && text(r.answer) && (r.accepted === undefined || texts(r.accepted)),
+        r.type === 'expression' &&
+        text(r.answer) &&
+        (r.accepted === undefined || texts(r.accepted)),
       score(r, a) {
         if (r.type !== 'expression' || !text(a)) return 0;
         const normalize = (s: string) => s.replace(/\s/g, '');
         return Number(
-          [r.answer, ...(r.accepted ?? [])].some((x) => normalize(x) === normalize(a) || equivalent(x, a)),
+          [r.answer, ...(r.accepted ?? [])].some(
+            (x) => normalize(x) === normalize(a) || equivalent(x, a),
+          ),
         );
       },
     },

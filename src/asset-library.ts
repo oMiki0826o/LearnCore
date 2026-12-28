@@ -9,7 +9,8 @@ const formats: Record<string, [string, number[]]> = {
 };
 
 export function encodeImage(name: string, data: Uint8Array) {
-  if (!validAssets([name]) || !data.length || data.length > 5000000) throw Error('圖檔名稱或大小無效');
+  if (!validAssets([name]) || !data.length || data.length > 5000000)
+    throw Error('圖檔名稱或大小無效');
   const [mime, signature] = formats[name.split('.')[1]];
   if (
     signature.some((byte, i) => data[i] !== byte) ||
@@ -17,11 +18,14 @@ export function encodeImage(name: string, data: Uint8Array) {
   )
     throw Error('圖檔格式無效');
   let binary = '';
-  for (let i = 0; i < data.length; i += 8192) binary += String.fromCharCode(...data.subarray(i, i + 8192));
+  for (let i = 0; i < data.length; i += 8192)
+    binary += String.fromCharCode(...data.subarray(i, i + 8192));
   return 'data:' + mime + ';base64,' + btoa(binary);
 }
 export function validateAssets(pack: Pack, bundled: boolean) {
-  const refs = new Set(pack.questions.flatMap((q) => [...(q.assets ?? []), ...(q.material?.assets ?? [])]));
+  const refs = new Set(
+    pack.questions.flatMap((q) => [...(q.assets ?? []), ...(q.material?.assets ?? [])]),
+  );
   const library = pack.images;
   if (library === undefined && bundled) return;
   if (library !== undefined && (!library || typeof library !== 'object' || Array.isArray(library)))

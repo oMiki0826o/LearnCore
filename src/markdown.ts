@@ -10,7 +10,8 @@ export function frontMatter(raw: string, path: string) {
   } catch {
     throw Error('Markdown 前置資料必須為 JSON 相容 YAML：' + path);
   }
-  if (!meta || typeof meta !== 'object' || Array.isArray(meta)) throw Error('Markdown 前置資料無效：' + path);
+  if (!meta || typeof meta !== 'object' || Array.isArray(meta))
+    throw Error('Markdown 前置資料無效：' + path);
   return { meta: meta as Record<string, unknown>, body: match[2].trim() };
 }
 
@@ -40,7 +41,8 @@ export function parseMarkdown(raw: string, path: string) {
         if (!match) throw Error('選項格式錯誤：' + path);
         return { id: match[1], text: match[2].trim() };
       });
-    if (meta.response && typeof meta.response === 'object') meta.response = { ...meta.response, options };
+    if (meta.response && typeof meta.response === 'object')
+      meta.response = { ...meta.response, options };
     else meta.options = options;
   }
   return { ...meta, content, solution, ...(sections.has('提示') ? { hint: section('提示') } : {}) };

@@ -65,7 +65,9 @@ export function validFigure(v: unknown): v is ScatterFigure {
     [f.xMin, f.xMax, f.yMin, f.yMax].every((n) => Number.isFinite(n) && Math.abs(n) <= 1000000) &&
     f.xMin < f.xMax &&
     f.yMin < f.yMax &&
-    [f.xLabel, f.yLabel, f.alt].every((x) => typeof x === 'string' && x.length > 0 && x.length <= 500) &&
+    [f.xLabel, f.yLabel, f.alt].every(
+      (x) => typeof x === 'string' && x.length > 0 && x.length <= 500,
+    ) &&
     Array.isArray(f.points) &&
     f.points.length > 0 &&
     f.points.length <= 1000 &&
@@ -185,10 +187,13 @@ export function parsePack(value: unknown): Pack {
     const s = q.source;
     if (
       !s ||
-      (s.family !== undefined && (!str(s.family) || !/^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$/.test(s.family))) ||
+      (s.family !== undefined &&
+        (!str(s.family) || !/^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$/.test(s.family))) ||
       (s.examId !== undefined && !str(s.examId)) ||
       (s.examQuestionCount !== undefined &&
-        (!Number.isInteger(s.examQuestionCount) || s.examQuestionCount < 1 || s.examQuestionCount > 500)) ||
+        (!Number.isInteger(s.examQuestionCount) ||
+          s.examQuestionCount < 1 ||
+          s.examQuestionCount > 500)) ||
       (s.groupId !== undefined && !str(s.groupId)) ||
       (s.page !== undefined && (!Number.isInteger(s.page) || s.page < 1 || s.page > 100)) ||
       !['official', 'mock', 'demo'].includes(s.kind) ||
@@ -204,7 +209,10 @@ export function parsePack(value: unknown): Pack {
     )
       return fail();
 
-    if (s.paperSha256 !== undefined && (!str(s.paperSha256) || !/^[0-9a-f]{64}$/.test(s.paperSha256)))
+    if (
+      s.paperSha256 !== undefined &&
+      (!str(s.paperSha256) || !/^[0-9a-f]{64}$/.test(s.paperSha256))
+    )
       return fail();
 
     if (s.objectiveOnly !== undefined && typeof s.objectiveOnly !== 'boolean') return fail();
@@ -228,11 +236,13 @@ export function parsePack(value: unknown): Pack {
 
     if (q.scoring !== undefined && !['partial', 'exact'].includes(q.scoring)) return fail();
 
-    if (q.contentMode !== undefined && !['inline', 'reference', 'pdf'].includes(q.contentMode)) return fail();
+    if (q.contentMode !== undefined && !['inline', 'reference', 'pdf'].includes(q.contentMode))
+      return fail();
     if (
       (q.title !== undefined && !str(q.title)) ||
       (q.transcription !== undefined && !str(q.transcription)) ||
-      (q.solutionStatus !== undefined && !['draft', 'reviewed', 'answer-key'].includes(q.solutionStatus))
+      (q.solutionStatus !== undefined &&
+        !['draft', 'reviewed', 'answer-key'].includes(q.solutionStatus))
     )
       return fail();
     for (const rs of [s.regions, s.groupRegions])

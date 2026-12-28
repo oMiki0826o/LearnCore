@@ -24,7 +24,10 @@ export function indexTopics(topics: Topic[]) {
   return { nodes, children, descendants };
 }
 
-export function indexQuestions<T extends { topics: string[] }>(subject: { topics: Topic[] }, questions: T[]) {
+export function indexQuestions<T extends { topics: string[] }>(
+  subject: { topics: Topic[] },
+  questions: T[],
+) {
   const { nodes } = indexTopics(subject.topics);
   const result = new Map<string, T[]>();
   for (const q of questions) {

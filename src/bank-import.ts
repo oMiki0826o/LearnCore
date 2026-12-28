@@ -1,4 +1,4 @@
-import {safeId} from './identifiers.js';
+import { safeId } from './identifiers.js';
 import { parseMarkdown } from './markdown.js';
 import { encodeImage, validateAssets } from './asset-library.js';
 import { unzip } from 'fflate';
@@ -56,7 +56,9 @@ export function parseImport(raw: string, bundled = false): Pack {
       ...(r.type === 'single' || r.type === 'multiple' ? r.options.map((o) => o.text) : []),
     ];
     if (
-      texts.some((t) => /\\(?:href|url|html\w*|require|includegraphics|style|class|cssId|unicode)\b/i.test(t))
+      texts.some((t) =>
+        /\\(?:href|url|html\w*|require|includegraphics|style|class|cssId|unicode)\b/i.test(t),
+      )
     )
       throw Error('題庫含不支援的 TeX 指令：' + q.id);
     if (r.type === 'single' || r.type === 'multiple') {
@@ -91,7 +93,9 @@ export function validateReplacement(next: Pack, previous?: Pack) {
   const old = new Map(previous.questions.map((q) => [q.id, q]));
   // Shared material may change in place. Compare its bytes once per filename.
   const changedImages = new Set(
-    Object.keys(previous.images ?? {}).filter((name) => previous.images?.[name] !== next.images?.[name]),
+    Object.keys(previous.images ?? {}).filter(
+      (name) => previous.images?.[name] !== next.images?.[name],
+    ),
   );
   for (const q of next.questions) {
     const before = old.get(q.id);
@@ -100,7 +104,10 @@ export function validateReplacement(next: Pack, previous?: Pack) {
     const imageChanged =
       before.assets?.some((name) => changedImages.has(name)) ||
       before.material?.assets?.some((name) => changedImages.has(name));
-    if (q.revision === before.revision && (imageChanged || JSON.stringify(q) !== JSON.stringify(before)))
+    if (
+      q.revision === before.revision &&
+      (imageChanged || JSON.stringify(q) !== JSON.stringify(before))
+    )
       throw Error('題目變更時必須提高 revision：' + q.id);
   }
   if (next.version === previous.version && JSON.stringify(next) !== JSON.stringify(previous))
@@ -151,7 +158,8 @@ export async function parseArchive(data: Uint8Array): Promise<Pack> {
           filter(file) {
             if (++entries > 5001) throw Error('ZIP 檔案數超過上限');
             const name = file.name;
-            if ((name === 'questions/' || name === 'assets/') && file.originalSize === 0) return false;
+            if ((name === 'questions/' || name === 'assets/') && file.originalSize === 0)
+              return false;
             if (
               !/^(?:assets\/[A-Za-z0-9_-]{1,120}\.(?:webp|jpg|png)|pack\.json|manifest\.json|questions\/[A-Za-z0-9][A-Za-z0-9._-]{0,127}\.(?:md|json))$/.test(
                 name,
@@ -181,7 +189,8 @@ export async function parseArchive(data: Uint8Array): Promise<Pack> {
     }
   });
   for (const [name, size] of seen) {
-    if (!Object.hasOwn(files, name) || files[name].length !== size) throw Error('ZIP 檔案大小不符：' + name);
+    if (!Object.hasOwn(files, name) || files[name].length !== size)
+      throw Error('ZIP 檔案大小不符：' + name);
   }
   const images = Object.entries(files).filter(([path]) => path.startsWith('assets/'));
   function withImages(pack: Record<string, unknown>) {
@@ -216,7 +225,9 @@ export async function parseArchive(data: Uint8Array): Promise<Pack> {
     .filter((n) => n.startsWith('questions/'))
     .sort()
     .map((path) =>
-      path.endsWith('.md') ? parseMarkdown(decode(files[path]), path) : JSON.parse(decode(files[path])),
+      path.endsWith('.md')
+        ? parseMarkdown(decode(files[path]), path)
+        : JSON.parse(decode(files[path])),
     );
   return withImages({ ...manifest, questions });
 }

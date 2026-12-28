@@ -3,7 +3,7 @@ import { planPractice, type ReviewState } from './adaptive.js';
 import { paperKey, type Question, type Subject } from './core.js';
 export type Mode = 'exam' | 'mixed' | 'adaptive' | 'wrong' | 'timed' | 'streak';
 export type Scope = {
-  questionId?:string;
+  questionId?: string;
   subject: string;
   subjects?: readonly string[];
   family?: ExamFamily;
@@ -14,7 +14,13 @@ export type Scope = {
   paper?: boolean;
   readyPapers?: readonly string[];
 };
-export type SessionOptions = { mode: Mode; scope: Scope; count: number; now: number; random?: () => number };
+export type SessionOptions = {
+  mode: Mode;
+  scope: Scope;
+  count: number;
+  now: number;
+  random?: () => number;
+};
 export const questionKey = (q: Question) => q.id + ':' + q.revision;
 export function scoped(questions: Question[], scope: Scope): Question[] {
   const topics = new Set(scope.topics);
@@ -23,8 +29,10 @@ export function scoped(questions: Question[], scope: Scope): Question[] {
       questions
         .filter(
           (q) =>
-            (!scope.questionId || q.id===scope.questionId) &&
-            (scope.subjects?.length ? scope.subjects.includes(q.subject) : q.subject === scope.subject) &&
+            (!scope.questionId || q.id === scope.questionId) &&
+            (scope.subjects?.length
+              ? scope.subjects.includes(q.subject)
+              : q.subject === scope.subject) &&
             (!scope.family || examFamily(q.source) === scope.family) &&
             (!scope.examKey || examKey(q.source) === scope.examKey) &&
             (!scope.year || q.source.year === scope.year) &&
@@ -39,7 +47,9 @@ export function eligible(questions: Question[], scope: Scope): Question[] {
     scope.paper
       ? q.contentMode === 'pdf'
       : (q.contentMode ?? 'inline') === 'inline' ||
-        (q.contentMode === 'pdf' && !!q.source.url && !!scope.readyPapers?.includes(paperKey(q.source))),
+        (q.contentMode === 'pdf' &&
+          !!q.source.url &&
+          !!scope.readyPapers?.includes(paperKey(q.source))),
   );
 }
 export function scopeCounts(questions: Question[], scope: Scope) {
@@ -64,7 +74,9 @@ export function buildSession(
   reviews: ReviewState,
   opts: SessionOptions,
 ): Question[] {
-  const limit = Number.isFinite(opts.count) ? Math.max(0, Math.min(500, Math.floor(opts.count))) : 20;
+  const limit = Number.isFinite(opts.count)
+    ? Math.max(0, Math.min(500, Math.floor(opts.count)))
+    : 20;
   let qs = eligible(questions, opts.scope);
   if (
     opts.scope.complete &&
@@ -101,26 +113,35 @@ export function buildSession(
   for (const block of blocks) {
     if (out.length + block.length <= limit)
       out.push(
-        ...block.sort((a, b) => a.source.number.localeCompare(b.source.number, undefined, { numeric: true })),
+        ...block.sort((a, b) =>
+          a.source.number.localeCompare(b.source.number, undefined, { numeric: true }),
+        ),
       );
   }
   if (!out.length && limit > 0 && blocks.length) return blocks[0].slice(0, limit);
   return out;
 }
-export function isPartial(credit?:number|null){
-  return credit!=null && credit>0 && credit<1;
+export function isPartial(credit?: number | null) {
+  return credit != null && credit > 0 && credit < 1;
 }
-export function validResults(results:unknown,partial=0):results is (boolean|null)[]{
-  return Array.isArray(results) && results.every(x=>x===null || typeof x==='boolean') &&
-    Number.isSafeInteger(partial) && partial>=0 && partial<=results.filter(x=>x===false).length;
+export function validResults(results: unknown, partial = 0): results is (boolean | null)[] {
+  return (
+    Array.isArray(results) &&
+    results.every((x) => x === null || typeof x === 'boolean') &&
+    Number.isSafeInteger(partial) &&
+    partial >= 0 &&
+    partial <= results.filter((x) => x === false).length
+  );
 }
-export function summary(results: (boolean | null)[],partial=0) {
-  if(!validResults(results,partial)) throw Error('場次評分無效');
-  const skipped=results.filter(x=>x===null).length;
+export function summary(results: (boolean | null)[], partial = 0) {
+  if (!validResults(results, partial)) throw Error('場次評分無效');
+  const skipped = results.filter((x) => x === null).length;
   return {
     correct: results.filter((x) => x === true).length,
-    wrong: results.filter((x) => x === false).length-partial,
-    partial, skipped, completed:results.length-skipped,
+    wrong: results.filter((x) => x === false).length - partial,
+    partial,
+    skipped,
+    completed: results.length - skipped,
     total: results.length,
   };
 }

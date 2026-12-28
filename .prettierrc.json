@@ -1,0 +1,8 @@
+{
+  "singleQuote": true,
+  "printWidth": 100,
+  "trailingComma": "all",
+  "overrides": [
+    { "files": "tests/offline-collection.js", "options": { "semi": false } }
+  ]
+}

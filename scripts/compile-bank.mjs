@@ -31,7 +31,11 @@ function curriculum(path) {
     const match = line.match(/^(#+)\s+(.+?)\s+\{#([\w.-]+)\}\s*$/);
     if (!match || match[1].length > stack.length + 1) throw Error('Invalid curriculum: ' + line);
     stack.length = match[1].length - 1;
-    topics.push({ id: match[3], name: match[2], ...(stack.length ? { parentId: stack.at(-1) } : {}) });
+    topics.push({
+      id: match[3],
+      name: match[2],
+      ...(stack.length ? { parentId: stack.at(-1) } : {}),
+    });
     stack.push(match[3]);
   }
   return topics;
@@ -53,12 +57,15 @@ export function compileBank(root) {
       },
     ];
   const questions = [];
-  const topicIds = new Map(manifest.subjects.map((s) => [s.id, new Set(s.topics.map((t) => t.id))]));
+  const topicIds = new Map(
+    manifest.subjects.map((s) => [s.id, new Set(s.topics.map((t) => t.id))]),
+  );
   const exams = join(root, 'exams');
   const folders = directories(exams);
   if (
     manifest.years &&
-    (manifest.years.length !== folders.length || folders.some((y) => !manifest.years.includes(Number(y))))
+    (manifest.years.length !== folders.length ||
+      folders.some((y) => !manifest.years.includes(Number(y))))
   )
     throw Error('Exam inventory mismatch');
   for (const folder of folders) {
@@ -102,7 +109,8 @@ export function compileBank(root) {
     for (const k of keys) {
       const number = String(k.number),
         o = records.get(number);
-      if (!o || !records.delete(number)) throw Error('Missing or repeated record: ' + folder + '/' + number);
+      if (!o || !records.delete(number))
+        throw Error('Missing or repeated record: ' + folder + '/' + number);
       if (e.keys && o.response) throw Error('Conflicting answer sources: ' + number);
       const type = k.type ?? o.type;
       const response = o.response ?? {
@@ -182,7 +190,8 @@ export function compileCollection(root = 'database/packs', out = 'dist/packs') {
       for (const asset of assets) {
         const path = join(src, asset),
           stat = lstatSync(path);
-        if (!stat.isFile() || !stat.size || stat.size > 5000000) throw Error('Invalid image: ' + asset);
+        if (!stat.isFile() || !stat.size || stat.size > 5000000)
+          throw Error('Invalid image: ' + asset);
         copyFileSync(path, join(dest, asset));
       }
     }
@@ -214,7 +223,10 @@ function compileCatalog() {
   }
   const json = JSON.stringify({ ...meta, outlines });
   mkdirSync('dist/src', { recursive: true });
-  writeFileSync('dist/src/catalog-data.js', 'export default JSON.parse(' + JSON.stringify(json) + ');\n');
+  writeFileSync(
+    'dist/src/catalog-data.js',
+    'export default JSON.parse(' + JSON.stringify(json) + ');\n',
+  );
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   compileCatalog();
