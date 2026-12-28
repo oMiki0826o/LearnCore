@@ -1,9 +1,10 @@
-import {pageHistory,swipeBack} from './page-history.js';
-import {announcements} from './announcements.js';
-import {chapterBrowser} from './chapter-browser.js';
-import {installGuide,information} from './extras.js';
-import {offlineControls,bankBytes,checkedAnswers} from './collection.js';
-import {historyRows,warning} from './learning.js';
+import { describeIssue, issues } from './issues.js';
+import { pageHistory, swipeBack } from './page-history.js';
+import { announcements } from './announcements.js';
+import { chapterBrowser } from './chapter-browser.js';
+import { installGuide, information } from './extras.js';
+import { offlineControls, bankBytes, checkedAnswers } from './collection.js';
+import { historyRows, warning } from './learning.js';
 import {
   additionalCategories,
   outlines,
@@ -37,7 +38,16 @@ import {
 import { fileImport, fetchImport, validateReplacement } from './bank-import.js';
 import { collection, bundled, bundledFamilies, bundledSubjects } from './collection.js';
 import { indexTopics, indexQuestions } from './curriculum.js';
-import { getBank, listBanks, putBank, deleteBank, rollbackIds, rollbackBank } from './bank-store.js';
+import {
+  bankListState,
+  recoveryFile,
+  getBank,
+  listBanks,
+  putBank,
+  deleteBank,
+  rollbackState,
+  rollbackBank,
+} from './bank-store.js';
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text = '', cls = '') => {
   const e = document.createElement(tag);
   e.textContent = text;
@@ -53,10 +63,10 @@ const btn = (text: string, fn: () => void, cls = '') => {
 type Tab = 'study' | 'years' | 'stats' | 'settings';
 type Route = {
   tab: Tab;
-  details?:Pack;
-  news?:boolean;
-  outline?:{subject:string;title:string;parent?:string};
-  expandedNews?:boolean;
+  details?: Pack;
+  news?: boolean;
+  outline?: { subject: string; title: string; parent?: string };
+  expandedNews?: boolean;
   subject?: string;
   group?: string;
   topic?: string;
@@ -74,10 +84,10 @@ type Ports = {
   builtin: () => Pack;
   readyPapers: () => readonly string[];
   refreshPapers: () => Promise<void>;
-  credit:(q:Question,bank:string)=>number|undefined;
-  attempts:(q:Question,bank:string)=>number;
-  known: (q: Question,bank?:string) => boolean | undefined;
-  due: (q: Question,bank?:string) => boolean;
+  credit: (q: Question, bank: string) => number | undefined;
+  attempts: (q: Question, bank: string) => number;
+  known: (q: Question, bank?: string) => boolean | undefined;
+  due: (q: Question, bank?: string) => boolean;
   start: (scope: Scope, mode: Mode, count: number) => boolean;
   resume: () => boolean;
   canResume: () => boolean;
@@ -161,7 +171,8 @@ Object.assign(icons, {
   physics: 'M12 2v20 M2 12h20 M5 5l14 14 M19 5L5 19',
   chemistry: 'M9 3h6 M10 3v7l-6 9h16l-6-9V3 M7 15h10',
   biology: 'M5 20c0-10 3-15 15-16 0 12-6 16-15 16 M5 20l9-9',
-  'earth-science': 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M3 12h18 M12 3c-5 5-5 13 0 18 M12 3c5 5 5 13 0 18',
+  'earth-science':
+    'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M3 12h18 M12 3c-5 5-5 13 0 18 M12 3c5 5 5 13 0 18',
   history: 'M3 9l9-6 9 6H3 M6 10v9 M12 10v9 M18 10v9 M3 21h18',
   geography: 'M4 20l5-16 6 16 5-16 M4 20l5-3 6 3 5-3',
   civics: 'M12 3v18 M4 7h16 M6 7l-4 8h8z M18 7l-4 8h8z',
@@ -178,8 +189,11 @@ function iconBox(name: string) {
 }
 export function createNavigation(p: Ports) {
   async function availableBanks(category?: Category) {
-    const local = await listBanks().catch(() => {warning('無法讀取本機題庫');return [];});
-    if(category==='custom') return local.filter(b=>!bundled(b.id));
+    const local = await listBanks().catch(() => {
+      warning(describeIssue('LC-101'));
+      return [];
+    });
+    if (category === 'custom') return local.filter((b) => !bundled(b.id));
     const included = await collection(
       (e) => !category || e.subjects.some((s) => belongs(category, s)),
     );
@@ -188,45 +202,60 @@ export function createNavigation(p: Ports) {
   let route: Route = { tab: 'study' };
   let renderId = 0;
   let notice = '';
-  let displayed=p.pack();
-  let inPractice=false;
-  let restoring=false;
-  const pages=pageHistory(p.root,()=>render(),()=>inPractice?undefined:capture());
-  function capture(){
-    const previous=route;
-    const bank=displayed;
-    const y=window.scrollY;
-    const opened=[...p.root.querySelectorAll('details[open]>summary')].map(el=>el.textContent);
-    return ()=>{
-      if(inPractice){
-        restoring=true;
+  let displayed = p.pack();
+  let inPractice = false;
+  let restoring = false;
+  const pages = pageHistory(
+    p.root,
+    () => render(),
+    () => (inPractice ? undefined : capture()),
+  );
+  function capture() {
+    const previous = route;
+    const bank = displayed;
+    const y = window.scrollY;
+    const opened = [...p.root.querySelectorAll('details[open]>summary')].map(
+      (el) => el.textContent,
+    );
+    return () => {
+      if (inPractice) {
+        restoring = true;
         p.root.querySelector<HTMLButtonElement>('.back-button')?.click();
-        restoring=false;
-        inPractice=false;
+        restoring = false;
+        inPractice = false;
       }
-      route=previous;
-      if(bank && bank.id!==p.pack().id && (route.subject||route.course))p.activate(bank);
+      route = previous;
+      if (bank && bank.id !== p.pack().id && (route.subject || route.course)) p.activate(bank);
       render();
-      const token=renderId;
-      const resume=()=>{
-        if(renderId!==token)return;
-        for(const summary of p.root.querySelectorAll('details>summary')){
-          if(opened.includes(summary.textContent)) (summary.parentElement as HTMLDetailsElement).open=true;
+      const token = renderId;
+      const resume = () => {
+        if (renderId !== token) return;
+        for (const summary of p.root.querySelectorAll('details>summary')) {
+          if (opened.includes(summary.textContent))
+            (summary.parentElement as HTMLDetailsElement).open = true;
         }
-        window.scrollTo(0,y);
+        window.scrollTo(0, y);
       };
       requestAnimationFrame(resume);
-      if(route.tab==='settings'||route.tab==='stats')setTimeout(resume,100);
+      if (route.tab === 'settings' || route.tab === 'stats') setTimeout(resume, 100);
     };
   }
-  function remember(){pages.push(capture());}
-  swipeBack(p.root,()=>{
-    const button=p.root.querySelector<HTMLButtonElement>('.page-head .icon-button,.back-button,.finish-panel .big-action');
-    if(button)button.click();
-    else if(!inPractice)pages.back();
+  function remember() {
+    pages.push(capture());
+  }
+  swipeBack(p.root, () => {
+    const button = p.root.querySelector<HTMLButtonElement>(
+      '.page-head .icon-button,.back-button,.finish-panel .big-action',
+    );
+    if (button) button.click();
+    else if (!inPractice) pages.back();
   });
   const go = (r: Route) => {
-    if(!restoring && !(r.tab===route.tab && Object.keys(r).length===1 && Object.keys(route).length===1))remember();
+    if (
+      !restoring &&
+      !(r.tab === route.tab && Object.keys(r).length === 1 && Object.keys(route).length === 1)
+    )
+      remember();
     route = r;
     render();
   };
@@ -235,10 +264,14 @@ export function createNavigation(p: Ports) {
     family: route.family,
     ...extra,
   });
-  const direct = (scope: Scope) => eligible(p.pack().questions, { ...scope, readyPapers: p.readyPapers() });
+  const direct = (scope: Scope) =>
+    eligible(p.pack().questions, { ...scope, readyPapers: p.readyPapers() });
   const all = (scope: Scope) => scoped(p.pack().questions, scope);
   const countLabel = (scope: Scope, bank = p.pack()) => {
-    const { total, available } = scopeCounts(bank.questions, { ...scope, readyPapers: p.readyPapers() });
+    const { total, available } = scopeCounts(bank.questions, {
+      ...scope,
+      readyPapers: p.readyPapers(),
+    });
     return t('{total} 題收錄 · {available} 題可練習', { total, available });
   };
   const counts = (qs: Question[]) => ({
@@ -269,7 +302,13 @@ export function createNavigation(p: Ports) {
     const h = el('header', '', 'page-head');
     const row = el('div', '', 'page-title');
     if (back) {
-      const b = btn('', () => { if(!pages.back())back(); }, 'icon-button');
+      const b = btn(
+        '',
+        () => {
+          if (!pages.back()) back();
+        },
+        'icon-button',
+      );
       b.setAttribute('aria-label', t('返回'));
       b.append(icon('back'));
       row.append(b);
@@ -281,7 +320,13 @@ export function createNavigation(p: Ports) {
     h.append(row);
     p.root.append(h);
   }
-  function card(title: string, subtitle: string, action: () => void, symbol: string, qs?: Question[]) {
+  function card(
+    title: string,
+    subtitle: string,
+    action: () => void,
+    symbol: string,
+    qs?: Question[],
+  ) {
     const b = btn('', action, 'browse-card');
     const row = el('div', '', 'browse-card-row'),
       badge = el('span', /^\d+$/.test(symbol) ? symbol : '', 'subject-icon');
@@ -339,7 +384,9 @@ export function createNavigation(p: Ports) {
   }
   function paperManager(items: Question[]) {
     const papers = new Map(
-      items.filter((q) => q.contentMode === 'pdf' && q.source.url).map((q) => [paperKey(q.source), q.source]),
+      items
+        .filter((q) => q.contentMode === 'pdf' && q.source.url)
+        .map((q) => [paperKey(q.source), q.source]),
     );
     if (!papers.size) return;
     const section = el('section', '', 'import-panel');
@@ -400,7 +447,11 @@ export function createNavigation(p: Ports) {
     const box = el('section', '', 'overview-panel');
     box.append(
       el('div', countLabel(scope), 'overview-number'),
-      el('p', t('{correct} 題已答對 · {seen} 題已作答', { correct: c.correct, seen: c.seen }), 'muted'),
+      el(
+        'p',
+        t('{correct} 題已答對 · {seen} 題已作答', { correct: c.correct, seen: c.seen }),
+        'muted',
+      ),
       progress(all(scope)),
     );
     p.root.append(box, modes(scope));
@@ -424,7 +475,10 @@ export function createNavigation(p: Ports) {
         () => launch({ ...scope, complete: true }, 'exam', 500),
         'wide',
       );
-      full.disabled = !completePaper(p.pack().questions, { ...scope, readyPapers: p.readyPapers() });
+      full.disabled = !completePaper(p.pack().questions, {
+        ...scope,
+        readyPapers: p.readyPapers(),
+      });
       p.root.append(full);
       if (full.disabled) p.root.append(el('p', t('完整試卷尚未驗收'), 'muted'));
     }
@@ -475,9 +529,9 @@ export function createNavigation(p: Ports) {
       grid.append(b);
     }
     p.root.append(grid);
-    installGuide(p.root,true);
+    installGuide(p.root, true);
   }
-  function outline(subject: string, title: string, parent?:string) {
+  function outline(subject: string, title: string, parent?: string) {
     const topics = outlines[subject];
     if (!Array.isArray(topics)) {
       go({ tab: 'settings' });
@@ -486,12 +540,17 @@ export function createNavigation(p: Ports) {
     const tree = indexTopics(topics);
     top(
       parent ? tree.nodes.get(parent)!.name : title,
-      () => go({tab:'study',category:route.category}),
+      () => go({ tab: 'study', category: route.category }),
       t('尚未安裝題庫'),
     );
     p.root.append(el('p', t('可瀏覽章節，安裝題庫後即可練習。'), 'muted'));
     for (const child of tree.children.get(parent) ?? []) {
-      const button = card(child.name, t('尚未安裝題庫'), () => go({...route,outline:{subject,title,parent:child.id}}), 'exam');
+      const button = card(
+        child.name,
+        t('尚未安裝題庫'),
+        () => go({ ...route, outline: { subject, title, parent: child.id } }),
+        'exam',
+      );
       button.disabled = !tree.children.has(child.id);
       p.root.append(button);
     }
@@ -511,7 +570,9 @@ export function createNavigation(p: Ports) {
               (s) =>
                 (!category || belongs(category, s)) &&
                 (!family ||
-                  bank.questions.some((q) => q.subject === s.id && examFamily(q.source) === family)),
+                  bank.questions.some(
+                    (q) => q.subject === s.id && examFamily(q.source) === family,
+                  )),
             )
             .map((subject) => ({ bank, subject })),
         );
@@ -524,7 +585,12 @@ export function createNavigation(p: Ports) {
           for (const s of cfg.subjects) {
             const matches = candidates.filter((x) => x.subject.id === s.id);
             if (!matches.length) {
-              const row = card(t(s.label), t('尚未安裝題庫'), () => go({...route,outline:{subject:s.id,title:t(s.label)}}), s.id);
+              const row = card(
+                t(s.label),
+                t('尚未安裝題庫'),
+                () => go({ ...route, outline: { subject: s.id, title: t(s.label) } }),
+                s.id,
+              );
               list.append(row);
             } else
               for (const { bank, subject } of matches)
@@ -562,7 +628,9 @@ export function createNavigation(p: Ports) {
             );
         if (category === 'science' || category === 'social') {
           for (const bank of banks) {
-            const subjects = candidates.filter((x) => x.bank.id === bank.id).map((x) => x.subject.id);
+            const subjects = candidates
+              .filter((x) => x.bank.id === bank.id)
+              .map((x) => x.subject.id);
             if (subjects.length > 1) {
               const scope: Scope = { subject: subjects[0], subjects, family };
               const count = scopeCounts(bank.questions, { ...scope, readyPapers: p.readyPapers() });
@@ -575,7 +643,8 @@ export function createNavigation(p: Ports) {
                       .map((s) => s.name)
                       .join(' · '),
                     () => {
-                      if (p.pack().id !== bank.id) p.activate(bank.id === p.builtin().id ? null : bank);
+                      if (p.pack().id !== bank.id)
+                        p.activate(bank.id === p.builtin().id ? null : bank);
                       launch(scope, 'mixed', 20);
                     },
                     'mixed',
@@ -589,7 +658,12 @@ export function createNavigation(p: Ports) {
             for (const cat of category ? [category] : (['science', 'social'] as const)) {
               const ids = bank.subjects.filter((s) => categoryMatches(cat, s.id)).map((s) => s.id);
               if (ids.length < 2) continue;
-              const scope: Scope = { subject: ids[0], subjects: ids, family, readyPapers: p.readyPapers() };
+              const scope: Scope = {
+                subject: ids[0],
+                subjects: ids,
+                family,
+                readyPapers: p.readyPapers(),
+              };
               for (const exam of examCollections(scoped(bank.questions, scope))) {
                 if (new Set(exam.questions.map((q) => q.subject)).size < 2) continue;
                 const full = { ...scope, examKey: exam.key, complete: true };
@@ -603,7 +677,8 @@ export function createNavigation(p: Ports) {
                       .map((s) => s.name)
                       .join(' · '),
                     () => {
-                      if (p.pack().id !== bank.id) p.activate(bank.id === p.builtin().id ? null : bank);
+                      if (p.pack().id !== bank.id)
+                        p.activate(bank.id === p.builtin().id ? null : bank);
                       launch(full, 'exam', 500);
                     },
                     'exam',
@@ -617,7 +692,7 @@ export function createNavigation(p: Ports) {
         list.append(btn(t('前往題庫管理'), () => go({ tab: 'settings' }), 'setting-row'));
       })
       .catch(() => {
-        if (id === renderId) list.append(el('p', t('無法讀取本機題庫'), 'notice'));
+        if (id === renderId) list.append(el('p', t(describeIssue('LC-101')), 'notice'));
       });
   }
   function coursePage(course: Course) {
@@ -632,29 +707,48 @@ export function createNavigation(p: Ports) {
 
         const matches = banks.flatMap((bank) =>
           bank.subjects
-            .filter((s) => bank.questions.some((q) => q.subject === s.id && courseMatches(course, q)))
+            .filter((s) =>
+              bank.questions.some((q) => q.subject === s.id && courseMatches(course, q)),
+            )
             .map((subject) => ({ bank, subject })),
         );
         const open = (bank: Pack, s: Subject, group?: string) => {
           if (p.pack().id !== bank.id) p.activate(bank.id === p.builtin().id ? null : bank);
-          go({ tab: 'study', category, course: course.id, family: course.family, subject: s.id, group });
+          go({
+            tab: 'study',
+            category,
+            course: course.id,
+            family: course.family,
+            subject: s.id,
+            group,
+          });
         };
         if (!course.integrated && !matches.length && course.disciplines.length === 1) {
-          route={...route,outline:{subject:course.disciplines[0],title:t(course.label)}};
+          route = { ...route, outline: { subject: course.disciplines[0], title: t(course.label) } };
           render();
           return;
         }
         if (!course.integrated && matches.length === 1) {
-          const {bank,subject}=matches[0];
-          if(p.pack().id!==bank.id)p.activate(bank);
-          route={tab:'study',category,course:course.id,family:course.family,subject:subject.id};
+          const { bank, subject } = matches[0];
+          if (p.pack().id !== bank.id) p.activate(bank);
+          route = {
+            tab: 'study',
+            category,
+            course: course.id,
+            family: course.family,
+            subject: subject.id,
+          };
           render();
           return;
         }
         if (course.integrated) {
-          for (const { bank, subject } of matches.filter((x) => x.subject.id === course.integrated)) {
+          for (const { bank, subject } of matches.filter(
+            (x) => x.subject.id === course.integrated,
+          )) {
             const scope: Scope = { subject: subject.id, family: course.family };
-            list.append(card(t('全部練習'), countLabel(scope, bank), () => open(bank, subject), category));
+            list.append(
+              card(t('全部練習'), countLabel(scope, bank), () => open(bank, subject), category),
+            );
           }
           for (const bank of banks) {
             const ids = matches
@@ -667,7 +761,8 @@ export function createNavigation(p: Ports) {
                   t('跨科混合練習'),
                   countLabel(scope, bank),
                   () => {
-                    if (p.pack().id !== bank.id) p.activate(bank.id === p.builtin().id ? null : bank);
+                    if (p.pack().id !== bank.id)
+                      p.activate(bank.id === p.builtin().id ? null : bank);
                     launch(scope, 'mixed', 20);
                   },
                   'mixed',
@@ -678,20 +773,27 @@ export function createNavigation(p: Ports) {
         }
         for (const discipline of course.disciplines) {
           const label =
-            categories.find((c) => c.id === category)?.subjects.find((s) => s.id === discipline)?.label ??
-            discipline;
+            categories.find((c) => c.id === category)?.subjects.find((s) => s.id === discipline)
+              ?.label ?? discipline;
           const rows = matches.filter(
             (x) => x.subject.id === discipline || x.subject.id.startsWith(discipline + '-'),
           );
           let shown = false;
           if (course.integrated)
-            for (const { bank, subject } of matches.filter((x) => x.subject.id === course.integrated)) {
+            for (const { bank, subject } of matches.filter(
+              (x) => x.subject.id === course.integrated,
+            )) {
               const topics = disciplineTopics(subject, discipline);
               if (!topics.length) continue;
               const scope: Scope = { subject: subject.id, family: course.family, topics };
               if (!scopeCounts(bank.questions, scope).total) continue;
               list.append(
-                card(t(label), countLabel(scope, bank), () => open(bank, subject, discipline), discipline),
+                card(
+                  t(label),
+                  countLabel(scope, bank),
+                  () => open(bank, subject, discipline),
+                  discipline,
+                ),
               );
               shown = true;
             }
@@ -707,12 +809,14 @@ export function createNavigation(p: Ports) {
             shown = true;
           }
           if (!shown)
-            list.append(card(t(label), t('尚未安裝題庫'), () => go({ tab: 'settings' }), discipline));
+            list.append(
+              card(t(label), t('尚未安裝題庫'), () => go({ tab: 'settings' }), discipline),
+            );
         }
         list.append(btn(t('前往題庫管理'), () => go({ tab: 'settings' }), 'setting-row'));
       })
       .catch(() => {
-        if (id === renderId) list.append(el('p', t('無法讀取本機題庫'), 'notice'));
+        if (id === renderId) list.append(el('p', t(describeIssue('LC-101')), 'notice'));
       });
   }
   function study() {
@@ -772,12 +876,21 @@ export function createNavigation(p: Ports) {
     if (hierarchical && selected) {
       const node = tree.nodes.get(selected);
       if (node) {
-        scopePage(subject, scopeOf(subject, { topics: tree.descendants(selected) }), node.name, () =>
-          go(
-            course?.integrated && !node.parentId
-              ? { tab: 'study', course: course.id, category: route.category, family: course.family }
-              : { ...route, topic: node.parentId, group: undefined },
-          ),
+        scopePage(
+          subject,
+          scopeOf(subject, { topics: tree.descendants(selected) }),
+          node.name,
+          () =>
+            go(
+              course?.integrated && !node.parentId
+                ? {
+                    tab: 'study',
+                    course: course.id,
+                    category: route.category,
+                    family: course.family,
+                  }
+                : { ...route, topic: node.parentId, group: undefined },
+            ),
         );
         branches(selected);
         return;
@@ -865,7 +978,9 @@ export function createNavigation(p: Ports) {
         }),
       t(
         route.family === 'gsat' ||
-          p.pack().questions.some((q) => q.subject === subject.id && examFamily(q.source) === 'gsat')
+          p
+            .pack()
+            .questions.some((q) => q.subject === subject.id && examFamily(q.source) === 'gsat')
           ? '學測練習'
           : route.family === 'ast'
             ? '分科測驗歷屆'
@@ -881,7 +996,9 @@ export function createNavigation(p: Ports) {
       progress(qs),
       el(
         'p',
-        t('{correct} / {total} 題已答對', { correct: c.correct, total: c.total }) + ' · ' + countLabel(scope),
+        t('{correct} / {total} 題已答對', { correct: c.correct, total: c.total }) +
+          ' · ' +
+          countLabel(scope),
         'muted',
       ),
     );
@@ -966,7 +1083,9 @@ export function createNavigation(p: Ports) {
       function append(key: string, label: string) {
         if (shown.has(key) || id !== renderId) return;
         shown.add(key);
-        p.root.append(card(label, t('按年份瀏覽'), () => go({ tab: 'years', family: key }), 'exam'));
+        p.root.append(
+          card(label, t('按年份瀏覽'), () => go({ tab: 'years', family: key }), 'exam'),
+        );
       }
       for (const f of families) append(f.id, t(f.label));
       for (const key of bundledFamilies()) append(key, key);
@@ -978,17 +1097,22 @@ export function createNavigation(p: Ports) {
               append(key, key);
             }
         })
-        .catch(() => {});
+        .catch(() => {
+          if (id === renderId)
+            p.root.append(el('p', describeIssue('LC-101'), 'notice'), btn('重新讀取', render));
+        });
       return;
     }
     if (!route.subject) {
-      top(t(families.find((f) => f.id === route.family)?.label ?? '歷屆試題'), () => go({ tab: 'years' }));
+      top(t(families.find((f) => f.id === route.family)?.label ?? '歷屆試題'), () =>
+        go({ tab: 'years' }),
+      );
       bankList(undefined, route.family);
       return;
     }
     const subject = p.pack().subjects.find((s) => s.id === route.subject);
     if (!subject) {
-      route={tab:'years',family:route.family};
+      route = { tab: 'years', family: route.family };
       render();
       return;
     }
@@ -1030,21 +1154,48 @@ export function createNavigation(p: Ports) {
     }
     if (!exams.length) p.root.append(el('p', t('此題庫未提供年份資訊。'), 'muted'));
   }
-  function bankDetails(bank:Pack){
-    const back=()=>go({tab:'settings'});
+  function bankDetails(bank: Pack) {
+    const back = () => go({ tab: 'settings' });
     ++renderId;
     p.clear();
-    window.scrollTo(0,0);
-    top(bank.subjects.map(s=>s.name).join('、'),back,bank.id+' · v'+bank.version);
-    const qs=bank.questions;
-    const reviewed=qs.filter(q=>q.solutionStatus==='reviewed').length;
-    const draft=qs.filter(q=>q.solutionStatus==='draft').length;
-    p.root.append(el('p',qs.length+' 題 · 已複核詳解 '+reviewed+' 題 · 草稿 '+draft+' 題'));
-    p.root.append(el('p','已複核覆蓋率 '+(100*reviewed/qs.length).toFixed(1)+'% · '+
-      (bundled(bank.id)?'試題來源：大考中心。素材依原來源條件使用。':'本機匯入，授權依原作者說明。'),'muted'));
-    if(bundled(bank.id)){
-      p.root.append(el('p','已有詳解（含草稿） '+(draft+reviewed)+' / '+qs.length+' 題 · 已核對答案 '+checkedAnswers(bank.id)+' 題','muted'));
-      p.root.append(el('p','含題圖及解答 · '+(bankBytes(bank.id)/1048576).toFixed(1)+' MiB','muted'),offlineControls(bank.id));
+    window.scrollTo(0, 0);
+    top(bank.subjects.map((s) => s.name).join('、'), back, bank.id + ' · v' + bank.version);
+    const qs = bank.questions;
+    const reviewed = qs.filter((q) => q.solutionStatus === 'reviewed').length;
+    const draft = qs.filter((q) => q.solutionStatus === 'draft').length;
+    p.root.append(
+      el('p', qs.length + ' 題 · 已複核詳解 ' + reviewed + ' 題 · 草稿 ' + draft + ' 題'),
+    );
+    p.root.append(
+      el(
+        'p',
+        '已複核覆蓋率 ' +
+          ((100 * reviewed) / qs.length).toFixed(1) +
+          '% · ' +
+          (bundled(bank.id)
+            ? '試題來源：大考中心。素材依原來源條件使用。'
+            : '本機匯入，授權依原作者說明。'),
+        'muted',
+      ),
+    );
+    if (bundled(bank.id)) {
+      p.root.append(
+        el(
+          'p',
+          '已有詳解（含草稿） ' +
+            (draft + reviewed) +
+            ' / ' +
+            qs.length +
+            ' 題 · 已核對答案 ' +
+            checkedAnswers(bank.id) +
+            ' 題',
+          'muted',
+        ),
+      );
+      p.root.append(
+        el('p', '含題圖及解答 · ' + (bankBytes(bank.id) / 1048576).toFixed(1) + ' MiB', 'muted'),
+        offlineControls(bank.id),
+      );
     }
     if (!bundled(bank.id)) {
       p.root.append(
@@ -1059,108 +1210,188 @@ export function createNavigation(p: Ports) {
       );
     }
     paperManager(qs);
-    for(const subject of bank.subjects){
-      p.root.append(card(subject.name,'選擇章節與練習模式',()=>{
-        p.activate(bank);
-        go({tab:'study',subject:subject.id});
-      },subject.id));
-      p.root.append(chapterBrowser(subject,qs.filter(q=>q.subject===subject.id),topic=>{
-        p.activate(bank);
-        go({tab:'study',subject:subject.id,topic});
-      }));
+    for (const subject of bank.subjects) {
+      p.root.append(
+        card(
+          subject.name,
+          '選擇章節與練習模式',
+          () => {
+            p.activate(bank);
+            go({ tab: 'study', subject: subject.id });
+          },
+          subject.id,
+        ),
+      );
+      p.root.append(
+        chapterBrowser(
+          subject,
+          qs.filter((q) => q.subject === subject.id),
+          (topic) => {
+            p.activate(bank);
+            go({ tab: 'study', subject: subject.id, topic });
+          },
+        ),
+      );
     }
     nav();
   }
-  async function stats(){
-    const id=renderId;
+  async function stats() {
+    const id = renderId;
     top(t('學習紀錄'));
-    const pending=el('p','讀取全科紀錄中…','muted');
+    const pending = el('p', '讀取全科紀錄中…', 'muted');
     p.root.append(pending);
-    const banks=await availableBanks();
-    if(id!==renderId) return;
+    const banks = await availableBanks();
+    if (id !== renderId) return;
     pending.remove();
-    const rows=banks.flatMap(bank=>bank.questions.map(q=>({bank,q})));
-    const seen=rows.filter(({bank,q})=>typeof p.known(q,bank.id)==='boolean');
-    const grid=el('div','','stat-grid');
-    const detail=el('section');
-    function show(label:string,items:typeof rows){
-      detail.replaceChildren(el('h2',label+' · '+items.length+' 題'));
-      if(!items.length) detail.append(el('p','目前沒有符合的紀錄','muted'));
-      let offset=0;
-      const more=btn('顯示更多',append);
-      function append(){
+    const rows = banks.flatMap((bank) => bank.questions.map((q) => ({ bank, q })));
+    const seen = rows.filter(({ bank, q }) => typeof p.known(q, bank.id) === 'boolean');
+    const grid = el('div', '', 'stat-grid');
+    const detail = el('section');
+    function show(label: string, items: typeof rows) {
+      detail.replaceChildren(el('h2', label + ' · ' + items.length + ' 題'));
+      if (!items.length) detail.append(el('p', '目前沒有符合的紀錄', 'muted'));
+      let offset = 0;
+      const more = btn('顯示更多', append);
+      function append() {
         more.remove();
-        for(const {bank,q} of items.slice(offset,offset+25)){
-          const subject=bank.subjects.find(s=>s.id===q.subject);
-          const name=(subject?.name??q.subject)+' · '+(q.source.year??'')+' 第 '+q.source.number+' 題';
-          const row=el('details','','tree-row');
-          const credit=p.credit(q,bank.id);
-          const mark=p.known(q,bank.id)?'答對':isPartial(credit)?'部分得分 '+Math.round(100*credit!)+'%':
-            credit===undefined?'未全對':'答錯';
-          row.append(el('summary',name+' · '+mark));
-          row.ontoggle=async()=>{
-            if(!row.open||row.childElementCount>1) return;
-            const info=el('p','讀取中…','muted');
-            row.append(info,btn('重新練習此題',()=>{
-              p.activate(bank);
-              if(!p.start({subject:q.subject,questionId:q.id},'exam',1)) warning('此題需要先匯入原卷。');
-            }));
-            try{
-              const history=(await historyRows()).filter(e=>e.bank===bank.id&&e.question===q.id).sort((a,b)=>b.at-a.at);
+        for (const { bank, q } of items.slice(offset, offset + 25)) {
+          const subject = bank.subjects.find((s) => s.id === q.subject);
+          const name =
+            (subject?.name ?? q.subject) +
+            ' · ' +
+            (q.source.year ?? '') +
+            ' 第 ' +
+            q.source.number +
+            ' 題';
+          const row = el('details', '', 'tree-row');
+          const credit = p.credit(q, bank.id);
+          const mark = p.known(q, bank.id)
+            ? '答對'
+            : isPartial(credit)
+              ? '部分得分 ' + Math.round(100 * credit!) + '%'
+              : credit === undefined
+                ? '未全對'
+                : '答錯';
+          row.append(el('summary', name + ' · ' + mark));
+          row.ontoggle = async () => {
+            if (!row.open || row.childElementCount > 1) return;
+            const info = el('p', '讀取中…', 'muted');
+            row.append(
+              info,
+              btn('重新練習此題', () => {
+                p.activate(bank);
+                if (!p.start({ subject: q.subject, questionId: q.id }, 'exam', 1))
+                  warning('此題需要先匯入原卷。');
+              }),
+            );
+            try {
+              const history = (await historyRows())
+                .filter((e) => e.bank === bank.id && e.question === q.id)
+                .sort((a, b) => b.at - a.at);
               info.classList.add('solution-body');
-              info.textContent=history.map(e=>new Date(e.at).toLocaleString()+' · '+Math.round(100*e.credit)+'%').join('\n')||'舊版紀錄僅保留摘要';
-            }catch{info.textContent='無法讀取歷史';}
+              info.textContent =
+                history
+                  .map(
+                    (e) =>
+                      new Date(e.at).toLocaleString() + ' · ' + Math.round(100 * e.credit) + '%',
+                  )
+                  .join('\n') || '舊版紀錄僅保留摘要';
+            } catch {
+              info.textContent = '無法讀取歷史';
+            }
           };
           detail.append(row);
         }
-        offset+=25;
-        if(offset<items.length) detail.append(more);
+        offset += 25;
+        if (offset < items.length) detail.append(more);
       }
       append();
-      detail.scrollIntoView({block:'nearest'});
+      detail.scrollIntoView({ block: 'nearest' });
     }
-    for(const [label,items] of [
-      ['已作答',seen],['已答對',seen.filter(({bank,q})=>p.known(q,bank.id))],
-      ['錯題',seen.filter(({bank,q})=>!p.known(q,bank.id))],
-      ['到期複習',rows.filter(({bank,q})=>p.due(q,bank.id))]
-    ] as const){
-      const tile=btn('',()=>show(t(label),items),'stat-tile');
-      tile.append(el('strong',String(items.length)),el('span',t(label),'muted'));
+    for (const [label, items] of [
+      ['已作答', seen],
+      ['已答對', seen.filter(({ bank, q }) => p.known(q, bank.id))],
+      ['錯題', seen.filter(({ bank, q }) => !p.known(q, bank.id))],
+      ['到期複習', rows.filter(({ bank, q }) => p.due(q, bank.id))],
+    ] as const) {
+      const tile = btn('', () => show(t(label), items), 'stat-tile');
+      tile.append(el('strong', String(items.length)), el('span', t(label), 'muted'));
       grid.append(tile);
     }
-    const partial=seen.filter(({bank,q})=>isPartial(p.credit(q,bank.id))).length;
-    if(partial) p.root.append(el('p',t('錯題含 {n} 題部分得分',{n:partial}),'muted'));
-    const totals=rows.reduce((n,{bank,q})=>n+p.attempts(q,bank.id),0);
-    p.root.append(el('p','累計作答 '+totals+' 次 · 已完成 '+seen.length+' / '+rows.length+' 題','muted'),grid,detail);
-    for(const bank of banks) for(const subject of bank.subjects){
-      const qs=bank.questions.filter(q=>q.subject===subject.id);
-      const tree=indexTopics(subject.topics);
-      const map=indexQuestions(subject,qs);
-      function branch(name:string,items:Question[],parent?:string){
-        const node=el('details','','tree-row');
-        const done=items.filter(q=>typeof p.known(q,bank.id)==='boolean');
-        const correct=done.filter(q=>p.known(q,bank.id)).length;
-        node.append(el('summary',name+' · '+done.length+' / '+items.length));
-        node.ontoggle=()=>{
-          if(!node.open||node.childElementCount>1)return;
-          const total=items.reduce((n,q)=>n+p.attempts(q,bank.id),0);
-          node.append(el('p','作答 '+total+' 次'+(items.length?' · 完成率 '+Math.round(done.length*100/items.length)+'%':''),'muted'));
-          node.append(el('p',done.length?'最近正確率 '+Math.round(100*correct/done.length)+'%':'尚未練習','muted'),
-            btn('查看紀錄',()=>show(name,done.map(q=>({bank,q})))),
-            btn('練習',()=>{p.activate(bank);go({tab:'study',subject:subject.id,topic:parent});}));
-          for(const child of tree.children.get(parent)??[]) node.append(branch(child.name,map.get(child.id)??[],child.id));
-        };
-        return node;
+    const partial = seen.filter(({ bank, q }) => isPartial(p.credit(q, bank.id))).length;
+    if (partial) p.root.append(el('p', t('錯題含 {n} 題部分得分', { n: partial }), 'muted'));
+    const totals = rows.reduce((n, { bank, q }) => n + p.attempts(q, bank.id), 0);
+    p.root.append(
+      el(
+        'p',
+        '累計作答 ' + totals + ' 次 · 已完成 ' + seen.length + ' / ' + rows.length + ' 題',
+        'muted',
+      ),
+      grid,
+      detail,
+    );
+    for (const bank of banks)
+      for (const subject of bank.subjects) {
+        const qs = bank.questions.filter((q) => q.subject === subject.id);
+        const tree = indexTopics(subject.topics);
+        const map = indexQuestions(subject, qs);
+        function branch(name: string, items: Question[], parent?: string) {
+          const node = el('details', '', 'tree-row');
+          const done = items.filter((q) => typeof p.known(q, bank.id) === 'boolean');
+          const correct = done.filter((q) => p.known(q, bank.id)).length;
+          node.append(el('summary', name + ' · ' + done.length + ' / ' + items.length));
+          node.ontoggle = () => {
+            if (!node.open || node.childElementCount > 1) return;
+            const total = items.reduce((n, q) => n + p.attempts(q, bank.id), 0);
+            node.append(
+              el(
+                'p',
+                '作答 ' +
+                  total +
+                  ' 次' +
+                  (items.length
+                    ? ' · 完成率 ' + Math.round((done.length * 100) / items.length) + '%'
+                    : ''),
+                'muted',
+              ),
+            );
+            node.append(
+              el(
+                'p',
+                done.length
+                  ? '最近正確率 ' + Math.round((100 * correct) / done.length) + '%'
+                  : '尚未練習',
+                'muted',
+              ),
+              btn('查看紀錄', () =>
+                show(
+                  name,
+                  done.map((q) => ({ bank, q })),
+                ),
+              ),
+              btn('練習', () => {
+                p.activate(bank);
+                go({ tab: 'study', subject: subject.id, topic: parent });
+              }),
+            );
+            for (const child of tree.children.get(parent) ?? [])
+              node.append(branch(child.name, map.get(child.id) ?? [], child.id));
+          };
+          return node;
+        }
+        p.root.append(branch(subject.name + (bundled(bank.id) ? '' : ' · ' + bank.id), qs));
       }
-      p.root.append(branch(subject.name+(bundled(bank.id)?'':' · '+bank.id),qs));
-    }
   }
   function settings(id: number) {
     top(t('設定'));
-    const info=information(p.root,()=>{
-      route={...route,expandedNews:true};
-      go({tab:'settings',news:true});
-    },!!route.expandedNews);
+    const info = information(
+      p.root,
+      () => {
+        route = { ...route, expandedNews: true };
+        go({ tab: 'settings', news: true });
+      },
+      !!route.expandedNews,
+    );
     const theme = btn(
       t(p.theme() === 'dark' ? '切換淺色' : '切換深色'),
       () => {
@@ -1183,10 +1414,17 @@ export function createNavigation(p: Ports) {
       b.setAttribute('aria-pressed', String(language() === id));
       langs.append(b);
     }
-    p.root.append(theme, langs, info.data,info.backup,info.storage,el('h2', t('題庫管理'), 'section-label'));
+    p.root.append(
+      theme,
+      langs,
+      info.data,
+      info.backup,
+      info.storage,
+      el('h2', t('題庫管理'), 'section-label'),
+    );
     const panel = el('details', '', 'import-panel');
     panel.append(
-      el('summary', '＋ '+t('匯入題庫')),
+      el('summary', '＋ ' + t('匯入題庫')),
       el('p', t('支援 JSON 或 ZIP（含 Markdown 題目）。先驗證預覽，再確認儲存。'), 'muted'),
     );
     const file = el('input');
@@ -1256,7 +1494,8 @@ export function createNavigation(p: Ports) {
           }),
         );
       } catch (e) {
-        if (seq === request && id === renderId) status.textContent = String((e as Error).message ?? e);
+        if (seq === request && id === renderId)
+          status.textContent = describeIssue('LC-103') + ' ' + String((e as Error).message ?? e);
       }
     }
     file.onchange = () => {
@@ -1281,53 +1520,121 @@ export function createNavigation(p: Ports) {
       preview,
     );
     p.root.append(panel);
-    const list=el('section','','bank-list');
-    const builtins=el('div');
-    const custom=el('div');
-    const trouble=el('p','','muted');
-    trouble.setAttribute('role','status');
-    list.append(el('h3',t('內建題庫')),builtins,el('h3',t('自訂題庫')),custom,trouble);
-    p.root.append(list,info.other,info.feedback,info.about);
-    void collection().then(banks=>{
-      if(id!==renderId)return;
-      const groups=new Map<string,HTMLDetailsElement>();
-      const group=(family:string)=>{
-        let node=groups.get(family);
-        if(!node){
-          node=el('details');
-          node.open=family==='gsat';
-          node.append(el('summary',t(families.find(f=>f.id===family)?.label??family)));
-          groups.set(family,node);
+    const list = el('section', '', 'bank-list');
+    const builtins = el('div');
+    const custom = el('div');
+    const trouble = el('p', '', 'muted');
+    trouble.setAttribute('role', 'status');
+    list.append(el('h3', t('內建題庫')), builtins, el('h3', t('自訂題庫')), custom, trouble);
+    const help = el('details');
+    help.append(el('summary', '常見錯誤與處理方式'));
+    for (const [code, [title, action]] of Object.entries(issues)) {
+      help.append(el('strong', code + ' · ' + title), el('p', action, 'muted'));
+    }
+    p.root.append(list, info.other, help, info.feedback, info.about);
+    void collection().then((banks) => {
+      if (id !== renderId) return;
+      const groups = new Map<string, HTMLDetailsElement>();
+      const group = (family: string) => {
+        let node = groups.get(family);
+        if (!node) {
+          node = el('details');
+          node.open = family === 'gsat';
+          node.append(el('summary', t(families.find((f) => f.id === family)?.label ?? family)));
+          groups.set(family, node);
           builtins.append(node);
         }
         return node;
       };
-      for(const bank of banks){
-        for(const family of new Set(bank.questions.map(q=>examFamily(q.source)))){
-          const container=group(family);
-          for(const subject of bank.subjects){
-            const items=bank.questions.filter(q=>q.subject===subject.id&&examFamily(q.source)===family);
-            if(!items.length)continue;
-            container.append(card(subject.name,t('內建題庫')+' · '+items.length+' 題 · v'+bank.version,()=>go({tab:'settings',details:bank}),subject.id));
-
+      for (const bank of banks) {
+        for (const family of new Set(bank.questions.map((q) => examFamily(q.source)))) {
+          const container = group(family);
+          for (const subject of bank.subjects) {
+            const items = bank.questions.filter(
+              (q) => q.subject === subject.id && examFamily(q.source) === family,
+            );
+            if (!items.length) continue;
+            container.append(
+              card(
+                subject.name,
+                t('內建題庫') + ' · ' + items.length + ' 題 · v' + bank.version,
+                () => go({ tab: 'settings', details: bank }),
+                subject.id,
+              ),
+            );
           }
         }
       }
-      for(const family of families.filter(f=>f.id==='ast')){
-        if(!groups.has(family.id))group(family.id).append(el('p','尚未安裝此考試題庫','muted'));
+      for (const family of families.filter((f) => f.id === 'ast')) {
+        if (!groups.has(family.id)) group(family.id).append(el('p', '尚未安裝此考試題庫', 'muted'));
       }
     });
-    void Promise.all([listBanks(), rollbackIds()])
-      .then(([banks, restorable]) => {
+    void Promise.all([bankListState(), rollbackState()])
+      .then(([{ banks, invalid }, { ids: restorable, invalid: oldInvalid }]) => {
         if (id !== renderId) return;
-        if(!banks.length)custom.append(el('p','尚無自訂題庫，請使用「＋ 匯入題庫」。','muted'));
+        for (const store of ['active', 'previous'] as const)
+          for (const key of store === 'active' ? invalid : oldInvalid) {
+            const label = String(key) + (store === 'previous' ? '（舊版）' : '');
+            let recovery: Awaited<ReturnType<typeof recoveryFile>> | undefined;
+            const remove = btn('移除此異常版本', async () => {
+              if (
+                !recovery ||
+                !confirm(
+                  '確定已保存「' + label + '」的原始資料？移除此版本後無法復原，學習紀錄會保留。',
+                )
+              )
+                return;
+              remove.disabled = true;
+              try {
+                await recovery.remove();
+                pages.invalidate();
+                if (store === 'active' && p.pack().id === key) p.activate(null);
+                if (id === renderId) render();
+              } catch (error) {
+                trouble.textContent = String(error);
+                remove.disabled = false;
+              }
+            });
+            remove.hidden = true;
+            const issue = el('section', '', 'notice');
+            const exportRaw = btn('下載原始資料', async () => {
+              exportRaw.disabled = true;
+              try {
+                recovery = await recoveryFile(key, store);
+                const { file } = recovery;
+                const anchor = el('a');
+                anchor.href = URL.createObjectURL(file);
+                anchor.download = 'LearnCore-recovery-' + store + '.json';
+                remove.hidden = false;
+                anchor.click();
+                setTimeout(() => URL.revokeObjectURL(anchor.href), 30000);
+              } catch {
+                trouble.textContent = '無法下載原始資料。請勿清除網站資料，請重新開啟後再試。';
+              } finally {
+                exportRaw.disabled = false;
+              }
+            });
+            issue.append(
+              el('strong', 'LC-102 · ' + issues['LC-102'][0] + ' · ' + label),
+              el(
+                'p',
+                '原始資料仍在本機。請先下載副本，確認保存後可移除此異常版本，再重新備份。' +
+                  (store === 'active' ? '若有可用的舊版，會自動恢復。' : ''),
+              ),
+              exportRaw,
+              remove,
+            );
+            custom.append(issue);
+          }
+        if (!banks.length && !invalid.length && !oldInvalid.length)
+          custom.append(el('p', '尚無自訂題庫，請使用「＋ 匯入題庫」。', 'muted'));
         for (const bank of banks) {
           const row = el('div', '', 'bank-row');
           row.append(
             card(
               bank.subjects.map((s) => s.name).join('、'),
               t('{n} 題', { n: bank.questions.length }) + ' · ' + bank.version,
-              () => go({tab:'settings',details:bank}),
+              () => go({ tab: 'settings', details: bank }),
               '▤',
             ),
             btn(t('移除'), () => {
@@ -1360,15 +1667,14 @@ export function createNavigation(p: Ports) {
               ),
             );
           custom.append(row);
-
         }
       })
       .catch((e) => {
-        if (id === renderId) trouble.textContent = t('無法讀取本機題庫') + ': ' + String(e.message ?? e);
+        if (id === renderId) trouble.textContent = describeIssue('LC-101');
       });
   }
   function render() {
-    displayed=p.pack();
+    displayed = p.pack();
     const id = ++renderId;
     p.clear();
     p.root.classList.remove('practice-screen');
@@ -1376,21 +1682,22 @@ export function createNavigation(p: Ports) {
     window.scrollTo(0, 0);
     switch (route.tab) {
       case 'study':
-        if(route.outline)outline(route.outline.subject,route.outline.title,route.outline.parent);
+        if (route.outline)
+          outline(route.outline.subject, route.outline.title, route.outline.parent);
         else study();
         break;
       case 'years':
         years();
         break;
       case 'stats':
-        void stats().catch(()=>warning('無法取得全科統計'));
+        void stats().catch(() => warning(describeIssue('LC-202')));
         break;
       case 'settings':
-        if(route.details)return bankDetails(route.details);
-        if(route.news){
-          top('所有公告',()=>go({tab:'settings',expandedNews:true}));
+        if (route.details) return bankDetails(route.details);
+        if (route.news) {
+          top('所有公告', () => go({ tab: 'settings', expandedNews: true }));
           p.root.append(announcements());
-        }else settings(id);
+        } else settings(id);
         break;
     }
     if (notice) {
@@ -1402,29 +1709,28 @@ export function createNavigation(p: Ports) {
     nav();
   }
   return {
-    render:()=>{
-      if(restoring)return;
-      if(inPractice){
-        inPractice=false;
-        if(pages.back())return;
+    render: () => {
+      if (restoring) return;
+      if (inPractice) {
+        inPractice = false;
+        if (pages.back()) return;
       }
       render();
     },
-    enterPractice:()=>{
-      if(!inPractice)remember();
-      inPractice=true;
+    enterPractice: () => {
+      if (!inPractice) remember();
+      inPractice = true;
     },
     preview: (source: string) => {
       go({ tab: 'settings' });
       const field = p.root.querySelector<HTMLInputElement>('input[type=url]');
       if (field) {
-        const panel=field.closest('details');
-        if(panel) panel.open=true;
+        const panel = field.closest('details');
+        if (panel) panel.open = true;
         field.value = source;
         field.focus();
       }
     },
     home: () => go({ tab: 'study' }),
-
   };
 }

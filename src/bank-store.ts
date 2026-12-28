@@ -54,47 +54,119 @@ async function transact<T>(
 function validate(value: unknown) {
   return parseImport(JSON.stringify(value));
 }
-let cached:Promise<Pack[]> | undefined;
-const changes=typeof BroadcastChannel==='function' ? new BroadcastChannel('learncore-bank-changes') : null;
-if(changes) changes.onmessage=()=>{cached=undefined;};
-function invalidate(){
-  cached=undefined;
+type BankList = { banks: Pack[]; invalid: IDBValidKey[] };
+let cached: Promise<BankList> | undefined;
+const changes =
+  typeof BroadcastChannel === 'function' ? new BroadcastChannel('learncore-bank-changes') : null;
+if (changes)
+  changes.onmessage = () => {
+    cached = undefined;
+  };
+function invalidate() {
+  cached = undefined;
   changes?.postMessage('refresh');
 }
-export function getBank(id:string):Promise<Pack|undefined> {
-  return transact('readonly',({active},done,fail)=>{
-    const request=active.get(id);
-    request.onsuccess=()=>{
-      try { done(request.result===undefined ? undefined : validate(request.result)); }
-      catch(error){ fail(error); }
+export function getBank(id: string): Promise<Pack | undefined> {
+  return transact('readonly', ({ active }, done, fail) => {
+    const request = active.get(id);
+    request.onsuccess = () => {
+      try {
+        done(request.result === undefined ? undefined : validate(request.result));
+      } catch (error) {
+        fail(error);
+      }
     };
   });
 }
-export function listBanks(): Promise<Pack[]> {
-  if(!cached) cached=readBanks().catch(error=>{cached=undefined;throw error;});
+export async function listBanks(): Promise<Pack[]> {
+  return (await bankListState()).banks;
+}
+
+export function bankListState(): Promise<BankList> {
+  if (!cached) {
+    const request = readBanks();
+    cached = request;
+    request.catch(() => {
+      if (cached === request) cached = undefined;
+    });
+  }
   return cached;
 }
-async function readBanks(): Promise<Pack[]> {
-  return transact('readonly', ({ active }, done) => {
-    const r = active.getAll();
-    r.onsuccess = () =>
-      done(
-        r.result.flatMap((item) => {
-          try {
-            return [validate(item)];
-          } catch {
-            console.warn('Skipping invalid bank', item?.id);
-            return [];
-          }
-        }),
-      );
+
+async function readBanks(store: keyof Stores = 'active'): Promise<BankList> {
+  return transact('readonly', (stores, done) => {
+    const request = stores[store].getAll();
+    request.onsuccess = () => {
+      const banks: Pack[] = [];
+      const invalid: IDBValidKey[] = [];
+      for (const item of request.result) {
+        try {
+          banks.push(validate(item));
+        } catch {
+          invalid.push(item.id);
+        }
+      }
+      done({ banks, invalid });
+    };
   });
 }
-export async function rollbackIds(): Promise<IDBValidKey[]> {
-  return transact('readonly', ({ previous }, done) => {
-    const r = previous.getAllKeys();
-    r.onsuccess = () => done(r.result);
+
+// Read a fresh copy so invalid records never have to stay in the catalogue cache.
+export async function recoveryFile(id: IDBValidKey, store: keyof Stores) {
+  const raw = await transact<unknown>('readonly', (stores, done) => {
+    const request = stores[store].get(id);
+    request.onsuccess = () => done(request.result);
   });
+  if (raw === undefined) throw Error('找不到原始資料，請重新開啟題庫管理。');
+  const saved = JSON.stringify(raw);
+  return {
+    file: new Blob([saved], { type: 'application/json' }),
+    async remove() {
+      await transact<void>('readwrite', (stores, done, fail) => {
+        const request = stores[store].get(id);
+        request.onsuccess = () => {
+          try {
+            if (JSON.stringify(request.result) === saved) {
+              try {
+                validate(request.result);
+              } catch {
+                stores[store].delete(id);
+                if (store === 'active') {
+                  const old = stores.previous.get(id);
+                  old.onsuccess = () => {
+                    if (old.result === undefined) return done(undefined);
+                    // A damaged previous version remains available for separate recovery.
+                    try {
+                      validate(old.result);
+                    } catch {
+                      return done(undefined);
+                    }
+                    try {
+                      stores.active.add(old.result);
+                      stores.previous.delete(id);
+                      done(undefined);
+                    } catch (error) {
+                      fail(error);
+                    }
+                  };
+                  return;
+                }
+                return done(undefined);
+              }
+            }
+            fail(Error('題庫已變更，請重新開啟題庫管理。'));
+          } catch (error) {
+            fail(error);
+          }
+        };
+      });
+      invalidate();
+    },
+  };
+}
+export async function rollbackState() {
+  const { banks, invalid } = await readBanks('previous');
+  return { ids: banks.map((bank) => bank.id), invalid };
 }
 export async function putBank(p: Pack): Promise<void> {
   const next = validate(p);
@@ -112,7 +184,10 @@ export async function putBank(p: Pack): Promise<void> {
         fail(e);
       }
     };
-  }).then(result=>{invalidate();return result;});
+  }).then((result) => {
+    invalidate();
+    return result;
+  });
 }
 export async function rollbackBank(id: string): Promise<Pack> {
   return transact<Pack>('readwrite', ({ active, previous }, done, fail) => {
@@ -128,21 +203,27 @@ export async function rollbackBank(id: string): Promise<Pack> {
         fail(e);
       }
     };
-  }).then(result=>{invalidate();return result;});
+  }).then((result) => {
+    invalidate();
+    return result;
+  });
 }
 export async function deleteBank(id: string): Promise<void> {
   return transact<void>('readwrite', ({ active, previous }, done) => {
     active.delete(id);
     previous.delete(id);
     done(undefined);
-  }).then(result=>{invalidate();return result;});
+  }).then((result) => {
+    invalidate();
+    return result;
+  });
 }
 
 // Only ever insert new IDs. An intervening install aborts the entire batch.
-export async function restoreBanks(packs:Pack[]) {
-  if(!packs.length) return;
-  await transact<void>('readwrite',({active},done)=>{
-    for(const pack of packs) active.add(pack);
+export async function restoreBanks(packs: Pack[]) {
+  if (!packs.length) return;
+  await transact<void>('readwrite', ({ active }, done) => {
+    for (const pack of packs) active.add(pack);
     done(undefined);
   });
   invalidate();
@@ -151,18 +232,30 @@ export async function restoreBanks(packs:Pack[]) {
 // Backups must fail closed if a stored pack cannot be read. The normal list
 // intentionally hides invalid entries and cannot safely be used for replacement.
 export async function bankSnapshot() {
-  const rows = await transact<{banks:unknown[]; previous:unknown[]}>('readonly', ({active,previous},done)=>{
-    const a=active.getAll(), b=previous.getAll();
-    b.onsuccess=()=>done({banks:a.result,previous:b.result});
-  });
-  return {banks:rows.banks.map(validate),previous:rows.previous.map(validate)};
+  const rows = await transact<{ banks: unknown[]; previous: unknown[] }>(
+    'readonly',
+    ({ active, previous }, done) => {
+      const a = active.getAll(),
+        b = previous.getAll();
+      b.onsuccess = () => done({ banks: a.result, previous: b.result });
+    },
+  );
+  try {
+    const banks = rows.banks.map(validate);
+    const previous = rows.previous.map(validate);
+    const activeIds = new Set(banks.map((bank) => bank.id));
+    if (previous.some((bank) => !activeIds.has(bank.id))) throw Error('舊版題庫缺少對應版本');
+    return { banks, previous };
+  } catch {
+    throw Error('有自訂題庫或舊版本無法讀取。為避免遺漏資料，已停止備份或還原。請到題庫管理檢查。');
+  }
 }
-export async function replaceBanks(banks:Pack[], old:Pack[]) {
-  await transact<void>('readwrite',({active,previous},done)=>{
+export async function replaceBanks(banks: Pack[], old: Pack[]) {
+  await transact<void>('readwrite', ({ active, previous }, done) => {
     active.clear();
     previous.clear();
-    for(const bank of banks) active.add(bank);
-    for(const bank of old) previous.add(bank);
+    for (const bank of banks) active.add(bank);
+    for (const bank of old) previous.add(bank);
     done(undefined);
   });
   invalidate();

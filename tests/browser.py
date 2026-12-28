@@ -380,6 +380,80 @@ def check_migration(browser):
 
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--no-sandbox'])
+    with b.new_context(service_workers='block') as ctx:
+        page=ctx.new_page()
+        assert page.goto('http://127.0.0.1:8765/missing/nested').status==404
+        page.get_by_role('link',name='回到 LearnCore 首頁').click()
+        tab(page,'設定')
+        page.evaluate("""async()=>{
+          await new Promise((resolve,reject)=>{
+            const open=indexedDB.open('learncore-bank-library-v1',2);
+            open.onerror=()=>reject(open.error);
+            open.onsuccess=()=>{
+              const db=open.result;
+              const tx=db.transaction(['packs','previous'],'readwrite');
+              tx.objectStore('packs').put({id:'broken-bank',raw:42});
+              tx.objectStore('previous').put({id:'old-broken',raw:43});
+              tx.oncomplete=()=>{db.close();resolve()};
+              tx.onabort=()=>reject(tx.error);
+            };
+          });
+        }""")
+        page.reload()
+        tab(page,'設定')
+        page.get_by_text('LC-102 · 自訂題庫格式異常 · broken-bank',exact=True).wait_for()
+        assert not page.get_by_text('尚無自訂題庫',exact=False).count()
+        with page.expect_download() as recovery:
+            page.get_by_text('下載原始資料',exact=True).first.click()
+        import json
+        assert json.loads(recovery.value.path().read_text())=={'id':'broken-bank','raw':42}
+        page.get_by_text('常見錯誤與處理方式',exact=True).click()
+        page.get_by_text('LC-201 · 本機儲存失敗',exact=True).wait_for()
+        page.on('dialog',lambda dialog: dialog.accept())
+        page.get_by_role('button',name='移除此異常版本').click()
+        page.get_by_text('LC-102 · 自訂題庫格式異常 · broken-bank',exact=True).wait_for(state='detached')
+        with page.expect_download() as old:
+            page.get_by_text('下載原始資料',exact=True).click()
+        assert json.loads(old.value.path().read_text())=={'id':'old-broken','raw':43}
+        page.get_by_role('button',name='移除此異常版本').click()
+        page.get_by_text('尚無自訂題庫',exact=False).wait_for()
+        assert page.evaluate("async()=>await (await import('./src/bank-store.js')).bankSnapshot()")=={'banks':[],'previous':[]}
+        page.evaluate("""async()=>{
+          const pack=await (await fetch('./packs/import-example.json')).json();
+          await new Promise((resolve,reject)=>{
+            const open=indexedDB.open('learncore-bank-library-v1',2);
+            open.onerror=()=>reject(open.error);
+            open.onsuccess=()=>{
+              const db=open.result;
+              const tx=db.transaction(['packs','previous'],'readwrite');
+              tx.objectStore('packs').put({id:pack.id,raw:42});
+              tx.objectStore('previous').put(pack);
+              tx.oncomplete=()=>{db.close();resolve()};
+              tx.onabort=()=>reject(tx.error);
+            };
+          });
+        }""")
+        page.reload()
+        tab(page,'設定')
+        with page.expect_download():
+            page.get_by_text('下載原始資料',exact=True).click()
+        page.get_by_role('button',name='移除此異常版本').click()
+        page.get_by_text('下載原始資料',exact=True).wait_for(state='detached')
+        tap(page,'本機備份與還原')
+        with page.expect_download() as saved:
+            tap(page,'下載備份')
+        assert backup_payload(saved)['banks'][0]['id']=='example-custom-bank'
+        with b.new_context(service_workers='block') as fresh:
+            restored=fresh.new_page()
+            restored.goto('http://127.0.0.1:8765/')
+            restored.on('dialog',lambda d:d.accept())
+            tab(restored,'設定')
+            tap(restored,'本機備份與還原')
+            restored.locator('.info-row input[type=file]').set_input_files(saved.value.path())
+            restored.get_by_text('已新增 0 筆作答',exact=False).wait_for()
+            snapshot=restored.evaluate("async()=>await (await import('./src/bank-store.js')).bankSnapshot()")
+            assert snapshot['banks'][0]['id']=='example-custom-bank' and snapshot['previous']==[]
+        print('404 return, issue list, bank recovery and backup round trip passed')
     check_report_cancel(b)
     check_reinstall(b)
     check_return_paths(b)
@@ -851,7 +925,7 @@ with sync_playwright() as playwright:
         page.reload()
         page.get_by_role('heading', name='選擇科目', exact=True).wait_for()
         script = Path('tests/offline-collection.js').read_text(encoding='utf-8')
-        result = page.evaluate('(' + script + ')()')
+        result = page.evaluate('(' + script.strip().strip(';') + ')()')
         assert result == {'exams': 30, 'graded': 1105, 'skipped': 10}, result
         assert not errors, errors
         print('Offline GSAT browser coverage', result)
