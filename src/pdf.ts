@@ -16,10 +16,15 @@ type PdfLib = {
 let modulePromise: Promise<PdfLib> | undefined;
 const asset = (p: string) => new URL('../vendor/pdfjs/' + p, import.meta.url).href;
 async function lib() {
-  return (modulePromise ??= (import(asset('pdf.mjs')) as Promise<PdfLib>).then((m) => {
-    m.GlobalWorkerOptions.workerSrc = asset('pdf.worker.mjs');
-    return m;
-  }));
+  return (modulePromise ??= (import(asset('pdf.mjs')) as Promise<PdfLib>)
+    .then((m) => {
+      m.GlobalWorkerOptions.workerSrc = asset('pdf.worker.mjs');
+      return m;
+    })
+    .catch((error) => {
+      modulePromise = undefined;
+      throw error;
+    }));
 }
 const dbName = 'learncore-papers-v1';
 async function db() {
@@ -56,7 +61,7 @@ export async function localPaper(url: string) {
   try {
     return await access<ArrayBuffer | undefined>(url, 'readonly');
   } catch {
-    return undefined;
+    throw Error('無法讀取本機原卷，請檢查瀏覽器儲存權限後重試。');
   }
 }
 export async function removePaper(url: string) {
@@ -105,7 +110,12 @@ export async function storePaper(
 async function paint(doc: PdfDoc, r: PdfRegion) {
   const page = await doc.getPage(r.page + 1);
   const initial = page.getViewport({ scale: 1 });
-  const vp = page.getViewport({ scale: Math.min(2.8, 1600 / initial.width) });
+  const { width, height } = initial;
+  if (!(width > 0 && height > 0 && Number.isFinite(width * height))) throw Error('原卷尺寸異常');
+  const vp = page.getViewport({
+    scale: Math.min(2.8, 1600 / width, 4096 / height, Math.sqrt(4000000 / (width * height))),
+  });
+  if (vp.width < 1 || vp.height < 1) throw Error('原卷比例異常');
   const full = document.createElement('canvas');
   full.width = Math.ceil(vp.width);
   full.height = Math.ceil(vp.height);
@@ -160,7 +170,13 @@ export function paperPanel(q: Question) {
   const content = document.createElement('div');
   box.append(status, content);
   requestAnimationFrame(async () => {
-    const data = await localPaper(paperKey(s));
+    let data;
+    try {
+      data = await localPaper(paperKey(s));
+    } catch (error) {
+      status.textContent = String(error);
+      return;
+    }
     if (!box.isConnected) return;
     if (!data) {
       status.textContent = t('原卷尚未準備完成') + ' · ' + t('請於設定的原卷管理準備試卷。');

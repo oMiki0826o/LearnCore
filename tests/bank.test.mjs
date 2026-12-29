@@ -102,3 +102,12 @@ test('all official questions work without an imported PDF; scatter data is struc
     parsePack({ ...bank, questions: [{ ...q, figure: { ...q.figure, points: [[Infinity, 0]] } }] }),
   );
 });
+
+test('invalid intermediate values and ambiguous division cannot score', () => {
+  for (const input of ['1/(1/0)', '(1/0)^0', 'sqrt(-1)^0', '6/2(1+2)', '9007199254740993'])
+    assert.equal(arithmetic(input), null, input);
+  assert.equal(arithmetic('6/(2(1+2))'), 1);
+  assert.equal(equivalent('0', '0.00000000001'), false);
+  assert.equal(equivalent('10^12', '10^12+50'), false);
+  assert.ok(equivalent('0.1+0.2', '0.3'));
+});

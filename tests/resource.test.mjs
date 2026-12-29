@@ -57,3 +57,35 @@ test('timeout aborts a stalled body, drops the pending request and permits anoth
   fetch.mock.mockImplementation(async () => new Response('ready'));
   assert.equal(await readResource('./slow.json'), 'ready');
 });
+
+test('one cancelled consumer does not abort the shared reader', async (t) => {
+  let release;
+  t.mock.method(
+    globalThis,
+    'fetch',
+    async (_, options) =>
+      new Promise((resolve, reject) => {
+        release = () => resolve(new Response('done'));
+        options.signal.addEventListener('abort', () => reject(options.signal.reason));
+      }),
+  );
+  const first = new AbortController();
+  const abandoned = readResource('./shared', first.signal);
+  const kept = readResource('./shared');
+  first.abort();
+  await assert.rejects(abandoned, { name: 'AbortError' });
+  release();
+  assert.equal(await kept, 'done');
+});
+test('resource scheduler limits concurrent reads', async (t) => {
+  let peak = 0,
+    active = 0;
+  t.mock.method(globalThis, 'fetch', async () => {
+    peak = Math.max(peak, ++active);
+    await new Promise((resolve) => setImmediate(resolve));
+    active--;
+    return new Response('ok');
+  });
+  await Promise.all(Array.from({ length: 25 }, (_, i) => readResource('./batch/' + i)));
+  assert.equal(peak, 6);
+});

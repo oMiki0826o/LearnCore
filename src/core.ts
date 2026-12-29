@@ -166,6 +166,10 @@ export function parsePack(value: unknown): Pack {
   const missing = new Set<string>();
   for (const original of p.questions) {
     const q = { ...original };
+    if (q.solution === undefined || (typeof q.solution === 'string' && !q.solution.trim())) {
+      q.solution = '';
+      q.solutionStatus = 'answer-key';
+    }
     if (
       !q ||
       !str(q.id) ||
@@ -175,7 +179,7 @@ export function parsePack(value: unknown): Pack {
       !subjects.has(q.subject) ||
       !strings(q.topics) ||
       !str(q.content) ||
-      !str(q.solution)
+      typeof q.solution !== 'string'
     )
       return fail();
     const known = subjects.get(q.subject)!;
@@ -272,9 +276,7 @@ export function parsePack(value: unknown): Pack {
 export class RemoteProvider implements QuestionProvider {
   constructor(private url: string) {}
   async load() {
-    const r = await fetch(this.url);
-    if (!r.ok) throw new Error(`無法載入題庫 (${r.status})`);
-    return parsePack(await r.json());
+    return (await import('./bank-import.js')).fetchImport(this.url);
   }
 }
 

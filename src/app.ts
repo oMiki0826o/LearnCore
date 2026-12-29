@@ -1,3 +1,4 @@
+import { arithmetic } from './math.js';
 import { describeIssue } from './issues.js';
 import { reading } from './reading.js';
 import { recoverInterrupted, showRecovery, startBackupReminder } from './backup.js';
@@ -27,11 +28,11 @@ import {
   type Mode,
 } from './session.js';
 import { createNavigation } from './navigation.js';
-import { getBank } from './bank-store.js';
+import { getBank, listBanks } from './bank-store.js';
 
 import { recordReview, type ReviewState } from './adaptive.js';
 import { paperPanel, paperUrls } from './pdf.js';
-import { collection, loadDefault, loadQuestion, loadSolution } from './collection.js';
+import { bundled, collection, loadDefault, loadQuestion, loadSolution } from './collection.js';
 import { score, paperKey, sourceLabel, type Pack, type Question } from './core.js';
 const root = document.querySelector<HTMLElement>('#app')!;
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text = '', cls = '') => {
@@ -107,7 +108,14 @@ function typeset(node: HTMLElement) {
       node.append(retry);
     });
 }
+let readingController: AbortController | undefined;
+function readingSignal() {
+  readingController?.abort();
+  readingController = new AbortController();
+  return readingController.signal;
+}
 function clear() {
+  readingController?.abort();
   mathJax()?.typesetClear?.([root]);
   root.replaceChildren();
 }
@@ -289,6 +297,7 @@ function restoreSession() {
   deadline = s.deadline;
 }
 function home() {
+  readingController?.abort();
   stopTimer();
   navigatorUI.render();
 }
@@ -305,12 +314,25 @@ function start(scope: Scope, mode: Mode, count: number) {
     const state = review(q);
     if (state) r[k] = state;
   }
+  let grouped: number | undefined;
   const qs = buildSession(pack.questions, a, r, {
+    onGroupLimit: (n) => {
+      grouped = n;
+    },
     scope: { ...scope, readyPapers },
     mode,
     count,
     now: Date.now(),
   });
+  if (grouped === 0) {
+    warning('題組超過指定題數，請增加練習題數或改選其他範圍。');
+    return true;
+  }
+  if (
+    grouped !== undefined &&
+    !confirm('為保留完整題組，本次可練習 ' + grouped + ' 題。要開始嗎？')
+  )
+    return true;
   if (!qs.length) return false;
   if (queue[pos] && !confirm('已有未完成的練習。要以新練習取代嗎？')) return true;
   sessionId = newSessionId();
@@ -685,7 +707,25 @@ function practice(newSession = false, loaded?: Question) {
       ),
     );
     const index = pos;
-    void loadQuestion(current, pending[index])
+    if (!bundled(current.id)) {
+      void getBank(current.id)
+        .then((full) => {
+          if (!status.isConnected || pending !== queue || index !== pos) return;
+          if (!full || full.version !== current.version)
+            throw Error('題庫已更新或移除，請返回重新選擇。');
+          const byId = new Map(full.questions.map((item) => [questionKey(item), item]));
+          const questions = pending.map((item) => byId.get(questionKey(item)));
+          if (questions.some((item) => !item)) throw Error('題目版本已變更，請重新選擇題庫。');
+          pack = full;
+          queue = questions as Question[];
+          practice(newSession, queue[index]);
+        })
+        .catch((error) => {
+          if (status.isConnected) status.textContent = '無法讀取自訂題庫。' + String(error);
+        });
+      return;
+    }
+    void loadQuestion(current, pending[index], readingSignal())
       .then((question) => {
         if (!status.isConnected || pending !== queue || index !== pos) return;
         practice(newSession, question);
@@ -1053,6 +1093,10 @@ function practice(newSession = false, loaded?: Question) {
   }
   function reveal(skipped: boolean) {
     if (submitted) return;
+    if (!skipped && r.type === 'number' && arithmetic(String(getAnswer())) === null) {
+      window.alert(t('無法判讀數值，請檢查括號、乘除符號與數值範圍。這次未計分。'));
+      return;
+    }
     submitted = true;
     update();
     controls
@@ -1129,7 +1173,7 @@ function practice(newSession = false, loaded?: Question) {
     const showSolution = async () => {
       explanation.textContent = '載入解答中…';
       try {
-        const { body, metadata } = await loadSolution(bank, q);
+        const { body, metadata } = await loadSolution(bank, q, readingSignal());
         if (!explanation.isConnected) return;
         explanation.replaceChildren(
           el('h3', keyOnly ? '答案核對' : t('解析')),
@@ -1148,7 +1192,8 @@ function practice(newSession = false, loaded?: Question) {
             el('p', metadata.origin + ' · 版本 ' + metadata.version.slice(0, 12)),
           );
           explanation.append(el('p', check, 'muted'), details);
-        }
+        } else if (bundled(bank.id))
+          explanation.append(el('p', '此瀏覽器無法驗證解答檔案的完整性。', 'muted'));
         typeset(explanation);
       } catch {
         explanation.replaceChildren(
@@ -1202,7 +1247,10 @@ loadDefault()
     try {
       const active = stored<string>('learncore:active-bank', '');
       if (active && active !== p.id)
-        pack = (await collection((e) => e.id === active))[0] ?? (await getBank(active)) ?? p;
+        pack =
+          (await collection((e) => e.id === active))[0] ??
+          (await listBanks()).find((bank) => bank.id === active) ??
+          p;
     } catch (e) {
       warning('無法讀取上次使用的題庫，已改用內建題庫。');
     }

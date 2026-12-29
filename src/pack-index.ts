@@ -119,7 +119,19 @@ export function expandIndex(entry: Index): Summary[] {
       typeof number !== 'string' ||
       !number ||
       typeof exam !== 'string' ||
-      (year !== undefined && !Number.isSafeInteger(year)) ||
+      ((entry.indexVersion !== undefined || kind !== undefined) &&
+        !['official', 'mock', 'demo'].includes(kind)) ||
+      (kind !== undefined && kind !== 'demo' && year === undefined) ||
+      (year !== undefined && (!Number.isSafeInteger(year) || year < 1)) ||
+      (family !== undefined && !safeId(family)) ||
+      (examQuestionCount !== undefined &&
+        (!Number.isSafeInteger(examQuestionCount) ||
+          examQuestionCount < 1 ||
+          examQuestionCount > 500)) ||
+      (objectiveOnly !== undefined && typeof objectiveOnly !== 'boolean') ||
+      (url !== undefined && !/^https:\/\//i.test(url)) ||
+      !exam.trim() ||
+      !number.trim() ||
       [family, examId, groupId, url].some((x) => x !== undefined && typeof x !== 'string') ||
       (contentMode !== undefined && !['inline', 'reference', 'pdf'].includes(contentMode)) ||
       (solutionStatus !== undefined &&

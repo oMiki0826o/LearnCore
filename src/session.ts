@@ -20,6 +20,7 @@ export type SessionOptions = {
   count: number;
   now: number;
   random?: () => number;
+  onGroupLimit?: (actual: number) => void;
 };
 export const questionKey = (q: Question) => q.id + ':' + q.revision;
 export function scoped(questions: Question[], scope: Scope): Question[] {
@@ -43,22 +44,24 @@ export function scoped(questions: Question[], scope: Scope): Question[] {
   ];
 }
 export function eligible(questions: Question[], scope: Scope): Question[] {
-  return scoped(questions, scope).filter((q) =>
-    scope.paper
-      ? q.contentMode === 'pdf'
-      : (q.contentMode ?? 'inline') === 'inline' ||
+  return scoped(questions, scope).filter((q) => available(q, scope));
+}
+function available(q: Question, scope: Scope) {
+  return scope.paper
+    ? q.contentMode === 'pdf'
+    : (q.contentMode ?? 'inline') === 'inline' ||
         (q.contentMode === 'pdf' &&
           !!q.source.url &&
-          !!scope.readyPapers?.includes(paperKey(q.source))),
-  );
+          !!scope.readyPapers?.includes(paperKey(q.source)));
 }
 export function scopeCounts(questions: Question[], scope: Scope) {
-  return { total: scoped(questions, scope).length, available: eligible(questions, scope).length };
+  const all = scoped(questions, scope);
+  return { total: all.length, available: all.reduce((n, q) => n + Number(available(q, scope)), 0) };
 }
 export function completePaper(questions: Question[], scope: Scope): boolean {
   if (!scope.examKey) return false;
   const all = scoped(questions, scope),
-    ready = eligible(questions, scope);
+    ready = all.filter((q) => available(q, scope));
   const expected = all[0]?.source.examQuestionCount;
   return (
     Number.isInteger(expected) &&
@@ -109,17 +112,35 @@ export function buildSession(
     const j = Math.max(0, Math.min(i, Math.floor(rng() * (i + 1))));
     [blocks[i], blocks[j]] = [blocks[j], blocks[i]];
   }
-  const out: Question[] = [];
-  for (const block of blocks) {
-    if (out.length + block.length <= limit)
-      out.push(
-        ...block.sort((a, b) =>
-          a.source.number.localeCompare(b.source.number, undefined, { numeric: true }),
-        ),
-      );
+  // Descending totals keep a passage from being reused. The first way to
+  // reach each total preserves the shuffled order without storing whole paths.
+  if (!limit) return [];
+  const selected = new Int32Array(limit + 1).fill(-1);
+  selected[0] = 0;
+  let best = 0;
+  for (let i = 0; i < blocks.length && best < limit; i++) {
+    const length = blocks[i].length;
+    for (let n = Math.min(limit, best + length); n >= length; n--) {
+      if (selected[n] === -1 && selected[n - length] !== -1) {
+        selected[n] = i;
+        best = Math.max(best, n);
+      }
+    }
   }
-  if (!out.length && limit > 0 && blocks.length) return blocks[0].slice(0, limit);
-  return out;
+  if (best < Math.min(limit, qs.length)) opts.onGroupLimit?.(best);
+  const chosen: Question[][] = [];
+  for (let n = best; n > 0; ) {
+    const block = blocks[selected[n]];
+    chosen.push(block);
+    n -= block.length;
+  }
+  return chosen
+    .reverse()
+    .flatMap((block) =>
+      block.sort((a, b) =>
+        a.source.number.localeCompare(b.source.number, undefined, { numeric: true }),
+      ),
+    );
 }
 export function isPartial(credit?: number | null) {
   return credit != null && credit > 0 && credit < 1;

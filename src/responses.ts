@@ -1,4 +1,4 @@
-import { arithmetic, equivalent } from './math.js';
+import { arithmetic, equivalent, numericEqual } from './math.js';
 import type { Question, Response } from './core.js';
 
 type Input = string | string[];
@@ -71,10 +71,7 @@ const registry = new Map<string, Handler>([
       score(r, a) {
         if (r.type !== 'number' || !text(a)) return 0;
         const value = arithmetic(a);
-        return Number(
-          value !== null &&
-            Math.abs(value - r.answer) <= 1e-10 * Math.max(1, Math.abs(value), Math.abs(r.answer)),
-        );
+        return Number(value !== null && numericEqual(value, r.answer));
       },
     },
   ],

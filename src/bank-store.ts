@@ -1,23 +1,12 @@
+import { sameData } from './same-data.js';
+import { compactIndex, expandIndex } from './pack-index.js';
+import { openDatabase } from './database.js';
 import type { Pack } from './core.js';
 import { parseImport, validateReplacement } from './bank-import.js';
 const NAME = 'learncore-bank-library-v1';
 
 function database() {
-  return new Promise<IDBDatabase>((resolve, reject) => {
-    const req = indexedDB.open(NAME, 2);
-    req.onupgradeneeded = () => {
-      for (const name of ['packs', 'previous']) {
-        if (!req.result.objectStoreNames.contains(name))
-          req.result.createObjectStore(name, { keyPath: 'id' });
-      }
-    };
-    req.onsuccess = () => {
-      req.result.onversionchange = () => req.result.close();
-      resolve(req.result);
-    };
-    req.onerror = () => reject(req.error);
-    req.onblocked = () => reject(Error('題庫資料庫被其他分頁占用'));
-  });
+  return openDatabase(NAME, 3, ['packs', 'previous', 'catalog']);
 }
 type Stores = { active: IDBObjectStore; previous: IDBObjectStore };
 async function transact<T>(
@@ -27,7 +16,7 @@ async function transact<T>(
   const db = await database();
   try {
     return await new Promise<T>((resolve, reject) => {
-      const tx = db.transaction(['packs', 'previous'], mode);
+      const tx = db.transaction(['packs', 'previous', 'catalog'], mode);
       let value: T, err: unknown;
       tx.oncomplete = () => resolve(value);
       tx.onabort = () => reject(err ?? tx.error ?? Error('題庫儲存失敗'));
@@ -66,23 +55,35 @@ function invalidate() {
   cached = undefined;
   changes?.postMessage('refresh');
 }
-export function getBank(id: string): Promise<Pack | undefined> {
-  return transact('readonly', ({ active }, done, fail) => {
+async function discardCatalog() {
+  try {
+    await transact<void>('readwrite', ({ active }, done) => {
+      catalog(active).clear();
+      done(undefined);
+    });
+  } finally {
+    invalidate();
+  }
+}
+export async function getBank(id: string): Promise<Pack | undefined> {
+  const raw = await transact<unknown>('readonly', ({ active }, done) => {
     const request = active.get(id);
-    request.onsuccess = () => {
-      try {
-        done(request.result === undefined ? undefined : validate(request.result));
-      } catch (error) {
-        fail(error);
-      }
-    };
+    request.onsuccess = () => done(request.result);
   });
+  if (raw === undefined) return undefined;
+  try {
+    return validate(raw);
+  } catch (error) {
+    await discardCatalog();
+    throw error;
+  }
 }
 export async function listBanks(): Promise<Pack[]> {
   return (await bankListState()).banks;
 }
 
 export function bankListState(): Promise<BankList> {
+  if (!changes) return readBanks();
   if (!cached) {
     const request = readBanks();
     cached = request;
@@ -93,22 +94,103 @@ export function bankListState(): Promise<BankList> {
   return cached;
 }
 
-async function readBanks(store: keyof Stores = 'active'): Promise<BankList> {
-  return transact('readonly', (stores, done) => {
-    const request = stores[store].getAll();
-    request.onsuccess = () => {
-      const banks: Pack[] = [];
-      const invalid: IDBValidKey[] = [];
-      for (const item of request.result) {
-        try {
-          banks.push(validate(item));
-        } catch {
-          invalid.push(item.id);
-        }
-      }
-      done({ banks, invalid });
-    };
+// Derived data only. Keep the original pack untouched for backup and rollback.
+function catalog(store: IDBObjectStore) {
+  return store.transaction.objectStore('catalog');
+}
+function putSummary(store: IDBObjectStore, bank: Pack) {
+  catalog(store).put({
+    id: [store.name, bank.id],
+    version: bank.version,
+    subjects: bank.subjects,
+    count: bank.questions.length,
+    ...compactIndex(bank.questions),
   });
+}
+function removeSummary(store: IDBObjectStore, id: IDBValidKey) {
+  catalog(store).delete([store.name, id]);
+}
+function savePack(store: IDBObjectStore, bank: Pack, insert = false) {
+  if (insert) store.add(bank);
+  else store.put(bank);
+  putSummary(store, bank);
+}
+async function readBanks(store: keyof Stores = 'active', populate = true): Promise<BankList> {
+  try {
+    return await transact<BankList>(populate ? 'readwrite' : 'readonly', (stores, done, fail) => {
+      const source = stores[store];
+      const cursor = source.openKeyCursor();
+      const banks: Pack[] = [],
+        invalid: IDBValidKey[] = [];
+      cursor.onsuccess = () => {
+        const entry = cursor.result;
+        if (!entry) return done({ banks, invalid });
+        const id = entry.primaryKey;
+        const index = catalog(source).get([source.name, id]);
+        index.onsuccess = () => {
+          try {
+            if (
+              index.result &&
+              typeof id === 'string' &&
+              typeof index.result.version === 'string'
+            ) {
+              const questions = expandIndex(index.result) as Pack['questions'];
+              banks.push({
+                schemaVersion: 1,
+                id,
+                version: index.result.version,
+                subjects: index.result.subjects,
+                questions,
+              });
+              return entry.continue();
+            }
+          } catch {
+            /* Rebuild a damaged derived index from its source. */
+          }
+          // Pre-v3 stores lack summaries. Migrate one item at a time, never a getAll of bodies.
+          const raw = source.get(id);
+          raw.onsuccess = () => {
+            let bank: Pack;
+            try {
+              bank = validate(raw.result);
+            } catch {
+              invalid.push(id);
+              entry.continue();
+              return;
+            }
+            try {
+              if (populate) putSummary(source, bank);
+              const { subjects, version, questions } = bank;
+              banks.push({
+                schemaVersion: 1,
+                id: bank.id,
+                subjects,
+                version,
+                questions: questions.map(
+                  ({ id, revision, subject, topics, source, contentMode, solutionStatus }) => ({
+                    id,
+                    revision,
+                    subject,
+                    topics,
+                    source,
+                    contentMode,
+                    solutionStatus,
+                  }),
+                ) as Pack['questions'],
+              });
+              entry.continue();
+            } catch (error) {
+              fail(error);
+            }
+          };
+        };
+      };
+    });
+  } catch (error) {
+    if (populate && error instanceof DOMException && error.name === 'QuotaExceededError')
+      return readBanks(store, false);
+    throw error;
+  }
 }
 
 // Read a fresh copy so invalid records never have to stay in the catalogue cache.
@@ -131,6 +213,7 @@ export async function recoveryFile(id: IDBValidKey, store: keyof Stores) {
                 validate(request.result);
               } catch {
                 stores[store].delete(id);
+                removeSummary(stores[store], id);
                 if (store === 'active') {
                   const old = stores.previous.get(id);
                   old.onsuccess = () => {
@@ -142,8 +225,9 @@ export async function recoveryFile(id: IDBValidKey, store: keyof Stores) {
                       return done(undefined);
                     }
                     try {
-                      stores.active.add(old.result);
+                      savePack(stores.active, old.result, true);
                       stores.previous.delete(id);
+                      removeSummary(stores.previous, id);
                       done(undefined);
                     } catch (error) {
                       fail(error);
@@ -182,12 +266,12 @@ export async function putBank(
     r.onsuccess = () => {
       try {
         const old = r.result === undefined ? undefined : validate(r.result);
-        if (conflict?.result !== undefined || JSON.stringify(old) !== JSON.stringify(expected))
+        if (conflict?.result !== undefined || !sameData(old, expected))
           throw Error('題庫已變更，請重新匯入。');
         validateReplacement(next, old);
         if (old?.version === next.version) return done(undefined);
-        if (old) previous.put(old);
-        active.put(next);
+        if (old) savePack(previous, old);
+        savePack(active, next);
         done(undefined);
       } catch (e) {
         fail(e);
@@ -198,15 +282,16 @@ export async function putBank(
     return result;
   });
 }
-export async function rollbackBank(id: string): Promise<Pack> {
+export async function rollbackBank(id: string, onlyIfMissing = false): Promise<Pack> {
   return transact<Pack>('readwrite', ({ active, previous }, done, fail) => {
     const r = previous.get(id);
     r.onsuccess = () => {
       try {
         const restored = validate(r.result);
         if (restored.id !== id) throw Error('題庫 ID 不相符');
-        active.put(restored);
+        savePack(active, restored, onlyIfMissing);
         previous.delete(id);
+        removeSummary(previous, id);
         done(restored);
       } catch (e) {
         fail(e);
@@ -220,7 +305,9 @@ export async function rollbackBank(id: string): Promise<Pack> {
 export async function deleteBank(id: string): Promise<void> {
   return transact<void>('readwrite', ({ active, previous }, done) => {
     active.delete(id);
+    removeSummary(active, id);
     previous.delete(id);
+    removeSummary(previous, id);
     done(undefined);
   }).then((result) => {
     invalidate();
@@ -229,10 +316,12 @@ export async function deleteBank(id: string): Promise<void> {
 }
 
 // Only ever insert new IDs. An intervening install aborts the entire batch.
-export async function restoreBanks(packs: Pack[]) {
+export async function restoreBanks(packs: Pack[], old: Pack[] = []) {
   if (!packs.length) return;
-  await transact<void>('readwrite', ({ active }, done) => {
-    for (const pack of packs) active.add(pack);
+  await transact<void>('readwrite', ({ active, previous }, done) => {
+    for (const pack of packs) savePack(active, pack, true);
+    const added = new Set(packs.map((pack) => pack.id));
+    for (const pack of old) if (added.has(pack.id)) savePack(previous, pack, true);
     done(undefined);
   });
   invalidate();
@@ -256,15 +345,17 @@ export async function bankSnapshot() {
     if (previous.some((bank) => !activeIds.has(bank.id))) throw Error('舊版題庫缺少對應版本');
     return { banks, previous };
   } catch {
+    await discardCatalog();
     throw Error('有自訂題庫或舊版本無法讀取。為避免遺漏資料，已停止備份或還原。請到題庫管理檢查。');
   }
 }
 export async function replaceBanks(banks: Pack[], old: Pack[]) {
   await transact<void>('readwrite', ({ active, previous }, done) => {
+    catalog(active).clear();
     active.clear();
     previous.clear();
-    for (const bank of banks) active.add(bank);
-    for (const bank of old) previous.add(bank);
+    for (const bank of banks) savePack(active, bank, true);
+    for (const bank of old) savePack(previous, bank, true);
     done(undefined);
   });
   invalidate();

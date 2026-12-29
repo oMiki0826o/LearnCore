@@ -28,6 +28,11 @@ export function arithmetic(input: string): number | null {
   let p = 0,
     depth = 0;
   const take = (t: string) => (tokens[p] === t ? (p++, true) : false);
+  function checked(n: number) {
+    if (!Number.isFinite(n) || (Number.isInteger(n) && !Number.isSafeInteger(n)))
+      throw Error('range');
+    return n;
+  }
   function atom(): number {
     if (++depth > 40) throw Error('depth');
     let v: number;
@@ -45,11 +50,11 @@ export function arithmetic(input: string): number | null {
       v = Number(t);
     }
     depth--;
-    return v;
+    return checked(v);
   }
   function power(): number {
     const v = atom();
-    return take('^') ? Math.pow(v, unary()) : v;
+    return take('^') ? checked(Math.pow(v, unary())) : v;
   }
   function unary(): number {
     if (take('+')) return unary();
@@ -60,9 +65,12 @@ export function arithmetic(input: string): number | null {
     let v = unary();
     for (;;) {
       if (take('*')) v *= unary();
-      else if (take('/')) v /= unary();
-      else if (['(', 'sqrt', 'pi'].includes(tokens[p] ?? '')) v *= unary();
+      else if (take('/')) {
+        v /= unary();
+        if (['(', 'sqrt', 'pi'].includes(tokens[p] ?? '')) throw Error('ambiguous division');
+      } else if (['(', 'sqrt', 'pi'].includes(tokens[p] ?? '')) v *= unary();
       else break;
+      checked(v);
     }
     return v;
   }
@@ -72,6 +80,7 @@ export function arithmetic(input: string): number | null {
       if (take('+')) v += term();
       else if (take('-')) v -= term();
       else return v;
+      checked(v);
     }
   }
   try {
@@ -81,10 +90,14 @@ export function arithmetic(input: string): number | null {
     return null;
   }
 }
+export function numericEqual(x: number, y: number) {
+  if (Number.isInteger(x) && Number.isInteger(y)) return x === y;
+  return (
+    Math.abs(x - y) <= Math.min(1e-10, 16 * Number.EPSILON * Math.max(1, Math.abs(x), Math.abs(y)))
+  );
+}
 export function equivalent(a: string, b: string): boolean {
   const x = arithmetic(a),
     y = arithmetic(b);
-  return (
-    x !== null && y !== null && Math.abs(x - y) <= 1e-10 * Math.max(1, Math.abs(x), Math.abs(y))
-  );
+  return x !== null && y !== null && numericEqual(x, y);
 }

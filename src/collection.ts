@@ -21,15 +21,28 @@ type Entry = {
 
 let entries: Entry[] = [];
 export const bundled = (id: string) => entries.some((e) => e.id === id);
-export async function loadQuestion(bank: Pack, expected: Pack['questions'][number]) {
+export async function loadQuestion(
+  bank: Pack,
+  expected: Pack['questions'][number],
+  signal?: AbortSignal,
+) {
   const path = './packs/content/' + bank.id + '/question-' + expected.id + '.json';
-  const { id, version, question } = JSON.parse(await readResource(path));
+  const { id, version, question } = JSON.parse(await readResource(path, signal));
   if (
     id !== bank.id ||
     version !== bank.version ||
     question.id !== expected.id ||
     question.revision !== expected.revision ||
     question.subject !== expected.subject ||
+    !Array.isArray(question.topics) ||
+    question.topics.length !== expected.topics.length ||
+    expected.topics.some((topic, i) => question.topics[i] !== topic) ||
+    question.contentMode !== expected.contentMode ||
+    (expected.source.kind !== undefined && question.source.kind !== expected.source.kind) ||
+    (['exam', 'family', 'examId', 'examQuestionCount', 'objectiveOnly', 'groupId'] as const).some(
+      (key) => question.source[key] !== expected.source[key],
+    ) ||
+    (expected.contentMode === 'pdf' && question.source.url !== expected.source.url) ||
     question.source.year !== expected.source.year ||
     question.source.number !== expected.source.number ||
     question.solutionStatus !== expected.solutionStatus
@@ -42,10 +55,10 @@ export async function loadQuestion(bank: Pack, expected: Pack['questions'][numbe
 export function checkedAnswers(id: string) {
   return entries.find((e) => e.id === id)?.checked ?? 0;
 }
-export async function loadSolution(bank: Pack, q: Pack['questions'][number]) {
+export async function loadSolution(bank: Pack, q: Pack['questions'][number], signal?: AbortSignal) {
   if (!bundled(bank.id)) return { body: q.solution, metadata: null };
   const path = './packs/content/' + bank.id + '/solution-' + q.id + '.json';
-  const data = JSON.parse(await readResource(path));
+  const data = JSON.parse(await readResource(path, signal));
   const index = entries.find((e) => e.id === bank.id);
   const proof =
     q.response.type === 'manual' ? null : (index?.answerProof?.[String(q.source.year)] ?? null);
@@ -99,6 +112,19 @@ export async function loadDefault() {
         typeof entry.file !== 'string' ||
         !/^[a-zA-Z0-9_-]+\.json$/.test(entry.file) ||
         typeof entry.version !== 'string' ||
+        !Number.isSafeInteger(entry.bytes) ||
+        entry.bytes < 0 ||
+        !Number.isSafeInteger(entry.checked) ||
+        entry.checked < 0 ||
+        entry.checked > entry.count ||
+        (entry.primary !== undefined && typeof entry.primary !== 'boolean') ||
+        !entry.answerProof ||
+        typeof entry.answerProof !== 'object' ||
+        Array.isArray(entry.answerProof) ||
+        Object.entries(entry.answerProof).some(
+          ([year, hash]) =>
+            !(/^[1-9]\d*$/.test(year) && typeof hash === 'string' && /^[0-9a-f]{64}$/.test(hash)),
+        ) ||
         !Array.isArray(entry.subjects)
       )
         continue;

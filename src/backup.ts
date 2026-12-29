@@ -1,3 +1,5 @@
+import { checkImportedImages } from './asset-library.js';
+import { sameData } from './same-data.js';
 import { validResults } from './session.js';
 import { backupText, compressBackup, maxBytes } from './backup-archive.js';
 import {
@@ -22,16 +24,35 @@ async function digest(body: string) {
   return Array.from(new Uint8Array(data), (n) => n.toString(16).padStart(2, '0')).join('');
 }
 
-async function snapshot() {
+function localSnapshot() {
   if (Object.keys(localStorage).some((k) => k.startsWith('learncore:pending:')))
     throw Error('仍有作答未完成儲存，請完成寫入後重試。');
-  const events = await historyRows();
-  const { banks, previous } = await bankSnapshot();
-  const local = Object.fromEntries(
+  return Object.fromEntries(
     Object.keys(localStorage)
       .filter((k) => localKey.test(k))
+      .sort()
       .map((k) => [k, localStorage.getItem(k)]),
   );
+}
+async function snapshot() {
+  const local = localSnapshot();
+  const events = await historyRows();
+  const { banks, previous } = await bankSnapshot();
+  // Bound the serialized payload before creating the envelope and digest.
+  let bytes = 0;
+  const encoder = new TextEncoder();
+  for (const collection of [events, banks, previous, Object.entries(local)]) {
+    for (const row of collection) {
+      bytes += encoder.encode(JSON.stringify(row)).length;
+      if (bytes > maxBytes) throw Error('備份超過 64 MiB，請先個別匯出大型題庫。');
+    }
+  }
+  if (
+    !sameData(events, await historyRows()) ||
+    !sameData({ banks, previous }, await bankSnapshot()) ||
+    !sameData(local, localSnapshot())
+  )
+    throw Error('備份期間資料有變動，請停止其他分頁的操作再重試。');
   const body = JSON.stringify({ events, banks, previous, local });
   const file = new Blob([JSON.stringify({ version: 1, sha256: await digest(body), body })], {
     type: 'application/json',
@@ -107,6 +128,7 @@ async function preview(file: Blob) {
     old.some((p) => !packs.some((b) => b.id === p.id))
   )
     throw Error('舊版題庫與現有題庫無法配對');
+  for (const pack of [...packs, ...old]) await checkImportedImages(pack);
   const entries = Object.entries(local);
   for (const [key, value] of entries) {
     if (!localKey.test(key) || typeof value !== 'string') throw Error('無效的本機資料');
@@ -426,6 +448,10 @@ export function backupPanel(panel: HTMLElement) {
     main?.setAttribute('inert', '');
     const restore = async () => {
       try {
+        if (!navigator.locks?.query)
+          throw Error(
+            '瀏覽器無法確認其他分頁是否仍在使用，已停用合併與覆蓋還原。請在支援 Web Locks 的瀏覽器開啟備份。',
+          );
         if (await otherTabs()) throw Error('請先關閉其他 LearnCore 分頁，再還原備份。');
         if (await recoveryPending()) throw Error('上次還原未完成，請重新開啟 LearnCore。');
         const data = await preview(file);
@@ -454,10 +480,7 @@ export function backupPanel(panel: HTMLElement) {
           return;
         }
         for (const pack of packs) {
-          if (
-            installed.has(pack.id) &&
-            JSON.stringify(installed.get(pack.id)) !== JSON.stringify(pack)
-          )
+          if (installed.has(pack.id) && !sameData(installed.get(pack.id), pack))
             throw Error('題庫內容衝突，請先確認版本：' + pack.id);
         }
         const add = packs.filter((p) => !installed.has(p.id));
@@ -467,7 +490,7 @@ export function backupPanel(panel: HTMLElement) {
               events.length +
               ' 筆作答、' +
               add.length +
-              ' 個新題庫？相同場次同一題位保留本機作答，保留現有設定與題庫。將先下載還原前快照。',
+              ' 個新題庫及其舊版？已安裝的題庫保留本機舊版。相同場次同一題位保留本機作答，保留現有設定與題庫。將先下載還原前快照。',
           )
         )
           return;
@@ -489,15 +512,22 @@ export function backupPanel(panel: HTMLElement) {
               : JSON.stringify({ ...JSON.parse(value), ...JSON.parse(before) }),
           );
         }
-        await restoreBanks(add);
+        await restoreBanks(add, data.old);
         const baseline = JSON.parse(localStorage.getItem('learncore:review:v1') ?? '{}');
         const count = await mergeEvents(events, baseline);
         started = false;
-        status.textContent = '已新增 ' + count + ' 筆作答，請重新整理以讀取最新資料。';
+        recoveryRequired = true;
+        const result = document.createElement('aside');
+        result.className = 'notice';
+        result.setAttribute('role', 'alert');
+        result.textContent = '已新增 ' + count + ' 筆作答，請重新整理以讀取最新資料。';
         const reload = document.createElement('button');
         reload.textContent = '重新整理';
         reload.onclick = () => location.reload();
-        status.append(reload);
+        result.append(reload);
+        document.body.append(result);
+        if (main) main.hidden = true;
+        reload.focus();
       } catch (error) {
         const message =
           error instanceof DOMException && error.name === 'QuotaExceededError'

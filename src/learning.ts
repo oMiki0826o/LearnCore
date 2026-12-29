@@ -1,3 +1,4 @@
+import { openDatabase } from './database.js';
 import { recordReview, type Review } from './adaptive.js';
 export type EventRow = {
   id: string;
@@ -57,16 +58,10 @@ export function warning(message: string, retry?: () => void) {
   document.body.append(box);
 }
 function database() {
-  return new Promise<IDBDatabase>((resolve, reject) => {
-    const req = indexedDB.open('learncore-learning', 2);
-    req.onupgradeneeded = () => {
-      for (const name of ['events', 'progress', 'recovery']) {
-        if (!req.result.objectStoreNames.contains(name))
-          req.result.createObjectStore(name, { keyPath: 'id' });
-      }
-    };
-    req.onerror = () => reject(req.error);
-    req.onsuccess = () => resolve(req.result);
+  return openDatabase('learncore-learning', 3, ['events', 'progress', 'recovery'], (tx) => {
+    const events = tx.objectStore('events');
+    if (!events.indexNames.contains('byQuestion'))
+      events.createIndex('byQuestion', ['bank', 'question']);
   });
 }
 async function transaction<T>(mode: IDBTransactionMode, work: (tx: IDBTransaction) => () => T) {
@@ -74,7 +69,7 @@ async function transaction<T>(mode: IDBTransactionMode, work: (tx: IDBTransactio
   try {
     return await new Promise<T>((resolve, reject) => {
       const tx = db.transaction(['events', 'progress', 'recovery'], mode);
-      tx.onabort = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error ?? Error('作答資料交易中止，請重試。'));
       try {
         const result = work(tx);
         tx.oncomplete = () => resolve(result());
@@ -87,11 +82,15 @@ async function transaction<T>(mode: IDBTransactionMode, work: (tx: IDBTransactio
     db.close();
   }
 }
+export function compareEvents(a: EventRow, b: EventRow) {
+  return a.at - b.at || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+}
 export async function refreshProgress() {
   const rows: Progress[] = await transaction('readonly', (tx) => {
     const req = tx.objectStore('progress').getAll();
     return () => req.result;
   });
+  progress.clear();
   for (const row of rows) progress.set(row.id, row);
 }
 function sessionSlot(row: EventRow) {
@@ -108,30 +107,36 @@ export async function record(row: EventRow, legacy?: Review) {
       summaries = tx.objectStore('progress');
     // Serialize retries and simultaneous tabs by session position, keeping unique journal IDs.
     const slot = sessionSlot(row);
-    const exists = events.get(
-      slot && row.id !== slot ? IDBKeyRange.bound(slot + ':', slot + ':\uffff') : row.id,
-    );
+    const exact = events.get(row.id);
+    const legacySlot = slot && row.id !== slot ? events.get(slot) : undefined;
+    const siblings = slot
+      ? events.getAll(IDBKeyRange.bound(slot + ':', slot + ':\uffff'))
+      : undefined;
     const prior = summaries.get(id);
     let conflict = false;
     let next: Progress;
     prior.onsuccess = () => {
       next = prior.result;
-      const saved: EventRow | undefined = exists.result;
-      if (saved && saved.bank === row.bank && saved.question === row.question) {
-        conflict = saved.id !== row.id;
+      const saved: EventRow | undefined =
+        exact.result ??
+        [legacySlot?.result, ...(siblings?.result ?? [])].find(
+          (e) => e && mergeKey(e) === mergeKey(row),
+        );
+      if (saved) {
+        conflict =
+          saved.id !== row.id || saved.bank !== row.bank || saved.question !== row.question;
         return;
       }
       const baseline = next?.baseline ?? legacy;
-      if (next && next.review.lastAt > row.at) {
-        const request = events.getAll();
+      if (next && next.review.lastAt >= row.at) {
+        // Issue the read before add(), so the new row participates exactly once.
+        const request = events.index('byQuestion').getAll([row.bank, row.question]);
         request.onsuccess = () => {
-          const rows: EventRow[] = [...request.result, row];
+          const rows: EventRow[] = [...request.result, row].sort(compareEvents);
           let review = baseline;
-          for (const item of rows
-            .filter((e) => e.bank === row.bank && e.question === row.question)
-            .sort((a, b) => a.at - b.at))
-            review = recordReview(review, item.ok, item.at);
-          next = { ...next, review: review!, baseline };
+          for (const item of rows) review = recordReview(review, item.ok, item.at);
+          const latest = rows[rows.length - 1];
+          next = { id, ok: latest.ok, credit: latest.credit, review: review!, baseline };
           summaries.put(next);
         };
       } else {
@@ -148,7 +153,7 @@ export async function record(row: EventRow, legacy?: Review) {
     };
     return () => ({ next, conflict });
   });
-  progress.set(id, result.next);
+  if (result.next) progress.set(id, result.next);
   return result.conflict;
 }
 // Only read the saved session's events, even when the full history is large.
@@ -157,6 +162,12 @@ export function sessionEvents(session: string) {
     const prefix = session + ':';
     const req = tx.objectStore('events').getAll(IDBKeyRange.bound(prefix, prefix + '\uffff'));
     return () => req.result as EventRow[];
+  });
+}
+export async function questionHistory(bank: string, question: string): Promise<EventRow[]> {
+  return transaction('readonly', (tx) => {
+    const rows = tx.objectStore('events').index('byQuestion').getAll([bank, question]);
+    return () => rows.result;
   });
 }
 export async function historyRows(): Promise<EventRow[]> {
@@ -224,7 +235,7 @@ export async function mergeEvents(
       // Exact restore must preserve every historical event. Merge prefers local submissions.
       const slots = new Set(replace ? [] : all.map(mergeKey));
       const changed = new Set<string>();
-      for (const row of incoming) {
+      for (const row of [...incoming].sort(compareEvents)) {
         const key = replace ? null : mergeKey(row);
         if (ids.has(row.id) || (key && slots.has(key))) continue;
         if (key) slots.add(key);
@@ -235,7 +246,7 @@ export async function mergeEvents(
         added++;
       }
       const updates = new Map<string, Progress>();
-      for (const row of all.sort((a, b) => a.at - b.at)) {
+      for (const row of all.sort(compareEvents)) {
         const id = identity(row.bank, row.question);
         if (!changed.has(id)) continue;
         const prior = baseline[keys.get(row.bank + ':' + row.question) ?? ''];

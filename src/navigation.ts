@@ -4,7 +4,7 @@ import { announcements } from './announcements.js';
 import { chapterBrowser } from './chapter-browser.js';
 import { installGuide, information } from './extras.js';
 import { offlineControls, bankBytes, checkedAnswers } from './collection.js';
-import { historyRows, warning } from './learning.js';
+import { compareEvents, questionHistory, warning } from './learning.js';
 import {
   additionalCategories,
   outlines,
@@ -1345,9 +1345,9 @@ export function createNavigation(p: Ports) {
               }),
             );
             try {
-              const history = (await historyRows())
-                .filter((e) => e.bank === bank.id && e.question === q.id)
-                .sort((a, b) => b.at - a.at);
+              const history = (await questionHistory(bank.id, q.id)).sort((a, b) =>
+                compareEvents(b, a),
+              );
               info.classList.add('solution-body');
               info.textContent =
                 history
@@ -1712,7 +1712,24 @@ export function createNavigation(p: Ports) {
             );
             custom.append(issue);
           }
-        if (!banks.length && !invalid.length && !oldInvalid.length)
+        for (const key of restorable) {
+          if (invalid.includes(key) || banks.some((bank) => bank.id === key)) continue;
+          const row = el('div', '', 'bank-row');
+          row.append(
+            el('p', key + ' 僅剩上一版。請先還原，再備份。'),
+            btn('還原上一版', async () => {
+              try {
+                await rollbackBank(key, true);
+                pages.invalidate();
+                if (id === renderId) render();
+              } catch (error) {
+                trouble.textContent = String(error);
+              }
+            }),
+          );
+          custom.append(row);
+        }
+        if (!banks.length && !invalid.length && !oldInvalid.length && !restorable.length)
           custom.append(el('p', '尚無自訂題庫，請使用「＋ 匯入題庫」。', 'muted'));
         for (const bank of banks) {
           const row = el('div', '', 'bank-row');

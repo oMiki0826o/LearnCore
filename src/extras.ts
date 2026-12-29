@@ -1,3 +1,4 @@
+import { updateDiagnostic } from './update.js';
 import { announcements } from './announcements.js';
 import { backupPanel } from './backup.js';
 import { warning } from './learning.js';
@@ -88,7 +89,9 @@ export function information(root: HTMLElement, viewAll: () => void, expanded: bo
   const check = action('檢查更新', async () => {
     check.disabled = true;
     try {
-      const registration = await navigator.serviceWorker?.getRegistration();
+      const registration =
+        (await navigator.serviceWorker?.getRegistration()) ??
+        (await navigator.serviceWorker?.register('./sw.js', { updateViaCache: 'none' }));
       if (!registration) throw Error();
       await registration.update();
       window.dispatchEvent(new Event('learncore-update'));
@@ -100,7 +103,11 @@ export function information(root: HTMLElement, viewAll: () => void, expanded: bo
       check.disabled = false;
     }
   });
-  about.append(check);
+  const diagnostic = document.createElement('p');
+  diagnostic.id = 'update-diagnostic';
+  diagnostic.setAttribute('role', 'status');
+  diagnostic.textContent = updateDiagnostic();
+  about.append(check, diagnostic);
   const backup = section(
     '本機備份與還原',
     '點一下就能把紀錄、進度、設定、手寫草稿和自訂題庫存成一個檔案。請妥善保管，檔案沒有加密。原卷與離線題庫需另行下載。',

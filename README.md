@@ -3,7 +3,7 @@
 ![Version](https://img.shields.io/badge/version-0.1.0-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Tech](https://img.shields.io/badge/stack-TypeScript-lightgrey)
-![Node.js](https://img.shields.io/badge/Node.js-22-orange)
+![Node.js](https://img.shields.io/badge/Node.js-24.24.0-orange)
 
 [中文](#中文) | [English](#english)
 
@@ -17,7 +17,7 @@
 
 製作自訂題庫時請固定題庫和題目的 ID。若出版識別碼必須更名，新版可填入 `"previousId": "old-bank"`（v1 放根層，v2 放 manifest），並提高版本號。已安裝 old-bank 的裝置會在預覽時顯示沿用提示，確認後保留原本的本機 ID，同題號的舊紀錄可繼續查閱。後續各版請持續提供原始 previousId。若新舊兩份已同時安裝，請先備份再整理，不會自動合併。題號也變更時不推測對應關係。
 
-在「設定」打開「本機備份與還原」，點「下載備份」即可，不必選格式或解壓縮。手機支援檔案分享時，可在系統選單選擇儲存位置。確認檔案存好後，點「我已確認檔案存好了」可重設 30 天提醒。備份未加密，請妥善保管。更換裝置前請確認檔案已存妥。還原時先關閉其他分頁，點「從備份檔還原」選取原檔即可合併。「進階還原選項」中的覆蓋操作會取代本機學習紀錄、偏好與自訂題庫。內建下載及個人原卷 PDF 需另行準備。
+在「設定」打開「本機備份與還原」，點「下載備份」即可，不必選格式或解壓縮。手機支援檔案分享時，可在系統選單選擇儲存位置。確認檔案存好後，點「我已確認檔案存好了」可重設 30 天提醒。備份未加密，請妥善保管。更換裝置前請確認檔案已存妥。還原需瀏覽器支援 Web Locks。還原時先關閉其他分頁，點「從備份檔還原」選取原檔即可合併。「進階還原選項」中的覆蓋操作會取代本機學習紀錄、偏好與自訂題庫。內建下載及個人原卷 PDF 需另行準備。
 
 
 ### 目錄
@@ -44,12 +44,12 @@ LearnCore 是以 Markdown 題庫驅動的靜態練習平台。題庫、章節與
 
 ### 安裝
 
-需要 Node.js 22 及 npm.
+需要 Node.js 24.24.0 及 npm.
 
 ```bash
 git clone https://github.com/oMiki0826o/LearnCore.git
 cd LearnCore
-npm install
+npm ci
 ```
 
 ### 使用方式
@@ -108,12 +108,12 @@ The six GSAT collections cover years 111–115 with 1,105 automatically checked 
 
 ### Installation
 
-Requires Node.js 22 and npm.
+Requires Node.js 24.24.0 and npm.
 
 ```bash
 git clone https://github.com/oMiki0826o/LearnCore.git
 cd LearnCore
-npm install
+npm ci
 ```
 
 ### Usage

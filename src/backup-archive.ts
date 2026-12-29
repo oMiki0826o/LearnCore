@@ -8,8 +8,11 @@ export async function compressBackup(file: Blob): Promise<Blob> {
   if (file.size > maxBytes) throw Error('備份超過 64 MiB');
   const buffer = await file.arrayBuffer();
   const worker = new Worker('./backup-worker.js', { type: 'module' });
+  let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     return await new Promise<Blob>((resolve, reject) => {
+      timer = setTimeout(() => reject(Error('備份壓縮逾時')), 60000);
+      worker.onmessageerror = () => reject(Error('無法讀取壓縮結果'));
       worker.onerror = () => reject(Error('無法壓縮，請改用 JSON 備份。'));
       worker.onmessage = ({ data }) => {
         if (!(data instanceof Uint8Array) || data.length > maxArchive)
@@ -19,6 +22,7 @@ export async function compressBackup(file: Blob): Promise<Blob> {
       worker.postMessage(buffer, [buffer]);
     });
   } finally {
+    clearTimeout(timer);
     worker.terminate();
   }
 }

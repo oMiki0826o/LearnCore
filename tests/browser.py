@@ -51,6 +51,58 @@ def year(page, n):
     tap(page,str(n)+' 學年度')
 def back(page):
     page.get_by_role('button',name='返回題庫',exact=True).click()
+def check_learning_upgrade(browser):
+    with browser.new_context(service_workers='block') as ctx:
+        page=ctx.new_page()
+        page.goto('http://127.0.0.1:8765/404.html')
+        page.evaluate("""async()=>{
+          const open=indexedDB.open('learncore-learning',2);
+          open.onupgradeneeded=()=>{
+            for(const key of ['events','progress','recovery'])open.result.createObjectStore(key,{keyPath:'id'});
+            open.transaction.objectStore('events').add({id:'abcdef12:0',bank:'b',question:'q',revision:1,at:20,ok:true,credit:1});
+          };
+          window.held=await new Promise((resolve,reject)=>{open.onsuccess=()=>resolve(open.result);open.onerror=()=>reject(open.error)});
+        }""")
+        second=ctx.new_page()
+        second.goto('http://127.0.0.1:8765/')
+        second.get_by_text('資料庫升級受阻',exact=False).wait_for(timeout=10000)
+        page.evaluate('held.close()')
+        second.reload()
+        tab(second,'統計')
+        result=second.evaluate("""async()=>{
+          const {record,mergeEvents,historyRows,progress,refreshProgress}=await import('./src/learning.js');
+          const [first]=await historyRows();
+          if(!await record({...first,id:first.id+':abcd'}))throw Error('legacy collision');
+          const newer={...first,id:'abcdef13:0:aaaa',at:30,ok:false,credit:0};
+          await record(newer);
+          if(!await record({...newer,id:'abcdef13:0'}))throw Error('reverse collision');
+          const late={...first,id:'abcdef14:0:ffff',at:30};
+          await record(late);
+          await record({...first,id:'abcdef15:0',at:10});
+          const key=JSON.stringify(['b','q']);
+          const live=progress.get(key);
+          const rows=await historyRows();
+          await mergeEvents(rows.reverse(),{},true);
+          progress.set('obsolete',{});
+          await refreshProgress();
+          if(progress.has('obsolete')||JSON.stringify(live.review)!==JSON.stringify(progress.get(key).review))throw Error('replay mismatch');
+          const add=IDBObjectStore.prototype.add;
+          IDBObjectStore.prototype.add=function(...args){
+            const req=add.apply(this,args);
+            if(this.name==='events')req.onsuccess=()=>this.transaction.abort();
+            return req;
+          };
+          const next={...first,id:'abcdef16:0',at:40};
+          let aborted=false;
+          try{await record(next)}catch{aborted=true}finally{IDBObjectStore.prototype.add=add}
+          if(!aborted || (await historyRows()).length!==4 || progress.get(key).review.attempts!==4)throw Error('abort leaked');
+          await record(next);
+          await record(next);
+          return [(await historyRows()).length,progress.get(key).review.attempts,live.ok];
+        }""")
+        assert result==[5,5,True],result
+    print('Blocked v2 upgrade, mixed IDs, replay, cache removal and late transaction abort passed')
+
 def check_backup_share(browser):
     with browser.new_context(has_touch=True,is_mobile=True,viewport={'width':390,'height':844}) as ctx:
         page=ctx.new_page()
@@ -156,6 +208,17 @@ def check_reinstall(browser):
         state=page.evaluate("async()=>await (await import('./src/bank-store.js')).bankSnapshot()")
         assert [row['id'] for row in state['banks']]==[pack['previousId']]
         assert state['previous'][0]['version']=='1.1.0'
+        page.reload()
+        tab(page,'設定')
+        assert page.evaluate('''async()=>{
+          const {listBanks}=await import('./src/bank-store.js');
+          const [pack]=await listBanks();
+          return !pack.images && pack.questions.every(q=>!('content' in q || 'response' in q || 'solution' in q));
+        }''')
+        tab(page,'練習')
+        for name in ['自訂題組','自訂科目','所有章節','基本運算','開始練習']:
+            tap(page,name)
+        page.locator('.choice[data-id="b"]').wait_for()
     print('Custom bank revision, removal, reinstall and ID rename retained one correct attempt')
 
 def check_import_race(browser):
@@ -194,8 +257,9 @@ def check_fallbacks(browser):
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         page.on('dialog',lambda d:d.accept())
         page.locator('.info-row input[type=file]').set_input_files(saved.value.path())
-        page.get_by_text('已新增 0 筆作答',exact=False).wait_for()
-    print('Narrow Chromium backup and restore without storage estimates, Web Locks or share passed')
+        page.get_by_text('已停用合併與覆蓋還原',exact=False).wait_for()
+        assert not page.evaluate("async()=>await (await import('./src/learning.js')).recoveryPending()")
+    print('Without Web Locks export works and unsafe cross-store restore is blocked')
 
 def check_return_paths(browser):
     with browser.new_context(service_workers='block') as context:
@@ -462,8 +526,11 @@ with sync_playwright() as p:
         page.get_by_role('link',name='回到 LearnCore 首頁').click()
         tab(page,'設定')
         page.evaluate("""async()=>{
+          const store=await import('./src/bank-store.js');
+          const pack=await (await fetch('./packs/import-example.json')).json();
+          await store.putBank({...pack,id:'broken-bank'},undefined);
           await new Promise((resolve,reject)=>{
-            const open=indexedDB.open('learncore-bank-library-v1',2);
+            const open=indexedDB.open('learncore-bank-library-v1',3);
             open.onerror=()=>reject(open.error);
             open.onsuccess=()=>{
               const db=open.result;
@@ -474,6 +541,9 @@ with sync_playwright() as p:
               tx.onabort=()=>reject(tx.error);
             };
           });
+          let blocked=false;
+          try{await store.bankSnapshot()}catch{blocked=true}
+          if(!blocked)throw Error('missing corrupt bank');
         }""")
         page.reload()
         tab(page,'設定')
@@ -497,7 +567,7 @@ with sync_playwright() as p:
         page.evaluate("""async()=>{
           const pack=await (await fetch('./packs/import-example.json')).json();
           await new Promise((resolve,reject)=>{
-            const open=indexedDB.open('learncore-bank-library-v1',2);
+            const open=indexedDB.open('learncore-bank-library-v1',3);
             open.onerror=()=>reject(open.error);
             open.onsuccess=()=>{
               const db=open.result;
@@ -515,6 +585,16 @@ with sync_playwright() as p:
             page.get_by_text('下載原始資料',exact=True).click()
         page.get_by_role('button',name='移除此異常版本').click()
         page.get_by_text('下載原始資料',exact=True).wait_for(state='detached')
+        page.evaluate("""async()=>{
+          const store=await import('./src/bank-store.js');
+          const {banks}=await store.bankSnapshot();
+          await store.replaceBanks([],banks);
+        }""")
+        page.reload()
+        tab(page,'設定')
+        page.get_by_text('僅剩上一版',exact=False).wait_for()
+        tap(page,'還原上一版')
+        page.get_by_text('僅剩上一版',exact=False).wait_for(state='detached')
         tap(page,'本機備份與還原')
         with page.expect_download() as saved:
             tap(page,'下載備份')
@@ -530,6 +610,7 @@ with sync_playwright() as p:
             snapshot=restored.evaluate("async()=>await (await import('./src/bank-store.js')).bankSnapshot()")
             assert snapshot['banks'][0]['id']=='example-custom-bank' and snapshot['previous']==[]
         print('404 return, issue list, bank recovery and backup round trip passed')
+    check_learning_upgrade(b)
     check_backup_share(b)
     check_report_cancel(b)
     check_import_race(b)
@@ -800,6 +881,7 @@ with sync_playwright() as p:
     tap(page,'所有章節')
     tap(page,'基本運算')
     tap(page,'開始練習')
+    page.locator('.choice-mark').first.wait_for()
     assert page.locator('.choice-mark').all_text_contents()==['A','B']
     page.locator('.choice[data-id="b"]').click()
     page.get_by_role('button',name='確認答案').click()
@@ -826,6 +908,10 @@ with sync_playwright() as p:
     for count,source in ((len(payload['events']),zipped),(0,archive)):
         restored.locator('.info-row input[type=file]').set_input_files(source)
         restored.get_by_text('已新增 '+str(count)+' 筆作答',exact=False).wait_for()
+        assert restored.locator('main').evaluate('el=>el.inert && el.hidden')
+        restored.get_by_role('button',name='重新整理',exact=True).click()
+        tab(restored,'設定')
+        tap(restored,'本機備份與還原')
     restored.reload()
     tab(restored,'統計')
     restored.locator('#app > .tree-row').first.wait_for()

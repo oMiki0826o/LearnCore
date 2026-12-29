@@ -26,6 +26,13 @@ async function remoteVersion(): Promise<string | null> {
     window.clearTimeout(timeout);
   }
 }
+let diagnostic = '';
+export const updateDiagnostic = () => diagnostic;
+function report(message: string) {
+  diagnostic = message;
+  const label = document.getElementById('update-diagnostic');
+  if (label) label.textContent = message;
+}
 export function setupUpdates() {
   if (!('serviceWorker' in navigator)) return;
   const service = navigator.serviceWorker;
@@ -108,11 +115,18 @@ export function setupUpdates() {
     if (!worker || watched.has(worker)) return;
     watched.add(worker);
     worker.addEventListener('statechange', () => {
-      if (worker.state === 'installed') offer();
+      if (worker.state === 'installed') {
+        report('');
+        offer();
+      }
+      if (worker.state === 'redundant' && worker !== service.controller && !registration?.waiting)
+        report('更新安裝未完成，請檢查儲存空間或網路，再手動檢查更新。');
     });
   }
+  let nextCheck = 0;
   async function check() {
-    if (checking || !registration) return;
+    if (checking || !registration || Date.now() < nextCheck) return;
+    nextCheck = Date.now() + 15 * 60_000;
     checking = true;
     try {
       // Network-only release check. Even if the manifest is unavailable, ask the browser
@@ -122,13 +136,17 @@ export function setupUpdates() {
         needsUpdate(current, latest) ||
         latest === null ||
         !validVersion(current) ||
-        !service.controller ||
-        !registration.waiting
+        !service.controller
       ) {
-        await registration.update().catch(() => {});
+        if (!registration.waiting && !registration.installing) await registration.update();
       }
       watch(registration.installing);
+      report(latest === null ? '暫時無法確認網站版本，請連線後重試。' : '');
+      if (latest === null) nextCheck = Date.now() + 60_000;
       offer();
+    } catch {
+      nextCheck = Date.now() + 60_000;
+      report('無法檢查更新，請確認網路連線後重試。');
     } finally {
       checking = false;
     }
@@ -142,9 +160,10 @@ export function setupUpdates() {
       offer();
       void check();
     })
-    .catch(() => {});
+    .catch(() => report('無法啟動離線服務，請再檢查更新。'));
   window.addEventListener('learncore-update', () => {
     dismissed = false;
+    report('');
     offer();
   });
   window.addEventListener('pageshow', () => void check());

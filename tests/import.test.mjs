@@ -141,3 +141,37 @@ test('replacing an image requires revisions on every dependent question', () => 
   next.questions[1].revision = 2;
   assert.doesNotThrow(() => validateReplacement(next, previous));
 });
+
+import { parseMarkdown } from '../dist/src/markdown.js';
+test('Markdown aliases honor fences, multiline options and missing explanations', () => {
+  const parse = (body) => parseMarkdown('---\n{}\n---\n' + body, 'sample.md');
+  const q = parse(
+    '# Question\nExample\n```md\n## 解析\n```\n# Options\n- A. line one\n  line two\n- B. next\n# Hint\nthink\n# Explanation\nreal',
+  );
+  assert.match(q.content, /## 解析/);
+  assert.equal(q.options[0].text, 'line one\n  line two');
+  assert.equal(q.solution, 'real');
+  assert.equal(q.hint, 'think');
+  assert.throws(() => parse('# Question\ntext\n# 題目\nagain'), /重複/);
+  assert.equal(parse('# Question\npractice').solutionStatus, 'answer-key');
+  const source = structuredClone(pack);
+  delete source.questions[0].solution;
+  assert.equal(parseImport(JSON.stringify(source)).questions[0].solutionStatus, 'answer-key');
+});
+
+test('reject oversized PNG before decoding and ignore JSON key order', async () => {
+  const { checkImportedImages } = await import('../dist/src/asset-library.js');
+  const data = Buffer.alloc(24);
+  data[0] = 137;
+  data.writeUInt32BE(10000, 16);
+  data.writeUInt32BE(10000, 20);
+  await assert.rejects(
+    checkImportedImages({
+      images: { 'large.png': 'data:image/png;base64,' + data.toString('base64') },
+    }),
+    /large.png/,
+  );
+  const { sameData } = await import('../dist/src/same-data.js');
+  assert.ok(sameData({ a: 1, b: [2] }, { b: [2], a: 1 }));
+  assert.ok(!sameData([1, 2], [2, 1]));
+});

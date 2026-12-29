@@ -150,7 +150,17 @@ async function serve(path, persist = false, size) {
   if (cached) return cached;
   const content = await caches.open(contentName);
   const hit = await content.match(key(path));
-  if (hit) return hit;
+  if (hit) {
+    // Explicit offline downloads also repair existing corrupt entries.
+    if (!persist) return hit;
+    const digest = await crypto.subtle.digest('SHA-256', await hit.clone().arrayBuffer());
+    if (
+      hit.ok &&
+      'sha256-' + btoa(String.fromCharCode(...new Uint8Array(digest))) === INTEGRITY[path]
+    )
+      return hit;
+    await content.delete(key(path));
+  }
   if ([...removing].some((matches) => matches(path))) return fetch(request(path));
   if (!pending.has(path)) {
     pending.set(

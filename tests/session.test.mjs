@@ -85,3 +85,36 @@ test('partial credit counts once as completed while skips remain ungraded', () =
   assert.equal(summary([null, null]).completed, 0);
   for (const count of [-1, 0.5, 2]) assert.throws(() => summary([true, false, null], count));
 });
+
+test('whole passages maximize the requested count without splitting oversized groups', () => {
+  const groups = [6, 5, 5].flatMap((size, g) =>
+    Array.from({ length: size }, (_, i) => ({
+      ...q(g + '-' + i, ['topic']),
+      source: { year: 115, number: String(i), groupId: 'g' + g },
+    })),
+  );
+  let actual;
+  const select = (count) =>
+    buildSession(
+      groups,
+      {},
+      {},
+      {
+        ...options,
+        mode: 'mixed',
+        count,
+        random: () => 0.99,
+        onGroupLimit: (n) => {
+          actual = n;
+        },
+      },
+    );
+  assert.deepEqual(
+    select(10).map((q) => q.source.groupId),
+    [...Array(5).fill('g1'), ...Array(5).fill('g2')],
+  );
+  assert.equal(select(9).length, 6);
+  assert.equal(actual, 6);
+  assert.deepEqual(select(4), []);
+  assert.equal(actual, 0);
+});

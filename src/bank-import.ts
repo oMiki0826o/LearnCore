@@ -1,6 +1,7 @@
+import { sameData } from './same-data.js';
 import { safeId } from './identifiers.js';
 import { parseMarkdown } from './markdown.js';
-import { encodeImage, validateAssets } from './asset-library.js';
+import { checkImportedImages, encodeImage, validateAssets } from './asset-library.js';
 import { unzip } from 'fflate';
 import { parsePack, type Pack } from './core.js';
 export const MAX_BYTES = 12 * 1024 * 1024;
@@ -34,7 +35,12 @@ export function parseImport(raw: string, bundled = false): Pack {
       !safeId(s.id) ||
       s.name.length > 120 ||
       s.topics.length > 1000 ||
-      s.topics.some((t) => !safeId(t.id) || t.name.length > 120)
+      s.topics.some(
+        (t) =>
+          !safeId(t.id) ||
+          t.name.length > 120 ||
+          (t.icon !== undefined && (typeof t.icon !== 'string' || t.icon.length > 128)),
+      )
     )
       throw Error('科目或章節識別碼不符規格');
   }
@@ -44,8 +50,7 @@ export function parseImport(raw: string, bundled = false): Pack {
       !q.topics.length ||
       q.content.length > 30000 ||
       q.solution.length > 60000 ||
-      !q.content.trim() ||
-      !q.solution.trim()
+      !q.content.trim()
     )
       throw Error('題目格式不符：' + q.id);
     const r = q.response;
@@ -105,13 +110,10 @@ export function validateReplacement(next: Pack, previous?: Pack) {
     const imageChanged =
       before.assets?.some((name) => changedImages.has(name)) ||
       before.material?.assets?.some((name) => changedImages.has(name));
-    if (
-      q.revision === before.revision &&
-      (imageChanged || JSON.stringify(q) !== JSON.stringify(before))
-    )
+    if (q.revision === before.revision && (imageChanged || !sameData(q, before)))
       throw Error('題目變更時必須提高 revision：' + q.id);
   }
-  if (next.version === previous.version && JSON.stringify(next) !== JSON.stringify(previous))
+  if (next.version === previous.version && !sameData(next, previous))
     throw Error('題庫內容變更時必須更新 version');
 }
 async function readBytesBounded(response: Response, max = MAX_BYTES): Promise<Uint8Array> {
@@ -234,8 +236,10 @@ export async function parseArchive(data: Uint8Array): Promise<Pack> {
 }
 export async function parseBytes(bytes: Uint8Array): Promise<Pack> {
   if (bytes.byteLength > MAX_BYTES) throw Error('檔案過大');
-  if (bytes[0] === 0x50 && bytes[1] === 0x4b) return parseArchive(bytes);
-  return parseImport(decode(bytes));
+  const pack =
+    bytes[0] === 0x50 && bytes[1] === 0x4b ? await parseArchive(bytes) : parseImport(decode(bytes));
+  await checkImportedImages(pack);
+  return pack;
 }
 export async function fetchImport(url: string): Promise<Pack> {
   const u = new URL(url);
