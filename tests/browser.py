@@ -350,6 +350,63 @@ def check_same_slot(browser):
         }''')==[1,True,1,[True]]
     print('Two tabs retained one grade and resumed at question two')
 
+def check_large_bank(browser):
+    with browser.new_context(service_workers='block') as context:
+        page=context.new_page()
+        page.goto('http://127.0.0.1:8765/')
+        tab(page,'設定')
+        tap(page,'＋ 匯入題庫')
+        size=page.evaluate('''async()=>{
+          const p=await (await fetch('./packs/import-example.json')).json();
+          const q=p.questions[0];
+          p.questions=Array.from({length:450},(_,i)=>({...q,id:'large-'+i,content:'大'.repeat(10000)}));
+          const file=new File([JSON.stringify(p)],'large.json',{type:'application/json'});
+          const dt=new DataTransfer();
+          dt.items.add(file);
+          const input=document.querySelector('.bank-pickers input:not([webkitdirectory])');
+          input.files=dt.files;
+          input.dispatchEvent(new Event('change'));
+          return file.size;
+        }''')
+        assert size>12*1024*1024
+        tap(page,'確認匯入')
+        page.locator('.bank-list .browse-card').filter(has_text='自訂科目').wait_for()
+        page.reload()
+        page.get_by_role('heading',name='選擇科目',exact=True).wait_for()
+        assert page.evaluate('''async()=>{
+          const {getBank}=await import('./src/bank-store.js');
+          const bank=await getBank('example-custom-bank');
+          return [bank.questions.length,bank.questions.at(-1).content.length]
+        }''')==[450,10000]
+        previous_version=page.evaluate('''async()=>{
+          const {getBank,putBank}=await import('./src/bank-store.js');
+          const bank=await getBank('example-custom-bank');
+          await putBank({...bank,version:'2.0.0'},bank);
+          return bank.version;
+        }''')
+        assert previous_version=='1.0.0'
+        tab(page,'設定')
+        tap(page,'本機備份與還原')
+        with page.expect_download(timeout=60000) as saved:
+            tap(page,'下載備份')
+        payload=backup_payload(saved)
+        assert len(payload['banks'][0]['questions'])==450
+        assert payload['previous'][0]['version']=='1.0.0'
+        with browser.new_context(service_workers='block') as fresh:
+            restored=fresh.new_page()
+            restored.goto('http://127.0.0.1:8765/')
+            restored.on('dialog',lambda d:d.accept())
+            tab(restored,'設定')
+            tap(restored,'本機備份與還原')
+            restored.locator('.info-row input[type=file]').set_input_files(saved.value.path())
+            restored.get_by_text('已新增 0 筆作答',exact=False).wait_for(timeout=60000)
+            assert restored.evaluate('''async()=>{
+              const {bankSnapshot}=await import('./src/bank-store.js');
+              const {banks:[bank],previous:[old]}=await bankSnapshot();
+              return [bank.questions.length,bank.questions.at(-1).content.length,bank.version,old.version,old.questions.length]
+            }''')==[450,10000,'2.0.0','1.0.0',450]
+        print('Large JSON import, IndexedDB reload, backup and restore passed',size)
+
 def check_folder_import(browser):
     from pathlib import Path
     from tempfile import TemporaryDirectory
@@ -800,6 +857,7 @@ with sync_playwright() as p:
     check_partial_credit(b)
     check_index_isolation(b)
     check_lazy_math(b)
+    check_large_bank(b)
     check_folder_import(b)
     check_session_retry(b)
     check_answer_storage(b)

@@ -30,5 +30,5 @@ test('oversized uncompressed backup metadata is rejected before decompression', 
   const view = new DataView(zip.buffer, zip.byteOffset, zip.length);
   const central = view.getUint32(zip.length - 6, true);
   view.setUint32(central + 24, maxBytes + 1, true);
-  await assert.rejects(backupText(new Blob([zip])), /64 MiB/);
+  await assert.rejects(backupText(new Blob([zip])), /192 MiB/);
 });

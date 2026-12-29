@@ -2,7 +2,7 @@ import { sameData } from './same-data.js';
 import { compactIndex, expandIndex } from './pack-index.js';
 import { openDatabase } from './database.js';
 import type { Pack } from './core.js';
-import { parseImport, validateReplacement } from './bank-import.js';
+import { validateStoredPack, validateReplacement } from './bank-import.js';
 const NAME = 'learncore-bank-library-v1';
 
 function database() {
@@ -41,7 +41,7 @@ async function transact<T>(
   }
 }
 function validate(value: unknown) {
-  return parseImport(JSON.stringify(value));
+  return validateStoredPack(value);
 }
 type BankList = { banks: Pack[]; invalid: IDBValidKey[] };
 let cached: Promise<BankList> | undefined;
@@ -257,7 +257,9 @@ export async function putBank(
   expected: Pack | undefined,
   alternate?: string,
 ): Promise<void> {
-  const next = validate(p);
+  const next = validate(
+    typeof structuredClone === 'function' ? structuredClone(p) : JSON.parse(JSON.stringify(p)),
+  );
   return transact<void>('readwrite', ({ active, previous }, done, fail) => {
     // Check both IDs in the same transaction as the write. Neither tab may
     // silently convert an approved new install into an update or vice versa.

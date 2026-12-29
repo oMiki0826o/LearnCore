@@ -12,7 +12,7 @@ import {
   validReview,
 } from './learning.js';
 import { bankSnapshot, replaceBanks, restoreBanks } from './bank-store.js';
-import { parseImport } from './bank-import.js';
+import { validateStoredPack } from './bank-import.js';
 import type { Pack } from './core.js';
 import { bundled } from './collection.js';
 
@@ -44,7 +44,7 @@ async function snapshot() {
   for (const collection of [events, banks, previous, Object.entries(local)]) {
     for (const row of collection) {
       bytes += encoder.encode(JSON.stringify(row)).length;
-      if (bytes > maxBytes) throw Error('備份超過 64 MiB，請先個別匯出大型題庫。');
+      if (bytes > maxBytes) throw Error('備份超過 192 MiB，請先個別匯出大型題庫。');
     }
   }
   if (
@@ -57,7 +57,7 @@ async function snapshot() {
   const file = new Blob([JSON.stringify({ version: 1, sha256: await digest(body), body })], {
     type: 'application/json',
   });
-  if (file.size > maxBytes) throw Error('備份超過 64 MiB，請先個別匯出大型題庫。');
+  if (file.size > maxBytes) throw Error('備份超過 192 MiB，請先個別匯出大型題庫。');
   return file;
 }
 
@@ -119,8 +119,8 @@ async function preview(file: Blob) {
     new Set(events.map((row) => row.id)).size !== events.length
   )
     throw Error('備份結構或作答識別碼錯誤');
-  const old: Pack[] = previous.map((value) => parseImport(JSON.stringify(value)));
-  const packs: Pack[] = banks.map((value) => parseImport(JSON.stringify(value)));
+  const old: Pack[] = previous.map((value) => validateStoredPack(value));
+  const packs: Pack[] = banks.map((value) => validateStoredPack(value));
   if (new Set(packs.map((p) => p.id)).size !== packs.length) throw Error('重複題庫 ID');
   if (packs.some((p) => bundled(p.id))) throw Error('自訂題庫與內建 ID 衝突');
   if (

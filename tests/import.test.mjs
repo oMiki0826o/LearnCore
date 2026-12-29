@@ -3,6 +3,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   parseImport,
+  MAX_BYTES,
+  MAX_PACK_BYTES,
+  fileImport,
   validateReplacement,
   readBounded,
   parseArchive,
@@ -90,7 +93,6 @@ test('ZIP rejects unsafe paths, mixed formats, and over-limit expansion', async 
     { '../pack.json': strToU8(JSON.stringify(pack)) },
     { 'pack.json': strToU8(JSON.stringify(pack)), 'malicious.js': strToU8('alert(1)') },
     { 'pack.json': strToU8(JSON.stringify(pack)), 'manifest.json': strToU8('{}') },
-    { 'pack.json': new Uint8Array(12 * 1024 * 1024 + 1) },
   ])
     await assert.rejects(parseArchive(zipSync(files)));
 });
@@ -202,7 +204,30 @@ test('folder imports match ZIP and validate the selection before reading', async
   ]) {
     await assert.rejects(folderImport(selection));
   }
-  const tooLarge = { webkitRelativePath: '題庫/pack.json', size: 12 * 1024 * 1024 + 1 };
-  await assert.rejects(folderImport([tooLarge]), /12 MB/);
-  await assert.rejects(folderImport(Array(5002).fill(main)), /5,001/);
+  const tooLarge = { webkitRelativePath: '題庫/pack.json', size: MAX_BYTES + 1 };
+  await assert.rejects(folderImport([tooLarge]), /64 MiB/);
+  await assert.rejects(folderImport(Array(25002).fill(main)), /25,001/);
+});
+
+test('large banks above 12 MiB work with JSON, stored ZIP and folder inputs', async () => {
+  const questions = Array.from({ length: 450 }, (_, i) => ({
+    ...pack.questions[0],
+    id: 'q' + i,
+    content: '甲'.repeat(10000),
+  }));
+  const raw = JSON.stringify({ ...pack, questions });
+  const data = strToU8(raw);
+  assert.ok(data.length > 12 * 1024 * 1024);
+  const file = Object.assign(new File([data], 'pack.json'), {
+    webkitRelativePath: 'example/pack.json',
+  });
+  assert.equal((await fileImport(file)).questions.length, 450);
+  assert.equal((await folderImport([file])).questions.length, 450);
+  const zip = zipSync({ 'pack.json': data }, { level: 0 });
+  assert.equal((await parseBytes(zip)).questions.length, 450);
+  const view = new DataView(zip.buffer, zip.byteOffset, zip.length);
+  const central = view.getUint32(zip.length - 6, true);
+  view.setUint32(central + 24, MAX_BYTES + 1, true);
+  await assert.rejects(parseArchive(zip), /64 MiB/);
+  await assert.rejects(fileImport({ size: MAX_PACK_BYTES + 1 }), /88 MiB/);
 });

@@ -22,6 +22,13 @@ export function encodeImage(name: string, data: Uint8Array) {
     binary += String.fromCharCode(...data.subarray(i, i + 8192));
   return 'data:' + mime + ';base64,' + btoa(binary);
 }
+// Avoid allocating a temporary array of millions of characters per image.
+function imageBytes(src: string) {
+  const binary = atob(src.slice(src.indexOf(',') + 1));
+  const data = new Uint8Array(binary.length);
+  for (let i = 0; i < data.length; i++) data[i] = binary.charCodeAt(i);
+  return data;
+}
 export function validateAssets(pack: Pack, bundled: boolean) {
   const refs = new Set(
     pack.questions.flatMap((q) => [...(q.assets ?? []), ...(q.material?.assets ?? [])]),
@@ -34,7 +41,7 @@ export function validateAssets(pack: Pack, bundled: boolean) {
   for (const name of refs) {
     const src = library?.[name];
     if (typeof src !== 'string' || src.length > 7000000) throw Error('題庫缺少圖檔：' + name);
-    const data = Uint8Array.from(atob(src.slice(src.indexOf(',') + 1)), (c) => c.charCodeAt(0));
+    const data = imageBytes(src);
     if (encodeImage(name, data) !== src) throw Error('圖檔編碼無效');
   }
 }
@@ -72,9 +79,7 @@ function dimensions(data: Uint8Array): [number, number] {
 export async function checkImportedImages(pack: Pack) {
   for (const [name, src] of Object.entries(pack.images ?? {})) {
     try {
-      const [width, height] = dimensions(
-        Uint8Array.from(atob(src.slice(src.indexOf(',') + 1)), (c) => c.charCodeAt(0)),
-      );
+      const [width, height] = dimensions(imageBytes(src));
       if (!width || !height || width > 8192 || height > 8192 || width * height > 16000000)
         throw Error('圖片尺寸超出限制');
       if (typeof Image !== 'undefined') {

@@ -4,16 +4,31 @@ import { parseMarkdown } from './markdown.js';
 import { checkImportedImages, encodeImage, validateAssets } from './asset-library.js';
 import { unzip } from 'fflate';
 import { parsePack, type Pack } from './core.js';
-export const MAX_BYTES = 12 * 1024 * 1024;
+const MiB = 1024 * 1024;
+export const MAX_BYTES = 64 * MiB;
+// Images stored as data URLs grow by roughly one third. Leave room for JSON metadata.
+export const MAX_PACK_BYTES = 88 * MiB;
+const MAX_ENTRIES = 25001;
+
 const reserved = new Set(['tw-gsat-math-a', 'demo']);
 export function parseImport(raw: string, bundled = false): Pack {
-  if (new TextEncoder().encode(raw).byteLength > MAX_BYTES) throw Error('題庫超過 12 MB');
+  if (raw.length > MAX_PACK_BYTES || new Blob([raw]).size > MAX_PACK_BYTES)
+    throw Error('題庫 JSON 超過 88 MiB');
   let data: unknown;
   try {
     data = JSON.parse(raw);
   } catch {
     throw Error('不是有效的 JSON 題庫');
   }
+  return validateData(data, bundled);
+}
+export function validateStoredPack(value: unknown): Pack {
+  const text = JSON.stringify(value);
+  if (!text || text.length > MAX_PACK_BYTES || new Blob([text]).size > MAX_PACK_BYTES)
+    throw Error('題庫 JSON 超過 88 MiB');
+  return validateData(value, false);
+}
+function validateData(data: unknown, bundled: boolean): Pack {
   let p: Pack;
   try {
     p = parsePack(data);
@@ -145,7 +160,7 @@ async function readBytesBounded(response: Response, max = MAX_BYTES): Promise<Ui
   }
 }
 const decode = (bytes: Uint8Array) => new TextDecoder('utf-8', { fatal: true }).decode(bytes);
-export async function readBounded(response: Response, max = MAX_BYTES): Promise<string> {
+export async function readBounded(response: Response, max = 12 * MiB): Promise<string> {
   return decode(await readBytesBounded(response, max));
 }
 function validEntry(name: string) {
@@ -155,8 +170,8 @@ function validEntry(name: string) {
 }
 
 export async function folderImport(selection: ArrayLike<File>): Promise<Pack> {
-  if (!selection.length || selection.length > 5001)
-    throw Error('請選擇含有題庫的資料夾，最多 5,001 個檔案。');
+  if (!selection.length || selection.length > MAX_ENTRIES)
+    throw Error('請選擇含有題庫的資料夾，最多 25,001 個檔案。');
   const entries = new Map<string, File>();
   let root: string | undefined,
     total = 0;
@@ -177,7 +192,7 @@ export async function folderImport(selection: ArrayLike<File>): Promise<Pack> {
     if (/^(?:(?:questions|assets)\/)?(?:\.DS_Store|Thumbs\.db|desktop\.ini)$/i.test(name)) continue;
     if (!validEntry(name) || entries.has(name)) throw Error('題庫含不支援或重複的路徑：' + name);
     total += file.size;
-    if (total > MAX_BYTES) throw Error('題庫資料夾超過 12 MB');
+    if (total > MAX_BYTES) throw Error('題庫資料夾超過 64 MiB');
     entries.set(name, file);
   }
   if (!entries.has('pack.json') && !entries.has('manifest.json'))
@@ -188,10 +203,12 @@ export async function folderImport(selection: ArrayLike<File>): Promise<Pack> {
     if (data.length !== file.size) throw Error('檔案大小已變更：' + name);
     files[name] = data;
   }
-  return parseEntries(files);
+  const pack = parseEntries(files);
+  await checkImportedImages(pack);
+  return pack;
 }
 export async function parseArchive(data: Uint8Array): Promise<Pack> {
-  if (data.byteLength > MAX_BYTES) throw Error('ZIP 超過 12 MB');
+  if (data.byteLength > MAX_BYTES) throw Error('ZIP 超過 64 MiB');
   const seen = new Map<string, number>();
   let total = 0,
     entries = 0;
@@ -201,7 +218,7 @@ export async function parseArchive(data: Uint8Array): Promise<Pack> {
         data,
         {
           filter(file) {
-            if (++entries > 5001) throw Error('ZIP 檔案數超過上限');
+            if (++entries > MAX_ENTRIES) throw Error('ZIP 檔案數超過上限');
             const name = file.name;
             if ((name === 'questions/' || name === 'assets/') && file.originalSize === 0)
               return false;
@@ -216,7 +233,7 @@ export async function parseArchive(data: Uint8Array): Promise<Pack> {
             )
               throw Error('ZIP 中央目錄無效');
             total += file.originalSize;
-            if (total > MAX_BYTES) throw Error('ZIP 解壓縮大小超過 12 MB');
+            if (total > MAX_BYTES) throw Error('ZIP 解壓縮大小超過 64 MiB');
             seen.set(name, file.originalSize);
             return true;
           },
@@ -236,19 +253,17 @@ export async function parseArchive(data: Uint8Array): Promise<Pack> {
 function parseEntries(files: Record<string, Uint8Array>): Pack {
   const images = Object.entries(files).filter(([path]) => path.startsWith('assets/'));
   function withImages(pack: Record<string, unknown>) {
-    if (!images.length) return parseImport(JSON.stringify(pack));
+    if (!images.length) return validateStoredPack(pack);
     if (Object.hasOwn(pack, 'images')) throw Error('題庫圖片不可重複定義');
-    return parseImport(
-      JSON.stringify({
-        ...pack,
-        images: Object.fromEntries(
-          images.map(([path, data]) => {
-            const name = path.slice(7);
-            return [name, encodeImage(name, data)];
-          }),
-        ),
-      }),
-    );
+    return validateStoredPack({
+      ...pack,
+      images: Object.fromEntries(
+        images.map(([path, data]) => {
+          const name = path.slice(7);
+          return [name, encodeImage(name, data)];
+        }),
+      ),
+    });
   }
   if (Object.hasOwn(files, 'pack.json')) {
     if (Object.keys(files).length !== images.length + 1)
@@ -275,7 +290,7 @@ function parseEntries(files: Record<string, Uint8Array>): Pack {
   return withImages({ ...manifest, questions });
 }
 export async function parseBytes(bytes: Uint8Array): Promise<Pack> {
-  if (bytes.byteLength > MAX_BYTES) throw Error('檔案過大');
+  if (bytes.byteLength > MAX_PACK_BYTES) throw Error('題庫檔案超過 88 MiB');
   const pack =
     bytes[0] === 0x50 && bytes[1] === 0x4b ? await parseArchive(bytes) : parseImport(decode(bytes));
   await checkImportedImages(pack);
@@ -285,7 +300,7 @@ export async function fetchImport(url: string): Promise<Pack> {
   const u = new URL(url);
   if (u.protocol !== 'https:' || u.username || u.password) throw Error('請輸入 HTTPS 題庫網址');
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 15000);
+  const timer = setTimeout(() => controller.abort(), 120000);
   try {
     return await parseBytes(
       await readBytesBounded(
@@ -295,6 +310,7 @@ export async function fetchImport(url: string): Promise<Pack> {
           referrerPolicy: 'no-referrer',
           cache: 'no-store',
         }),
+        MAX_PACK_BYTES,
       ),
     );
   } finally {
@@ -302,6 +318,8 @@ export async function fetchImport(url: string): Promise<Pack> {
   }
 }
 export async function fileImport(file: File): Promise<Pack> {
-  if (file.size > MAX_BYTES) throw Error('檔案過大');
+  if (file.name?.toLowerCase().endsWith('.zip') && file.size > MAX_BYTES)
+    throw Error('ZIP 超過 64 MiB');
+  if (file.size > MAX_PACK_BYTES) throw Error('題庫檔案超過 88 MiB');
   return parseBytes(new Uint8Array(await file.arrayBuffer()));
 }

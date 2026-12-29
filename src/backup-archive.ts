@@ -1,11 +1,11 @@
 import { unzip } from 'fflate';
 
-export const maxBytes = 64 * 1024 * 1024;
+export const maxBytes = 192 * 1024 * 1024;
 // Include space for ZIP metadata and incompressible DEFLATE blocks.
 const maxArchive = maxBytes + 1024 * 1024;
 
 export async function compressBackup(file: Blob): Promise<Blob> {
-  if (file.size > maxBytes) throw Error('備份超過 64 MiB');
+  if (file.size > maxBytes) throw Error('備份超過 192 MiB');
   const buffer = await file.arrayBuffer();
   const worker = new Worker('./backup-worker.js', { type: 'module' });
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -30,7 +30,7 @@ export async function compressBackup(file: Blob): Promise<Blob> {
 export async function backupText(file: Blob): Promise<string> {
   if (file.size > maxArchive) throw Error('備份過大');
   if ((await file.slice(0, 2).text()) !== 'PK') {
-    if (file.size > maxBytes) throw Error('備份超過 64 MiB');
+    if (file.size > maxBytes) throw Error('備份超過 192 MiB');
     return file.text();
   }
   const data = new Uint8Array(await file.arrayBuffer());
@@ -51,7 +51,7 @@ export async function backupText(file: Blob): Promise<string> {
             entry.size <= 0 ||
             entry.size > data.length
           )
-            throw Error('ZIP 備份須只含一份 64 MiB 以內的 LearnCore.json');
+            throw Error('ZIP 備份須只含一份 192 MiB 以內的 LearnCore.json');
           size = entry.originalSize;
           return true;
         },
