@@ -373,6 +373,12 @@ def check_answer_storage(browser):
         page.get_by_text('儲存空間不足',exact=False).wait_for()
         pending="Object.keys(localStorage).filter(k=>k.startsWith('learncore:pending:')).length"
         assert page.evaluate(pending)==int(not journal_fails)
+        if not journal_fails:
+            page.evaluate("async()=> (await import('./src/learning.js')).warning('其他通知')")
+            tap(page,'知道了')
+            tap(page,'重試儲存')
+            page.get_by_text('已保留暫存',exact=False).wait_for()
+            assert page.evaluate(pending)==1
         if journal_fails:
             advance=page.get_by_role('button',name='下一題',exact=True)
             assert advance.is_disabled()
@@ -650,6 +656,34 @@ with sync_playwright() as p:
             snapshot=restored.evaluate("async()=>await (await import('./src/bank-store.js')).bankSnapshot()")
             assert snapshot['banks'][0]['id']=='example-custom-bank' and snapshot['previous']==[]
         print('404 return, issue list, bank recovery and backup round trip passed')
+    with b.new_context(service_workers='block') as ctx:
+        prefs=ctx.new_page()
+        prefs.goto('http://127.0.0.1:8765/')
+        prefs.evaluate('''() => {
+          const write=Storage.prototype.setItem;
+          Storage.prototype.setItem=function(k,v){
+            if (/^learncore:(locale|hide-install|news:)/.test(k)) throw new DOMException('quota','QuotaExceededError');
+            return write.call(this,k,v);
+          };
+          window.enablePrefs=()=>{Storage.prototype.setItem=write};
+        }''')
+        tap(prefs,'將 LearnCore 加入主畫面')
+        tap(prefs,'首頁不再提示')
+        prefs.get_by_text('無法記住這項設定',exact=False).wait_for()
+        tap(prefs,'知道了')
+        tab(prefs,'設定')
+        tap(prefs,'公告')
+        title=prefs.locator('.info-row .tree-row summary').first
+        title.click()
+        prefs.get_by_text('無法儲存已讀狀態',exact=False).wait_for()
+        assert 'unread' in title.get_attribute('class')
+        tap(prefs,'English')
+        prefs.get_by_text('Language changed for this session only',exact=False).wait_for()
+        assert prefs.evaluate("document.documentElement.lang==='en' && !localStorage.getItem('learncore:locale')")
+        prefs.evaluate('window.enablePrefs()')
+        tap(prefs,'知道了')
+        tap(prefs,'繁體中文')
+        assert prefs.evaluate("localStorage.getItem('learncore:locale')==='zh-Hant'")
     check_learning_upgrade(b)
     check_backup_share(b)
     check_report_cancel(b)

@@ -52,6 +52,21 @@ try:
         page.get_by_role('heading',name='選擇科目',exact=True).wait_for()
         page.evaluate("localStorage.setItem('learncore:update-test','preserved')")
         assert page.locator('meta[name=learncore-version]').get_attribute('content')==old
+        def manual_check():
+            page.get_by_role('navigation').get_by_text('設定').click()
+            page.get_by_text('關於 LearnCore',exact=True).click()
+            page.get_by_role('button',name='檢查更新',exact=True).click()
+        page.evaluate('''()=>{
+          const original=ServiceWorkerRegistration.prototype.update;
+          ServiceWorkerRegistration.prototype.update=()=>new Promise(()=>{});
+          window.resumeUpdate=()=>{ServiceWorkerRegistration.prototype.update=original};
+        }''')
+        manual_check()
+        page.get_by_text('檢查中…',exact=True).wait_for()
+        page.get_by_text('檢查逾時。',exact=False).wait_for(timeout=22000)
+        page.evaluate('window.resumeUpdate()')
+        page.get_by_role('button',name='檢查更新',exact=True).click()
+        page.get_by_text('已是最新版本',exact=True).wait_for()
         # Cache a full, pre-split pack. After the SW upgrade, use it offline.
         page.goto(f'http://127.0.0.1:{server.server_port}/packs/gsat-math-b.json')
         page.goto(f'http://127.0.0.1:{server.server_port}/')
@@ -169,6 +184,9 @@ try:
         assert page.locator('meta[name=learncore-version]').get_attribute('content')==old
         page.get_by_role('button',name='稍後',exact=True).click()
         assert page.locator('.update-banner').count()==0
+        manual_check()
+        page.get_by_text('有新版本可以使用',exact=True).wait_for()
+        page.get_by_role('button',name='稍後',exact=True).click()
         page.reload()
         page.get_by_text('有新版本可以使用',exact=True).wait_for(timeout=120000)
         page.get_by_role('button',name='更新',exact=True).click()

@@ -1473,7 +1473,12 @@ export function createNavigation(p: Ports) {
       ['en', 'English'],
     ] as const) {
       const b = btn(label, () => {
-        setLanguage(id);
+        if (!setLanguage(id))
+          warning(
+            id === 'en'
+              ? 'Language changed for this session only. Check browser storage permissions.'
+              : '語言已切換，但無法儲存偏好設定。請檢查網站儲存權限。',
+          );
         render();
       });
       b.setAttribute('aria-pressed', String(language() === id));

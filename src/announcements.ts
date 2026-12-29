@@ -66,7 +66,14 @@ export function announcements(viewAll?: () => void, expanded = false) {
             body.replaceChildren(reading(await readResource('./announcements/' + entry.file)));
             try {
               localStorage.setItem('learncore:news:' + entry.id, entry.hash);
-            } catch {}
+            } catch {
+              const note = document.createElement('p');
+              note.setAttribute('role', 'status');
+              note.textContent = '無法儲存已讀狀態。請確認網站儲存權限，再收合並重新展開。';
+              body.prepend(note);
+              loaded = false;
+              return;
+            }
             unread.delete(entry.id);
             title.classList.remove('unread');
             mark();

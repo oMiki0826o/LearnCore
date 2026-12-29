@@ -252,9 +252,12 @@ export function language() {
 }
 export function setLanguage(value: Locale) {
   locale = value;
+  if (typeof document !== 'undefined') document.documentElement.lang = value;
   try {
     localStorage.setItem('learncore:locale', value);
-  } catch {}
-  if (typeof document !== 'undefined') document.documentElement.lang = value;
+  } catch {
+    return false;
+  }
+  return true;
 }
 if (typeof document !== 'undefined') document.documentElement.lang = locale;

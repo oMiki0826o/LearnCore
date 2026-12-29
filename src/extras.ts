@@ -1,4 +1,4 @@
-import { updateDiagnostic } from './update.js';
+import { checkForUpdate, updateDiagnostic } from './update.js';
 import { announcements } from './announcements.js';
 import { backupPanel } from './backup.js';
 import { warning } from './learning.js';
@@ -59,7 +59,9 @@ export function installGuide(root: HTMLElement, home = false) {
       action('首頁不再提示', () => {
         try {
           localStorage.setItem('learncore:hide-install', '1');
-        } catch {}
+        } catch {
+          warning('無法記住這項設定。重新開啟首頁時可能再次顯示安裝提示。');
+        }
         guide.remove();
       }),
     );
@@ -88,18 +90,11 @@ export function information(root: HTMLElement, viewAll: () => void, expanded: bo
   );
   const check = action('檢查更新', async () => {
     check.disabled = true;
+    check.textContent = '檢查中…';
     try {
-      const registration =
-        (await navigator.serviceWorker?.getRegistration()) ??
-        (await navigator.serviceWorker?.register('./sw.js', { updateViaCache: 'none' }));
-      if (!registration) throw Error();
-      await registration.update();
-      window.dispatchEvent(new Event('learncore-update'));
-      check.textContent =
-        registration.waiting || registration.installing ? '已偵測更新' : '已是最新版本';
-    } catch {
-      check.textContent = '無法檢查，請重試';
+      await checkForUpdate();
     } finally {
+      check.textContent = '檢查更新';
       check.disabled = false;
     }
   });

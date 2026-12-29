@@ -129,6 +129,13 @@ function stored<T>(k: string, fallback: T): T {
     return fallback;
   }
 }
+function clearJournal(key: string) {
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    warning('作答已寫入，但未能清除暫存。請檢查網站儲存權限後重試。', () => clearJournal(key));
+  }
+}
 function save(k: string, v: unknown) {
   try {
     localStorage.setItem(k, JSON.stringify(v));
@@ -1040,9 +1047,7 @@ function practice(newSession = false, loaded?: Question) {
     const persist = () =>
       void record(row, prior)
         .then((conflict) => {
-          try {
-            localStorage.removeItem(pending);
-          } catch {}
+          if (journaled) clearJournal(pending);
           window.removeEventListener('beforeunload', protect);
           if (conflict) {
             status.replaceChildren(
@@ -1060,17 +1065,18 @@ function practice(newSession = false, loaded?: Question) {
         .catch((error) => {
           const reason =
             error?.name === 'QuotaExceededError' ? '儲存空間不足。' : '作答資料庫寫入失敗。';
-          if (journaled) {
-            warning(reason + '已保留暫存，可重試或重新開啟後恢復。', persist);
-            return;
-          }
+          // Keep recovery controls with this question even if another warning replaces the global alert.
+          if (!status.isConnected) result.prepend(status);
           const retry = button('重試儲存', () => {
             retry.disabled = true;
             status.textContent = '正在儲存作答，請勿離開。';
             persist();
           });
           status.replaceChildren(
-            reason + '本題尚未儲存，請勿關閉頁面。釋出空間或恢復儲存權限後再試。',
+            reason +
+              (journaled
+                ? '已保留暫存，可重試或重新開啟後恢復。'
+                : '本題尚未儲存，請勿關閉頁面。釋出空間或恢復儲存權限後再試。'),
             retry,
           );
           retry.focus();
@@ -1283,7 +1289,7 @@ loadDefault()
           )
             throw Error();
           if (await record(row, prior)) warning('本題已有作答，已保留先送出的答案。');
-          localStorage.removeItem(key);
+          clearJournal(key);
         } catch {
           warning('有未能恢復的作答，已保留暫存。');
         }
