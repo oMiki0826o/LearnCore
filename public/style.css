@@ -1750,6 +1750,11 @@ canvas:not(.paper-crop) {
   border: 2px solid var(--fg);
   border-radius: 12px;
 }
+.practice-screen ~ #storage-warning {
+  top: calc(env(safe-area-inset-top, 0px) + 80px);
+  max-height: 40vh;
+  overflow: auto;
+}
 #storage-warning button {
   margin-left: 12px;
 }

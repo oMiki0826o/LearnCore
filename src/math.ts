@@ -74,11 +74,24 @@ export function arithmetic(input: string): number | null {
     }
     return v;
   }
+  // Add ordinary decimal operands as scaled integers when both round-trip exactly.
+  // This keeps 0.1 + 0.2 - 0.3 at zero without treating tiny literals as zero.
+  function add(a: number, b: number) {
+    if (Number.isInteger(a) && Number.isInteger(b)) return a + b;
+    const places = Math.max(...[a, b].map((n) => String(n).split('.')[1]?.length ?? 0));
+    if (places > 15) return a + b;
+    const scale = 10 ** places;
+    const x = Math.round(a * scale),
+      y = Math.round(b * scale);
+    if ([x, y, x + y].every(Number.isSafeInteger) && x / scale === a && y / scale === b)
+      return (x + y) / scale;
+    return a + b;
+  }
   function expr(): number {
     let v = term();
     for (;;) {
-      if (take('+')) v += term();
-      else if (take('-')) v -= term();
+      if (take('+')) v = add(v, term());
+      else if (take('-')) v = add(v, -term());
       else return v;
       checked(v);
     }
@@ -93,7 +106,7 @@ export function arithmetic(input: string): number | null {
 export function numericEqual(x: number, y: number) {
   if (Number.isInteger(x) && Number.isInteger(y)) return x === y;
   return (
-    Math.abs(x - y) <= Math.min(1e-10, 16 * Number.EPSILON * Math.max(1, Math.abs(x), Math.abs(y)))
+    Math.abs(x - y) <= Math.min(1e-10, 16 * Number.EPSILON * Math.max(Math.abs(x), Math.abs(y)))
   );
 }
 export function equivalent(a: string, b: string): boolean {

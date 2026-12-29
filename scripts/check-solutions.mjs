@@ -2,10 +2,20 @@
 import { readFileSync } from 'node:fs';
 import { solutionTasks } from './solution-tasks.mjs';
 
-function answerMatches(type, expected, submitted) {
-  if (!Array.isArray(submitted) || submitted.length !== expected.length) return false;
-  const normalize = (items) => (type === 'multiple' ? [...items].sort() : items);
-  return JSON.stringify(normalize(expected)) === JSON.stringify(normalize(submitted));
+import { numericEqual } from '../dist/src/math.js';
+import { grade } from '../dist/src/responses.js';
+
+export function answerMatches(question, submitted) {
+  const type = question.response.type;
+  if (type === 'manual') return null;
+  if (type === 'number' || type === 'expression') {
+    if (typeof submitted === 'number' && Number.isFinite(submitted)) {
+      if (type === 'number') return numericEqual(submitted, question.response.answer);
+      submitted = String(submitted);
+    }
+    if (typeof submitted !== 'string') return false;
+  } else if (!Array.isArray(submitted)) return false;
+  return grade(question, submitted);
 }
 
 export function checkSolutions(records) {
@@ -36,8 +46,7 @@ export function checkSolutions(records) {
     if (seen.has(key)) throw Error('同批重複題目 ' + key);
     seen.add(key);
     if (typeof solution !== 'string' || !solution.trim()) throw Error('缺少詳解 ' + key);
-    const response = questions.get(key).response;
-    const match = task.type === 'manual' ? null : answerMatches(task.type, response.answer, answer);
+    const match = answerMatches(questions.get(key), answer);
     return {
       schemaVersion: 1,
       packId,

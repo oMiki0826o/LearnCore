@@ -350,6 +350,69 @@ def check_same_slot(browser):
         }''')==[1,True,1,[True]]
     print('Two tabs retained one grade and resumed at question two')
 
+def check_session_retry(browser):
+    context=browser.new_context()
+    page=context.new_page()
+    page.goto('http://127.0.0.1:8765/')
+    year(page,115)
+    page.evaluate('''()=>{
+      const write=Storage.prototype.setItem;
+      window.failCheckpoint=true;
+      Storage.prototype.setItem=function(key,value){
+        if(window.failCheckpoint && key.startsWith('learncore:session:v3:')){
+          window.failCheckpoint=false;
+          throw new DOMException('quota','QuotaExceededError');
+        }
+        return write.call(this,key,value)
+      }
+    }''')
+    tap(page,'開始練習')
+    page.locator('#storage-warning').wait_for()
+    assert not page.locator('.practice-screen').count()
+    tap(page,'知道了')
+    tap(page,'開始練習')
+    page.get_by_role('button',name='(2) 30 元').wait_for()
+    page.evaluate('window.failCheckpoint=true')
+    tap(page,'跳過')
+    page.locator('#storage-warning button').wait_for()
+    page.evaluate("window.oldRetry=document.querySelector('#storage-warning button')")
+    page.get_by_role('button',name='下一題',exact=True).click()
+    page.get_by_text('115 學測・第 2 題').wait_for()
+    tap(page,'跳過')
+    page.locator('#storage-warning').wait_for(state='detached')
+    page.evaluate('window.oldRetry.click()')
+    checkpoint=page.evaluate("JSON.parse(localStorage.getItem('learncore:session:v3:tw-gsat-math-a'))")
+    assert checkpoint['pos']==2 and checkpoint['results']==[None,None]
+    page.get_by_role('button',name='下一題',exact=True).click()
+    page.get_by_text('115 學測・第 3 題').wait_for()
+    page.evaluate('''()=>{
+      const write=window.savedWrite=Storage.prototype.setItem
+      Storage.prototype.setItem=function(key,value){
+        if(key.startsWith('learncore:session:v3:'))throw new DOMException('quota','QuotaExceededError')
+        return write.call(this,key,value)
+      }
+    }''')
+    tap(page,'跳過')
+    leave=page.get_by_role('button',name='返回題庫',exact=True)
+    page.once('dialog',lambda dialog:dialog.dismiss())
+    leave.click()
+    assert leave.is_visible()
+    peer=page.context.new_page()
+    peer.goto('http://127.0.0.1:8765/')
+    newer={**checkpoint,'pos':3,'results':[None,None,None]}
+    peer.evaluate("s=>localStorage.setItem('learncore:session:v3:tw-gsat-math-a',JSON.stringify(s))",newer)
+    page.locator('#storage-warning').wait_for(state='detached')
+    page.evaluate('()=>{Storage.prototype.setItem=window.savedWrite}')
+    page.get_by_role('button',name='下一題',exact=True).click()
+    page.get_by_text('練習進度已由其他分頁更新',exact=False).wait_for()
+    page.once('dialog',lambda dialog:dialog.accept())
+    leave.click()
+    page.get_by_text('繼續練習',exact=True).wait_for()
+    assert not page.locator('#storage-warning').count()
+    assert page.evaluate("JSON.parse(localStorage.getItem('learncore:session:v3:tw-gsat-math-a'))")==newer
+    peer.close()
+    context.close()
+
 def check_answer_storage(browser):
     for journal_fails,skip_first in ((False,False),(True,False),(True,True)):
         page=browser.new_page()
@@ -361,6 +424,10 @@ def check_answer_storage(browser):
           const write=Storage.prototype.setItem, transaction=IDBDatabase.prototype.transaction;
           const quota=()=>{throw new DOMException('test quota','QuotaExceededError')};
           Storage.prototype.setItem=function(key,value){
+            if(window.allowOneCheckpoint && key.startsWith('learncore:session:')){
+              window.allowOneCheckpoint=false;
+              return write.call(this,key,value);
+            }
             if(failJournal && (key.startsWith('learncore:pending:') || key.startsWith('learncore:session:'))) quota();
             return write.call(this,key,value);
           };
@@ -375,7 +442,12 @@ def check_answer_storage(browser):
         }""",journal_fails)
         if skip_first:
             tap(page,'跳過')
-            page.get_by_role('button',name='下一題',exact=True).click()
+            advance=page.get_by_role('button',name='下一題',exact=True)
+            advance.click()
+            page.locator('#storage-warning button').wait_for()
+            assert page.get_by_text('115 學測・第 1 題').is_visible()
+            page.evaluate('window.allowOneCheckpoint=true')
+            advance.click()
             page.get_by_text('115 學測・第 2 題').wait_for()
             page.locator('.choice[data-id="1"]').click()
         else:
@@ -401,7 +473,7 @@ def check_answer_storage(browser):
             tap(page,'重試儲存')
             wait_until(page, "!document.querySelector('.practice-footer button').disabled")
             assert advance.is_enabled()
-            assert page.evaluate("JSON.parse(localStorage.getItem('learncore:session:v3:tw-gsat-math-a')).pos")==0
+            assert page.evaluate("JSON.parse(localStorage.getItem('learncore:session:v3:tw-gsat-math-a')).pos")==int(skip_first)
         page.reload()
         page.get_by_role('heading',name='選擇科目',exact=True).wait_for()
         assert page.evaluate(pending)==0
@@ -706,6 +778,7 @@ with sync_playwright() as p:
     check_partial_credit(b)
     check_index_isolation(b)
     check_lazy_math(b)
+    check_session_retry(b)
     check_answer_storage(b)
     check_migration(b)
     page=b.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,color_scheme='dark')

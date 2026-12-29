@@ -136,14 +136,46 @@ function clearJournal(key: string) {
     warning('作答已寫入，但未能清除暫存。請檢查網站儲存權限後重試。', () => clearJournal(key));
   }
 }
-function save(k: string, v: unknown) {
+let pendingSave: { key: string; notice: HTMLElement | null } | undefined;
+function invalidateRetry(key: string | null) {
+  if (!pendingSave || (key !== null && pendingSave.key !== key)) return;
+  pendingSave.notice?.remove();
+  pendingSave = undefined;
+}
+window.addEventListener('storage', (event) => {
+  if (event.storageArea === localStorage) invalidateRetry(event.key);
+});
+function save(k: string, v: unknown, allowRetry = true) {
+  invalidateRetry(k);
+  let snapshot: string;
   try {
-    localStorage.setItem(k, JSON.stringify(v));
-    return true;
+    snapshot = JSON.stringify(v);
   } catch {
-    warning(describeIssue('LC-201'), () => save(k, v));
+    warning(describeIssue('LC-201'));
     return false;
   }
+  // A failed checkpoint must not retain mutable results or overwrite a newer save.
+  function write(): boolean {
+    try {
+      localStorage.setItem(k, snapshot);
+      return true;
+    } catch {
+      if (!allowRetry) {
+        warning(describeIssue('LC-201'));
+        return false;
+      }
+      const pending: NonNullable<typeof pendingSave> = { key: k, notice: null };
+      pendingSave = pending;
+      warning(describeIssue('LC-201'), () => {
+        if (pendingSave !== pending) return;
+        pendingSave = undefined;
+        write();
+      });
+      pending.notice = document.getElementById('storage-warning');
+      return false;
+    }
+  }
+  return write();
 }
 let attempts: Record<string, boolean> = {};
 let reviews: ReviewState = {};
@@ -240,18 +272,22 @@ function stopTimer() {
     timer = undefined;
   }
 }
-function sessionSave(nextPos = pos) {
-  save(sessionKey(), {
-    sessionId,
-    pack: pack.id,
-    version: pack.version,
-    ids: queue.map(questionKey),
-    pos: nextPos,
-    results,
-    partialCount,
-    mode: sessionMode,
-    deadline,
-  });
+function sessionSave(nextPos = pos, allowRetry = true) {
+  return save(
+    sessionKey(),
+    {
+      sessionId,
+      pack: pack.id,
+      version: pack.version,
+      ids: queue.map(questionKey),
+      pos: nextPos,
+      results,
+      partialCount,
+      mode: sessionMode,
+      deadline,
+    },
+    allowRetry,
+  );
 }
 function sessionClear() {
   queue = [];
@@ -745,7 +781,11 @@ function practice(newSession = false, loaded?: Question) {
       });
     return;
   }
-  if (newSession) sessionSave();
+  if (newSession && !sessionSave(0, false)) {
+    selectBank(current);
+    home();
+    return;
+  }
   const q = loaded ?? queue[pos];
   if (!q || (sessionMode === 'timed' && Date.now() >= deadline)) {
     finish();
@@ -762,9 +802,21 @@ function practice(newSession = false, loaded?: Question) {
     '×',
     () => {
       if (committed) {
+        if (!checkpointSaved && !checkpoint()) {
+          if (
+            !window.confirm(
+              '無法保存目前題次。仍要退出嗎？下次將從最近儲存的位置繼續，已寫入的作答紀錄會保留。',
+            )
+          )
+            return;
+          invalidateRetry(sessionKey());
+          document.getElementById('storage-warning')?.remove();
+          selectBank(pack);
+          home();
+          return;
+        }
         pos++;
         if (pos >= queue.length || (sessionMode === 'streak' && outcome === false)) sessionClear();
-        else sessionSave();
       }
       home();
     },
@@ -1018,17 +1070,46 @@ function practice(newSession = false, loaded?: Question) {
   }
   card.append(controls, result);
   root.append(card);
+  let checkpointSaved = false;
+  let failedAt: string | null | undefined;
+  const checkpoint = (): boolean => {
+    const key = sessionKey();
+    try {
+      const current = localStorage.getItem(key);
+      if (failedAt !== undefined && current !== failedAt) {
+        invalidateRetry(key);
+        warning('練習進度已由其他分頁更新，請返回題庫後繼續練習。');
+        return false;
+      }
+      failedAt = current;
+      checkpointSaved =
+        sessionMode === 'streak' && outcome === false
+          ? save(key, null, false)
+          : sessionSave(pos + 1, false);
+      if (checkpointSaved) return true;
+    } catch {
+      warning(describeIssue('LC-201'));
+      return false;
+    }
+    const pending: NonNullable<typeof pendingSave> = { key, notice: null };
+    pendingSave = pending;
+    warning(describeIssue('LC-201'), () => {
+      if (pendingSave === pending && card.isConnected && !checkpointSaved) checkpoint();
+    });
+    pending.notice = document.getElementById('storage-warning');
+    return false;
+  };
   const commitOutcome = () => {
     if (committed) return;
     committed = true;
     results.push(outcome);
     if (partial) partialCount++;
-    if (sessionMode === 'streak' && outcome === false) save(sessionKey(), null);
-    else sessionSave(pos + 1);
+    checkpointSaved = checkpoint();
   };
   const next = () => {
     if (awaitingWrite) return;
     commitOutcome();
+    if (!checkpointSaved && !checkpoint()) return;
     pos++;
     if (sessionMode === 'streak' && outcome === false) {
       finish();

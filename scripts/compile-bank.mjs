@@ -168,7 +168,12 @@ export function compileBank(root) {
       });
     }
   }
-  return parseImport(JSON.stringify({ ...manifest, questions }), true);
+  const pack = parseImport(JSON.stringify({ ...manifest, questions }), true);
+  for (const q of pack.questions) {
+    if (q.response.type === 'manual' && q.response.original)
+      throw Error('Unknown built-in response type: ' + q.id);
+  }
+  return pack;
 }
 export function compileCollection(root = 'database/packs', out = 'dist/packs') {
   const ids = new Set(),

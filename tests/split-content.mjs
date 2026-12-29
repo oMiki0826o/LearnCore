@@ -137,7 +137,7 @@ test('answer evidence is invalidated by content, version or question-count chang
   assert.equal(answerProof(pack, hash, audit)[year], undefined);
 });
 
-import { checkSolutions } from '../scripts/check-solutions.mjs';
+import { answerMatches, checkSolutions } from '../scripts/check-solutions.mjs';
 test('draft comparison preserves slot order, ignores choice order and never promotes to verified', () => {
   const tasks = [...solutionTasks('missing'), ...solutionTasks('review')];
   const rows = [];
@@ -397,4 +397,19 @@ test('related question titles follow the exam family and preserve other exam nam
   assert.equal(title('gsat', 'GSAT', 115), '115 學測・第 2 題');
   assert.equal(title('ast', 'AST', 114), '114 分科測驗・第 2 題');
   assert.equal(title('other', '自訂練習'), '自訂練習・第 2 題');
+});
+
+test('draft comparison grades numeric and expression answers using the practice rules', () => {
+  const matches = (type, answer, input) => answerMatches({ response: { type, answer } }, input);
+  for (const type of ['number', 'expression']) {
+    const key = type === 'number' ? 0.5 : '1/2';
+    for (const value of [0.5, '2/4', 'sqrt(4)/4']) assert.equal(matches(type, key, value), true);
+    for (const value of [0.6, '-1/2', '1/0', [], null, {}, NaN])
+      assert.equal(matches(type, key, value), false);
+  }
+  assert.equal(matches('number', 0, '0.0000000000000001'), false);
+  assert.equal(matches('number', 0, '0.1+0.2-0.3'), true);
+  assert.equal(matches('number', 0.3, 0.1 + 0.2), true);
+  assert.equal(matches('number', 0.3, '0.30000000000000004'), true);
+  assert.equal(matches('manual', undefined, 42), null);
 });
