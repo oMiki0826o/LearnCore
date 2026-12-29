@@ -45,9 +45,17 @@ test('deployment manifests reproduce all original questions and solutions', () =
         assert.equal(solution.source.version, entry.version);
         assert.equal(
           solution.source.kind,
-          q.solutionStatus === 'answer-key' ? 'answer-key' : 'local-draft',
+          q.solutionStatus === 'reviewed'
+            ? 'local-reviewed'
+            : q.response.type === 'manual'
+              ? 'local-draft'
+              : 'answer-checked',
         );
         assert.equal(solution.answerVerified, q.response.type !== 'manual');
+        if (q.response.type === 'manual') {
+          assert.match(solution.solution, /^參考答案[：:]\s*\S/u, q.id);
+          assert.match(q.source.rubricUrl, /^https:\/\/www\.ceec\.edu\.tw\/.+\.pdf$/i, q.id);
+        }
         if (solution.answerVerified) {
           assert.match(solution.answerPdfSha256, /^[0-9a-f]{64}$/);
           assert.equal(solution.answerPdfSha256, entry.answerProof[q.source.year]);
@@ -65,7 +73,7 @@ test('deployment manifests reproduce all original questions and solutions', () =
     assert.equal(remaining.size, 0);
     assert.equal(entry.checked, checked);
   }
-  assert.equal(count, 1115);
+  assert.equal(count, 1256);
 });
 
 test('111–115 English vocabulary prompts retain blanks and matching draft explanations', () => {
@@ -299,4 +307,78 @@ test('the shipped CSP permits the exact import map and preserves the release met
     html.includes('name="learncore-version" content="' + read('version.json').version + '"'),
   );
   assert.ok(!html.includes('__IMPORT_MAP_HASH__'));
+});
+
+test('published solutions have structured steps and consistent answer lines', () => {
+  for (const entry of read('packs/index.json')) {
+    for (const q of read('packs/' + entry.file).questions) {
+      const solution = q.solution;
+      assert.doesNotMatch(solution, /\uFFFD|[\ue000-\uf8ff]/u, q.id);
+      for (const title of ['核心觀念', '詳細解析', '常見錯誤'])
+        assert.ok(solution.includes('## ' + title), q.id);
+      for (const line of solution.split('\n'))
+        assert.equal((line.match(/\$/g) ?? []).length % 2, 0, q.id);
+      const lead = solution.split('\n')[0].normalize('NFKC');
+      if (q.response.type === 'manual') continue;
+      const actual =
+        q.response.type === 'slots'
+          ? lead
+              .split('(')
+              .at(-1)
+              .match(/[0-9-]/g)
+          : lead.startsWith('第 ')
+            ? [lead.match(/選 ([A-J])/)[1]]
+            : lead
+                .replace(/^正確選項[為:] */, '')
+                .replace(/(?<=[A-J0-9])\(.*/, '')
+                .match(/[A-J0-9]/g);
+      assert.deepEqual(actual, q.response.answer, q.id);
+    }
+  }
+});
+
+test('all knowledge links resolve in both directions and are available offline', () => {
+  let articles = 0,
+    multi = 0,
+    objective = 0,
+    manual = 0,
+    reviewed = 0;
+  const images = new Set();
+  for (const entry of read('packs/index.json')) {
+    const { questions } = read('packs/' + entry.file);
+    const path = 'packs/content/' + entry.id + '/';
+    const files = new Set(read(path + 'manifest.json').files.map((f) => f.path));
+    const topics = new Map();
+    for (const q of questions) {
+      if (q.response.type === 'manual') manual++;
+      else objective++;
+      if (q.solutionStatus === 'reviewed') reviewed++;
+      assert.ok(q.concepts.length, q.id);
+      if (q.concepts.length > 1) multi++;
+      for (const concept of q.concepts) {
+        if (!topics.has(concept)) topics.set(concept, []);
+        topics.get(concept).push(q.id);
+      }
+      for (const name of [...(q.assets ?? []), ...(q.material?.assets ?? [])]) {
+        const asset = './packs/assets/' + entry.id + '/' + name;
+        assert.ok(files.has(asset), asset);
+        images.add(asset);
+      }
+    }
+    for (const [concept, ids] of topics) {
+      const file = path + 'knowledge-' + concept + '.json';
+      assert.ok(files.has('./' + file), file);
+      const data = read(file);
+      assert.equal(data.id, concept);
+      assert.equal(data.bank, entry.id);
+      assert.deepEqual(data.related, ids);
+      assert.ok(data.body.includes('## 核心定義'), file);
+      assert.ok(!data.body.includes('�'), file);
+      articles++;
+    }
+  }
+  assert.deepEqual(
+    { articles, multi, objective, manual, reviewed, images: images.size },
+    { articles: 91, multi: 606, objective: 1105, manual: 151, reviewed: 21, images: 711 },
+  );
 });

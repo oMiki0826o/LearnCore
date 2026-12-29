@@ -28,7 +28,22 @@ test('six collections cover the five GSAT years, including every objective key',
     assert.equal(exams.length, 5);
     for (const exam of exams) {
       const qs = exam.questions;
-      assert.equal(qs.length, counts[exam.year - 111]);
+      const manualCounts = {
+        'math-a': [2, 2, 2, 2, 2],
+        'math-b': [2, 2, 2, 2, 2],
+        english: [4, 5, 5, 5, 5],
+        science: [8, 8, 8, 9, 8],
+        social: [10, 10, 10, 10, 11],
+        chinese: [3, 3, 3, 3, 3],
+      };
+      assert.equal(
+        qs.filter((q) => q.response.type === 'manual').length,
+        manualCounts[subject][exam.year - 111],
+      );
+      assert.equal(
+        qs.filter((q) => q.response.type !== 'manual').length,
+        counts[exam.year - 111] - (subject === 'math-a' ? 2 : 0),
+      );
       const scope = {
         subject,
         examKey: exam.key,
@@ -45,11 +60,11 @@ test('six collections cover the five GSAT years, including every objective key',
           assert.ok(!q.content.includes('原卷第'));
           if (q.response.options?.every((o) => o.id === o.text))
             assert.ok(q.assets?.length && q.visualOptions, q.id);
-          assert.equal(q.source.objectiveOnly, true);
+          assert.ok(!q.source.objectiveOnly);
           assert.match(q.source.paperSha256, /^[a-f0-9]{64}$/);
           assert.equal(new URL(q.source.url).hostname, 'www.ceec.edu.tw');
-          assert.notEqual(q.response.type, 'manual');
-          assert.ok(q.source.regions.some((region) => region.page === q.source.page));
+          if (q.response.type !== 'manual')
+            assert.ok(q.source.regions.some((region) => region.page === q.source.page));
         }
         if (q.response.type !== 'manual') assert.equal(score(q, q.response.answer), 1);
       }

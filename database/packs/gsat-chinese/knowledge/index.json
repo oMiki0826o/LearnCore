@@ -1,0 +1,2541 @@
+{
+  "schemaVersion": 1,
+  "packId": "tw-gsat-chinese",
+  "subject": "chinese",
+  "conceptCount": 10,
+  "questionCount": 182,
+  "concepts": [
+    {
+      "id": "language-1",
+      "packId": "tw-gsat-chinese",
+      "subject": "chinese",
+      "title": "字音字形辨析",
+      "category": "語文知識",
+      "topicIds": [
+        "language-1"
+      ],
+      "summary": "涵蓋常見形近字、同音異字、破音字（一字多音）、古今讀音差異以及成語／公文常錯別字。",
+      "questionCount": 42,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-chinese-111-q01",
+          "year": 111,
+          "number": "1",
+          "label": "111 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q02",
+          "year": 111,
+          "number": "2",
+          "label": "111 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q04",
+          "year": 111,
+          "number": "4",
+          "label": "111 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q07",
+          "year": 111,
+          "number": "7",
+          "label": "111 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q12",
+          "year": 111,
+          "number": "12",
+          "label": "111 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q22",
+          "year": 111,
+          "number": "22",
+          "label": "111 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q23",
+          "year": 111,
+          "number": "23",
+          "label": "111 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q27",
+          "year": 111,
+          "number": "27",
+          "label": "111 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q30",
+          "year": 111,
+          "number": "30",
+          "label": "111 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q35",
+          "year": 111,
+          "number": "35",
+          "label": "111 學測・第 35 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q37",
+          "year": 111,
+          "number": "37",
+          "label": "111 學測・第 37 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q01",
+          "year": 112,
+          "number": "1",
+          "label": "112 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q02",
+          "year": 112,
+          "number": "2",
+          "label": "112 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q09",
+          "year": 112,
+          "number": "9",
+          "label": "112 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q10",
+          "year": 112,
+          "number": "10",
+          "label": "112 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q11",
+          "year": 112,
+          "number": "11",
+          "label": "112 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q12",
+          "year": 112,
+          "number": "12",
+          "label": "112 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q17",
+          "year": 112,
+          "number": "17",
+          "label": "112 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q36",
+          "year": 112,
+          "number": "36",
+          "label": "112 學測・第 36 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q37",
+          "year": 112,
+          "number": "37",
+          "label": "112 學測・第 37 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q01",
+          "year": 113,
+          "number": "1",
+          "label": "113 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q02",
+          "year": 113,
+          "number": "2",
+          "label": "113 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q07",
+          "year": 113,
+          "number": "7",
+          "label": "113 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q09",
+          "year": 113,
+          "number": "9",
+          "label": "113 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q12",
+          "year": 113,
+          "number": "12",
+          "label": "113 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q16",
+          "year": 113,
+          "number": "16",
+          "label": "113 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q17",
+          "year": 113,
+          "number": "17",
+          "label": "113 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q18",
+          "year": 113,
+          "number": "18",
+          "label": "113 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q23",
+          "year": 113,
+          "number": "23",
+          "label": "113 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q28",
+          "year": 113,
+          "number": "28",
+          "label": "113 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q01",
+          "year": 114,
+          "number": "1",
+          "label": "114 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q02",
+          "year": 114,
+          "number": "2",
+          "label": "114 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q09",
+          "year": 114,
+          "number": "9",
+          "label": "114 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q20",
+          "year": 114,
+          "number": "20",
+          "label": "114 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q27",
+          "year": 114,
+          "number": "27",
+          "label": "114 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q01",
+          "year": 115,
+          "number": "1",
+          "label": "115 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q02",
+          "year": 115,
+          "number": "2",
+          "label": "115 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q06",
+          "year": 115,
+          "number": "6",
+          "label": "115 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q07",
+          "year": 115,
+          "number": "7",
+          "label": "115 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q11",
+          "year": 115,
+          "number": "11",
+          "label": "115 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q17",
+          "year": 115,
+          "number": "17",
+          "label": "115 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q20",
+          "year": 115,
+          "number": "20",
+          "label": "115 學測・第 20 題"
+        }
+      ],
+      "file": "knowledge/language-1.md"
+    },
+    {
+      "id": "language-2",
+      "packId": "tw-gsat-chinese",
+      "subject": "chinese",
+      "title": "字義與語境詞彙",
+      "category": "語文知識",
+      "topicIds": [
+        "language-2"
+      ],
+      "summary": "涵蓋古今詞義演變（擴大、縮小、轉移、褒貶變化）、一詞多義、偏義複詞、現代漢語近義詞辨析與語境選填。",
+      "questionCount": 9,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-chinese-111-q09",
+          "year": 111,
+          "number": "9",
+          "label": "111 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q18",
+          "year": 111,
+          "number": "18",
+          "label": "111 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q26",
+          "year": 111,
+          "number": "26",
+          "label": "111 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q26",
+          "year": 112,
+          "number": "26",
+          "label": "112 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q27",
+          "year": 113,
+          "number": "27",
+          "label": "113 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q25",
+          "year": 114,
+          "number": "25",
+          "label": "114 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q26",
+          "year": 114,
+          "number": "26",
+          "label": "114 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q25",
+          "year": 115,
+          "number": "25",
+          "label": "115 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q26",
+          "year": 115,
+          "number": "26",
+          "label": "115 學測・第 26 題"
+        }
+      ],
+      "file": "knowledge/language-2.md"
+    },
+    {
+      "id": "language-3",
+      "packId": "tw-gsat-chinese",
+      "subject": "chinese",
+      "title": "成語運用與修辭格",
+      "category": "語文知識",
+      "topicIds": [
+        "language-3"
+      ],
+      "summary": "涵蓋常見誤用成語辨析（望文生義、謙敬錯置、褒貶誤用），以及譬喻、借代、轉化、誇飾、映襯、雙關、倒反、設問、互文、錯綜等核心修辭。",
+      "questionCount": 22,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-chinese-111-q01",
+          "year": 111,
+          "number": "1",
+          "label": "111 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q02",
+          "year": 111,
+          "number": "2",
+          "label": "111 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q03",
+          "year": 111,
+          "number": "3",
+          "label": "111 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q29",
+          "year": 111,
+          "number": "29",
+          "label": "111 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q36",
+          "year": 111,
+          "number": "36",
+          "label": "111 學測・第 36 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q01",
+          "year": 112,
+          "number": "1",
+          "label": "112 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q02",
+          "year": 112,
+          "number": "2",
+          "label": "112 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q03",
+          "year": 112,
+          "number": "3",
+          "label": "112 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q07",
+          "year": 112,
+          "number": "7",
+          "label": "112 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q24",
+          "year": 112,
+          "number": "24",
+          "label": "112 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q31",
+          "year": 112,
+          "number": "31",
+          "label": "112 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q01",
+          "year": 113,
+          "number": "1",
+          "label": "113 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q02",
+          "year": 113,
+          "number": "2",
+          "label": "113 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q25",
+          "year": 113,
+          "number": "25",
+          "label": "113 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q33",
+          "year": 113,
+          "number": "33",
+          "label": "113 學測・第 33 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q01",
+          "year": 114,
+          "number": "1",
+          "label": "114 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q02",
+          "year": 114,
+          "number": "2",
+          "label": "114 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q26",
+          "year": 114,
+          "number": "26",
+          "label": "114 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q02",
+          "year": 115,
+          "number": "2",
+          "label": "115 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q09",
+          "year": 115,
+          "number": "9",
+          "label": "115 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q26",
+          "year": 115,
+          "number": "26",
+          "label": "115 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q27",
+          "year": 115,
+          "number": "27",
+          "label": "115 學測・第 27 題"
+        }
+      ],
+      "file": "knowledge/language-3.md"
+    },
+    {
+      "id": "language-4",
+      "packId": "tw-gsat-chinese",
+      "subject": "chinese",
+      "title": "語法、句式與篇章重組",
+      "category": "語文知識",
+      "topicIds": [
+        "language-4"
+      ],
+      "summary": "涵蓋文言特殊句式（判斷、被動、倒裝、省略）、詞類活用（使動、意動、名作動）、現代漢語病句診斷、複句關聯詞及段落重組銜接。",
+      "questionCount": 13,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-chinese-111-q11",
+          "year": 111,
+          "number": "11",
+          "label": "111 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q08",
+          "year": 112,
+          "number": "8",
+          "label": "112 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q13",
+          "year": 112,
+          "number": "13",
+          "label": "112 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q27",
+          "year": 112,
+          "number": "27",
+          "label": "112 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q04",
+          "year": 113,
+          "number": "4",
+          "label": "113 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q05",
+          "year": 113,
+          "number": "5",
+          "label": "113 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q13",
+          "year": 113,
+          "number": "13",
+          "label": "113 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q03",
+          "year": 114,
+          "number": "3",
+          "label": "114 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q05",
+          "year": 114,
+          "number": "5",
+          "label": "114 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q29",
+          "year": 114,
+          "number": "29",
+          "label": "114 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q05",
+          "year": 115,
+          "number": "5",
+          "label": "115 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q14",
+          "year": 115,
+          "number": "14",
+          "label": "115 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q15",
+          "year": 115,
+          "number": "15",
+          "label": "115 學測・第 15 題"
+        }
+      ],
+      "file": "knowledge/language-4.md"
+    },
+    {
+      "id": "language-5",
+      "packId": "tw-gsat-chinese",
+      "subject": "chinese",
+      "title": "國學常識、文學流變與應用文",
+      "category": "語文知識",
+      "topicIds": [
+        "language-5"
+      ],
+      "summary": "涵蓋經史子集四部分類、先秦諸子思想（儒道墨法）、韻文與散文流變（詩經楚辭漢賦唐詩宋詞元曲明清小說）、書信柬帖題辭及年齡節令干支常識。",
+      "questionCount": 7,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-chinese-111-q32",
+          "year": 111,
+          "number": "32",
+          "label": "111 學測・第 32 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q22",
+          "year": 113,
+          "number": "22",
+          "label": "113 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q13",
+          "year": 114,
+          "number": "13",
+          "label": "114 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q03",
+          "year": 115,
+          "number": "3",
+          "label": "115 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q13",
+          "year": 115,
+          "number": "13",
+          "label": "115 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q30",
+          "year": 115,
+          "number": "30",
+          "label": "115 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q32",
+          "year": 115,
+          "number": "32",
+          "label": "115 學測・第 32 題"
+        }
+      ],
+      "file": "knowledge/language-5.md"
+    },
+    {
+      "id": "reading-1",
+      "packId": "tw-gsat-chinese",
+      "subject": "chinese",
+      "title": "文言文閱讀與核心虛詞",
+      "category": "閱讀理解",
+      "topicIds": [
+        "reading-1"
+      ],
+      "summary": "涵蓋十五篇核心古文與課外史傳／筆記／論說文言閱讀策略，以及「之、其、而、以、於、乃、則、焉、為、與」十大核心虛詞精準判讀。",
+      "questionCount": 45,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-chinese-111-q01",
+          "year": 111,
+          "number": "1",
+          "label": "111 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q08",
+          "year": 111,
+          "number": "8",
+          "label": "111 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q13",
+          "year": 111,
+          "number": "13",
+          "label": "111 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q18",
+          "year": 111,
+          "number": "18",
+          "label": "111 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q19",
+          "year": 111,
+          "number": "19",
+          "label": "111 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q20",
+          "year": 111,
+          "number": "20",
+          "label": "111 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q24",
+          "year": 111,
+          "number": "24",
+          "label": "111 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q26",
+          "year": 111,
+          "number": "26",
+          "label": "111 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q31",
+          "year": 111,
+          "number": "31",
+          "label": "111 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q01",
+          "year": 112,
+          "number": "1",
+          "label": "112 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q05",
+          "year": 112,
+          "number": "5",
+          "label": "112 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q06",
+          "year": 112,
+          "number": "6",
+          "label": "112 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q07",
+          "year": 112,
+          "number": "7",
+          "label": "112 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q15",
+          "year": 112,
+          "number": "15",
+          "label": "112 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q16",
+          "year": 112,
+          "number": "16",
+          "label": "112 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q18",
+          "year": 112,
+          "number": "18",
+          "label": "112 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q19",
+          "year": 112,
+          "number": "19",
+          "label": "112 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q26",
+          "year": 112,
+          "number": "26",
+          "label": "112 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q27",
+          "year": 112,
+          "number": "27",
+          "label": "112 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q29",
+          "year": 112,
+          "number": "29",
+          "label": "112 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q35",
+          "year": 112,
+          "number": "35",
+          "label": "112 學測・第 35 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q01",
+          "year": 113,
+          "number": "1",
+          "label": "113 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q04",
+          "year": 113,
+          "number": "4",
+          "label": "113 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q05",
+          "year": 113,
+          "number": "5",
+          "label": "113 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q19",
+          "year": 113,
+          "number": "19",
+          "label": "113 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q24",
+          "year": 113,
+          "number": "24",
+          "label": "113 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q26",
+          "year": 113,
+          "number": "26",
+          "label": "113 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q27",
+          "year": 113,
+          "number": "27",
+          "label": "113 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q29",
+          "year": 113,
+          "number": "29",
+          "label": "113 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q30",
+          "year": 113,
+          "number": "30",
+          "label": "113 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q01",
+          "year": 114,
+          "number": "1",
+          "label": "114 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q05",
+          "year": 114,
+          "number": "5",
+          "label": "114 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q11",
+          "year": 114,
+          "number": "11",
+          "label": "114 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q12",
+          "year": 114,
+          "number": "12",
+          "label": "114 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q21",
+          "year": 114,
+          "number": "21",
+          "label": "114 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q25",
+          "year": 114,
+          "number": "25",
+          "label": "114 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q29",
+          "year": 114,
+          "number": "29",
+          "label": "114 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q31",
+          "year": 114,
+          "number": "31",
+          "label": "114 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q33",
+          "year": 114,
+          "number": "33",
+          "label": "114 學測・第 33 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q36",
+          "year": 114,
+          "number": "36",
+          "label": "114 學測・第 36 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q04",
+          "year": 115,
+          "number": "4",
+          "label": "115 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q05",
+          "year": 115,
+          "number": "5",
+          "label": "115 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q25",
+          "year": 115,
+          "number": "25",
+          "label": "115 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q29",
+          "year": 115,
+          "number": "29",
+          "label": "115 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q32",
+          "year": 115,
+          "number": "32",
+          "label": "115 學測・第 32 題"
+        }
+      ],
+      "file": "knowledge/reading-1.md"
+    },
+    {
+      "id": "reading-2",
+      "packId": "tw-gsat-chinese",
+      "subject": "chinese",
+      "title": "白話文閱讀與現代散文小說",
+      "category": "閱讀理解",
+      "topicIds": [
+        "reading-2"
+      ],
+      "summary": "涵蓋現代散文抒情與意象象徵、小說敘事視角與人物刻畫、以及科普／人文論說文的論點、論據與推論結構。",
+      "questionCount": 26,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-chinese-111-q09",
+          "year": 111,
+          "number": "9",
+          "label": "111 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q10",
+          "year": 111,
+          "number": "10",
+          "label": "111 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q28",
+          "year": 111,
+          "number": "28",
+          "label": "111 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q33",
+          "year": 111,
+          "number": "33",
+          "label": "111 學測・第 33 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q08",
+          "year": 112,
+          "number": "8",
+          "label": "112 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q13",
+          "year": 112,
+          "number": "13",
+          "label": "112 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q14",
+          "year": 112,
+          "number": "14",
+          "label": "112 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q21",
+          "year": 112,
+          "number": "21",
+          "label": "112 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q22",
+          "year": 112,
+          "number": "22",
+          "label": "112 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q28",
+          "year": 112,
+          "number": "28",
+          "label": "112 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q35",
+          "year": 112,
+          "number": "35",
+          "label": "112 學測・第 35 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q03",
+          "year": 113,
+          "number": "3",
+          "label": "113 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q04",
+          "year": 113,
+          "number": "4",
+          "label": "113 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q10",
+          "year": 113,
+          "number": "10",
+          "label": "113 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q11",
+          "year": 113,
+          "number": "11",
+          "label": "113 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q14",
+          "year": 113,
+          "number": "14",
+          "label": "113 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q15",
+          "year": 113,
+          "number": "15",
+          "label": "113 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q32",
+          "year": 113,
+          "number": "32",
+          "label": "113 學測・第 32 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q03",
+          "year": 114,
+          "number": "3",
+          "label": "114 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q06",
+          "year": 114,
+          "number": "6",
+          "label": "114 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q10",
+          "year": 114,
+          "number": "10",
+          "label": "114 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q34",
+          "year": 114,
+          "number": "34",
+          "label": "114 學測・第 34 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q08",
+          "year": 115,
+          "number": "8",
+          "label": "115 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q10",
+          "year": 115,
+          "number": "10",
+          "label": "115 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q28",
+          "year": 115,
+          "number": "28",
+          "label": "115 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q33",
+          "year": 115,
+          "number": "33",
+          "label": "115 學測・第 33 題"
+        }
+      ],
+      "file": "knowledge/reading-2.md"
+    },
+    {
+      "id": "reading-3",
+      "packId": "tw-gsat-chinese",
+      "subject": "chinese",
+      "title": "韻文閱讀（詩、詞、曲、賦）",
+      "category": "閱讀理解",
+      "topicIds": [
+        "reading-3"
+      ],
+      "summary": "涵蓋近體詩格律對仗、唐詩宋詞流派風格（邊塞、山水田園、豪放、婉約）、詩眼與意象象徵、情景交融及現代新詩賞析。",
+      "questionCount": 59,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-chinese-111-q05",
+          "year": 111,
+          "number": "5",
+          "label": "111 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q06",
+          "year": 111,
+          "number": "6",
+          "label": "111 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q11",
+          "year": 111,
+          "number": "11",
+          "label": "111 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q13",
+          "year": 111,
+          "number": "13",
+          "label": "111 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q17",
+          "year": 111,
+          "number": "17",
+          "label": "111 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q18",
+          "year": 111,
+          "number": "18",
+          "label": "111 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q26",
+          "year": 111,
+          "number": "26",
+          "label": "111 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q29",
+          "year": 111,
+          "number": "29",
+          "label": "111 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q32",
+          "year": 111,
+          "number": "32",
+          "label": "111 學測・第 32 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q02",
+          "year": 112,
+          "number": "2",
+          "label": "112 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q04",
+          "year": 112,
+          "number": "4",
+          "label": "112 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q06",
+          "year": 112,
+          "number": "6",
+          "label": "112 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q18",
+          "year": 112,
+          "number": "18",
+          "label": "112 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q20",
+          "year": 112,
+          "number": "20",
+          "label": "112 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q22",
+          "year": 112,
+          "number": "22",
+          "label": "112 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q25",
+          "year": 112,
+          "number": "25",
+          "label": "112 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q26",
+          "year": 112,
+          "number": "26",
+          "label": "112 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q27",
+          "year": 112,
+          "number": "27",
+          "label": "112 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q30",
+          "year": 112,
+          "number": "30",
+          "label": "112 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q31",
+          "year": 112,
+          "number": "31",
+          "label": "112 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q06",
+          "year": 113,
+          "number": "6",
+          "label": "113 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q08",
+          "year": 113,
+          "number": "8",
+          "label": "113 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q21",
+          "year": 113,
+          "number": "21",
+          "label": "113 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q22",
+          "year": 113,
+          "number": "22",
+          "label": "113 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q26",
+          "year": 113,
+          "number": "26",
+          "label": "113 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q27",
+          "year": 113,
+          "number": "27",
+          "label": "113 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q34",
+          "year": 113,
+          "number": "34",
+          "label": "113 學測・第 34 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q35",
+          "year": 113,
+          "number": "35",
+          "label": "113 學測・第 35 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q36",
+          "year": 113,
+          "number": "36",
+          "label": "113 學測・第 36 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q03",
+          "year": 114,
+          "number": "3",
+          "label": "114 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q04",
+          "year": 114,
+          "number": "4",
+          "label": "114 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q05",
+          "year": 114,
+          "number": "5",
+          "label": "114 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q07",
+          "year": 114,
+          "number": "7",
+          "label": "114 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q08",
+          "year": 114,
+          "number": "8",
+          "label": "114 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q10",
+          "year": 114,
+          "number": "10",
+          "label": "114 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q14",
+          "year": 114,
+          "number": "14",
+          "label": "114 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q15",
+          "year": 114,
+          "number": "15",
+          "label": "114 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q16",
+          "year": 114,
+          "number": "16",
+          "label": "114 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q17",
+          "year": 114,
+          "number": "17",
+          "label": "114 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q18",
+          "year": 114,
+          "number": "18",
+          "label": "114 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q19",
+          "year": 114,
+          "number": "19",
+          "label": "114 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q25",
+          "year": 114,
+          "number": "25",
+          "label": "114 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q26",
+          "year": 114,
+          "number": "26",
+          "label": "114 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q28",
+          "year": 114,
+          "number": "28",
+          "label": "114 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q29",
+          "year": 114,
+          "number": "29",
+          "label": "114 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q03",
+          "year": 115,
+          "number": "3",
+          "label": "115 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q14",
+          "year": 115,
+          "number": "14",
+          "label": "115 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q15",
+          "year": 115,
+          "number": "15",
+          "label": "115 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q18",
+          "year": 115,
+          "number": "18",
+          "label": "115 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q19",
+          "year": 115,
+          "number": "19",
+          "label": "115 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q21",
+          "year": 115,
+          "number": "21",
+          "label": "115 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q22",
+          "year": 115,
+          "number": "22",
+          "label": "115 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q23",
+          "year": 115,
+          "number": "23",
+          "label": "115 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q24",
+          "year": 115,
+          "number": "24",
+          "label": "115 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q25",
+          "year": 115,
+          "number": "25",
+          "label": "115 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q26",
+          "year": 115,
+          "number": "26",
+          "label": "115 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q28",
+          "year": 115,
+          "number": "28",
+          "label": "115 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q29",
+          "year": 115,
+          "number": "29",
+          "label": "115 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q33",
+          "year": 115,
+          "number": "33",
+          "label": "115 學測・第 33 題"
+        }
+      ],
+      "file": "knowledge/reading-3.md"
+    },
+    {
+      "id": "reading-4",
+      "packId": "tw-gsat-chinese",
+      "subject": "chinese",
+      "title": "跨文本比較與對讀分析",
+      "category": "閱讀理解",
+      "topicIds": [
+        "reading-4"
+      ],
+      "summary": "108 課綱學測核心題型：結合甲、乙兩篇（古今對讀、古古對讀或不同立場評論），比較其核心觀點異同、寫作手法與互文呼應。",
+      "questionCount": 59,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-chinese-111-q14",
+          "year": 111,
+          "number": "14",
+          "label": "111 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q15",
+          "year": 111,
+          "number": "15",
+          "label": "111 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q16",
+          "year": 111,
+          "number": "16",
+          "label": "111 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q17",
+          "year": 111,
+          "number": "17",
+          "label": "111 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q19",
+          "year": 111,
+          "number": "19",
+          "label": "111 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q21",
+          "year": 111,
+          "number": "21",
+          "label": "111 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q25",
+          "year": 111,
+          "number": "25",
+          "label": "111 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q33",
+          "year": 111,
+          "number": "33",
+          "label": "111 學測・第 33 題"
+        },
+        {
+          "id": "tw-gsat-chinese-111-q34",
+          "year": 111,
+          "number": "34",
+          "label": "111 學測・第 34 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q05",
+          "year": 112,
+          "number": "5",
+          "label": "112 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q23",
+          "year": 112,
+          "number": "23",
+          "label": "112 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q24",
+          "year": 112,
+          "number": "24",
+          "label": "112 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q25",
+          "year": 112,
+          "number": "25",
+          "label": "112 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q30",
+          "year": 112,
+          "number": "30",
+          "label": "112 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q31",
+          "year": 112,
+          "number": "31",
+          "label": "112 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q32",
+          "year": 112,
+          "number": "32",
+          "label": "112 學測・第 32 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q33",
+          "year": 112,
+          "number": "33",
+          "label": "112 學測・第 33 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q34",
+          "year": 112,
+          "number": "34",
+          "label": "112 學測・第 34 題"
+        },
+        {
+          "id": "tw-gsat-chinese-112-q35",
+          "year": 112,
+          "number": "35",
+          "label": "112 學測・第 35 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q05",
+          "year": 113,
+          "number": "5",
+          "label": "113 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q13",
+          "year": 113,
+          "number": "13",
+          "label": "113 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q14",
+          "year": 113,
+          "number": "14",
+          "label": "113 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q15",
+          "year": 113,
+          "number": "15",
+          "label": "113 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q20",
+          "year": 113,
+          "number": "20",
+          "label": "113 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q30",
+          "year": 113,
+          "number": "30",
+          "label": "113 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q31",
+          "year": 113,
+          "number": "31",
+          "label": "113 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q32",
+          "year": 113,
+          "number": "32",
+          "label": "113 學測・第 32 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q33",
+          "year": 113,
+          "number": "33",
+          "label": "113 學測・第 33 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q34",
+          "year": 113,
+          "number": "34",
+          "label": "113 學測・第 34 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q35",
+          "year": 113,
+          "number": "35",
+          "label": "113 學測・第 35 題"
+        },
+        {
+          "id": "tw-gsat-chinese-113-q36",
+          "year": 113,
+          "number": "36",
+          "label": "113 學測・第 36 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q04",
+          "year": 114,
+          "number": "4",
+          "label": "114 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q06",
+          "year": 114,
+          "number": "6",
+          "label": "114 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q10",
+          "year": 114,
+          "number": "10",
+          "label": "114 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q14",
+          "year": 114,
+          "number": "14",
+          "label": "114 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q19",
+          "year": 114,
+          "number": "19",
+          "label": "114 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q22",
+          "year": 114,
+          "number": "22",
+          "label": "114 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q23",
+          "year": 114,
+          "number": "23",
+          "label": "114 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q24",
+          "year": 114,
+          "number": "24",
+          "label": "114 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q30",
+          "year": 114,
+          "number": "30",
+          "label": "114 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q31",
+          "year": 114,
+          "number": "31",
+          "label": "114 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q34",
+          "year": 114,
+          "number": "34",
+          "label": "114 學測・第 34 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q35",
+          "year": 114,
+          "number": "35",
+          "label": "114 學測・第 35 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q36",
+          "year": 114,
+          "number": "36",
+          "label": "114 學測・第 36 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q05",
+          "year": 115,
+          "number": "5",
+          "label": "115 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q08",
+          "year": 115,
+          "number": "8",
+          "label": "115 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q12",
+          "year": 115,
+          "number": "12",
+          "label": "115 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q16",
+          "year": 115,
+          "number": "16",
+          "label": "115 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q18",
+          "year": 115,
+          "number": "18",
+          "label": "115 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q23",
+          "year": 115,
+          "number": "23",
+          "label": "115 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q24",
+          "year": 115,
+          "number": "24",
+          "label": "115 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q29",
+          "year": 115,
+          "number": "29",
+          "label": "115 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q30",
+          "year": 115,
+          "number": "30",
+          "label": "115 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q31",
+          "year": 115,
+          "number": "31",
+          "label": "115 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q32",
+          "year": 115,
+          "number": "32",
+          "label": "115 學測・第 32 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q33",
+          "year": 115,
+          "number": "33",
+          "label": "115 學測・第 33 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q34",
+          "year": 115,
+          "number": "34",
+          "label": "115 學測・第 34 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q35",
+          "year": 115,
+          "number": "35",
+          "label": "115 學測・第 35 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q36",
+          "year": 115,
+          "number": "36",
+          "label": "115 學測・第 36 題"
+        }
+      ],
+      "file": "knowledge/reading-4.md"
+    },
+    {
+      "id": "reading-5",
+      "packId": "tw-gsat-chinese",
+      "subject": "chinese",
+      "title": "圖表、非連續文本與混合題整合",
+      "category": "閱讀理解",
+      "topicIds": [
+        "reading-5"
+      ],
+      "summary": "涵蓋統計圖表、流程圖、地圖、年表、法條與文本整合判讀，以及國綜混合題的精準摘要、分點條列與字數控制作答策略。",
+      "questionCount": 6,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-chinese-112-q04",
+          "year": 112,
+          "number": "4",
+          "label": "112 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q13",
+          "year": 114,
+          "number": "13",
+          "label": "114 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q32",
+          "year": 114,
+          "number": "32",
+          "label": "114 學測・第 32 題"
+        },
+        {
+          "id": "tw-gsat-chinese-114-q33",
+          "year": 114,
+          "number": "33",
+          "label": "114 學測・第 33 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q35",
+          "year": 115,
+          "number": "35",
+          "label": "115 學測・第 35 題"
+        },
+        {
+          "id": "tw-gsat-chinese-115-q36",
+          "year": 115,
+          "number": "36",
+          "label": "115 學測・第 36 題"
+        }
+      ],
+      "file": "knowledge/reading-5.md"
+    }
+  ],
+  "questionToConcepts": {
+    "tw-gsat-chinese-111-q01": [
+      "language-1",
+      "language-3",
+      "reading-1"
+    ],
+    "tw-gsat-chinese-111-q02": [
+      "language-1",
+      "language-3"
+    ],
+    "tw-gsat-chinese-111-q03": [
+      "language-3"
+    ],
+    "tw-gsat-chinese-111-q04": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-111-q05": [
+      "reading-3"
+    ],
+    "tw-gsat-chinese-111-q06": [
+      "reading-3"
+    ],
+    "tw-gsat-chinese-111-q07": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-111-q08": [
+      "reading-1"
+    ],
+    "tw-gsat-chinese-111-q09": [
+      "language-2",
+      "reading-2"
+    ],
+    "tw-gsat-chinese-111-q10": [
+      "reading-2"
+    ],
+    "tw-gsat-chinese-111-q11": [
+      "language-4",
+      "reading-3"
+    ],
+    "tw-gsat-chinese-111-q12": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-111-q13": [
+      "reading-3",
+      "reading-1"
+    ],
+    "tw-gsat-chinese-111-q14": [
+      "reading-4"
+    ],
+    "tw-gsat-chinese-111-q15": [
+      "reading-4"
+    ],
+    "tw-gsat-chinese-111-q16": [
+      "reading-4"
+    ],
+    "tw-gsat-chinese-111-q17": [
+      "reading-4",
+      "reading-3"
+    ],
+    "tw-gsat-chinese-111-q18": [
+      "language-2",
+      "reading-1",
+      "reading-3"
+    ],
+    "tw-gsat-chinese-111-q19": [
+      "reading-1",
+      "reading-4"
+    ],
+    "tw-gsat-chinese-111-q20": [
+      "reading-1"
+    ],
+    "tw-gsat-chinese-111-q21": [
+      "reading-4"
+    ],
+    "tw-gsat-chinese-111-q22": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-111-q23": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-111-q24": [
+      "reading-1"
+    ],
+    "tw-gsat-chinese-111-q25": [
+      "reading-4"
+    ],
+    "tw-gsat-chinese-111-q26": [
+      "language-2",
+      "reading-1",
+      "reading-3"
+    ],
+    "tw-gsat-chinese-111-q27": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-111-q28": [
+      "reading-2"
+    ],
+    "tw-gsat-chinese-111-q29": [
+      "reading-3",
+      "language-3"
+    ],
+    "tw-gsat-chinese-111-q30": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-111-q31": [
+      "reading-1"
+    ],
+    "tw-gsat-chinese-111-q32": [
+      "language-5",
+      "reading-3"
+    ],
+    "tw-gsat-chinese-111-q33": [
+      "reading-4",
+      "reading-2"
+    ],
+    "tw-gsat-chinese-111-q34": [
+      "reading-4"
+    ],
+    "tw-gsat-chinese-111-q35": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-111-q36": [
+      "language-3"
+    ],
+    "tw-gsat-chinese-111-q37": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-112-q01": [
+      "language-1",
+      "language-3",
+      "reading-1"
+    ],
+    "tw-gsat-chinese-112-q02": [
+      "language-1",
+      "language-3",
+      "reading-3"
+    ],
+    "tw-gsat-chinese-112-q03": [
+      "language-3"
+    ],
+    "tw-gsat-chinese-112-q04": [
+      "reading-3",
+      "reading-5"
+    ],
+    "tw-gsat-chinese-112-q05": [
+      "reading-4",
+      "reading-1"
+    ],
+    "tw-gsat-chinese-112-q06": [
+      "reading-1",
+      "reading-3"
+    ],
+    "tw-gsat-chinese-112-q07": [
+      "language-3",
+      "reading-1"
+    ],
+    "tw-gsat-chinese-112-q08": [
+      "language-4",
+      "reading-2"
+    ],
+    "tw-gsat-chinese-112-q09": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-112-q10": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-112-q11": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-112-q12": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-112-q13": [
+      "language-4",
+      "reading-2"
+    ],
+    "tw-gsat-chinese-112-q14": [
+      "reading-2"
+    ],
+    "tw-gsat-chinese-112-q15": [
+      "reading-1"
+    ],
+    "tw-gsat-chinese-112-q16": [
+      "reading-1"
+    ],
+    "tw-gsat-chinese-112-q17": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-112-q18": [
+      "reading-1",
+      "reading-3"
+    ],
+    "tw-gsat-chinese-112-q19": [
+      "reading-1"
+    ],
+    "tw-gsat-chinese-112-q20": [
+      "reading-3"
+    ],
+    "tw-gsat-chinese-112-q21": [
+      "reading-2"
+    ],
+    "tw-gsat-chinese-112-q22": [
+      "reading-3",
+      "reading-2"
+    ],
+    "tw-gsat-chinese-112-q23": [
+      "reading-4"
+    ],
+    "tw-gsat-chinese-112-q24": [
+      "reading-4",
+      "language-3"
+    ],
+    "tw-gsat-chinese-112-q25": [
+      "reading-4",
+      "reading-3"
+    ],
+    "tw-gsat-chinese-112-q26": [
+      "language-2",
+      "reading-1",
+      "reading-3"
+    ],
+    "tw-gsat-chinese-112-q27": [
+      "language-4",
+      "reading-1",
+      "reading-3"
+    ],
+    "tw-gsat-chinese-112-q28": [
+      "reading-2"
+    ],
+    "tw-gsat-chinese-112-q29": [
+      "reading-1"
+    ],
+    "tw-gsat-chinese-112-q30": [
+      "reading-3",
+      "reading-4"
+    ],
+    "tw-gsat-chinese-112-q31": [
+      "reading-4",
+      "language-3",
+      "reading-3"
+    ],
+    "tw-gsat-chinese-112-q32": [
+      "reading-4"
+    ],
+    "tw-gsat-chinese-112-q33": [
+      "reading-4"
+    ],
+    "tw-gsat-chinese-112-q34": [
+      "reading-4"
+    ],
+    "tw-gsat-chinese-112-q35": [
+      "reading-4",
+      "reading-1",
+      "reading-2"
+    ],
+    "tw-gsat-chinese-112-q36": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-112-q37": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-113-q01": [
+      "language-1",
+      "language-3",
+      "reading-1"
+    ],
+    "tw-gsat-chinese-113-q02": [
+      "language-1",
+      "language-3"
+    ],
+    "tw-gsat-chinese-113-q03": [
+      "reading-2"
+    ],
+    "tw-gsat-chinese-113-q04": [
+      "language-4",
+      "reading-1",
+      "reading-2"
+    ],
+    "tw-gsat-chinese-113-q05": [
+      "reading-4",
+      "language-4",
+      "reading-1"
+    ],
+    "tw-gsat-chinese-113-q06": [
+      "reading-3"
+    ],
+    "tw-gsat-chinese-113-q07": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-113-q08": [
+      "reading-3"
+    ],
+    "tw-gsat-chinese-113-q09": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-113-q10": [
+      "reading-2"
+    ],
+    "tw-gsat-chinese-113-q11": [
+      "reading-2"
+    ],
+    "tw-gsat-chinese-113-q12": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-113-q13": [
+      "reading-4",
+      "language-4"
+    ],
+    "tw-gsat-chinese-113-q14": [
+      "reading-2",
+      "reading-4"
+    ],
+    "tw-gsat-chinese-113-q15": [
+      "reading-2",
+      "reading-4"
+    ],
+    "tw-gsat-chinese-113-q16": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-113-q17": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-113-q18": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-113-q19": [
+      "reading-1"
+    ],
+    "tw-gsat-chinese-113-q20": [
+      "reading-4"
+    ],
+    "tw-gsat-chinese-113-q21": [
+      "reading-3"
+    ],
+    "tw-gsat-chinese-113-q22": [
+      "reading-3",
+      "language-5"
+    ],
+    "tw-gsat-chinese-113-q23": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-113-q24": [
+      "reading-1"
+    ],
+    "tw-gsat-chinese-113-q25": [
+      "language-3"
+    ],
+    "tw-gsat-chinese-113-q26": [
+      "reading-1",
+      "reading-3"
+    ],
+    "tw-gsat-chinese-113-q27": [
+      "language-2",
+      "reading-1",
+      "reading-3"
+    ],
+    "tw-gsat-chinese-113-q28": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-113-q29": [
+      "reading-1"
+    ],
+    "tw-gsat-chinese-113-q30": [
+      "reading-4",
+      "reading-1"
+    ],
+    "tw-gsat-chinese-113-q31": [
+      "reading-4"
+    ],
+    "tw-gsat-chinese-113-q32": [
+      "reading-4",
+      "reading-2"
+    ],
+    "tw-gsat-chinese-113-q33": [
+      "reading-4",
+      "language-3"
+    ],
+    "tw-gsat-chinese-113-q34": [
+      "reading-3",
+      "reading-4"
+    ],
+    "tw-gsat-chinese-113-q35": [
+      "reading-4",
+      "reading-3"
+    ],
+    "tw-gsat-chinese-113-q36": [
+      "reading-4",
+      "reading-3"
+    ],
+    "tw-gsat-chinese-114-q01": [
+      "language-1",
+      "language-3",
+      "reading-1"
+    ],
+    "tw-gsat-chinese-114-q02": [
+      "language-1",
+      "language-3"
+    ],
+    "tw-gsat-chinese-114-q03": [
+      "language-4",
+      "reading-2",
+      "reading-3"
+    ],
+    "tw-gsat-chinese-114-q04": [
+      "reading-3",
+      "reading-4"
+    ],
+    "tw-gsat-chinese-114-q05": [
+      "reading-3",
+      "language-4",
+      "reading-1"
+    ],
+    "tw-gsat-chinese-114-q06": [
+      "reading-2",
+      "reading-4"
+    ],
+    "tw-gsat-chinese-114-q07": [
+      "reading-3"
+    ],
+    "tw-gsat-chinese-114-q08": [
+      "reading-3"
+    ],
+    "tw-gsat-chinese-114-q09": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-114-q10": [
+      "reading-2",
+      "reading-3",
+      "reading-4"
+    ],
+    "tw-gsat-chinese-114-q11": [
+      "reading-1"
+    ],
+    "tw-gsat-chinese-114-q12": [
+      "reading-1"
+    ],
+    "tw-gsat-chinese-114-q13": [
+      "language-5",
+      "reading-5"
+    ],
+    "tw-gsat-chinese-114-q14": [
+      "reading-3",
+      "reading-4"
+    ],
+    "tw-gsat-chinese-114-q15": [
+      "reading-3"
+    ],
+    "tw-gsat-chinese-114-q16": [
+      "reading-3"
+    ],
+    "tw-gsat-chinese-114-q17": [
+      "reading-3"
+    ],
+    "tw-gsat-chinese-114-q18": [
+      "reading-3"
+    ],
+    "tw-gsat-chinese-114-q19": [
+      "reading-3",
+      "reading-4"
+    ],
+    "tw-gsat-chinese-114-q20": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-114-q21": [
+      "reading-1"
+    ],
+    "tw-gsat-chinese-114-q22": [
+      "reading-4"
+    ],
+    "tw-gsat-chinese-114-q23": [
+      "reading-4"
+    ],
+    "tw-gsat-chinese-114-q24": [
+      "reading-4"
+    ],
+    "tw-gsat-chinese-114-q25": [
+      "language-2",
+      "reading-1",
+      "reading-3"
+    ],
+    "tw-gsat-chinese-114-q26": [
+      "language-2",
+      "language-3",
+      "reading-3"
+    ],
+    "tw-gsat-chinese-114-q27": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-114-q28": [
+      "reading-3"
+    ],
+    "tw-gsat-chinese-114-q29": [
+      "reading-3",
+      "language-4",
+      "reading-1"
+    ],
+    "tw-gsat-chinese-114-q30": [
+      "reading-4"
+    ],
+    "tw-gsat-chinese-114-q31": [
+      "reading-4",
+      "reading-1"
+    ],
+    "tw-gsat-chinese-114-q32": [
+      "reading-5"
+    ],
+    "tw-gsat-chinese-114-q33": [
+      "reading-1",
+      "reading-5"
+    ],
+    "tw-gsat-chinese-114-q34": [
+      "reading-4",
+      "reading-2"
+    ],
+    "tw-gsat-chinese-114-q35": [
+      "reading-4"
+    ],
+    "tw-gsat-chinese-114-q36": [
+      "reading-4",
+      "reading-1"
+    ],
+    "tw-gsat-chinese-115-q01": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-115-q02": [
+      "language-1",
+      "language-3"
+    ],
+    "tw-gsat-chinese-115-q03": [
+      "reading-3",
+      "language-5"
+    ],
+    "tw-gsat-chinese-115-q04": [
+      "reading-1"
+    ],
+    "tw-gsat-chinese-115-q05": [
+      "reading-4",
+      "language-4",
+      "reading-1"
+    ],
+    "tw-gsat-chinese-115-q06": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-115-q07": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-115-q08": [
+      "reading-2",
+      "reading-4"
+    ],
+    "tw-gsat-chinese-115-q09": [
+      "language-3"
+    ],
+    "tw-gsat-chinese-115-q10": [
+      "reading-2"
+    ],
+    "tw-gsat-chinese-115-q11": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-115-q12": [
+      "reading-4"
+    ],
+    "tw-gsat-chinese-115-q13": [
+      "language-5"
+    ],
+    "tw-gsat-chinese-115-q14": [
+      "language-4",
+      "reading-3"
+    ],
+    "tw-gsat-chinese-115-q15": [
+      "language-4",
+      "reading-3"
+    ],
+    "tw-gsat-chinese-115-q16": [
+      "reading-4"
+    ],
+    "tw-gsat-chinese-115-q17": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-115-q18": [
+      "reading-3",
+      "reading-4"
+    ],
+    "tw-gsat-chinese-115-q19": [
+      "reading-3"
+    ],
+    "tw-gsat-chinese-115-q20": [
+      "language-1"
+    ],
+    "tw-gsat-chinese-115-q21": [
+      "reading-3"
+    ],
+    "tw-gsat-chinese-115-q22": [
+      "reading-3"
+    ],
+    "tw-gsat-chinese-115-q23": [
+      "reading-3",
+      "reading-4"
+    ],
+    "tw-gsat-chinese-115-q24": [
+      "reading-3",
+      "reading-4"
+    ],
+    "tw-gsat-chinese-115-q25": [
+      "language-2",
+      "reading-1",
+      "reading-3"
+    ],
+    "tw-gsat-chinese-115-q26": [
+      "language-2",
+      "language-3",
+      "reading-3"
+    ],
+    "tw-gsat-chinese-115-q27": [
+      "language-3"
+    ],
+    "tw-gsat-chinese-115-q28": [
+      "reading-3",
+      "reading-2"
+    ],
+    "tw-gsat-chinese-115-q29": [
+      "reading-3",
+      "reading-1",
+      "reading-4"
+    ],
+    "tw-gsat-chinese-115-q30": [
+      "reading-4",
+      "language-5"
+    ],
+    "tw-gsat-chinese-115-q31": [
+      "reading-4"
+    ],
+    "tw-gsat-chinese-115-q32": [
+      "reading-4",
+      "language-5",
+      "reading-1"
+    ],
+    "tw-gsat-chinese-115-q33": [
+      "reading-4",
+      "reading-2",
+      "reading-3"
+    ],
+    "tw-gsat-chinese-115-q34": [
+      "reading-4"
+    ],
+    "tw-gsat-chinese-115-q35": [
+      "reading-4",
+      "reading-5"
+    ],
+    "tw-gsat-chinese-115-q36": [
+      "reading-4",
+      "reading-5"
+    ]
+  }
+}

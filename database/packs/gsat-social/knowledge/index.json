@@ -1,0 +1,4189 @@
+{
+  "schemaVersion": 1,
+  "packId": "tw-gsat-social",
+  "subject": "social",
+  "conceptCount": 19,
+  "questionCount": 326,
+  "concepts": [
+    {
+      "id": "history-1",
+      "packId": "tw-gsat-social",
+      "subject": "social",
+      "title": "臺灣早期社會（史前至鄭氏）",
+      "category": "歷史",
+      "topicIds": [
+        "history-1"
+      ],
+      "summary": "涵蓋臺灣原住民族與南島語族文化、大航海時代荷蘭與西班牙統治、國際貿易網絡以及鄭氏政權的屯墾與對外貿易。",
+      "questionCount": 39,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-social-111-q07",
+          "year": 111,
+          "number": "7",
+          "label": "111 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q14",
+          "year": 111,
+          "number": "14",
+          "label": "111 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q55",
+          "year": 111,
+          "number": "55",
+          "label": "111 學測・第 55 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q57",
+          "year": 111,
+          "number": "57",
+          "label": "111 學測・第 57 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q61",
+          "year": 111,
+          "number": "61",
+          "label": "111 學測・第 61 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q62",
+          "year": 111,
+          "number": "62",
+          "label": "111 學測・第 62 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q64",
+          "year": 111,
+          "number": "64",
+          "label": "111 學測・第 64 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q04",
+          "year": 112,
+          "number": "4",
+          "label": "112 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q06",
+          "year": 112,
+          "number": "6",
+          "label": "112 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q08",
+          "year": 112,
+          "number": "8",
+          "label": "112 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q17",
+          "year": 112,
+          "number": "17",
+          "label": "112 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q18",
+          "year": 112,
+          "number": "18",
+          "label": "112 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q38",
+          "year": 112,
+          "number": "38",
+          "label": "112 學測・第 38 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q41",
+          "year": 112,
+          "number": "41",
+          "label": "112 學測・第 41 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q45",
+          "year": 112,
+          "number": "45",
+          "label": "112 學測・第 45 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q48",
+          "year": 112,
+          "number": "48",
+          "label": "112 學測・第 48 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q59",
+          "year": 112,
+          "number": "59",
+          "label": "112 學測・第 59 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q60",
+          "year": 112,
+          "number": "60",
+          "label": "112 學測・第 60 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q04",
+          "year": 113,
+          "number": "4",
+          "label": "113 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q05",
+          "year": 113,
+          "number": "5",
+          "label": "113 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q13",
+          "year": 113,
+          "number": "13",
+          "label": "113 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q14",
+          "year": 113,
+          "number": "14",
+          "label": "113 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q34",
+          "year": 113,
+          "number": "34",
+          "label": "113 學測・第 34 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q48",
+          "year": 113,
+          "number": "48",
+          "label": "113 學測・第 48 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q07",
+          "year": 114,
+          "number": "7",
+          "label": "114 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q15",
+          "year": 114,
+          "number": "15",
+          "label": "114 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q49",
+          "year": 114,
+          "number": "49",
+          "label": "114 學測・第 49 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q50",
+          "year": 114,
+          "number": "50",
+          "label": "114 學測・第 50 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q54",
+          "year": 114,
+          "number": "54",
+          "label": "114 學測・第 54 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q60",
+          "year": 114,
+          "number": "60",
+          "label": "114 學測・第 60 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q14",
+          "year": 115,
+          "number": "14",
+          "label": "115 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q29",
+          "year": 115,
+          "number": "29",
+          "label": "115 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q32",
+          "year": 115,
+          "number": "32",
+          "label": "115 學測・第 32 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q33",
+          "year": 115,
+          "number": "33",
+          "label": "115 學測・第 33 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q38",
+          "year": 115,
+          "number": "38",
+          "label": "115 學測・第 38 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q39",
+          "year": 115,
+          "number": "39",
+          "label": "115 學測・第 39 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q55",
+          "year": 115,
+          "number": "55",
+          "label": "115 學測・第 55 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q57",
+          "year": 115,
+          "number": "57",
+          "label": "115 學測・第 57 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q61",
+          "year": 115,
+          "number": "61",
+          "label": "115 學測・第 61 題"
+        }
+      ],
+      "file": "knowledge/history-1.md"
+    },
+    {
+      "id": "history-2",
+      "packId": "tw-gsat-social",
+      "subject": "social",
+      "title": "清代臺灣",
+      "category": "歷史",
+      "topicIds": [
+        "history-2"
+      ],
+      "summary": "涵蓋清領前期消極治臺（渡臺禁令、劃界封山）、漢人移墾與水利郊商、械鬥民變、1860 年開港通商（茶糖樟腦）與清末劉銘傳自強新政。",
+      "questionCount": 15,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-social-111-q06",
+          "year": 111,
+          "number": "6",
+          "label": "111 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q11",
+          "year": 111,
+          "number": "11",
+          "label": "111 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q26",
+          "year": 111,
+          "number": "26",
+          "label": "111 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q27",
+          "year": 111,
+          "number": "27",
+          "label": "111 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q34",
+          "year": 111,
+          "number": "34",
+          "label": "111 學測・第 34 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q10",
+          "year": 112,
+          "number": "10",
+          "label": "112 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q31",
+          "year": 112,
+          "number": "31",
+          "label": "112 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q17",
+          "year": 113,
+          "number": "17",
+          "label": "113 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q50",
+          "year": 113,
+          "number": "50",
+          "label": "113 學測・第 50 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q29",
+          "year": 114,
+          "number": "29",
+          "label": "114 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q30",
+          "year": 114,
+          "number": "30",
+          "label": "114 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q55",
+          "year": 114,
+          "number": "55",
+          "label": "114 學測・第 55 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q56",
+          "year": 114,
+          "number": "56",
+          "label": "114 學測・第 56 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q08",
+          "year": 115,
+          "number": "8",
+          "label": "115 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q53",
+          "year": 115,
+          "number": "53",
+          "label": "115 學測・第 53 題"
+        }
+      ],
+      "file": "knowledge/history-2.md"
+    },
+    {
+      "id": "history-3",
+      "packId": "tw-gsat-social",
+      "subject": "social",
+      "title": "日治與戰後臺灣",
+      "category": "歷史",
+      "topicIds": [
+        "history-3"
+      ],
+      "summary": "涵蓋日治三階段統治政策（特別統治／內地延長／皇民化）、殖民經濟（工業日本農業臺灣 → 工業化）、社會文化運動，以及戰後二二八、戒嚴威權、民主化轉型與經濟起飛。",
+      "questionCount": 24,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-social-111-q16",
+          "year": 111,
+          "number": "16",
+          "label": "111 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q38",
+          "year": 111,
+          "number": "38",
+          "label": "111 學測・第 38 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q39",
+          "year": 111,
+          "number": "39",
+          "label": "111 學測・第 39 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q60",
+          "year": 111,
+          "number": "60",
+          "label": "111 學測・第 60 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q61",
+          "year": 111,
+          "number": "61",
+          "label": "111 學測・第 61 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q63",
+          "year": 111,
+          "number": "63",
+          "label": "111 學測・第 63 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q64",
+          "year": 111,
+          "number": "64",
+          "label": "111 學測・第 64 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q11",
+          "year": 112,
+          "number": "11",
+          "label": "112 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q30",
+          "year": 112,
+          "number": "30",
+          "label": "112 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q31",
+          "year": 112,
+          "number": "31",
+          "label": "112 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q43",
+          "year": 112,
+          "number": "43",
+          "label": "112 學測・第 43 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q09",
+          "year": 113,
+          "number": "9",
+          "label": "113 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q39",
+          "year": 113,
+          "number": "39",
+          "label": "113 學測・第 39 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q50",
+          "year": 113,
+          "number": "50",
+          "label": "113 學測・第 50 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q58",
+          "year": 113,
+          "number": "58",
+          "label": "113 學測・第 58 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q60",
+          "year": 113,
+          "number": "60",
+          "label": "113 學測・第 60 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q33",
+          "year": 114,
+          "number": "33",
+          "label": "114 學測・第 33 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q34",
+          "year": 114,
+          "number": "34",
+          "label": "114 學測・第 34 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q37",
+          "year": 114,
+          "number": "37",
+          "label": "114 學測・第 37 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q56",
+          "year": 114,
+          "number": "56",
+          "label": "114 學測・第 56 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q09",
+          "year": 115,
+          "number": "9",
+          "label": "115 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q30",
+          "year": 115,
+          "number": "30",
+          "label": "115 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q34",
+          "year": 115,
+          "number": "34",
+          "label": "115 學測・第 34 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q52",
+          "year": 115,
+          "number": "52",
+          "label": "115 學測・第 52 題"
+        }
+      ],
+      "file": "knowledge/history-3.md"
+    },
+    {
+      "id": "history-4",
+      "packId": "tw-gsat-social",
+      "subject": "social",
+      "title": "東亞國家與社會",
+      "category": "歷史",
+      "topicIds": [
+        "history-4"
+      ],
+      "summary": "涵蓋中國與東亞歷代國家體制演變（封建、郡縣、科舉、戶籍與賦稅）、儒家禮法與社會階層、以及近代東亞各國的變法維新與革命轉型。",
+      "questionCount": 23,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-social-111-q08",
+          "year": 111,
+          "number": "8",
+          "label": "111 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q09",
+          "year": 111,
+          "number": "9",
+          "label": "111 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q11",
+          "year": 111,
+          "number": "11",
+          "label": "111 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q15",
+          "year": 111,
+          "number": "15",
+          "label": "111 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q56",
+          "year": 111,
+          "number": "56",
+          "label": "111 學測・第 56 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q05",
+          "year": 112,
+          "number": "5",
+          "label": "112 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q11",
+          "year": 112,
+          "number": "11",
+          "label": "112 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q12",
+          "year": 112,
+          "number": "12",
+          "label": "112 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q14",
+          "year": 112,
+          "number": "14",
+          "label": "112 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q19",
+          "year": 112,
+          "number": "19",
+          "label": "112 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q07",
+          "year": 113,
+          "number": "7",
+          "label": "113 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q12",
+          "year": 113,
+          "number": "12",
+          "label": "113 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q44",
+          "year": 113,
+          "number": "44",
+          "label": "113 學測・第 44 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q58",
+          "year": 113,
+          "number": "58",
+          "label": "113 學測・第 58 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q08",
+          "year": 114,
+          "number": "8",
+          "label": "114 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q09",
+          "year": 114,
+          "number": "9",
+          "label": "114 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q12",
+          "year": 114,
+          "number": "12",
+          "label": "114 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q13",
+          "year": 114,
+          "number": "13",
+          "label": "114 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q33",
+          "year": 114,
+          "number": "33",
+          "label": "114 學測・第 33 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q07",
+          "year": 115,
+          "number": "7",
+          "label": "115 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q09",
+          "year": 115,
+          "number": "9",
+          "label": "115 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q11",
+          "year": 115,
+          "number": "11",
+          "label": "115 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q13",
+          "year": 115,
+          "number": "13",
+          "label": "115 學測・第 13 題"
+        }
+      ],
+      "file": "knowledge/history-4.md"
+    },
+    {
+      "id": "history-5",
+      "packId": "tw-gsat-social",
+      "subject": "social",
+      "title": "東亞人群移動與文化交流",
+      "category": "歷史",
+      "topicIds": [
+        "history-5"
+      ],
+      "summary": "涵蓋絲路與海上貿易、佛教與伊斯蘭教東傳、華僑下南洋與東亞移民網絡、朝貢體系與條約體系轉換及跨文化融合。",
+      "questionCount": 17,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-social-111-q09",
+          "year": 111,
+          "number": "9",
+          "label": "111 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q12",
+          "year": 111,
+          "number": "12",
+          "label": "111 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q16",
+          "year": 111,
+          "number": "16",
+          "label": "111 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q27",
+          "year": 111,
+          "number": "27",
+          "label": "111 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q35",
+          "year": 111,
+          "number": "35",
+          "label": "111 學測・第 35 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q08",
+          "year": 112,
+          "number": "8",
+          "label": "112 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q09",
+          "year": 112,
+          "number": "9",
+          "label": "112 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q17",
+          "year": 112,
+          "number": "17",
+          "label": "112 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q49",
+          "year": 112,
+          "number": "49",
+          "label": "112 學測・第 49 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q44",
+          "year": 113,
+          "number": "44",
+          "label": "113 學測・第 44 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q17",
+          "year": 114,
+          "number": "17",
+          "label": "114 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q64",
+          "year": 114,
+          "number": "64",
+          "label": "114 學測・第 64 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q07",
+          "year": 115,
+          "number": "7",
+          "label": "115 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q13",
+          "year": 115,
+          "number": "13",
+          "label": "115 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q14",
+          "year": 115,
+          "number": "14",
+          "label": "115 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q24",
+          "year": 115,
+          "number": "24",
+          "label": "115 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q46",
+          "year": 115,
+          "number": "46",
+          "label": "115 學測・第 46 題"
+        }
+      ],
+      "file": "knowledge/history-5.md"
+    },
+    {
+      "id": "history-6",
+      "packId": "tw-gsat-social",
+      "subject": "social",
+      "title": "世界文明與近代轉型",
+      "category": "歷史",
+      "topicIds": [
+        "history-6"
+      ],
+      "summary": "涵蓋古典希臘羅馬與基督教／伊斯蘭文明、地理大發現與哥倫布大交換、文藝復興、宗教改革、科學革命、啟蒙運動、工業革命與民族主義。",
+      "questionCount": 25,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-social-111-q05",
+          "year": 111,
+          "number": "5",
+          "label": "111 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q17",
+          "year": 111,
+          "number": "17",
+          "label": "111 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q44",
+          "year": 111,
+          "number": "44",
+          "label": "111 學測・第 44 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q45",
+          "year": 111,
+          "number": "45",
+          "label": "111 學測・第 45 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q46",
+          "year": 111,
+          "number": "46",
+          "label": "111 學測・第 46 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q65",
+          "year": 111,
+          "number": "65",
+          "label": "111 學測・第 65 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q66",
+          "year": 111,
+          "number": "66",
+          "label": "111 學測・第 66 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q67",
+          "year": 111,
+          "number": "67",
+          "label": "111 學測・第 67 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q16",
+          "year": 112,
+          "number": "16",
+          "label": "112 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q17",
+          "year": 112,
+          "number": "17",
+          "label": "112 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q55",
+          "year": 112,
+          "number": "55",
+          "label": "112 學測・第 55 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q08",
+          "year": 113,
+          "number": "8",
+          "label": "113 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q27",
+          "year": 113,
+          "number": "27",
+          "label": "113 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q28",
+          "year": 113,
+          "number": "28",
+          "label": "113 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q41",
+          "year": 113,
+          "number": "41",
+          "label": "113 學測・第 41 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q42",
+          "year": 113,
+          "number": "42",
+          "label": "113 學測・第 42 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q43",
+          "year": 113,
+          "number": "43",
+          "label": "113 學測・第 43 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q51",
+          "year": 113,
+          "number": "51",
+          "label": "113 學測・第 51 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q10",
+          "year": 114,
+          "number": "10",
+          "label": "114 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q11",
+          "year": 114,
+          "number": "11",
+          "label": "114 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q14",
+          "year": 114,
+          "number": "14",
+          "label": "114 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q28",
+          "year": 114,
+          "number": "28",
+          "label": "114 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q12",
+          "year": 115,
+          "number": "12",
+          "label": "115 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q45",
+          "year": 115,
+          "number": "45",
+          "label": "115 學測・第 45 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q46",
+          "year": 115,
+          "number": "46",
+          "label": "115 學測・第 46 題"
+        }
+      ],
+      "file": "knowledge/history-6.md"
+    },
+    {
+      "id": "history-7",
+      "packId": "tw-gsat-social",
+      "subject": "social",
+      "title": "帝國主義、冷戰與當代世界",
+      "category": "歷史",
+      "topicIds": [
+        "history-7"
+      ],
+      "summary": "涵蓋 19 世紀新帝國主義瓜分世界、兩次世界大戰、冷戰兩極對峙（美蘇陣營、韓戰、越戰、古巴危機）、戰後去殖民化與當代全球化議題。",
+      "questionCount": 41,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-social-111-q10",
+          "year": 111,
+          "number": "10",
+          "label": "111 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q13",
+          "year": 111,
+          "number": "13",
+          "label": "111 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q17",
+          "year": 111,
+          "number": "17",
+          "label": "111 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q22",
+          "year": 111,
+          "number": "22",
+          "label": "111 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q44",
+          "year": 111,
+          "number": "44",
+          "label": "111 學測・第 44 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q46",
+          "year": 111,
+          "number": "46",
+          "label": "111 學測・第 46 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q58",
+          "year": 111,
+          "number": "58",
+          "label": "111 學測・第 58 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q07",
+          "year": 112,
+          "number": "7",
+          "label": "112 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q13",
+          "year": 112,
+          "number": "13",
+          "label": "112 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q15",
+          "year": 112,
+          "number": "15",
+          "label": "112 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q16",
+          "year": 112,
+          "number": "16",
+          "label": "112 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q57",
+          "year": 112,
+          "number": "57",
+          "label": "112 學測・第 57 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q61",
+          "year": 112,
+          "number": "61",
+          "label": "112 學測・第 61 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q63",
+          "year": 112,
+          "number": "63",
+          "label": "112 學測・第 63 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q03",
+          "year": 113,
+          "number": "3",
+          "label": "113 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q06",
+          "year": 113,
+          "number": "6",
+          "label": "113 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q08",
+          "year": 113,
+          "number": "8",
+          "label": "113 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q10",
+          "year": 113,
+          "number": "10",
+          "label": "113 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q11",
+          "year": 113,
+          "number": "11",
+          "label": "113 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q30",
+          "year": 113,
+          "number": "30",
+          "label": "113 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q45",
+          "year": 113,
+          "number": "45",
+          "label": "113 學測・第 45 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q55",
+          "year": 113,
+          "number": "55",
+          "label": "113 學測・第 55 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q64",
+          "year": 113,
+          "number": "64",
+          "label": "113 學測・第 64 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q10",
+          "year": 114,
+          "number": "10",
+          "label": "114 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q16",
+          "year": 114,
+          "number": "16",
+          "label": "114 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q22",
+          "year": 114,
+          "number": "22",
+          "label": "114 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q30",
+          "year": 114,
+          "number": "30",
+          "label": "114 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q39",
+          "year": 114,
+          "number": "39",
+          "label": "114 學測・第 39 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q41",
+          "year": 114,
+          "number": "41",
+          "label": "114 學測・第 41 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q42",
+          "year": 114,
+          "number": "42",
+          "label": "114 學測・第 42 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q49",
+          "year": 114,
+          "number": "49",
+          "label": "114 學測・第 49 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q51",
+          "year": 114,
+          "number": "51",
+          "label": "114 學測・第 51 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q02",
+          "year": 115,
+          "number": "2",
+          "label": "115 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q10",
+          "year": 115,
+          "number": "10",
+          "label": "115 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q15",
+          "year": 115,
+          "number": "15",
+          "label": "115 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q43",
+          "year": 115,
+          "number": "43",
+          "label": "115 學測・第 43 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q44",
+          "year": 115,
+          "number": "44",
+          "label": "115 學測・第 44 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q45",
+          "year": 115,
+          "number": "45",
+          "label": "115 學測・第 45 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q47",
+          "year": 115,
+          "number": "47",
+          "label": "115 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q48",
+          "year": 115,
+          "number": "48",
+          "label": "115 學測・第 48 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q58",
+          "year": 115,
+          "number": "58",
+          "label": "115 學測・第 58 題"
+        }
+      ],
+      "file": "knowledge/history-7.md"
+    },
+    {
+      "id": "geography-1",
+      "packId": "tw-gsat-social",
+      "subject": "social",
+      "title": "地圖與空間資訊（GIS/RS/GPS）",
+      "category": "地理",
+      "topicIds": [
+        "geography-1"
+      ],
+      "summary": "涵蓋比例尺大小與詳略、地圖投影變形特性、等高線地形判讀、經緯度與時區換算，以及地理資訊系統（GIS）疊圖／環域／路網分析。",
+      "questionCount": 22,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-social-111-q30",
+          "year": 111,
+          "number": "30",
+          "label": "111 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q31",
+          "year": 111,
+          "number": "31",
+          "label": "111 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q36",
+          "year": 111,
+          "number": "36",
+          "label": "111 學測・第 36 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q37",
+          "year": 111,
+          "number": "37",
+          "label": "111 學測・第 37 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q41",
+          "year": 111,
+          "number": "41",
+          "label": "111 學測・第 41 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q64",
+          "year": 111,
+          "number": "64",
+          "label": "111 學測・第 64 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q35",
+          "year": 112,
+          "number": "35",
+          "label": "112 學測・第 35 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q40",
+          "year": 112,
+          "number": "40",
+          "label": "112 學測・第 40 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q42",
+          "year": 112,
+          "number": "42",
+          "label": "112 學測・第 42 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q50",
+          "year": 112,
+          "number": "50",
+          "label": "112 學測・第 50 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q58",
+          "year": 112,
+          "number": "58",
+          "label": "112 學測・第 58 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q62",
+          "year": 112,
+          "number": "62",
+          "label": "112 學測・第 62 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q32",
+          "year": 113,
+          "number": "32",
+          "label": "113 學測・第 32 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q35",
+          "year": 113,
+          "number": "35",
+          "label": "113 學測・第 35 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q54",
+          "year": 113,
+          "number": "54",
+          "label": "113 學測・第 54 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q21",
+          "year": 114,
+          "number": "21",
+          "label": "114 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q52",
+          "year": 114,
+          "number": "52",
+          "label": "114 學測・第 52 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q53",
+          "year": 114,
+          "number": "53",
+          "label": "114 學測・第 53 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q19",
+          "year": 115,
+          "number": "19",
+          "label": "115 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q20",
+          "year": 115,
+          "number": "20",
+          "label": "115 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q54",
+          "year": 115,
+          "number": "54",
+          "label": "115 學測・第 54 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q60",
+          "year": 115,
+          "number": "60",
+          "label": "115 學測・第 60 題"
+        }
+      ],
+      "file": "knowledge/geography-1.md"
+    },
+    {
+      "id": "geography-2",
+      "packId": "tw-gsat-social",
+      "subject": "social",
+      "title": "地形與氣候",
+      "category": "地理",
+      "topicIds": [
+        "geography-2"
+      ],
+      "summary": "涵蓋內營力與外營力地形（河流、海岸、風成、冰河、石灰岩、火山）、行星風系與氣壓帶季移、各類氣候特徵（溫帶海洋、地中海、季風、熱帶莽原）與氣候圖判讀。",
+      "questionCount": 32,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-social-111-q28",
+          "year": 111,
+          "number": "28",
+          "label": "111 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q30",
+          "year": 111,
+          "number": "30",
+          "label": "111 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q31",
+          "year": 111,
+          "number": "31",
+          "label": "111 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q32",
+          "year": 111,
+          "number": "32",
+          "label": "111 學測・第 32 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q51",
+          "year": 111,
+          "number": "51",
+          "label": "111 學測・第 51 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q66",
+          "year": 111,
+          "number": "66",
+          "label": "111 學測・第 66 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q34",
+          "year": 112,
+          "number": "34",
+          "label": "112 學測・第 34 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q35",
+          "year": 112,
+          "number": "35",
+          "label": "112 學測・第 35 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q36",
+          "year": 112,
+          "number": "36",
+          "label": "112 學測・第 36 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q37",
+          "year": 112,
+          "number": "37",
+          "label": "112 學測・第 37 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q42",
+          "year": 112,
+          "number": "42",
+          "label": "112 學測・第 42 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q50",
+          "year": 112,
+          "number": "50",
+          "label": "112 學測・第 50 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q58",
+          "year": 112,
+          "number": "58",
+          "label": "112 學測・第 58 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q19",
+          "year": 113,
+          "number": "19",
+          "label": "113 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q28",
+          "year": 113,
+          "number": "28",
+          "label": "113 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q30",
+          "year": 113,
+          "number": "30",
+          "label": "113 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q31",
+          "year": 113,
+          "number": "31",
+          "label": "113 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q19",
+          "year": 114,
+          "number": "19",
+          "label": "114 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q24",
+          "year": 114,
+          "number": "24",
+          "label": "114 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q52",
+          "year": 114,
+          "number": "52",
+          "label": "114 學測・第 52 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q53",
+          "year": 114,
+          "number": "53",
+          "label": "114 學測・第 53 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q63",
+          "year": 114,
+          "number": "63",
+          "label": "114 學測・第 63 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q16",
+          "year": 115,
+          "number": "16",
+          "label": "115 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q17",
+          "year": 115,
+          "number": "17",
+          "label": "115 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q19",
+          "year": 115,
+          "number": "19",
+          "label": "115 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q20",
+          "year": 115,
+          "number": "20",
+          "label": "115 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q23",
+          "year": 115,
+          "number": "23",
+          "label": "115 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q24",
+          "year": 115,
+          "number": "24",
+          "label": "115 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q31",
+          "year": 115,
+          "number": "31",
+          "label": "115 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q48",
+          "year": 115,
+          "number": "48",
+          "label": "115 學測・第 48 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q54",
+          "year": 115,
+          "number": "54",
+          "label": "115 學測・第 54 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q60",
+          "year": 115,
+          "number": "60",
+          "label": "115 學測・第 60 題"
+        }
+      ],
+      "file": "knowledge/geography-2.md"
+    },
+    {
+      "id": "geography-3",
+      "packId": "tw-gsat-social",
+      "subject": "social",
+      "title": "人口與聚落都市",
+      "category": "地理",
+      "topicIds": [
+        "geography-3"
+      ],
+      "summary": "涵蓋人口轉型模式、人口金字塔、扶養比與人口紅利、人口遷移推拉理論、中地理論、都市化與郊區化、都市內部空間結構及仕紳化。",
+      "questionCount": 16,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-social-111-q18",
+          "year": 111,
+          "number": "18",
+          "label": "111 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q20",
+          "year": 111,
+          "number": "20",
+          "label": "111 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q33",
+          "year": 111,
+          "number": "33",
+          "label": "111 學測・第 33 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q20",
+          "year": 112,
+          "number": "20",
+          "label": "112 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q32",
+          "year": 112,
+          "number": "32",
+          "label": "112 學測・第 32 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q35",
+          "year": 112,
+          "number": "35",
+          "label": "112 學測・第 35 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q36",
+          "year": 112,
+          "number": "36",
+          "label": "112 學測・第 36 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q52",
+          "year": 112,
+          "number": "52",
+          "label": "112 學測・第 52 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q53",
+          "year": 112,
+          "number": "53",
+          "label": "112 學測・第 53 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q57",
+          "year": 112,
+          "number": "57",
+          "label": "112 學測・第 57 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q60",
+          "year": 113,
+          "number": "60",
+          "label": "113 學測・第 60 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q18",
+          "year": 114,
+          "number": "18",
+          "label": "114 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q25",
+          "year": 114,
+          "number": "25",
+          "label": "114 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q27",
+          "year": 114,
+          "number": "27",
+          "label": "114 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q18",
+          "year": 115,
+          "number": "18",
+          "label": "115 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q63",
+          "year": 115,
+          "number": "63",
+          "label": "115 學測・第 63 題"
+        }
+      ],
+      "file": "knowledge/geography-3.md"
+    },
+    {
+      "id": "geography-4",
+      "packId": "tw-gsat-social",
+      "subject": "social",
+      "title": "經濟活動與產業區位",
+      "category": "地理",
+      "topicIds": [
+        "geography-4"
+      ],
+      "summary": "涵蓋農業類型（自給／商業／熱帶栽培業／酪農與地中海農業）、韋伯工業區位論（原料／市場／勞力／交通／動力／聚集經濟）、服務業區位與全球生產鏈分工。",
+      "questionCount": 25,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-social-111-q10",
+          "year": 111,
+          "number": "10",
+          "label": "111 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q19",
+          "year": 111,
+          "number": "19",
+          "label": "111 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q21",
+          "year": 111,
+          "number": "21",
+          "label": "111 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q22",
+          "year": 111,
+          "number": "22",
+          "label": "111 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q29",
+          "year": 111,
+          "number": "29",
+          "label": "111 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q37",
+          "year": 111,
+          "number": "37",
+          "label": "111 學測・第 37 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q58",
+          "year": 111,
+          "number": "58",
+          "label": "111 學測・第 58 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q60",
+          "year": 111,
+          "number": "60",
+          "label": "111 學測・第 60 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q15",
+          "year": 113,
+          "number": "15",
+          "label": "113 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q16",
+          "year": 113,
+          "number": "16",
+          "label": "113 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q40",
+          "year": 113,
+          "number": "40",
+          "label": "113 學測・第 40 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q55",
+          "year": 113,
+          "number": "55",
+          "label": "113 學測・第 55 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q19",
+          "year": 114,
+          "number": "19",
+          "label": "114 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q21",
+          "year": 114,
+          "number": "21",
+          "label": "114 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q22",
+          "year": 114,
+          "number": "22",
+          "label": "114 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q23",
+          "year": 114,
+          "number": "23",
+          "label": "114 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q26",
+          "year": 114,
+          "number": "26",
+          "label": "114 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q36",
+          "year": 114,
+          "number": "36",
+          "label": "114 學測・第 36 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q58",
+          "year": 114,
+          "number": "58",
+          "label": "114 學測・第 58 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q21",
+          "year": 115,
+          "number": "21",
+          "label": "115 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q22",
+          "year": 115,
+          "number": "22",
+          "label": "115 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q28",
+          "year": 115,
+          "number": "28",
+          "label": "115 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q47",
+          "year": 115,
+          "number": "47",
+          "label": "115 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q49",
+          "year": 115,
+          "number": "49",
+          "label": "115 學測・第 49 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q65",
+          "year": 115,
+          "number": "65",
+          "label": "115 學測・第 65 題"
+        }
+      ],
+      "file": "knowledge/geography-4.md"
+    },
+    {
+      "id": "geography-5",
+      "packId": "tw-gsat-social",
+      "subject": "social",
+      "title": "區域地理與世界體系",
+      "category": "地理",
+      "topicIds": [
+        "geography-5"
+      ],
+      "summary": "涵蓋臺灣區域差異、東亞與東南亞、南亞、西亞北非、歐洲、美洲、漠南非洲與大洋洲的自然人文特徵、宗教族群衝突與區域經濟整合。",
+      "questionCount": 36,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-social-111-q14",
+          "year": 111,
+          "number": "14",
+          "label": "111 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q21",
+          "year": 111,
+          "number": "21",
+          "label": "111 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q28",
+          "year": 111,
+          "number": "28",
+          "label": "111 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q31",
+          "year": 111,
+          "number": "31",
+          "label": "111 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q59",
+          "year": 111,
+          "number": "59",
+          "label": "111 學測・第 59 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q60",
+          "year": 111,
+          "number": "60",
+          "label": "111 學測・第 60 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q67",
+          "year": 111,
+          "number": "67",
+          "label": "111 學測・第 67 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q20",
+          "year": 112,
+          "number": "20",
+          "label": "112 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q21",
+          "year": 112,
+          "number": "21",
+          "label": "112 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q33",
+          "year": 112,
+          "number": "33",
+          "label": "112 學測・第 33 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q56",
+          "year": 112,
+          "number": "56",
+          "label": "112 學測・第 56 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q63",
+          "year": 112,
+          "number": "63",
+          "label": "112 學測・第 63 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q64",
+          "year": 112,
+          "number": "64",
+          "label": "112 學測・第 64 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q17",
+          "year": 113,
+          "number": "17",
+          "label": "113 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q19",
+          "year": 113,
+          "number": "19",
+          "label": "113 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q20",
+          "year": 113,
+          "number": "20",
+          "label": "113 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q28",
+          "year": 113,
+          "number": "28",
+          "label": "113 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q29",
+          "year": 113,
+          "number": "29",
+          "label": "113 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q33",
+          "year": 113,
+          "number": "33",
+          "label": "113 學測・第 33 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q52",
+          "year": 113,
+          "number": "52",
+          "label": "113 學測・第 52 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q53",
+          "year": 113,
+          "number": "53",
+          "label": "113 學測・第 53 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q13",
+          "year": 114,
+          "number": "13",
+          "label": "114 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q15",
+          "year": 114,
+          "number": "15",
+          "label": "114 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q20",
+          "year": 114,
+          "number": "20",
+          "label": "114 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q28",
+          "year": 114,
+          "number": "28",
+          "label": "114 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q31",
+          "year": 114,
+          "number": "31",
+          "label": "114 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q40",
+          "year": 114,
+          "number": "40",
+          "label": "114 學測・第 40 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q49",
+          "year": 114,
+          "number": "49",
+          "label": "114 學測・第 49 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q59",
+          "year": 114,
+          "number": "59",
+          "label": "114 學測・第 59 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q15",
+          "year": 115,
+          "number": "15",
+          "label": "115 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q21",
+          "year": 115,
+          "number": "21",
+          "label": "115 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q23",
+          "year": 115,
+          "number": "23",
+          "label": "115 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q36",
+          "year": 115,
+          "number": "36",
+          "label": "115 學測・第 36 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q59",
+          "year": 115,
+          "number": "59",
+          "label": "115 學測・第 59 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q63",
+          "year": 115,
+          "number": "63",
+          "label": "115 學測・第 63 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q64",
+          "year": 115,
+          "number": "64",
+          "label": "115 學測・第 64 題"
+        }
+      ],
+      "file": "knowledge/geography-5.md"
+    },
+    {
+      "id": "geography-6",
+      "packId": "tw-gsat-social",
+      "subject": "social",
+      "title": "環境變遷、災害與永續發展",
+      "category": "地理",
+      "topicIds": [
+        "geography-6"
+      ],
+      "summary": "涵蓋土石流、地層下陷、海岸侵蝕、熱島效應、荒漠化、雨林砍伐、水資源調配與聯合國永續發展目標（SDGs）及循環經濟。",
+      "questionCount": 9,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-social-111-q34",
+          "year": 111,
+          "number": "34",
+          "label": "111 學測・第 34 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q31",
+          "year": 112,
+          "number": "31",
+          "label": "112 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q42",
+          "year": 112,
+          "number": "42",
+          "label": "112 學測・第 42 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q50",
+          "year": 112,
+          "number": "50",
+          "label": "112 學測・第 50 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q51",
+          "year": 112,
+          "number": "51",
+          "label": "112 學測・第 51 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q18",
+          "year": 113,
+          "number": "18",
+          "label": "113 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q35",
+          "year": 114,
+          "number": "35",
+          "label": "114 學測・第 35 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q17",
+          "year": 115,
+          "number": "17",
+          "label": "115 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q31",
+          "year": 115,
+          "number": "31",
+          "label": "115 學測・第 31 題"
+        }
+      ],
+      "file": "knowledge/geography-6.md"
+    },
+    {
+      "id": "civics-1",
+      "packId": "tw-gsat-social",
+      "subject": "social",
+      "title": "社會文化、階層與多元平權",
+      "category": "公民與社會",
+      "topicIds": [
+        "civics-1"
+      ],
+      "summary": "涵蓋自我認同與社會化、性別平權與性平法規、多元文化主義、原住民族權利、社會階層與流動、社會安全網與福利國家。",
+      "questionCount": 19,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-social-111-q01",
+          "year": 111,
+          "number": "1",
+          "label": "111 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q03",
+          "year": 111,
+          "number": "3",
+          "label": "111 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q48",
+          "year": 111,
+          "number": "48",
+          "label": "111 學測・第 48 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q62",
+          "year": 111,
+          "number": "62",
+          "label": "111 學測・第 62 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q01",
+          "year": 112,
+          "number": "1",
+          "label": "112 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q54",
+          "year": 112,
+          "number": "54",
+          "label": "112 學測・第 54 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q01",
+          "year": 113,
+          "number": "1",
+          "label": "113 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q59",
+          "year": 113,
+          "number": "59",
+          "label": "113 學測・第 59 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q63",
+          "year": 113,
+          "number": "63",
+          "label": "113 學測・第 63 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q01",
+          "year": 114,
+          "number": "1",
+          "label": "114 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q07",
+          "year": 114,
+          "number": "7",
+          "label": "114 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q42",
+          "year": 114,
+          "number": "42",
+          "label": "114 學測・第 42 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q48",
+          "year": 114,
+          "number": "48",
+          "label": "114 學測・第 48 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q12",
+          "year": 115,
+          "number": "12",
+          "label": "115 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q33",
+          "year": 115,
+          "number": "33",
+          "label": "115 學測・第 33 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q42",
+          "year": 115,
+          "number": "42",
+          "label": "115 學測・第 42 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q50",
+          "year": 115,
+          "number": "50",
+          "label": "115 學測・第 50 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q51",
+          "year": 115,
+          "number": "51",
+          "label": "115 學測・第 51 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q56",
+          "year": 115,
+          "number": "56",
+          "label": "115 學測・第 56 題"
+        }
+      ],
+      "file": "knowledge/civics-1.md"
+    },
+    {
+      "id": "civics-2",
+      "packId": "tw-gsat-social",
+      "subject": "social",
+      "title": "民主政治、政府體制與選舉",
+      "category": "公民與社會",
+      "topicIds": [
+        "civics-2"
+      ],
+      "summary": "涵蓋內閣制／總統制／混合制（我國雙首長制）、權力分立與制衡、我國選舉制度（單一選區兩票制與並立制）、政黨與利益團體、公民參與與媒體識讀。",
+      "questionCount": 36,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-social-111-q02",
+          "year": 111,
+          "number": "2",
+          "label": "111 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q04",
+          "year": 111,
+          "number": "4",
+          "label": "111 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q24",
+          "year": 111,
+          "number": "24",
+          "label": "111 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q25",
+          "year": 111,
+          "number": "25",
+          "label": "111 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q39",
+          "year": 111,
+          "number": "39",
+          "label": "111 學測・第 39 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q41",
+          "year": 111,
+          "number": "41",
+          "label": "111 學測・第 41 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q43",
+          "year": 111,
+          "number": "43",
+          "label": "111 學測・第 43 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q49",
+          "year": 111,
+          "number": "49",
+          "label": "111 學測・第 49 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q50",
+          "year": 111,
+          "number": "50",
+          "label": "111 學測・第 50 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q59",
+          "year": 111,
+          "number": "59",
+          "label": "111 學測・第 59 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q26",
+          "year": 112,
+          "number": "26",
+          "label": "112 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q27",
+          "year": 112,
+          "number": "27",
+          "label": "112 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q29",
+          "year": 112,
+          "number": "29",
+          "label": "112 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q44",
+          "year": 112,
+          "number": "44",
+          "label": "112 學測・第 44 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q45",
+          "year": 112,
+          "number": "45",
+          "label": "112 學測・第 45 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q46",
+          "year": 112,
+          "number": "46",
+          "label": "112 學測・第 46 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q47",
+          "year": 112,
+          "number": "47",
+          "label": "112 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q01",
+          "year": 113,
+          "number": "1",
+          "label": "113 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q23",
+          "year": 113,
+          "number": "23",
+          "label": "113 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q25",
+          "year": 113,
+          "number": "25",
+          "label": "113 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q38",
+          "year": 113,
+          "number": "38",
+          "label": "113 學測・第 38 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q46",
+          "year": 113,
+          "number": "46",
+          "label": "113 學測・第 46 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q52",
+          "year": 113,
+          "number": "52",
+          "label": "113 學測・第 52 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q57",
+          "year": 113,
+          "number": "57",
+          "label": "113 學測・第 57 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q62",
+          "year": 113,
+          "number": "62",
+          "label": "113 學測・第 62 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q02",
+          "year": 114,
+          "number": "2",
+          "label": "114 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q03",
+          "year": 114,
+          "number": "3",
+          "label": "114 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q45",
+          "year": 114,
+          "number": "45",
+          "label": "114 學測・第 45 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q47",
+          "year": 114,
+          "number": "47",
+          "label": "114 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q62",
+          "year": 114,
+          "number": "62",
+          "label": "114 學測・第 62 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q01",
+          "year": 115,
+          "number": "1",
+          "label": "115 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q03",
+          "year": 115,
+          "number": "3",
+          "label": "115 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q40",
+          "year": 115,
+          "number": "40",
+          "label": "115 學測・第 40 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q41",
+          "year": 115,
+          "number": "41",
+          "label": "115 學測・第 41 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q42",
+          "year": 115,
+          "number": "42",
+          "label": "115 學測・第 42 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q56",
+          "year": 115,
+          "number": "56",
+          "label": "115 學測・第 56 題"
+        }
+      ],
+      "file": "knowledge/civics-2.md"
+    },
+    {
+      "id": "civics-3",
+      "packId": "tw-gsat-social",
+      "subject": "social",
+      "title": "人權保障、憲法與釋憲制度",
+      "category": "公民與社會",
+      "topicIds": [
+        "civics-3"
+      ],
+      "summary": "涵蓋基本人權類型（平等權、自由權、受益權、參政權）、憲法原則（法律保留、比例原則、明確性、信賴保護）、正當法律程序與憲法訴訟（大法官違憲審查）。",
+      "questionCount": 19,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-social-111-q40",
+          "year": 111,
+          "number": "40",
+          "label": "111 學測・第 40 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q41",
+          "year": 111,
+          "number": "41",
+          "label": "111 學測・第 41 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q47",
+          "year": 111,
+          "number": "47",
+          "label": "111 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q48",
+          "year": 111,
+          "number": "48",
+          "label": "111 學測・第 48 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q24",
+          "year": 112,
+          "number": "24",
+          "label": "112 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q28",
+          "year": 112,
+          "number": "28",
+          "label": "112 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q66",
+          "year": 112,
+          "number": "66",
+          "label": "112 學測・第 66 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q24",
+          "year": 113,
+          "number": "24",
+          "label": "113 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q37",
+          "year": 113,
+          "number": "37",
+          "label": "113 學測・第 37 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q46",
+          "year": 113,
+          "number": "46",
+          "label": "113 學測・第 46 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q47",
+          "year": 113,
+          "number": "47",
+          "label": "113 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q61",
+          "year": 113,
+          "number": "61",
+          "label": "113 學測・第 61 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q64",
+          "year": 113,
+          "number": "64",
+          "label": "113 學測・第 64 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q44",
+          "year": 114,
+          "number": "44",
+          "label": "114 學測・第 44 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q27",
+          "year": 115,
+          "number": "27",
+          "label": "115 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q35",
+          "year": 115,
+          "number": "35",
+          "label": "115 學測・第 35 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q37",
+          "year": 115,
+          "number": "37",
+          "label": "115 學測・第 37 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q40",
+          "year": 115,
+          "number": "40",
+          "label": "115 學測・第 40 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q52",
+          "year": 115,
+          "number": "52",
+          "label": "115 學測・第 52 題"
+        }
+      ],
+      "file": "knowledge/civics-3.md"
+    },
+    {
+      "id": "civics-4",
+      "packId": "tw-gsat-social",
+      "subject": "social",
+      "title": "民法、刑法與行政法",
+      "category": "公民與社會",
+      "topicIds": [
+        "civics-4"
+      ],
+      "summary": "涵蓋民法行為能力、契約自由與侵權／債務不履行、繼承與財產權；刑法罪刑法定、無罪推定、構成要件／違法性／罪責三階論與少年事件處理；行政處分與行政救濟。",
+      "questionCount": 22,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-social-111-q03",
+          "year": 111,
+          "number": "3",
+          "label": "111 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q40",
+          "year": 111,
+          "number": "40",
+          "label": "111 學測・第 40 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q54",
+          "year": 111,
+          "number": "54",
+          "label": "111 學測・第 54 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q02",
+          "year": 112,
+          "number": "2",
+          "label": "112 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q03",
+          "year": 112,
+          "number": "3",
+          "label": "112 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q24",
+          "year": 112,
+          "number": "24",
+          "label": "112 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q66",
+          "year": 112,
+          "number": "66",
+          "label": "112 學測・第 66 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q02",
+          "year": 113,
+          "number": "2",
+          "label": "113 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q22",
+          "year": 113,
+          "number": "22",
+          "label": "113 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q24",
+          "year": 113,
+          "number": "24",
+          "label": "113 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q37",
+          "year": 113,
+          "number": "37",
+          "label": "113 學測・第 37 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q47",
+          "year": 113,
+          "number": "47",
+          "label": "113 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q04",
+          "year": 114,
+          "number": "4",
+          "label": "114 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q05",
+          "year": 114,
+          "number": "5",
+          "label": "114 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q32",
+          "year": 114,
+          "number": "32",
+          "label": "114 學測・第 32 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q44",
+          "year": 114,
+          "number": "44",
+          "label": "114 學測・第 44 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q55",
+          "year": 114,
+          "number": "55",
+          "label": "114 學測・第 55 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q04",
+          "year": 115,
+          "number": "4",
+          "label": "115 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q26",
+          "year": 115,
+          "number": "26",
+          "label": "115 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q27",
+          "year": 115,
+          "number": "27",
+          "label": "115 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q32",
+          "year": 115,
+          "number": "32",
+          "label": "115 學測・第 32 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q62",
+          "year": 115,
+          "number": "62",
+          "label": "115 學測・第 62 題"
+        }
+      ],
+      "file": "knowledge/civics-4.md"
+    },
+    {
+      "id": "civics-5",
+      "packId": "tw-gsat-social",
+      "subject": "social",
+      "title": "市場供需、機會成本與政府干預",
+      "category": "公民與社會",
+      "topicIds": [
+        "civics-5"
+      ],
+      "summary": "涵蓋稀少性與機會成本、需求與供給法則（點移動 vs. 線移動）、市場均衡與剩餘（消費者／生產者剩餘）、價格管制（上限／下限）、外部性與公共財。",
+      "questionCount": 24,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-social-111-q04",
+          "year": 111,
+          "number": "4",
+          "label": "111 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q23",
+          "year": 111,
+          "number": "23",
+          "label": "111 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q42",
+          "year": 111,
+          "number": "42",
+          "label": "111 學測・第 42 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q51",
+          "year": 111,
+          "number": "51",
+          "label": "111 學測・第 51 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q52",
+          "year": 111,
+          "number": "52",
+          "label": "111 學測・第 52 題"
+        },
+        {
+          "id": "tw-gsat-social-111-q53",
+          "year": 111,
+          "number": "53",
+          "label": "111 學測・第 53 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q01",
+          "year": 112,
+          "number": "1",
+          "label": "112 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q22",
+          "year": 112,
+          "number": "22",
+          "label": "112 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q25",
+          "year": 112,
+          "number": "25",
+          "label": "112 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q29",
+          "year": 112,
+          "number": "29",
+          "label": "112 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q65",
+          "year": 112,
+          "number": "65",
+          "label": "112 學測・第 65 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q03",
+          "year": 113,
+          "number": "3",
+          "label": "113 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q21",
+          "year": 113,
+          "number": "21",
+          "label": "113 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q49",
+          "year": 113,
+          "number": "49",
+          "label": "113 學測・第 49 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q31",
+          "year": 114,
+          "number": "31",
+          "label": "114 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q57",
+          "year": 114,
+          "number": "57",
+          "label": "114 學測・第 57 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q61",
+          "year": 114,
+          "number": "61",
+          "label": "114 學測・第 61 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q02",
+          "year": 115,
+          "number": "2",
+          "label": "115 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q06",
+          "year": 115,
+          "number": "6",
+          "label": "115 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q25",
+          "year": 115,
+          "number": "25",
+          "label": "115 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q26",
+          "year": 115,
+          "number": "26",
+          "label": "115 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q41",
+          "year": 115,
+          "number": "41",
+          "label": "115 學測・第 41 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q59",
+          "year": 115,
+          "number": "59",
+          "label": "115 學測・第 59 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q65",
+          "year": 115,
+          "number": "65",
+          "label": "115 學測・第 65 題"
+        }
+      ],
+      "file": "knowledge/civics-5.md"
+    },
+    {
+      "id": "civics-6",
+      "packId": "tw-gsat-social",
+      "subject": "social",
+      "title": "總體經濟與國際貿易",
+      "category": "公民與社會",
+      "topicIds": [
+        "civics-6"
+      ],
+      "summary": "涵蓋 GDP 與國民所得、物價指數與通貨膨脹、失業類型、比較利益法則與國際貿易、匯率升貶對進出口影響以及央行貨幣政策與政府財政政策。",
+      "questionCount": 19,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-social-111-q24",
+          "year": 111,
+          "number": "24",
+          "label": "111 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q23",
+          "year": 112,
+          "number": "23",
+          "label": "112 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-social-112-q39",
+          "year": 112,
+          "number": "39",
+          "label": "112 學測・第 39 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q21",
+          "year": 113,
+          "number": "21",
+          "label": "113 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q25",
+          "year": 113,
+          "number": "25",
+          "label": "113 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q26",
+          "year": 113,
+          "number": "26",
+          "label": "113 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q29",
+          "year": 113,
+          "number": "29",
+          "label": "113 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q36",
+          "year": 113,
+          "number": "36",
+          "label": "113 學測・第 36 題"
+        },
+        {
+          "id": "tw-gsat-social-113-q56",
+          "year": 113,
+          "number": "56",
+          "label": "113 學測・第 56 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q01",
+          "year": 114,
+          "number": "1",
+          "label": "114 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q06",
+          "year": 114,
+          "number": "6",
+          "label": "114 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q37",
+          "year": 114,
+          "number": "37",
+          "label": "114 學測・第 37 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q38",
+          "year": 114,
+          "number": "38",
+          "label": "114 學測・第 38 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q43",
+          "year": 114,
+          "number": "43",
+          "label": "114 學測・第 43 題"
+        },
+        {
+          "id": "tw-gsat-social-114-q46",
+          "year": 114,
+          "number": "46",
+          "label": "114 學測・第 46 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q05",
+          "year": 115,
+          "number": "5",
+          "label": "115 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q06",
+          "year": 115,
+          "number": "6",
+          "label": "115 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q21",
+          "year": 115,
+          "number": "21",
+          "label": "115 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-social-115-q24",
+          "year": 115,
+          "number": "24",
+          "label": "115 學測・第 24 題"
+        }
+      ],
+      "file": "knowledge/civics-6.md"
+    }
+  ],
+  "questionToConcepts": {
+    "tw-gsat-social-111-q01": [
+      "civics-1"
+    ],
+    "tw-gsat-social-111-q02": [
+      "civics-2"
+    ],
+    "tw-gsat-social-111-q03": [
+      "civics-1",
+      "civics-4"
+    ],
+    "tw-gsat-social-111-q04": [
+      "civics-2",
+      "civics-5"
+    ],
+    "tw-gsat-social-111-q05": [
+      "history-6"
+    ],
+    "tw-gsat-social-111-q06": [
+      "history-2"
+    ],
+    "tw-gsat-social-111-q07": [
+      "history-1"
+    ],
+    "tw-gsat-social-111-q08": [
+      "history-4"
+    ],
+    "tw-gsat-social-111-q09": [
+      "history-4",
+      "history-5"
+    ],
+    "tw-gsat-social-111-q10": [
+      "history-7",
+      "geography-4"
+    ],
+    "tw-gsat-social-111-q11": [
+      "history-2",
+      "history-4"
+    ],
+    "tw-gsat-social-111-q12": [
+      "history-5"
+    ],
+    "tw-gsat-social-111-q13": [
+      "history-7"
+    ],
+    "tw-gsat-social-111-q14": [
+      "history-1",
+      "geography-5"
+    ],
+    "tw-gsat-social-111-q15": [
+      "history-4"
+    ],
+    "tw-gsat-social-111-q16": [
+      "history-3",
+      "history-5"
+    ],
+    "tw-gsat-social-111-q17": [
+      "history-7",
+      "history-6"
+    ],
+    "tw-gsat-social-111-q18": [
+      "geography-3"
+    ],
+    "tw-gsat-social-111-q19": [
+      "geography-4"
+    ],
+    "tw-gsat-social-111-q20": [
+      "geography-3"
+    ],
+    "tw-gsat-social-111-q21": [
+      "geography-4",
+      "geography-5"
+    ],
+    "tw-gsat-social-111-q22": [
+      "geography-4",
+      "history-7"
+    ],
+    "tw-gsat-social-111-q23": [
+      "civics-5"
+    ],
+    "tw-gsat-social-111-q24": [
+      "civics-2",
+      "civics-6"
+    ],
+    "tw-gsat-social-111-q25": [
+      "civics-2"
+    ],
+    "tw-gsat-social-111-q26": [
+      "history-2"
+    ],
+    "tw-gsat-social-111-q27": [
+      "history-5",
+      "history-2"
+    ],
+    "tw-gsat-social-111-q28": [
+      "geography-5",
+      "geography-2"
+    ],
+    "tw-gsat-social-111-q29": [
+      "geography-4"
+    ],
+    "tw-gsat-social-111-q30": [
+      "geography-1",
+      "geography-2"
+    ],
+    "tw-gsat-social-111-q31": [
+      "geography-5",
+      "geography-1",
+      "geography-2"
+    ],
+    "tw-gsat-social-111-q32": [
+      "geography-2"
+    ],
+    "tw-gsat-social-111-q33": [
+      "geography-3"
+    ],
+    "tw-gsat-social-111-q34": [
+      "history-2",
+      "geography-6"
+    ],
+    "tw-gsat-social-111-q35": [
+      "history-5"
+    ],
+    "tw-gsat-social-111-q36": [
+      "geography-1"
+    ],
+    "tw-gsat-social-111-q37": [
+      "geography-4",
+      "geography-1"
+    ],
+    "tw-gsat-social-111-q38": [
+      "history-3"
+    ],
+    "tw-gsat-social-111-q39": [
+      "civics-2",
+      "history-3"
+    ],
+    "tw-gsat-social-111-q40": [
+      "civics-4",
+      "civics-3"
+    ],
+    "tw-gsat-social-111-q41": [
+      "geography-1",
+      "civics-2",
+      "civics-3"
+    ],
+    "tw-gsat-social-111-q42": [
+      "civics-5"
+    ],
+    "tw-gsat-social-111-q43": [
+      "civics-2"
+    ],
+    "tw-gsat-social-111-q44": [
+      "history-6",
+      "history-7"
+    ],
+    "tw-gsat-social-111-q45": [
+      "history-6"
+    ],
+    "tw-gsat-social-111-q46": [
+      "history-7",
+      "history-6"
+    ],
+    "tw-gsat-social-111-q47": [
+      "civics-3"
+    ],
+    "tw-gsat-social-111-q48": [
+      "civics-1",
+      "civics-3"
+    ],
+    "tw-gsat-social-111-q49": [
+      "civics-2"
+    ],
+    "tw-gsat-social-111-q50": [
+      "civics-2"
+    ],
+    "tw-gsat-social-111-q51": [
+      "civics-5",
+      "geography-2"
+    ],
+    "tw-gsat-social-111-q52": [
+      "civics-5"
+    ],
+    "tw-gsat-social-111-q53": [
+      "civics-5"
+    ],
+    "tw-gsat-social-111-q54": [
+      "civics-4"
+    ],
+    "tw-gsat-social-111-q55": [
+      "history-1"
+    ],
+    "tw-gsat-social-111-q56": [
+      "history-4"
+    ],
+    "tw-gsat-social-111-q57": [
+      "history-1"
+    ],
+    "tw-gsat-social-111-q58": [
+      "geography-4",
+      "history-7"
+    ],
+    "tw-gsat-social-111-q59": [
+      "geography-5",
+      "civics-2"
+    ],
+    "tw-gsat-social-111-q60": [
+      "geography-4",
+      "geography-5",
+      "history-3"
+    ],
+    "tw-gsat-social-111-q61": [
+      "history-1",
+      "history-3"
+    ],
+    "tw-gsat-social-111-q62": [
+      "history-1",
+      "civics-1"
+    ],
+    "tw-gsat-social-111-q63": [
+      "history-3"
+    ],
+    "tw-gsat-social-111-q64": [
+      "geography-1",
+      "history-3",
+      "history-1"
+    ],
+    "tw-gsat-social-111-q65": [
+      "history-6"
+    ],
+    "tw-gsat-social-111-q66": [
+      "history-6",
+      "geography-2"
+    ],
+    "tw-gsat-social-111-q67": [
+      "history-6",
+      "geography-5"
+    ],
+    "tw-gsat-social-112-q01": [
+      "civics-5",
+      "civics-1"
+    ],
+    "tw-gsat-social-112-q02": [
+      "civics-4"
+    ],
+    "tw-gsat-social-112-q03": [
+      "civics-4"
+    ],
+    "tw-gsat-social-112-q04": [
+      "history-1"
+    ],
+    "tw-gsat-social-112-q05": [
+      "history-4"
+    ],
+    "tw-gsat-social-112-q06": [
+      "history-1"
+    ],
+    "tw-gsat-social-112-q07": [
+      "history-7"
+    ],
+    "tw-gsat-social-112-q08": [
+      "history-5",
+      "history-1"
+    ],
+    "tw-gsat-social-112-q09": [
+      "history-5"
+    ],
+    "tw-gsat-social-112-q10": [
+      "history-2"
+    ],
+    "tw-gsat-social-112-q11": [
+      "history-4",
+      "history-3"
+    ],
+    "tw-gsat-social-112-q12": [
+      "history-4"
+    ],
+    "tw-gsat-social-112-q13": [
+      "history-7"
+    ],
+    "tw-gsat-social-112-q14": [
+      "history-4"
+    ],
+    "tw-gsat-social-112-q15": [
+      "history-7"
+    ],
+    "tw-gsat-social-112-q16": [
+      "history-6",
+      "history-7"
+    ],
+    "tw-gsat-social-112-q17": [
+      "history-5",
+      "history-1",
+      "history-6"
+    ],
+    "tw-gsat-social-112-q18": [
+      "history-1"
+    ],
+    "tw-gsat-social-112-q19": [
+      "history-4"
+    ],
+    "tw-gsat-social-112-q20": [
+      "geography-3",
+      "geography-5"
+    ],
+    "tw-gsat-social-112-q21": [
+      "geography-5"
+    ],
+    "tw-gsat-social-112-q22": [
+      "civics-5"
+    ],
+    "tw-gsat-social-112-q23": [
+      "civics-6"
+    ],
+    "tw-gsat-social-112-q24": [
+      "civics-4",
+      "civics-3"
+    ],
+    "tw-gsat-social-112-q25": [
+      "civics-5"
+    ],
+    "tw-gsat-social-112-q26": [
+      "civics-2"
+    ],
+    "tw-gsat-social-112-q27": [
+      "civics-2"
+    ],
+    "tw-gsat-social-112-q28": [
+      "civics-3"
+    ],
+    "tw-gsat-social-112-q29": [
+      "civics-2",
+      "civics-5"
+    ],
+    "tw-gsat-social-112-q30": [
+      "history-3"
+    ],
+    "tw-gsat-social-112-q31": [
+      "geography-6",
+      "history-2",
+      "history-3"
+    ],
+    "tw-gsat-social-112-q32": [
+      "geography-3"
+    ],
+    "tw-gsat-social-112-q33": [
+      "geography-5"
+    ],
+    "tw-gsat-social-112-q34": [
+      "geography-2"
+    ],
+    "tw-gsat-social-112-q35": [
+      "geography-3",
+      "geography-1",
+      "geography-2"
+    ],
+    "tw-gsat-social-112-q36": [
+      "geography-3",
+      "geography-2"
+    ],
+    "tw-gsat-social-112-q37": [
+      "geography-2"
+    ],
+    "tw-gsat-social-112-q38": [
+      "history-1"
+    ],
+    "tw-gsat-social-112-q39": [
+      "civics-6"
+    ],
+    "tw-gsat-social-112-q40": [
+      "geography-1"
+    ],
+    "tw-gsat-social-112-q41": [
+      "history-1"
+    ],
+    "tw-gsat-social-112-q42": [
+      "geography-1",
+      "geography-2",
+      "geography-6"
+    ],
+    "tw-gsat-social-112-q43": [
+      "history-3"
+    ],
+    "tw-gsat-social-112-q44": [
+      "civics-2"
+    ],
+    "tw-gsat-social-112-q45": [
+      "civics-2",
+      "history-1"
+    ],
+    "tw-gsat-social-112-q46": [
+      "civics-2"
+    ],
+    "tw-gsat-social-112-q47": [
+      "civics-2"
+    ],
+    "tw-gsat-social-112-q48": [
+      "history-1"
+    ],
+    "tw-gsat-social-112-q49": [
+      "history-5"
+    ],
+    "tw-gsat-social-112-q50": [
+      "geography-6",
+      "geography-1",
+      "geography-2"
+    ],
+    "tw-gsat-social-112-q51": [
+      "geography-6"
+    ],
+    "tw-gsat-social-112-q52": [
+      "geography-3"
+    ],
+    "tw-gsat-social-112-q53": [
+      "geography-3"
+    ],
+    "tw-gsat-social-112-q54": [
+      "civics-1"
+    ],
+    "tw-gsat-social-112-q55": [
+      "history-6"
+    ],
+    "tw-gsat-social-112-q56": [
+      "geography-5"
+    ],
+    "tw-gsat-social-112-q57": [
+      "geography-3",
+      "history-7"
+    ],
+    "tw-gsat-social-112-q58": [
+      "geography-2",
+      "geography-1"
+    ],
+    "tw-gsat-social-112-q59": [
+      "history-1"
+    ],
+    "tw-gsat-social-112-q60": [
+      "history-1"
+    ],
+    "tw-gsat-social-112-q61": [
+      "history-7"
+    ],
+    "tw-gsat-social-112-q62": [
+      "geography-1"
+    ],
+    "tw-gsat-social-112-q63": [
+      "geography-5",
+      "history-7"
+    ],
+    "tw-gsat-social-112-q64": [
+      "geography-5"
+    ],
+    "tw-gsat-social-112-q65": [
+      "civics-5"
+    ],
+    "tw-gsat-social-112-q66": [
+      "civics-4",
+      "civics-3"
+    ],
+    "tw-gsat-social-113-q01": [
+      "civics-2",
+      "civics-1"
+    ],
+    "tw-gsat-social-113-q02": [
+      "civics-4"
+    ],
+    "tw-gsat-social-113-q03": [
+      "history-7",
+      "civics-5"
+    ],
+    "tw-gsat-social-113-q04": [
+      "history-1"
+    ],
+    "tw-gsat-social-113-q05": [
+      "history-1"
+    ],
+    "tw-gsat-social-113-q06": [
+      "history-7"
+    ],
+    "tw-gsat-social-113-q07": [
+      "history-4"
+    ],
+    "tw-gsat-social-113-q08": [
+      "history-7",
+      "history-6"
+    ],
+    "tw-gsat-social-113-q09": [
+      "history-3"
+    ],
+    "tw-gsat-social-113-q10": [
+      "history-7"
+    ],
+    "tw-gsat-social-113-q11": [
+      "history-7"
+    ],
+    "tw-gsat-social-113-q12": [
+      "history-4"
+    ],
+    "tw-gsat-social-113-q13": [
+      "history-1"
+    ],
+    "tw-gsat-social-113-q14": [
+      "history-1"
+    ],
+    "tw-gsat-social-113-q15": [
+      "geography-4"
+    ],
+    "tw-gsat-social-113-q16": [
+      "geography-4"
+    ],
+    "tw-gsat-social-113-q17": [
+      "geography-5",
+      "history-2"
+    ],
+    "tw-gsat-social-113-q18": [
+      "geography-6"
+    ],
+    "tw-gsat-social-113-q19": [
+      "geography-5",
+      "geography-2"
+    ],
+    "tw-gsat-social-113-q20": [
+      "geography-5"
+    ],
+    "tw-gsat-social-113-q21": [
+      "civics-5",
+      "civics-6"
+    ],
+    "tw-gsat-social-113-q22": [
+      "civics-4"
+    ],
+    "tw-gsat-social-113-q23": [
+      "civics-2"
+    ],
+    "tw-gsat-social-113-q24": [
+      "civics-4",
+      "civics-3"
+    ],
+    "tw-gsat-social-113-q25": [
+      "civics-2",
+      "civics-6"
+    ],
+    "tw-gsat-social-113-q26": [
+      "civics-6"
+    ],
+    "tw-gsat-social-113-q27": [
+      "history-6"
+    ],
+    "tw-gsat-social-113-q28": [
+      "geography-5",
+      "history-6",
+      "geography-2"
+    ],
+    "tw-gsat-social-113-q29": [
+      "geography-5",
+      "civics-6"
+    ],
+    "tw-gsat-social-113-q30": [
+      "geography-2",
+      "history-7"
+    ],
+    "tw-gsat-social-113-q31": [
+      "geography-2"
+    ],
+    "tw-gsat-social-113-q32": [
+      "geography-1"
+    ],
+    "tw-gsat-social-113-q33": [
+      "geography-5"
+    ],
+    "tw-gsat-social-113-q34": [
+      "history-1"
+    ],
+    "tw-gsat-social-113-q35": [
+      "geography-1"
+    ],
+    "tw-gsat-social-113-q36": [
+      "civics-6"
+    ],
+    "tw-gsat-social-113-q37": [
+      "civics-4",
+      "civics-3"
+    ],
+    "tw-gsat-social-113-q38": [
+      "civics-2"
+    ],
+    "tw-gsat-social-113-q39": [
+      "history-3"
+    ],
+    "tw-gsat-social-113-q40": [
+      "geography-4"
+    ],
+    "tw-gsat-social-113-q41": [
+      "history-6"
+    ],
+    "tw-gsat-social-113-q42": [
+      "history-6"
+    ],
+    "tw-gsat-social-113-q43": [
+      "history-6"
+    ],
+    "tw-gsat-social-113-q44": [
+      "history-5",
+      "history-4"
+    ],
+    "tw-gsat-social-113-q45": [
+      "history-7"
+    ],
+    "tw-gsat-social-113-q46": [
+      "civics-2",
+      "civics-3"
+    ],
+    "tw-gsat-social-113-q47": [
+      "civics-3",
+      "civics-4"
+    ],
+    "tw-gsat-social-113-q48": [
+      "history-1"
+    ],
+    "tw-gsat-social-113-q49": [
+      "civics-5"
+    ],
+    "tw-gsat-social-113-q50": [
+      "history-3",
+      "history-2"
+    ],
+    "tw-gsat-social-113-q51": [
+      "history-6"
+    ],
+    "tw-gsat-social-113-q52": [
+      "geography-5",
+      "civics-2"
+    ],
+    "tw-gsat-social-113-q53": [
+      "geography-5"
+    ],
+    "tw-gsat-social-113-q54": [
+      "geography-1"
+    ],
+    "tw-gsat-social-113-q55": [
+      "history-7",
+      "geography-4"
+    ],
+    "tw-gsat-social-113-q56": [
+      "civics-6"
+    ],
+    "tw-gsat-social-113-q57": [
+      "civics-2"
+    ],
+    "tw-gsat-social-113-q58": [
+      "history-4",
+      "history-3"
+    ],
+    "tw-gsat-social-113-q59": [
+      "civics-1"
+    ],
+    "tw-gsat-social-113-q60": [
+      "geography-3",
+      "history-3"
+    ],
+    "tw-gsat-social-113-q61": [
+      "civics-3"
+    ],
+    "tw-gsat-social-113-q62": [
+      "civics-2"
+    ],
+    "tw-gsat-social-113-q63": [
+      "civics-1"
+    ],
+    "tw-gsat-social-113-q64": [
+      "history-7",
+      "civics-3"
+    ],
+    "tw-gsat-social-114-q01": [
+      "civics-6",
+      "civics-1"
+    ],
+    "tw-gsat-social-114-q02": [
+      "civics-2"
+    ],
+    "tw-gsat-social-114-q03": [
+      "civics-2"
+    ],
+    "tw-gsat-social-114-q04": [
+      "civics-4"
+    ],
+    "tw-gsat-social-114-q05": [
+      "civics-4"
+    ],
+    "tw-gsat-social-114-q06": [
+      "civics-6"
+    ],
+    "tw-gsat-social-114-q07": [
+      "civics-1",
+      "history-1"
+    ],
+    "tw-gsat-social-114-q08": [
+      "history-4"
+    ],
+    "tw-gsat-social-114-q09": [
+      "history-4"
+    ],
+    "tw-gsat-social-114-q10": [
+      "history-7",
+      "history-6"
+    ],
+    "tw-gsat-social-114-q11": [
+      "history-6"
+    ],
+    "tw-gsat-social-114-q12": [
+      "history-4"
+    ],
+    "tw-gsat-social-114-q13": [
+      "history-4",
+      "geography-5"
+    ],
+    "tw-gsat-social-114-q14": [
+      "history-6"
+    ],
+    "tw-gsat-social-114-q15": [
+      "history-1",
+      "geography-5"
+    ],
+    "tw-gsat-social-114-q16": [
+      "history-7"
+    ],
+    "tw-gsat-social-114-q17": [
+      "history-5"
+    ],
+    "tw-gsat-social-114-q18": [
+      "geography-3"
+    ],
+    "tw-gsat-social-114-q19": [
+      "geography-4",
+      "geography-2"
+    ],
+    "tw-gsat-social-114-q20": [
+      "geography-5"
+    ],
+    "tw-gsat-social-114-q21": [
+      "geography-4",
+      "geography-1"
+    ],
+    "tw-gsat-social-114-q22": [
+      "geography-4",
+      "history-7"
+    ],
+    "tw-gsat-social-114-q23": [
+      "geography-4"
+    ],
+    "tw-gsat-social-114-q24": [
+      "geography-2"
+    ],
+    "tw-gsat-social-114-q25": [
+      "geography-3"
+    ],
+    "tw-gsat-social-114-q26": [
+      "geography-4"
+    ],
+    "tw-gsat-social-114-q27": [
+      "geography-3"
+    ],
+    "tw-gsat-social-114-q28": [
+      "geography-5",
+      "history-6"
+    ],
+    "tw-gsat-social-114-q29": [
+      "history-2"
+    ],
+    "tw-gsat-social-114-q30": [
+      "history-7",
+      "history-2"
+    ],
+    "tw-gsat-social-114-q31": [
+      "civics-5",
+      "geography-5"
+    ],
+    "tw-gsat-social-114-q32": [
+      "civics-4"
+    ],
+    "tw-gsat-social-114-q33": [
+      "history-4",
+      "history-3"
+    ],
+    "tw-gsat-social-114-q34": [
+      "history-3"
+    ],
+    "tw-gsat-social-114-q35": [
+      "geography-6"
+    ],
+    "tw-gsat-social-114-q36": [
+      "geography-4"
+    ],
+    "tw-gsat-social-114-q37": [
+      "civics-6",
+      "history-3"
+    ],
+    "tw-gsat-social-114-q38": [
+      "civics-6"
+    ],
+    "tw-gsat-social-114-q39": [
+      "history-7"
+    ],
+    "tw-gsat-social-114-q40": [
+      "geography-5"
+    ],
+    "tw-gsat-social-114-q41": [
+      "history-7"
+    ],
+    "tw-gsat-social-114-q42": [
+      "civics-1",
+      "history-7"
+    ],
+    "tw-gsat-social-114-q43": [
+      "civics-6"
+    ],
+    "tw-gsat-social-114-q44": [
+      "civics-4",
+      "civics-3"
+    ],
+    "tw-gsat-social-114-q45": [
+      "civics-2"
+    ],
+    "tw-gsat-social-114-q46": [
+      "civics-6"
+    ],
+    "tw-gsat-social-114-q47": [
+      "civics-2"
+    ],
+    "tw-gsat-social-114-q48": [
+      "civics-1"
+    ],
+    "tw-gsat-social-114-q49": [
+      "history-7",
+      "history-1",
+      "geography-5"
+    ],
+    "tw-gsat-social-114-q50": [
+      "history-1"
+    ],
+    "tw-gsat-social-114-q51": [
+      "history-7"
+    ],
+    "tw-gsat-social-114-q52": [
+      "geography-1",
+      "geography-2"
+    ],
+    "tw-gsat-social-114-q53": [
+      "geography-1",
+      "geography-2"
+    ],
+    "tw-gsat-social-114-q54": [
+      "history-1"
+    ],
+    "tw-gsat-social-114-q55": [
+      "civics-4",
+      "history-2"
+    ],
+    "tw-gsat-social-114-q56": [
+      "history-3",
+      "history-2"
+    ],
+    "tw-gsat-social-114-q57": [
+      "civics-5"
+    ],
+    "tw-gsat-social-114-q58": [
+      "geography-4"
+    ],
+    "tw-gsat-social-114-q59": [
+      "geography-5"
+    ],
+    "tw-gsat-social-114-q60": [
+      "history-1"
+    ],
+    "tw-gsat-social-114-q61": [
+      "civics-5"
+    ],
+    "tw-gsat-social-114-q62": [
+      "civics-2"
+    ],
+    "tw-gsat-social-114-q63": [
+      "geography-2"
+    ],
+    "tw-gsat-social-114-q64": [
+      "history-5"
+    ],
+    "tw-gsat-social-115-q01": [
+      "civics-2"
+    ],
+    "tw-gsat-social-115-q02": [
+      "civics-5",
+      "history-7"
+    ],
+    "tw-gsat-social-115-q03": [
+      "civics-2"
+    ],
+    "tw-gsat-social-115-q04": [
+      "civics-4"
+    ],
+    "tw-gsat-social-115-q05": [
+      "civics-6"
+    ],
+    "tw-gsat-social-115-q06": [
+      "civics-5",
+      "civics-6"
+    ],
+    "tw-gsat-social-115-q07": [
+      "history-4",
+      "history-5"
+    ],
+    "tw-gsat-social-115-q08": [
+      "history-2"
+    ],
+    "tw-gsat-social-115-q09": [
+      "history-4",
+      "history-3"
+    ],
+    "tw-gsat-social-115-q10": [
+      "history-7"
+    ],
+    "tw-gsat-social-115-q11": [
+      "history-4"
+    ],
+    "tw-gsat-social-115-q12": [
+      "history-6",
+      "civics-1"
+    ],
+    "tw-gsat-social-115-q13": [
+      "history-4",
+      "history-5"
+    ],
+    "tw-gsat-social-115-q14": [
+      "history-5",
+      "history-1"
+    ],
+    "tw-gsat-social-115-q15": [
+      "history-7",
+      "geography-5"
+    ],
+    "tw-gsat-social-115-q16": [
+      "geography-2"
+    ],
+    "tw-gsat-social-115-q17": [
+      "geography-6",
+      "geography-2"
+    ],
+    "tw-gsat-social-115-q18": [
+      "geography-3"
+    ],
+    "tw-gsat-social-115-q19": [
+      "geography-2",
+      "geography-1"
+    ],
+    "tw-gsat-social-115-q20": [
+      "geography-1",
+      "geography-2"
+    ],
+    "tw-gsat-social-115-q21": [
+      "geography-4",
+      "geography-5",
+      "civics-6"
+    ],
+    "tw-gsat-social-115-q22": [
+      "geography-4"
+    ],
+    "tw-gsat-social-115-q23": [
+      "geography-5",
+      "geography-2"
+    ],
+    "tw-gsat-social-115-q24": [
+      "civics-6",
+      "history-5",
+      "geography-2"
+    ],
+    "tw-gsat-social-115-q25": [
+      "civics-5"
+    ],
+    "tw-gsat-social-115-q26": [
+      "civics-5",
+      "civics-4"
+    ],
+    "tw-gsat-social-115-q27": [
+      "civics-4",
+      "civics-3"
+    ],
+    "tw-gsat-social-115-q28": [
+      "geography-4"
+    ],
+    "tw-gsat-social-115-q29": [
+      "history-1"
+    ],
+    "tw-gsat-social-115-q30": [
+      "history-3"
+    ],
+    "tw-gsat-social-115-q31": [
+      "geography-2",
+      "geography-6"
+    ],
+    "tw-gsat-social-115-q32": [
+      "civics-4",
+      "history-1"
+    ],
+    "tw-gsat-social-115-q33": [
+      "civics-1",
+      "history-1"
+    ],
+    "tw-gsat-social-115-q34": [
+      "history-3"
+    ],
+    "tw-gsat-social-115-q35": [
+      "civics-3"
+    ],
+    "tw-gsat-social-115-q36": [
+      "geography-5"
+    ],
+    "tw-gsat-social-115-q37": [
+      "civics-3"
+    ],
+    "tw-gsat-social-115-q38": [
+      "history-1"
+    ],
+    "tw-gsat-social-115-q39": [
+      "history-1"
+    ],
+    "tw-gsat-social-115-q40": [
+      "civics-3",
+      "civics-2"
+    ],
+    "tw-gsat-social-115-q41": [
+      "civics-2",
+      "civics-5"
+    ],
+    "tw-gsat-social-115-q42": [
+      "civics-2",
+      "civics-1"
+    ],
+    "tw-gsat-social-115-q43": [
+      "history-7"
+    ],
+    "tw-gsat-social-115-q44": [
+      "history-7"
+    ],
+    "tw-gsat-social-115-q45": [
+      "history-7",
+      "history-6"
+    ],
+    "tw-gsat-social-115-q46": [
+      "history-6",
+      "history-5"
+    ],
+    "tw-gsat-social-115-q47": [
+      "geography-4",
+      "history-7"
+    ],
+    "tw-gsat-social-115-q48": [
+      "history-7",
+      "geography-2"
+    ],
+    "tw-gsat-social-115-q49": [
+      "geography-4"
+    ],
+    "tw-gsat-social-115-q50": [
+      "civics-1"
+    ],
+    "tw-gsat-social-115-q51": [
+      "civics-1"
+    ],
+    "tw-gsat-social-115-q52": [
+      "history-3",
+      "civics-3"
+    ],
+    "tw-gsat-social-115-q53": [
+      "history-2"
+    ],
+    "tw-gsat-social-115-q54": [
+      "geography-1",
+      "geography-2"
+    ],
+    "tw-gsat-social-115-q55": [
+      "history-1"
+    ],
+    "tw-gsat-social-115-q56": [
+      "civics-1",
+      "civics-2"
+    ],
+    "tw-gsat-social-115-q57": [
+      "history-1"
+    ],
+    "tw-gsat-social-115-q58": [
+      "history-7"
+    ],
+    "tw-gsat-social-115-q59": [
+      "geography-5",
+      "civics-5"
+    ],
+    "tw-gsat-social-115-q60": [
+      "geography-1",
+      "geography-2"
+    ],
+    "tw-gsat-social-115-q61": [
+      "history-1"
+    ],
+    "tw-gsat-social-115-q62": [
+      "civics-4"
+    ],
+    "tw-gsat-social-115-q63": [
+      "geography-3",
+      "geography-5"
+    ],
+    "tw-gsat-social-115-q64": [
+      "geography-5"
+    ],
+    "tw-gsat-social-115-q65": [
+      "civics-5",
+      "geography-4"
+    ]
+  }
+}

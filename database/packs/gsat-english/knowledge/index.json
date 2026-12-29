@@ -1,0 +1,3422 @@
+{
+  "schemaVersion": 1,
+  "packId": "tw-gsat-english",
+  "subject": "english",
+  "conceptCount": 9,
+  "questionCount": 259,
+  "concepts": [
+    {
+      "id": "language-1",
+      "packId": "tw-gsat-english",
+      "subject": "english",
+      "title": "核心詞彙、熟詞生義與搭配詞",
+      "category": "語言運用",
+      "topicIds": [
+        "language-1"
+      ],
+      "summary": "掌握高中 4500–6000 核心單字、一字多義（熟詞生義）、固定搭配詞（Collocations）以及透過上下文邏輯與詞根詞綴精準判讀詞彙。",
+      "questionCount": 152,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-english-111-q01",
+          "year": 111,
+          "number": "1",
+          "label": "111 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q02",
+          "year": 111,
+          "number": "2",
+          "label": "111 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q03",
+          "year": 111,
+          "number": "3",
+          "label": "111 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q04",
+          "year": 111,
+          "number": "4",
+          "label": "111 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q05",
+          "year": 111,
+          "number": "5",
+          "label": "111 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q06",
+          "year": 111,
+          "number": "6",
+          "label": "111 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q07",
+          "year": 111,
+          "number": "7",
+          "label": "111 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q08",
+          "year": 111,
+          "number": "8",
+          "label": "111 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q09",
+          "year": 111,
+          "number": "9",
+          "label": "111 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q10",
+          "year": 111,
+          "number": "10",
+          "label": "111 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q11",
+          "year": 111,
+          "number": "11",
+          "label": "111 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q12",
+          "year": 111,
+          "number": "12",
+          "label": "111 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q14",
+          "year": 111,
+          "number": "14",
+          "label": "111 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q17",
+          "year": 111,
+          "number": "17",
+          "label": "111 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q18",
+          "year": 111,
+          "number": "18",
+          "label": "111 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q19",
+          "year": 111,
+          "number": "19",
+          "label": "111 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q20",
+          "year": 111,
+          "number": "20",
+          "label": "111 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q21",
+          "year": 111,
+          "number": "21",
+          "label": "111 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q23",
+          "year": 111,
+          "number": "23",
+          "label": "111 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q24",
+          "year": 111,
+          "number": "24",
+          "label": "111 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q25",
+          "year": 111,
+          "number": "25",
+          "label": "111 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q26",
+          "year": 111,
+          "number": "26",
+          "label": "111 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q27",
+          "year": 111,
+          "number": "27",
+          "label": "111 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q28",
+          "year": 111,
+          "number": "28",
+          "label": "111 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q30",
+          "year": 111,
+          "number": "30",
+          "label": "111 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q42",
+          "year": 111,
+          "number": "42",
+          "label": "111 學測・第 42 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q47",
+          "year": 111,
+          "number": "47",
+          "label": "111 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q48",
+          "year": 111,
+          "number": "48",
+          "label": "111 學測・第 48 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q50",
+          "year": 111,
+          "number": "50",
+          "label": "111 學測・第 50 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q01",
+          "year": 112,
+          "number": "1",
+          "label": "112 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q02",
+          "year": 112,
+          "number": "2",
+          "label": "112 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q03",
+          "year": 112,
+          "number": "3",
+          "label": "112 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q04",
+          "year": 112,
+          "number": "4",
+          "label": "112 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q05",
+          "year": 112,
+          "number": "5",
+          "label": "112 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q06",
+          "year": 112,
+          "number": "6",
+          "label": "112 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q07",
+          "year": 112,
+          "number": "7",
+          "label": "112 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q08",
+          "year": 112,
+          "number": "8",
+          "label": "112 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q09",
+          "year": 112,
+          "number": "9",
+          "label": "112 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q10",
+          "year": 112,
+          "number": "10",
+          "label": "112 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q12",
+          "year": 112,
+          "number": "12",
+          "label": "112 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q13",
+          "year": 112,
+          "number": "13",
+          "label": "112 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q14",
+          "year": 112,
+          "number": "14",
+          "label": "112 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q16",
+          "year": 112,
+          "number": "16",
+          "label": "112 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q17",
+          "year": 112,
+          "number": "17",
+          "label": "112 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q18",
+          "year": 112,
+          "number": "18",
+          "label": "112 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q19",
+          "year": 112,
+          "number": "19",
+          "label": "112 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q20",
+          "year": 112,
+          "number": "20",
+          "label": "112 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q21",
+          "year": 112,
+          "number": "21",
+          "label": "112 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q22",
+          "year": 112,
+          "number": "22",
+          "label": "112 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q23",
+          "year": 112,
+          "number": "23",
+          "label": "112 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q24",
+          "year": 112,
+          "number": "24",
+          "label": "112 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q25",
+          "year": 112,
+          "number": "25",
+          "label": "112 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q26",
+          "year": 112,
+          "number": "26",
+          "label": "112 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q27",
+          "year": 112,
+          "number": "27",
+          "label": "112 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q28",
+          "year": 112,
+          "number": "28",
+          "label": "112 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q29",
+          "year": 112,
+          "number": "29",
+          "label": "112 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q30",
+          "year": 112,
+          "number": "30",
+          "label": "112 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q32",
+          "year": 112,
+          "number": "32",
+          "label": "112 學測・第 32 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q37",
+          "year": 112,
+          "number": "37",
+          "label": "112 學測・第 37 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q42",
+          "year": 112,
+          "number": "42",
+          "label": "112 學測・第 42 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q46",
+          "year": 112,
+          "number": "46",
+          "label": "112 學測・第 46 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q47",
+          "year": 112,
+          "number": "47",
+          "label": "112 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q48",
+          "year": 112,
+          "number": "48",
+          "label": "112 學測・第 48 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q51",
+          "year": 112,
+          "number": "51",
+          "label": "112 學測・第 51 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q01",
+          "year": 113,
+          "number": "1",
+          "label": "113 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q02",
+          "year": 113,
+          "number": "2",
+          "label": "113 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q03",
+          "year": 113,
+          "number": "3",
+          "label": "113 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q04",
+          "year": 113,
+          "number": "4",
+          "label": "113 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q05",
+          "year": 113,
+          "number": "5",
+          "label": "113 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q06",
+          "year": 113,
+          "number": "6",
+          "label": "113 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q07",
+          "year": 113,
+          "number": "7",
+          "label": "113 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q08",
+          "year": 113,
+          "number": "8",
+          "label": "113 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q09",
+          "year": 113,
+          "number": "9",
+          "label": "113 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q10",
+          "year": 113,
+          "number": "10",
+          "label": "113 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q11",
+          "year": 113,
+          "number": "11",
+          "label": "113 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q12",
+          "year": 113,
+          "number": "12",
+          "label": "113 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q14",
+          "year": 113,
+          "number": "14",
+          "label": "113 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q15",
+          "year": 113,
+          "number": "15",
+          "label": "113 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q16",
+          "year": 113,
+          "number": "16",
+          "label": "113 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q17",
+          "year": 113,
+          "number": "17",
+          "label": "113 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q19",
+          "year": 113,
+          "number": "19",
+          "label": "113 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q20",
+          "year": 113,
+          "number": "20",
+          "label": "113 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q23",
+          "year": 113,
+          "number": "23",
+          "label": "113 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q24",
+          "year": 113,
+          "number": "24",
+          "label": "113 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q25",
+          "year": 113,
+          "number": "25",
+          "label": "113 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q26",
+          "year": 113,
+          "number": "26",
+          "label": "113 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q27",
+          "year": 113,
+          "number": "27",
+          "label": "113 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q28",
+          "year": 113,
+          "number": "28",
+          "label": "113 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q29",
+          "year": 113,
+          "number": "29",
+          "label": "113 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q30",
+          "year": 113,
+          "number": "30",
+          "label": "113 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q31",
+          "year": 113,
+          "number": "31",
+          "label": "113 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q47",
+          "year": 113,
+          "number": "47",
+          "label": "113 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q51",
+          "year": 113,
+          "number": "51",
+          "label": "113 學測・第 51 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q01",
+          "year": 114,
+          "number": "1",
+          "label": "114 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q02",
+          "year": 114,
+          "number": "2",
+          "label": "114 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q03",
+          "year": 114,
+          "number": "3",
+          "label": "114 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q04",
+          "year": 114,
+          "number": "4",
+          "label": "114 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q05",
+          "year": 114,
+          "number": "5",
+          "label": "114 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q06",
+          "year": 114,
+          "number": "6",
+          "label": "114 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q07",
+          "year": 114,
+          "number": "7",
+          "label": "114 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q08",
+          "year": 114,
+          "number": "8",
+          "label": "114 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q09",
+          "year": 114,
+          "number": "9",
+          "label": "114 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q10",
+          "year": 114,
+          "number": "10",
+          "label": "114 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q12",
+          "year": 114,
+          "number": "12",
+          "label": "114 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q13",
+          "year": 114,
+          "number": "13",
+          "label": "114 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q14",
+          "year": 114,
+          "number": "14",
+          "label": "114 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q15",
+          "year": 114,
+          "number": "15",
+          "label": "114 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q16",
+          "year": 114,
+          "number": "16",
+          "label": "114 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q18",
+          "year": 114,
+          "number": "18",
+          "label": "114 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q19",
+          "year": 114,
+          "number": "19",
+          "label": "114 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q20",
+          "year": 114,
+          "number": "20",
+          "label": "114 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q21",
+          "year": 114,
+          "number": "21",
+          "label": "114 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q22",
+          "year": 114,
+          "number": "22",
+          "label": "114 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q24",
+          "year": 114,
+          "number": "24",
+          "label": "114 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q25",
+          "year": 114,
+          "number": "25",
+          "label": "114 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q26",
+          "year": 114,
+          "number": "26",
+          "label": "114 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q27",
+          "year": 114,
+          "number": "27",
+          "label": "114 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q28",
+          "year": 114,
+          "number": "28",
+          "label": "114 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q29",
+          "year": 114,
+          "number": "29",
+          "label": "114 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q30",
+          "year": 114,
+          "number": "30",
+          "label": "114 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q45",
+          "year": 114,
+          "number": "45",
+          "label": "114 學測・第 45 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q47",
+          "year": 114,
+          "number": "47",
+          "label": "114 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q51",
+          "year": 114,
+          "number": "51",
+          "label": "114 學測・第 51 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q01",
+          "year": 115,
+          "number": "1",
+          "label": "115 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q02",
+          "year": 115,
+          "number": "2",
+          "label": "115 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q03",
+          "year": 115,
+          "number": "3",
+          "label": "115 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q04",
+          "year": 115,
+          "number": "4",
+          "label": "115 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q05",
+          "year": 115,
+          "number": "5",
+          "label": "115 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q06",
+          "year": 115,
+          "number": "6",
+          "label": "115 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q07",
+          "year": 115,
+          "number": "7",
+          "label": "115 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q08",
+          "year": 115,
+          "number": "8",
+          "label": "115 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q09",
+          "year": 115,
+          "number": "9",
+          "label": "115 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q10",
+          "year": 115,
+          "number": "10",
+          "label": "115 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q12",
+          "year": 115,
+          "number": "12",
+          "label": "115 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q13",
+          "year": 115,
+          "number": "13",
+          "label": "115 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q15",
+          "year": 115,
+          "number": "15",
+          "label": "115 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q16",
+          "year": 115,
+          "number": "16",
+          "label": "115 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q17",
+          "year": 115,
+          "number": "17",
+          "label": "115 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q21",
+          "year": 115,
+          "number": "21",
+          "label": "115 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q22",
+          "year": 115,
+          "number": "22",
+          "label": "115 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q23",
+          "year": 115,
+          "number": "23",
+          "label": "115 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q24",
+          "year": 115,
+          "number": "24",
+          "label": "115 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q25",
+          "year": 115,
+          "number": "25",
+          "label": "115 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q26",
+          "year": 115,
+          "number": "26",
+          "label": "115 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q27",
+          "year": 115,
+          "number": "27",
+          "label": "115 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q28",
+          "year": 115,
+          "number": "28",
+          "label": "115 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q29",
+          "year": 115,
+          "number": "29",
+          "label": "115 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q30",
+          "year": 115,
+          "number": "30",
+          "label": "115 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q40",
+          "year": 115,
+          "number": "40",
+          "label": "115 學測・第 40 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q44",
+          "year": 115,
+          "number": "44",
+          "label": "115 學測・第 44 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q47",
+          "year": 115,
+          "number": "47",
+          "label": "115 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q48",
+          "year": 115,
+          "number": "48",
+          "label": "115 學測・第 48 題"
+        }
+      ],
+      "file": "knowledge/language-1.md"
+    },
+    {
+      "id": "language-2",
+      "packId": "tw-gsat-english",
+      "subject": "english",
+      "title": "文法結構與綜合測驗（克漏字）",
+      "category": "語言運用",
+      "topicIds": [
+        "language-2"
+      ],
+      "summary": "統整學測綜合測驗必考文法：時態與完成式、分詞構句、關係代名詞（介系詞＋which）、假設語氣與過去助動詞、轉折連詞／介系詞以及動詞片語。",
+      "questionCount": 68,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-english-111-q11",
+          "year": 111,
+          "number": "11",
+          "label": "111 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q12",
+          "year": 111,
+          "number": "12",
+          "label": "111 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q13",
+          "year": 111,
+          "number": "13",
+          "label": "111 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q14",
+          "year": 111,
+          "number": "14",
+          "label": "111 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q15",
+          "year": 111,
+          "number": "15",
+          "label": "111 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q16",
+          "year": 111,
+          "number": "16",
+          "label": "111 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q17",
+          "year": 111,
+          "number": "17",
+          "label": "111 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q18",
+          "year": 111,
+          "number": "18",
+          "label": "111 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q19",
+          "year": 111,
+          "number": "19",
+          "label": "111 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q20",
+          "year": 111,
+          "number": "20",
+          "label": "111 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q22",
+          "year": 111,
+          "number": "22",
+          "label": "111 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q24",
+          "year": 111,
+          "number": "24",
+          "label": "111 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q26",
+          "year": 111,
+          "number": "26",
+          "label": "111 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q47",
+          "year": 111,
+          "number": "47",
+          "label": "111 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q50",
+          "year": 111,
+          "number": "50",
+          "label": "111 學測・第 50 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q11",
+          "year": 112,
+          "number": "11",
+          "label": "112 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q12",
+          "year": 112,
+          "number": "12",
+          "label": "112 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q13",
+          "year": 112,
+          "number": "13",
+          "label": "112 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q14",
+          "year": 112,
+          "number": "14",
+          "label": "112 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q15",
+          "year": 112,
+          "number": "15",
+          "label": "112 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q16",
+          "year": 112,
+          "number": "16",
+          "label": "112 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q17",
+          "year": 112,
+          "number": "17",
+          "label": "112 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q18",
+          "year": 112,
+          "number": "18",
+          "label": "112 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q19",
+          "year": 112,
+          "number": "19",
+          "label": "112 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q20",
+          "year": 112,
+          "number": "20",
+          "label": "112 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q21",
+          "year": 112,
+          "number": "21",
+          "label": "112 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q23",
+          "year": 112,
+          "number": "23",
+          "label": "112 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q29",
+          "year": 112,
+          "number": "29",
+          "label": "112 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q51",
+          "year": 112,
+          "number": "51",
+          "label": "112 學測・第 51 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q11",
+          "year": 113,
+          "number": "11",
+          "label": "113 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q12",
+          "year": 113,
+          "number": "12",
+          "label": "113 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q13",
+          "year": 113,
+          "number": "13",
+          "label": "113 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q14",
+          "year": 113,
+          "number": "14",
+          "label": "113 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q15",
+          "year": 113,
+          "number": "15",
+          "label": "113 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q16",
+          "year": 113,
+          "number": "16",
+          "label": "113 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q17",
+          "year": 113,
+          "number": "17",
+          "label": "113 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q18",
+          "year": 113,
+          "number": "18",
+          "label": "113 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q19",
+          "year": 113,
+          "number": "19",
+          "label": "113 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q20",
+          "year": 113,
+          "number": "20",
+          "label": "113 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q23",
+          "year": 113,
+          "number": "23",
+          "label": "113 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q26",
+          "year": 113,
+          "number": "26",
+          "label": "113 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q36",
+          "year": 113,
+          "number": "36",
+          "label": "113 學測・第 36 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q11",
+          "year": 114,
+          "number": "11",
+          "label": "114 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q12",
+          "year": 114,
+          "number": "12",
+          "label": "114 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q13",
+          "year": 114,
+          "number": "13",
+          "label": "114 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q14",
+          "year": 114,
+          "number": "14",
+          "label": "114 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q15",
+          "year": 114,
+          "number": "15",
+          "label": "114 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q16",
+          "year": 114,
+          "number": "16",
+          "label": "114 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q17",
+          "year": 114,
+          "number": "17",
+          "label": "114 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q18",
+          "year": 114,
+          "number": "18",
+          "label": "114 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q19",
+          "year": 114,
+          "number": "19",
+          "label": "114 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q20",
+          "year": 114,
+          "number": "20",
+          "label": "114 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q23",
+          "year": 114,
+          "number": "23",
+          "label": "114 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q50",
+          "year": 114,
+          "number": "50",
+          "label": "114 學測・第 50 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q51",
+          "year": 114,
+          "number": "51",
+          "label": "114 學測・第 51 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q11",
+          "year": 115,
+          "number": "11",
+          "label": "115 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q12",
+          "year": 115,
+          "number": "12",
+          "label": "115 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q13",
+          "year": 115,
+          "number": "13",
+          "label": "115 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q14",
+          "year": 115,
+          "number": "14",
+          "label": "115 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q15",
+          "year": 115,
+          "number": "15",
+          "label": "115 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q16",
+          "year": 115,
+          "number": "16",
+          "label": "115 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q17",
+          "year": 115,
+          "number": "17",
+          "label": "115 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q18",
+          "year": 115,
+          "number": "18",
+          "label": "115 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q19",
+          "year": 115,
+          "number": "19",
+          "label": "115 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q20",
+          "year": 115,
+          "number": "20",
+          "label": "115 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q26",
+          "year": 115,
+          "number": "26",
+          "label": "115 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q27",
+          "year": 115,
+          "number": "27",
+          "label": "115 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q50",
+          "year": 115,
+          "number": "50",
+          "label": "115 學測・第 50 題"
+        }
+      ],
+      "file": "knowledge/language-2.md"
+    },
+    {
+      "id": "language-3",
+      "packId": "tw-gsat-english",
+      "subject": "english",
+      "title": "文意選填與詞性精準判斷",
+      "category": "語言運用",
+      "topicIds": [
+        "language-3"
+      ],
+      "summary": "系統化解構 10 選 10 文意選填：透過「詞性分類法（名詞、動詞、形容詞、副詞、分詞／片語）」快速縮小候選範圍，再以搭配與語意精準配對。",
+      "questionCount": 54,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-english-111-q21",
+          "year": 111,
+          "number": "21",
+          "label": "111 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q22",
+          "year": 111,
+          "number": "22",
+          "label": "111 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q23",
+          "year": 111,
+          "number": "23",
+          "label": "111 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q24",
+          "year": 111,
+          "number": "24",
+          "label": "111 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q25",
+          "year": 111,
+          "number": "25",
+          "label": "111 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q26",
+          "year": 111,
+          "number": "26",
+          "label": "111 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q27",
+          "year": 111,
+          "number": "27",
+          "label": "111 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q28",
+          "year": 111,
+          "number": "28",
+          "label": "111 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q29",
+          "year": 111,
+          "number": "29",
+          "label": "111 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q30",
+          "year": 111,
+          "number": "30",
+          "label": "111 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q21",
+          "year": 112,
+          "number": "21",
+          "label": "112 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q22",
+          "year": 112,
+          "number": "22",
+          "label": "112 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q23",
+          "year": 112,
+          "number": "23",
+          "label": "112 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q24",
+          "year": 112,
+          "number": "24",
+          "label": "112 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q25",
+          "year": 112,
+          "number": "25",
+          "label": "112 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q26",
+          "year": 112,
+          "number": "26",
+          "label": "112 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q27",
+          "year": 112,
+          "number": "27",
+          "label": "112 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q28",
+          "year": 112,
+          "number": "28",
+          "label": "112 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q29",
+          "year": 112,
+          "number": "29",
+          "label": "112 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q30",
+          "year": 112,
+          "number": "30",
+          "label": "112 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q48",
+          "year": 112,
+          "number": "48",
+          "label": "112 學測・第 48 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q21",
+          "year": 113,
+          "number": "21",
+          "label": "113 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q22",
+          "year": 113,
+          "number": "22",
+          "label": "113 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q23",
+          "year": 113,
+          "number": "23",
+          "label": "113 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q24",
+          "year": 113,
+          "number": "24",
+          "label": "113 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q25",
+          "year": 113,
+          "number": "25",
+          "label": "113 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q26",
+          "year": 113,
+          "number": "26",
+          "label": "113 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q27",
+          "year": 113,
+          "number": "27",
+          "label": "113 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q28",
+          "year": 113,
+          "number": "28",
+          "label": "113 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q29",
+          "year": 113,
+          "number": "29",
+          "label": "113 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q30",
+          "year": 113,
+          "number": "30",
+          "label": "113 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q47",
+          "year": 113,
+          "number": "47",
+          "label": "113 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q21",
+          "year": 114,
+          "number": "21",
+          "label": "114 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q22",
+          "year": 114,
+          "number": "22",
+          "label": "114 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q23",
+          "year": 114,
+          "number": "23",
+          "label": "114 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q24",
+          "year": 114,
+          "number": "24",
+          "label": "114 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q25",
+          "year": 114,
+          "number": "25",
+          "label": "114 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q26",
+          "year": 114,
+          "number": "26",
+          "label": "114 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q27",
+          "year": 114,
+          "number": "27",
+          "label": "114 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q28",
+          "year": 114,
+          "number": "28",
+          "label": "114 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q29",
+          "year": 114,
+          "number": "29",
+          "label": "114 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q30",
+          "year": 114,
+          "number": "30",
+          "label": "114 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q47",
+          "year": 114,
+          "number": "47",
+          "label": "114 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q21",
+          "year": 115,
+          "number": "21",
+          "label": "115 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q22",
+          "year": 115,
+          "number": "22",
+          "label": "115 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q23",
+          "year": 115,
+          "number": "23",
+          "label": "115 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q24",
+          "year": 115,
+          "number": "24",
+          "label": "115 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q25",
+          "year": 115,
+          "number": "25",
+          "label": "115 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q26",
+          "year": 115,
+          "number": "26",
+          "label": "115 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q27",
+          "year": 115,
+          "number": "27",
+          "label": "115 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q28",
+          "year": 115,
+          "number": "28",
+          "label": "115 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q29",
+          "year": 115,
+          "number": "29",
+          "label": "115 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q30",
+          "year": 115,
+          "number": "30",
+          "label": "115 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q47",
+          "year": 115,
+          "number": "47",
+          "label": "115 學測・第 47 題"
+        }
+      ],
+      "file": "knowledge/language-3.md"
+    },
+    {
+      "id": "language-4",
+      "packId": "tw-gsat-english",
+      "subject": "english",
+      "title": "篇章結構與語篇銜接",
+      "category": "語言運用",
+      "topicIds": [
+        "language-4"
+      ],
+      "summary": "掌握篇章結構（4 選 4）的三大黃金線索：指代詞回指（This / Such / They）、邏輯轉折與列舉順序（However / For example / Many... Others...）、以及主題詞重現。",
+      "questionCount": 21,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-english-111-q31",
+          "year": 111,
+          "number": "31",
+          "label": "111 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q32",
+          "year": 111,
+          "number": "32",
+          "label": "111 學測・第 32 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q33",
+          "year": 111,
+          "number": "33",
+          "label": "111 學測・第 33 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q34",
+          "year": 111,
+          "number": "34",
+          "label": "111 學測・第 34 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q31",
+          "year": 112,
+          "number": "31",
+          "label": "112 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q32",
+          "year": 112,
+          "number": "32",
+          "label": "112 學測・第 32 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q33",
+          "year": 112,
+          "number": "33",
+          "label": "112 學測・第 33 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q34",
+          "year": 112,
+          "number": "34",
+          "label": "112 學測・第 34 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q42",
+          "year": 112,
+          "number": "42",
+          "label": "112 學測・第 42 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q31",
+          "year": 113,
+          "number": "31",
+          "label": "113 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q32",
+          "year": 113,
+          "number": "32",
+          "label": "113 學測・第 32 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q33",
+          "year": 113,
+          "number": "33",
+          "label": "113 學測・第 33 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q34",
+          "year": 113,
+          "number": "34",
+          "label": "113 學測・第 34 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q31",
+          "year": 114,
+          "number": "31",
+          "label": "114 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q32",
+          "year": 114,
+          "number": "32",
+          "label": "114 學測・第 32 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q33",
+          "year": 114,
+          "number": "33",
+          "label": "114 學測・第 33 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q34",
+          "year": 114,
+          "number": "34",
+          "label": "114 學測・第 34 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q31",
+          "year": 115,
+          "number": "31",
+          "label": "115 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q32",
+          "year": 115,
+          "number": "32",
+          "label": "115 學測・第 32 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q33",
+          "year": 115,
+          "number": "33",
+          "label": "115 學測・第 33 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q34",
+          "year": 115,
+          "number": "34",
+          "label": "115 學測・第 34 題"
+        }
+      ],
+      "file": "knowledge/language-4.md"
+    },
+    {
+      "id": "reading-1",
+      "packId": "tw-gsat-english",
+      "subject": "english",
+      "title": "閱讀測驗：主旨、推論與寫作目的",
+      "category": "閱讀理解",
+      "topicIds": [
+        "reading-1"
+      ],
+      "summary": "涵蓋文章主旨（Main Idea）、合理推論（Inference）、作者態度與修辭目的（Purpose / Tone）、事實與觀點辨析（Fact vs. Opinion）以及段落句意歸屬。",
+      "questionCount": 25,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-english-111-q38",
+          "year": 111,
+          "number": "38",
+          "label": "111 學測・第 38 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q39",
+          "year": 111,
+          "number": "39",
+          "label": "111 學測・第 39 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q43",
+          "year": 111,
+          "number": "43",
+          "label": "111 學測・第 43 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q45",
+          "year": 111,
+          "number": "45",
+          "label": "111 學測・第 45 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q46",
+          "year": 111,
+          "number": "46",
+          "label": "111 學測・第 46 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q35",
+          "year": 112,
+          "number": "35",
+          "label": "112 學測・第 35 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q45",
+          "year": 112,
+          "number": "45",
+          "label": "112 學測・第 45 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q13",
+          "year": 113,
+          "number": "13",
+          "label": "113 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q36",
+          "year": 113,
+          "number": "36",
+          "label": "113 學測・第 36 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q39",
+          "year": 113,
+          "number": "39",
+          "label": "113 學測・第 39 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q40",
+          "year": 113,
+          "number": "40",
+          "label": "113 學測・第 40 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q42",
+          "year": 113,
+          "number": "42",
+          "label": "113 學測・第 42 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q43",
+          "year": 113,
+          "number": "43",
+          "label": "113 學測・第 43 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q46",
+          "year": 113,
+          "number": "46",
+          "label": "113 學測・第 46 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q35",
+          "year": 114,
+          "number": "35",
+          "label": "114 學測・第 35 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q40",
+          "year": 114,
+          "number": "40",
+          "label": "114 學測・第 40 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q41",
+          "year": 114,
+          "number": "41",
+          "label": "114 學測・第 41 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q43",
+          "year": 114,
+          "number": "43",
+          "label": "114 學測・第 43 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q49",
+          "year": 114,
+          "number": "49",
+          "label": "114 學測・第 49 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q12",
+          "year": 115,
+          "number": "12",
+          "label": "115 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q20",
+          "year": 115,
+          "number": "20",
+          "label": "115 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q35",
+          "year": 115,
+          "number": "35",
+          "label": "115 學測・第 35 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q42",
+          "year": 115,
+          "number": "42",
+          "label": "115 學測・第 42 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q43",
+          "year": 115,
+          "number": "43",
+          "label": "115 學測・第 43 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q46",
+          "year": 115,
+          "number": "46",
+          "label": "115 學測・第 46 題"
+        }
+      ],
+      "file": "knowledge/reading-1.md"
+    },
+    {
+      "id": "reading-2",
+      "packId": "tw-gsat-english",
+      "subject": "english",
+      "title": "閱讀測驗：細節定位、同義改寫與指代詞",
+      "category": "閱讀理解",
+      "topicIds": [
+        "reading-2"
+      ],
+      "summary": "涵蓋細節核對（True / NOT mentioned）、同義改寫辨識（Paraphrasing）、指代詞還原（it / this procedure / 詞組代稱）、生字詞義推論與時間軸排序。",
+      "questionCount": 45,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-english-111-q34",
+          "year": 111,
+          "number": "34",
+          "label": "111 學測・第 34 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q35",
+          "year": 111,
+          "number": "35",
+          "label": "111 學測・第 35 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q36",
+          "year": 111,
+          "number": "36",
+          "label": "111 學測・第 36 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q37",
+          "year": 111,
+          "number": "37",
+          "label": "111 學測・第 37 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q40",
+          "year": 111,
+          "number": "40",
+          "label": "111 學測・第 40 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q41",
+          "year": 111,
+          "number": "41",
+          "label": "111 學測・第 41 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q42",
+          "year": 111,
+          "number": "42",
+          "label": "111 學測・第 42 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q44",
+          "year": 111,
+          "number": "44",
+          "label": "111 學測・第 44 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q45",
+          "year": 111,
+          "number": "45",
+          "label": "111 學測・第 45 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q35",
+          "year": 112,
+          "number": "35",
+          "label": "112 學測・第 35 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q36",
+          "year": 112,
+          "number": "36",
+          "label": "112 學測・第 36 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q37",
+          "year": 112,
+          "number": "37",
+          "label": "112 學測・第 37 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q38",
+          "year": 112,
+          "number": "38",
+          "label": "112 學測・第 38 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q39",
+          "year": 112,
+          "number": "39",
+          "label": "112 學測・第 39 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q40",
+          "year": 112,
+          "number": "40",
+          "label": "112 學測・第 40 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q41",
+          "year": 112,
+          "number": "41",
+          "label": "112 學測・第 41 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q42",
+          "year": 112,
+          "number": "42",
+          "label": "112 學測・第 42 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q43",
+          "year": 112,
+          "number": "43",
+          "label": "112 學測・第 43 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q44",
+          "year": 112,
+          "number": "44",
+          "label": "112 學測・第 44 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q45",
+          "year": 112,
+          "number": "45",
+          "label": "112 學測・第 45 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q46",
+          "year": 112,
+          "number": "46",
+          "label": "112 學測・第 46 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q35",
+          "year": 113,
+          "number": "35",
+          "label": "113 學測・第 35 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q37",
+          "year": 113,
+          "number": "37",
+          "label": "113 學測・第 37 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q38",
+          "year": 113,
+          "number": "38",
+          "label": "113 學測・第 38 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q41",
+          "year": 113,
+          "number": "41",
+          "label": "113 學測・第 41 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q44",
+          "year": 113,
+          "number": "44",
+          "label": "113 學測・第 44 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q45",
+          "year": 113,
+          "number": "45",
+          "label": "113 學測・第 45 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q50",
+          "year": 113,
+          "number": "50",
+          "label": "113 學測・第 50 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q36",
+          "year": 114,
+          "number": "36",
+          "label": "114 學測・第 36 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q37",
+          "year": 114,
+          "number": "37",
+          "label": "114 學測・第 37 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q38",
+          "year": 114,
+          "number": "38",
+          "label": "114 學測・第 38 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q39",
+          "year": 114,
+          "number": "39",
+          "label": "114 學測・第 39 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q42",
+          "year": 114,
+          "number": "42",
+          "label": "114 學測・第 42 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q44",
+          "year": 114,
+          "number": "44",
+          "label": "114 學測・第 44 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q45",
+          "year": 114,
+          "number": "45",
+          "label": "114 學測・第 45 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q46",
+          "year": 114,
+          "number": "46",
+          "label": "114 學測・第 46 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q36",
+          "year": 115,
+          "number": "36",
+          "label": "115 學測・第 36 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q37",
+          "year": 115,
+          "number": "37",
+          "label": "115 學測・第 37 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q38",
+          "year": 115,
+          "number": "38",
+          "label": "115 學測・第 38 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q39",
+          "year": 115,
+          "number": "39",
+          "label": "115 學測・第 39 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q40",
+          "year": 115,
+          "number": "40",
+          "label": "115 學測・第 40 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q41",
+          "year": 115,
+          "number": "41",
+          "label": "115 學測・第 41 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q44",
+          "year": 115,
+          "number": "44",
+          "label": "115 學測・第 44 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q45",
+          "year": 115,
+          "number": "45",
+          "label": "115 學測・第 45 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q46",
+          "year": 115,
+          "number": "46",
+          "label": "115 學測・第 46 題"
+        }
+      ],
+      "file": "knowledge/reading-2.md"
+    },
+    {
+      "id": "reading-3",
+      "packId": "tw-gsat-english",
+      "subject": "english",
+      "title": "混合題：跨文本整合、摘要填空與字形變化",
+      "category": "閱讀理解",
+      "topicIds": [
+        "reading-3"
+      ],
+      "summary": "涵蓋第貳部分混合題三大題型：摘要填空（必考詞性／字形變化）、細節簡答／釋義尋詞、以及跨欄對照多選題。",
+      "questionCount": 19,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-english-111-q47",
+          "year": 111,
+          "number": "47",
+          "label": "111 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q48",
+          "year": 111,
+          "number": "48",
+          "label": "111 學測・第 48 題"
+        },
+        {
+          "id": "tw-gsat-english-111-q49",
+          "year": 111,
+          "number": "49",
+          "label": "111 學測・第 49 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q47",
+          "year": 112,
+          "number": "47",
+          "label": "112 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q48",
+          "year": 112,
+          "number": "48",
+          "label": "112 學測・第 48 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q49",
+          "year": 112,
+          "number": "49",
+          "label": "112 學測・第 49 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q50",
+          "year": 112,
+          "number": "50",
+          "label": "112 學測・第 50 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q47",
+          "year": 113,
+          "number": "47",
+          "label": "113 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q48",
+          "year": 113,
+          "number": "48",
+          "label": "113 學測・第 48 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q49",
+          "year": 113,
+          "number": "49",
+          "label": "113 學測・第 49 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q50",
+          "year": 113,
+          "number": "50",
+          "label": "113 學測・第 50 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q47",
+          "year": 114,
+          "number": "47",
+          "label": "114 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q48",
+          "year": 114,
+          "number": "48",
+          "label": "114 學測・第 48 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q49",
+          "year": 114,
+          "number": "49",
+          "label": "114 學測・第 49 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q50",
+          "year": 114,
+          "number": "50",
+          "label": "114 學測・第 50 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q47",
+          "year": 115,
+          "number": "47",
+          "label": "115 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q48",
+          "year": 115,
+          "number": "48",
+          "label": "115 學測・第 48 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q49",
+          "year": 115,
+          "number": "49",
+          "label": "115 學測・第 49 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q50",
+          "year": 115,
+          "number": "50",
+          "label": "115 學測・第 50 題"
+        }
+      ],
+      "file": "knowledge/reading-3.md"
+    },
+    {
+      "id": "writing-1",
+      "packId": "tw-gsat-english",
+      "subject": "english",
+      "title": "中譯英核心句型與高分技巧",
+      "category": "寫作與翻譯",
+      "topicIds": [
+        "writing-1"
+      ],
+      "summary": "涵蓋學測中譯英兩大句型核心：主詞化（動名詞／虛主詞）、時態一致性、分詞構句、關係子句、對等連接（not... but... / In addition to）、被動語態與固定介系詞搭配。",
+      "questionCount": 5,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-english-111-q50",
+          "year": 111,
+          "number": "50",
+          "label": "111 學測・第 50 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q51",
+          "year": 112,
+          "number": "51",
+          "label": "112 學測・第 51 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q51",
+          "year": 113,
+          "number": "51",
+          "label": "113 學測・第 51 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q51",
+          "year": 114,
+          "number": "51",
+          "label": "114 學測・第 51 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q51",
+          "year": 115,
+          "number": "51",
+          "label": "115 學測・第 51 題"
+        }
+      ],
+      "file": "knowledge/writing-1.md"
+    },
+    {
+      "id": "writing-2",
+      "packId": "tw-gsat-english",
+      "subject": "english",
+      "title": "英文作文：兩段式審題與高分架構",
+      "category": "寫作與翻譯",
+      "topicIds": [
+        "writing-2"
+      ],
+      "summary": "統整 111–115 學測英文作文常見題型（雙圖對比、三選一情境解決、多圖現象分析），建立清晰兩段式結構、主題句寫法、轉折銜接與加分句型。",
+      "questionCount": 5,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-english-111-q51",
+          "year": 111,
+          "number": "51",
+          "label": "111 學測・第 51 題"
+        },
+        {
+          "id": "tw-gsat-english-112-q52",
+          "year": 112,
+          "number": "52",
+          "label": "112 學測・第 52 題"
+        },
+        {
+          "id": "tw-gsat-english-113-q52",
+          "year": 113,
+          "number": "52",
+          "label": "113 學測・第 52 題"
+        },
+        {
+          "id": "tw-gsat-english-114-q52",
+          "year": 114,
+          "number": "52",
+          "label": "114 學測・第 52 題"
+        },
+        {
+          "id": "tw-gsat-english-115-q52",
+          "year": 115,
+          "number": "52",
+          "label": "115 學測・第 52 題"
+        }
+      ],
+      "file": "knowledge/writing-2.md"
+    }
+  ],
+  "questionToConcepts": {
+    "tw-gsat-english-111-q01": [
+      "language-1"
+    ],
+    "tw-gsat-english-111-q02": [
+      "language-1"
+    ],
+    "tw-gsat-english-111-q03": [
+      "language-1"
+    ],
+    "tw-gsat-english-111-q04": [
+      "language-1"
+    ],
+    "tw-gsat-english-111-q05": [
+      "language-1"
+    ],
+    "tw-gsat-english-111-q06": [
+      "language-1"
+    ],
+    "tw-gsat-english-111-q07": [
+      "language-1"
+    ],
+    "tw-gsat-english-111-q08": [
+      "language-1"
+    ],
+    "tw-gsat-english-111-q09": [
+      "language-1"
+    ],
+    "tw-gsat-english-111-q10": [
+      "language-1"
+    ],
+    "tw-gsat-english-111-q11": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-111-q12": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-111-q13": [
+      "language-2"
+    ],
+    "tw-gsat-english-111-q14": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-111-q15": [
+      "language-2"
+    ],
+    "tw-gsat-english-111-q16": [
+      "language-2"
+    ],
+    "tw-gsat-english-111-q17": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-111-q18": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-111-q19": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-111-q20": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-111-q21": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-111-q22": [
+      "language-3",
+      "language-2"
+    ],
+    "tw-gsat-english-111-q23": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-111-q24": [
+      "language-3",
+      "language-1",
+      "language-2"
+    ],
+    "tw-gsat-english-111-q25": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-111-q26": [
+      "language-3",
+      "language-1",
+      "language-2"
+    ],
+    "tw-gsat-english-111-q27": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-111-q28": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-111-q29": [
+      "language-3"
+    ],
+    "tw-gsat-english-111-q30": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-111-q31": [
+      "language-4"
+    ],
+    "tw-gsat-english-111-q32": [
+      "language-4"
+    ],
+    "tw-gsat-english-111-q33": [
+      "language-4"
+    ],
+    "tw-gsat-english-111-q34": [
+      "language-4",
+      "reading-2"
+    ],
+    "tw-gsat-english-111-q35": [
+      "reading-2"
+    ],
+    "tw-gsat-english-111-q36": [
+      "reading-2"
+    ],
+    "tw-gsat-english-111-q37": [
+      "reading-2"
+    ],
+    "tw-gsat-english-111-q38": [
+      "reading-1"
+    ],
+    "tw-gsat-english-111-q39": [
+      "reading-1"
+    ],
+    "tw-gsat-english-111-q40": [
+      "reading-2"
+    ],
+    "tw-gsat-english-111-q41": [
+      "reading-2"
+    ],
+    "tw-gsat-english-111-q42": [
+      "reading-2",
+      "language-1"
+    ],
+    "tw-gsat-english-111-q43": [
+      "reading-1"
+    ],
+    "tw-gsat-english-111-q44": [
+      "reading-2"
+    ],
+    "tw-gsat-english-111-q45": [
+      "reading-1",
+      "reading-2"
+    ],
+    "tw-gsat-english-111-q46": [
+      "reading-1"
+    ],
+    "tw-gsat-english-111-q47": [
+      "reading-3",
+      "language-1",
+      "language-2"
+    ],
+    "tw-gsat-english-111-q48": [
+      "reading-3",
+      "language-1"
+    ],
+    "tw-gsat-english-111-q49": [
+      "reading-3"
+    ],
+    "tw-gsat-english-111-q50": [
+      "writing-1",
+      "language-1",
+      "language-2"
+    ],
+    "tw-gsat-english-111-q51": [
+      "writing-2"
+    ],
+    "tw-gsat-english-112-q01": [
+      "language-1"
+    ],
+    "tw-gsat-english-112-q02": [
+      "language-1"
+    ],
+    "tw-gsat-english-112-q03": [
+      "language-1"
+    ],
+    "tw-gsat-english-112-q04": [
+      "language-1"
+    ],
+    "tw-gsat-english-112-q05": [
+      "language-1"
+    ],
+    "tw-gsat-english-112-q06": [
+      "language-1"
+    ],
+    "tw-gsat-english-112-q07": [
+      "language-1"
+    ],
+    "tw-gsat-english-112-q08": [
+      "language-1"
+    ],
+    "tw-gsat-english-112-q09": [
+      "language-1"
+    ],
+    "tw-gsat-english-112-q10": [
+      "language-1"
+    ],
+    "tw-gsat-english-112-q11": [
+      "language-2"
+    ],
+    "tw-gsat-english-112-q12": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-112-q13": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-112-q14": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-112-q15": [
+      "language-2"
+    ],
+    "tw-gsat-english-112-q16": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-112-q17": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-112-q18": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-112-q19": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-112-q20": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-112-q21": [
+      "language-3",
+      "language-1",
+      "language-2"
+    ],
+    "tw-gsat-english-112-q22": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-112-q23": [
+      "language-3",
+      "language-1",
+      "language-2"
+    ],
+    "tw-gsat-english-112-q24": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-112-q25": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-112-q26": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-112-q27": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-112-q28": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-112-q29": [
+      "language-3",
+      "language-1",
+      "language-2"
+    ],
+    "tw-gsat-english-112-q30": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-112-q31": [
+      "language-4"
+    ],
+    "tw-gsat-english-112-q32": [
+      "language-4",
+      "language-1"
+    ],
+    "tw-gsat-english-112-q33": [
+      "language-4"
+    ],
+    "tw-gsat-english-112-q34": [
+      "language-4"
+    ],
+    "tw-gsat-english-112-q35": [
+      "reading-1",
+      "reading-2"
+    ],
+    "tw-gsat-english-112-q36": [
+      "reading-2"
+    ],
+    "tw-gsat-english-112-q37": [
+      "reading-2",
+      "language-1"
+    ],
+    "tw-gsat-english-112-q38": [
+      "reading-2"
+    ],
+    "tw-gsat-english-112-q39": [
+      "reading-2"
+    ],
+    "tw-gsat-english-112-q40": [
+      "reading-2"
+    ],
+    "tw-gsat-english-112-q41": [
+      "reading-2"
+    ],
+    "tw-gsat-english-112-q42": [
+      "reading-2",
+      "language-1",
+      "language-4"
+    ],
+    "tw-gsat-english-112-q43": [
+      "reading-2"
+    ],
+    "tw-gsat-english-112-q44": [
+      "reading-2"
+    ],
+    "tw-gsat-english-112-q45": [
+      "reading-1",
+      "reading-2"
+    ],
+    "tw-gsat-english-112-q46": [
+      "reading-2",
+      "language-1"
+    ],
+    "tw-gsat-english-112-q47": [
+      "reading-3",
+      "language-1"
+    ],
+    "tw-gsat-english-112-q48": [
+      "reading-3",
+      "language-1",
+      "language-3"
+    ],
+    "tw-gsat-english-112-q49": [
+      "reading-3"
+    ],
+    "tw-gsat-english-112-q50": [
+      "reading-3"
+    ],
+    "tw-gsat-english-112-q51": [
+      "writing-1",
+      "language-1",
+      "language-2"
+    ],
+    "tw-gsat-english-112-q52": [
+      "writing-2"
+    ],
+    "tw-gsat-english-113-q01": [
+      "language-1"
+    ],
+    "tw-gsat-english-113-q02": [
+      "language-1"
+    ],
+    "tw-gsat-english-113-q03": [
+      "language-1"
+    ],
+    "tw-gsat-english-113-q04": [
+      "language-1"
+    ],
+    "tw-gsat-english-113-q05": [
+      "language-1"
+    ],
+    "tw-gsat-english-113-q06": [
+      "language-1"
+    ],
+    "tw-gsat-english-113-q07": [
+      "language-1"
+    ],
+    "tw-gsat-english-113-q08": [
+      "language-1"
+    ],
+    "tw-gsat-english-113-q09": [
+      "language-1"
+    ],
+    "tw-gsat-english-113-q10": [
+      "language-1"
+    ],
+    "tw-gsat-english-113-q11": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-113-q12": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-113-q13": [
+      "language-2",
+      "reading-1"
+    ],
+    "tw-gsat-english-113-q14": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-113-q15": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-113-q16": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-113-q17": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-113-q18": [
+      "language-2"
+    ],
+    "tw-gsat-english-113-q19": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-113-q20": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-113-q21": [
+      "language-3"
+    ],
+    "tw-gsat-english-113-q22": [
+      "language-3"
+    ],
+    "tw-gsat-english-113-q23": [
+      "language-3",
+      "language-1",
+      "language-2"
+    ],
+    "tw-gsat-english-113-q24": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-113-q25": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-113-q26": [
+      "language-3",
+      "language-1",
+      "language-2"
+    ],
+    "tw-gsat-english-113-q27": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-113-q28": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-113-q29": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-113-q30": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-113-q31": [
+      "language-4",
+      "language-1"
+    ],
+    "tw-gsat-english-113-q32": [
+      "language-4"
+    ],
+    "tw-gsat-english-113-q33": [
+      "language-4"
+    ],
+    "tw-gsat-english-113-q34": [
+      "language-4"
+    ],
+    "tw-gsat-english-113-q35": [
+      "reading-2"
+    ],
+    "tw-gsat-english-113-q36": [
+      "reading-1",
+      "language-2"
+    ],
+    "tw-gsat-english-113-q37": [
+      "reading-2"
+    ],
+    "tw-gsat-english-113-q38": [
+      "reading-2"
+    ],
+    "tw-gsat-english-113-q39": [
+      "reading-1"
+    ],
+    "tw-gsat-english-113-q40": [
+      "reading-1"
+    ],
+    "tw-gsat-english-113-q41": [
+      "reading-2"
+    ],
+    "tw-gsat-english-113-q42": [
+      "reading-1"
+    ],
+    "tw-gsat-english-113-q43": [
+      "reading-1"
+    ],
+    "tw-gsat-english-113-q44": [
+      "reading-2"
+    ],
+    "tw-gsat-english-113-q45": [
+      "reading-2"
+    ],
+    "tw-gsat-english-113-q46": [
+      "reading-1"
+    ],
+    "tw-gsat-english-113-q47": [
+      "reading-3",
+      "language-1",
+      "language-3"
+    ],
+    "tw-gsat-english-113-q48": [
+      "reading-3"
+    ],
+    "tw-gsat-english-113-q49": [
+      "reading-3"
+    ],
+    "tw-gsat-english-113-q50": [
+      "reading-3",
+      "reading-2"
+    ],
+    "tw-gsat-english-113-q51": [
+      "writing-1",
+      "language-1"
+    ],
+    "tw-gsat-english-113-q52": [
+      "writing-2"
+    ],
+    "tw-gsat-english-114-q01": [
+      "language-1"
+    ],
+    "tw-gsat-english-114-q02": [
+      "language-1"
+    ],
+    "tw-gsat-english-114-q03": [
+      "language-1"
+    ],
+    "tw-gsat-english-114-q04": [
+      "language-1"
+    ],
+    "tw-gsat-english-114-q05": [
+      "language-1"
+    ],
+    "tw-gsat-english-114-q06": [
+      "language-1"
+    ],
+    "tw-gsat-english-114-q07": [
+      "language-1"
+    ],
+    "tw-gsat-english-114-q08": [
+      "language-1"
+    ],
+    "tw-gsat-english-114-q09": [
+      "language-1"
+    ],
+    "tw-gsat-english-114-q10": [
+      "language-1"
+    ],
+    "tw-gsat-english-114-q11": [
+      "language-2"
+    ],
+    "tw-gsat-english-114-q12": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-114-q13": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-114-q14": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-114-q15": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-114-q16": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-114-q17": [
+      "language-2"
+    ],
+    "tw-gsat-english-114-q18": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-114-q19": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-114-q20": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-114-q21": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-114-q22": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-114-q23": [
+      "language-3",
+      "language-2"
+    ],
+    "tw-gsat-english-114-q24": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-114-q25": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-114-q26": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-114-q27": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-114-q28": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-114-q29": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-114-q30": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-114-q31": [
+      "language-4"
+    ],
+    "tw-gsat-english-114-q32": [
+      "language-4"
+    ],
+    "tw-gsat-english-114-q33": [
+      "language-4"
+    ],
+    "tw-gsat-english-114-q34": [
+      "language-4"
+    ],
+    "tw-gsat-english-114-q35": [
+      "reading-1"
+    ],
+    "tw-gsat-english-114-q36": [
+      "reading-2"
+    ],
+    "tw-gsat-english-114-q37": [
+      "reading-2"
+    ],
+    "tw-gsat-english-114-q38": [
+      "reading-2"
+    ],
+    "tw-gsat-english-114-q39": [
+      "reading-2"
+    ],
+    "tw-gsat-english-114-q40": [
+      "reading-1"
+    ],
+    "tw-gsat-english-114-q41": [
+      "reading-1"
+    ],
+    "tw-gsat-english-114-q42": [
+      "reading-2"
+    ],
+    "tw-gsat-english-114-q43": [
+      "reading-1"
+    ],
+    "tw-gsat-english-114-q44": [
+      "reading-2"
+    ],
+    "tw-gsat-english-114-q45": [
+      "reading-2",
+      "language-1"
+    ],
+    "tw-gsat-english-114-q46": [
+      "reading-2"
+    ],
+    "tw-gsat-english-114-q47": [
+      "reading-3",
+      "language-1",
+      "language-3"
+    ],
+    "tw-gsat-english-114-q48": [
+      "reading-3"
+    ],
+    "tw-gsat-english-114-q49": [
+      "reading-3",
+      "reading-1"
+    ],
+    "tw-gsat-english-114-q50": [
+      "reading-3",
+      "language-2"
+    ],
+    "tw-gsat-english-114-q51": [
+      "writing-1",
+      "language-1",
+      "language-2"
+    ],
+    "tw-gsat-english-114-q52": [
+      "writing-2"
+    ],
+    "tw-gsat-english-115-q01": [
+      "language-1"
+    ],
+    "tw-gsat-english-115-q02": [
+      "language-1"
+    ],
+    "tw-gsat-english-115-q03": [
+      "language-1"
+    ],
+    "tw-gsat-english-115-q04": [
+      "language-1"
+    ],
+    "tw-gsat-english-115-q05": [
+      "language-1"
+    ],
+    "tw-gsat-english-115-q06": [
+      "language-1"
+    ],
+    "tw-gsat-english-115-q07": [
+      "language-1"
+    ],
+    "tw-gsat-english-115-q08": [
+      "language-1"
+    ],
+    "tw-gsat-english-115-q09": [
+      "language-1"
+    ],
+    "tw-gsat-english-115-q10": [
+      "language-1"
+    ],
+    "tw-gsat-english-115-q11": [
+      "language-2"
+    ],
+    "tw-gsat-english-115-q12": [
+      "language-2",
+      "language-1",
+      "reading-1"
+    ],
+    "tw-gsat-english-115-q13": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-115-q14": [
+      "language-2"
+    ],
+    "tw-gsat-english-115-q15": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-115-q16": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-115-q17": [
+      "language-2",
+      "language-1"
+    ],
+    "tw-gsat-english-115-q18": [
+      "language-2"
+    ],
+    "tw-gsat-english-115-q19": [
+      "language-2"
+    ],
+    "tw-gsat-english-115-q20": [
+      "language-2",
+      "reading-1"
+    ],
+    "tw-gsat-english-115-q21": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-115-q22": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-115-q23": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-115-q24": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-115-q25": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-115-q26": [
+      "language-3",
+      "language-1",
+      "language-2"
+    ],
+    "tw-gsat-english-115-q27": [
+      "language-3",
+      "language-1",
+      "language-2"
+    ],
+    "tw-gsat-english-115-q28": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-115-q29": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-115-q30": [
+      "language-3",
+      "language-1"
+    ],
+    "tw-gsat-english-115-q31": [
+      "language-4"
+    ],
+    "tw-gsat-english-115-q32": [
+      "language-4"
+    ],
+    "tw-gsat-english-115-q33": [
+      "language-4"
+    ],
+    "tw-gsat-english-115-q34": [
+      "language-4"
+    ],
+    "tw-gsat-english-115-q35": [
+      "reading-1"
+    ],
+    "tw-gsat-english-115-q36": [
+      "reading-2"
+    ],
+    "tw-gsat-english-115-q37": [
+      "reading-2"
+    ],
+    "tw-gsat-english-115-q38": [
+      "reading-2"
+    ],
+    "tw-gsat-english-115-q39": [
+      "reading-2"
+    ],
+    "tw-gsat-english-115-q40": [
+      "reading-2",
+      "language-1"
+    ],
+    "tw-gsat-english-115-q41": [
+      "reading-2"
+    ],
+    "tw-gsat-english-115-q42": [
+      "reading-1"
+    ],
+    "tw-gsat-english-115-q43": [
+      "reading-1"
+    ],
+    "tw-gsat-english-115-q44": [
+      "reading-2",
+      "language-1"
+    ],
+    "tw-gsat-english-115-q45": [
+      "reading-2"
+    ],
+    "tw-gsat-english-115-q46": [
+      "reading-1",
+      "reading-2"
+    ],
+    "tw-gsat-english-115-q47": [
+      "reading-3",
+      "language-1",
+      "language-3"
+    ],
+    "tw-gsat-english-115-q48": [
+      "reading-3",
+      "language-1"
+    ],
+    "tw-gsat-english-115-q49": [
+      "reading-3"
+    ],
+    "tw-gsat-english-115-q50": [
+      "reading-3",
+      "language-2"
+    ],
+    "tw-gsat-english-115-q51": [
+      "writing-1"
+    ],
+    "tw-gsat-english-115-q52": [
+      "writing-2"
+    ]
+  }
+}

@@ -1,3 +1,4 @@
+import { knowledgePanel } from './knowledge.js';
 import { arithmetic } from './math.js';
 import { describeIssue } from './issues.js';
 import { reading } from './reading.js';
@@ -1080,7 +1081,7 @@ function practice(newSession = false, loaded?: Question) {
   // Skipping must show the same review even while an image or PDF is loading.
   const skip = button(t('跳過'), () => reveal(true), 'skip-button');
   const confirm = button(
-    t(r.type === 'manual' ? '查看評分原則' : '確認答案'),
+    t(r.type === 'manual' ? '查看參考答案與評分原則' : '確認答案'),
     () => {
       if (available && ready()) reveal(false);
     },
@@ -1113,7 +1114,7 @@ function practice(newSession = false, loaded?: Question) {
     partial = isPartial(credit);
     if (r.type === 'manual' && !skipped) {
       result.append(el('h2', t('自行評閱')));
-      if (q.source.rubricUrl) result.append(link(t('官方評分原則'), q.source.rubricUrl));
+
       const row = el('div', '', 'row');
       row.append(
         button(t('已掌握'), () => {
@@ -1167,16 +1168,26 @@ function practice(newSession = false, loaded?: Question) {
       actions.firstElementChild?.setAttribute('aria-label', t('下一題'));
       if (!skipped) setResult(ok, credit);
     }
+    if (r.type === 'manual' && q.source.rubricUrl)
+      result.append(link(t('官方評分原則'), q.source.rubricUrl));
     const keyOnly = q.solutionStatus === 'answer-key';
     const explanation = el('section', '載入解答中…', 'solution-body');
     const bank = pack;
+    const solutionSignal = readingSignal();
     const showSolution = async () => {
       explanation.textContent = '載入解答中…';
       try {
-        const { body, metadata } = await loadSolution(bank, q, readingSignal());
+        const { body, metadata } = await loadSolution(bank, q, solutionSignal);
         if (!explanation.isConnected) return;
         explanation.replaceChildren(
-          el('h3', keyOnly ? '答案核對' : t('解析')),
+          el(
+            'h3',
+            keyOnly
+              ? '答案核對'
+              : r.type === 'manual' && bundled(bank.id)
+                ? '參考作答與解析'
+                : t('解析'),
+          ),
           reading(body, (name) => bank.images?.[name]),
         );
         if (keyOnly) explanation.append(el('p', '此題尚無逐步詳解。', 'muted'));
@@ -1204,11 +1215,13 @@ function practice(newSession = false, loaded?: Question) {
     };
     result.append(explanation);
     void showSolution();
+    if (bundled(pack.id) && q.concepts?.length && readingController)
+      result.append(knowledgePanel(pack, q, typeset, readingController.signal));
     result.append(reportPanel({ bank: pack.id, version: pack.version, question: q.id }));
     if (!keyOnly && q.solutionStatus === 'draft')
-      result.append(el('p', t('解析尚待複核'), 'muted'));
+      result.append(el('p', t('解題過程尚待複核'), 'muted'));
     typeset(result);
-    result.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    result.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
   update();
   typeset(card);

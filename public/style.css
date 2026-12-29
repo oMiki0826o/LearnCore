@@ -1708,6 +1708,7 @@ canvas:not(.paper-crop) {
   line-height: 32px;
 }
 .info-row p,
+.knowledge-body,
 .solution-body {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -1752,7 +1753,9 @@ canvas:not(.paper-crop) {
 #storage-warning button {
   margin-left: 12px;
 }
-.solution-body mjx-container {
+.practice-screen mjx-container[jax] {
+  display: inline-block !important;
+  vertical-align: middle;
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
@@ -1865,4 +1868,31 @@ canvas:not(.paper-crop) {
 }
 .offline-controls [hidden] {
   display: none;
+}
+
+.knowledge {
+  margin-block: 1rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  min-width: 0;
+}
+.knowledge summary {
+  cursor: pointer;
+  padding-block: 0.55rem;
+  font-weight: 600;
+}
+.knowledge section + section {
+  border-top: 1px solid var(--line);
+  margin-top: 1rem;
+}
+.knowledge details details {
+  padding-inline-start: 0.75rem;
+}
+.knowledge .question {
+  font-size: 1rem;
+}
+
+.practice-screen :is(summary, button, input, textarea, a) {
+  scroll-margin-block: 110px calc(96px + env(safe-area-inset-bottom));
 }

@@ -2,7 +2,7 @@
 {
   "schemaVersion": 1,
   "id": "tw-gsat-math-b",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "數學 B",
   "subject": "math-b",
   "examType": "gsat",

@@ -14,10 +14,10 @@
 | --- | --- |
 | schemaVersion、bank、questionId、revision | 格式版本、題庫、題目與題目修訂。id 為相容舊檔的題號別名 |
 | solution、solutionVersion | Markdown 正文及其 UTF-8 SHA-256。內容變更會更新版本，題目 ID 保留 |
-| status | answer-key 表示僅答案。draft 表示未複核的詳解。核對答案不會改變此狀態 |
+| status | answer-key 表示僅答案。draft 表示未複核的詳解。reviewed 表示已完成推導複核，本批為 AI 複核，非教師審定。僅核對答案不會提升為 reviewed |
 | answerVerified | 客觀題答案欄位與該年度核對報告相符。自評題為 false。未驗證內文推導與最新勘誤 |
 | answerPdfSha256、answerUrl | 核對所用 PDF 雜湊與題庫記錄的官方答案網址。自評題為 null |
-| source | kind 分為 answer-key 或 local-draft。origin 為資料來源說明，version 為來源題庫版本。author、license、reviewedAt 尚無明確證據時為 null |
+| source | kind 分為 answer-key、local-draft、answer-checked（僅答案已核對）、local-reviewed（已複核推導）。origin 為資料來源說明，version 為來源題庫版本。author、license、reviewedAt 尚無明確證據時為 null |
 
 專案作者擁有權利的原創詳解統一適用 [README 的 MIT 授權](../README.md#授權)。單題來源欄位保留個別來源資料，第三方內容依各自授權。
 
@@ -29,3 +29,11 @@
 2. 每筆結果保留 packId、packVersion、questionId、revision、inputHash，新增 answer 與 solution。客觀題 answer 使用字串陣列，自評題可留空。solution 為非空白繁體中文 Markdown。每筆一行。
 3. 使用 `node scripts/check-solutions.mjs < drafts.jsonl > checked.jsonl`。資料留在本機，不會寫回正式題庫。題號重複、輸入雜湊不符或缺少正文會拒絕整批。多選忽略順序，選填依欄位順序核對。
 4. 結論不同標為 disputed。相同或自評題保留 draft。matchesBank 僅指與題庫的答案欄位比對，自評題為 null。工具一律保留 answerVerified 為 false。人工核對公式、單位、圖表、選項推導、結論及授權後再決定是否更新原始 Markdown。
+
+## 111–115 學測整合紀錄
+
+六科 30 卷共有 1,256 題，含 1,105 題客觀題及 151 題自評題。五份國寫原卷另計。五年度共 35 份上傳原卷逐檔 SHA-256 與本機大考中心試卷相符。檔案相符無法證明題幹轉錄正確。
+
+115 數學 A 全卷與 111 數學 A 第 1 題共 21 題經 AI 逐題複核，尚未經教師審閱。其餘 1,235 題維持草稿，其中 1,086 題已比對官方答案、149 題為自評題。
+
+91 篇考點文章透過題目概念標籤雙向連結。115 數學 B 第 2 題補入金融與數學模型，111 自然第 23 題改連生物科技，多考點題由 605 增至 606。CI 檢查雙向連結及離線清單，文章內容仍需逐篇審閱。

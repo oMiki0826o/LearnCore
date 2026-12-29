@@ -2,7 +2,7 @@
 {
   "schemaVersion": 1,
   "id": "tw-gsat-chinese",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "國文（國綜）",
   "subject": "chinese",
   "examType": "gsat",

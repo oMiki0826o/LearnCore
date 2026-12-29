@@ -1,6 +1,7 @@
 // Keep this pure: the build also embeds it in the worker for old offline packs.
 export function solutionRecord(pack, q, proof, solutionVersion) {
   const keyOnly = q.solutionStatus === 'answer-key';
+  const reviewed = q.solutionStatus === 'reviewed';
   const manual = q.response.type === 'manual';
   const answerPdfSha256 = manual ? null : (proof[pack.id]?.[q.source.year] ?? null);
   return {
@@ -16,8 +17,20 @@ export function solutionRecord(pack, q, proof, solutionVersion) {
     answerPdfSha256,
     answerUrl: manual ? null : (q.source.answerUrl ?? null),
     source: {
-      kind: keyOnly ? 'answer-key' : 'local-draft',
-      origin: keyOnly ? '大考中心答案整理' : 'LearnCore 題庫草稿',
+      kind: keyOnly
+        ? 'answer-key'
+        : reviewed
+          ? 'local-reviewed'
+          : answerPdfSha256
+            ? 'answer-checked'
+            : 'local-draft',
+      origin: keyOnly
+        ? '大考中心答案整理'
+        : reviewed
+          ? 'LearnCore 詳解（AI 複核）'
+          : answerPdfSha256
+            ? 'LearnCore 詳解（答案已核對，推導待複核）'
+            : 'LearnCore 自評參考解答（待複核）',
       version: pack.version,
       author: null,
       license: null,

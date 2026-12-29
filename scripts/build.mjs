@@ -67,6 +67,7 @@ const audit = JSON.parse(readFileSync('docs/answer-audit.json', 'utf8'));
 const proof = {};
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const { compactIndex, expandIndex } = await import('../dist/src/pack-index.js');
+const markdownTools = await import('../dist/src/markdown.js');
 const summaries = registry.map((entry) => {
   const bytes = readFileSync('dist/packs/' + entry.file);
   const pack = JSON.parse(bytes);
@@ -93,6 +94,54 @@ const summaries = registry.map((entry) => {
     const record = solutionRecord(pack, { ...q, solution }, proof, sha256(solution));
     if (record.answerVerified) checked++;
     write('solution-' + q.id, record);
+  }
+  const knowledgeRoot = join('database/packs', entry.file.slice(0, -5), 'knowledge');
+  if (pack.questions.some((q) => q.concepts?.length) || existsSync(knowledgeRoot)) {
+    const { frontMatter } = markdownTools;
+    const index = JSON.parse(readFileSync(join(knowledgeRoot, 'index.json'), 'utf8'));
+    const ids = new Set(index.concepts.map((c) => c.id));
+    if (
+      index.packId !== pack.id ||
+      index.questionCount !== pack.questions.length ||
+      index.conceptCount !== ids.size ||
+      ids.size !== index.concepts.length ||
+      Object.keys(index.questionToConcepts).length !== pack.questions.length
+    )
+      throw Error('Invalid knowledge index ' + pack.id);
+    for (const q of pack.questions) {
+      if (
+        !q.concepts?.length ||
+        new Set(q.concepts).size !== q.concepts.length ||
+        q.concepts.some((k) => !ids.has(k)) ||
+        JSON.stringify(q.concepts) !== JSON.stringify(index.questionToConcepts[q.id])
+      )
+        throw Error('Invalid concepts ' + q.id);
+    }
+    for (const c of index.concepts) {
+      if (!/^[A-Za-z0-9_-]+$/.test(c.id)) throw Error('Invalid concept ID');
+      const file = join(knowledgeRoot, c.id + '.md');
+      const { meta, body } = frontMatter(readFileSync(file, 'utf8'), file);
+      const related = pack.questions.filter((q) => q.concepts.includes(c.id)).map((q) => q.id);
+      for (const record of [meta, c]) {
+        if (
+          record.packId !== pack.id ||
+          record.id !== c.id ||
+          record.title !== c.title ||
+          record.questionCount !== related.length ||
+          record.relatedQuestions.length !== related.length ||
+          new Set(record.relatedQuestions.map((q) => q.id)).size !== related.length ||
+          record.relatedQuestions.some((q) => !related.includes(q.id))
+        )
+          throw Error('Broken knowledge link ' + file);
+      }
+      write('knowledge-' + c.id, {
+        id: c.id,
+        bank: pack.id,
+        title: c.title,
+        body: body.split('## 相關歷屆試題')[0].trim(),
+        related,
+      });
+    }
   }
   const images = 'dist/packs/assets/' + entry.id;
   if (existsSync(images)) for (const path of walk(images).sort()) describe(path);

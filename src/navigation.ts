@@ -1224,7 +1224,7 @@ export function createNavigation(p: Ports) {
     const reviewed = qs.filter((q) => q.solutionStatus === 'reviewed').length;
     const draft = qs.filter((q) => q.solutionStatus === 'draft').length;
     p.root.append(
-      el('p', qs.length + ' 題 · 已複核詳解 ' + reviewed + ' 題 · 草稿 ' + draft + ' 題'),
+      el('p', qs.length + ' 題 · 已複核詳解 ' + reviewed + ' 題 · 推導待複核 ' + draft + ' 題'),
     );
     p.root.append(
       el(
@@ -1242,7 +1242,7 @@ export function createNavigation(p: Ports) {
       p.root.append(
         el(
           'p',
-          '已有詳解（含草稿） ' +
+          '已有詳解（含待複核） ' +
             (draft + reviewed) +
             ' / ' +
             qs.length +
@@ -1259,8 +1259,13 @@ export function createNavigation(p: Ports) {
     }
     if (!bundled(bank.id)) {
       p.root.append(
-        btn(t('匯出題庫'), () => {
-          const blob = new Blob([JSON.stringify(bank)], { type: 'application/json' });
+        btn(t('匯出題庫'), async () => {
+          const full = await getBank(bank.id).catch(() => undefined);
+          if (!full || full.version !== bank.version) {
+            window.alert('無法讀取這個版本的題庫，請重新開啟題庫管理後再試。');
+            return;
+          }
+          const blob = new Blob([JSON.stringify(full)], { type: 'application/json' });
           const link = document.createElement('a');
           link.href = URL.createObjectURL(blob);
           link.download = bank.id + '.json';

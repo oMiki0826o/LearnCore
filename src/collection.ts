@@ -286,7 +286,8 @@ export function offlineControls(id: string) {
             missing.solutions +
             ' 份解答、' +
             missing.images +
-            ' 張圖片',
+            ' 張圖片' +
+            (missing.knowledge ? '、' + missing.knowledge + ' 篇考點' : ''),
         );
       if (!data.mathReady && data.ready) status.append('，尚缺共用公式工具');
       download.textContent = complete ? '檢查並補齊下載' : '下載此科供離線練習';

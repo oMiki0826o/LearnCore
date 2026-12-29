@@ -255,7 +255,7 @@ async function manageBank(id, type, port) {
   let bytes = 0,
     total = 0,
     ready = 0;
-  const missing = { papers: 0, solutions: 0, images: 0 };
+  const missing = { papers: 0, solutions: 0, images: 0, knowledge: 0 };
   ASSETS.forEach((path, i) => {
     if (path === manifest || !(path.startsWith(base) || path.startsWith(images))) return;
     total++;
@@ -264,6 +264,7 @@ async function manageBank(id, type, port) {
       bytes += SIZES[i];
     } else if (path.startsWith(images)) missing.images++;
     else if (path.startsWith(base + 'solution-')) missing.solutions++;
+    else if (path.startsWith(base + 'knowledge-')) missing.knowledge++;
     else missing.papers++;
   });
   port.postMessage({

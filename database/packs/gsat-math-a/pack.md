@@ -2,7 +2,7 @@
 {
   "schemaVersion": 1,
   "id": "tw-gsat-math-a",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "curriculum": "TW-108",
   "years": [
     111,

@@ -178,9 +178,15 @@ def check_reinstall(browser):
         def verify():
             page.reload()
             tab(page,'統計')
-            page.get_by_text('累計作答 1 次 · 已完成 1 / 1116 題',exact=True).wait_for()
+            page.get_by_text('累計作答 1 次 · 已完成 1 / 1257 題',exact=True).wait_for()
             assert page.locator('.stat-tile strong').nth(1).inner_text()=='1'
         install()
+        page.locator('.bank-row .browse-card').first.click()
+        with page.expect_download() as exported:
+            tap(page,'匯出題庫')
+        with open(exported.value.path(), encoding='utf-8') as stream:
+            question=json.load(stream)['questions'][0]
+            assert question['content'] and question['response']==pack['questions'][0]['response']
         tab(page,'練習')
         for name in ['自訂題組','自訂科目','所有章節','基本運算','開始練習']:
             tap(page,name)
@@ -463,15 +469,15 @@ def check_partial_credit(browser):
     page.get_by_text('115 學測・第 8 題').wait_for()
     for _ in range(11):
         skip()
-    tap(page,'查看評分原則')
+    tap(page,'查看參考答案與評分原則')
     tap(page,'略過自評並前往下一題')
-    tap(page,'查看評分原則')
+    tap(page,'查看參考答案與評分原則')
     tap(page,'已掌握')
     page.get_by_text('2 / 20 題已完成',exact=True).wait_for()
     assert page.locator('.finish-panel .stat-tile strong').all_text_contents()==['1','1','0','18']
     tap(page,'返回題庫')
     tab(page,'統計')
-    page.get_by_text('累計作答 2 次 · 已完成 2 / 1115 題',exact=True).wait_for()
+    page.get_by_text('累計作答 2 次 · 已完成 2 / 1256 題',exact=True).wait_for()
     page.get_by_text('錯題含 1 題部分得分',exact=True).wait_for()
     tap(page,'錯題')
     page.get_by_text('第 7 題 · 部分得分 60%',exact=False).wait_for()
@@ -497,7 +503,7 @@ def check_migration(browser):
         page=context.new_page()
         page.goto(origin)
         tab(page,'統計')
-        page.get_by_text('累計作答 8 次 · 已完成 1 / 1115 題',exact=True).wait_for()
+        page.get_by_text('累計作答 8 次 · 已完成 1 / 1256 題',exact=True).wait_for()
         assert page.locator('.stat-tile strong').nth(2).inner_text()=='1'
         page.reload()
         tap(page,'數學')
@@ -520,6 +526,40 @@ def check_migration(browser):
 
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--no-sandbox'])
+    with b.new_context(service_workers='block') as math_context:
+        math_page=math_context.new_page()
+        math_page.goto('http://127.0.0.1:8765/')
+        math_page.add_script_tag(url='./vendor/tex-svg.js')
+        result=math_page.evaluate("""async()=>{
+          const {reading}=await import('./src/reading.js')
+          await MathJax.startup.promise
+          const issues=[]
+          const box=document.createElement('div')
+          document.body.append(box)
+          let rendered=0
+          const packs=await (await fetch('./packs/index.json')).json()
+          for(const entry of packs){
+            const {questions}=await (await fetch('./packs/'+entry.file)).json()
+            const root='./packs/content/'+entry.id+'/'
+            const manifest=await (await fetch(root+'manifest.json')).json()
+            for(const f of manifest.files.filter(f=>f.path.startsWith(root+'knowledge-'))){
+              const article=await (await fetch(f.path)).json()
+              questions.push({id:entry.id+'/'+article.id,solution:article.body})
+            }
+            for(const q of questions){
+              if(!q.solution.includes('$'))continue
+              box.replaceChildren(reading(q.solution))
+              await MathJax.typesetPromise([box])
+              rendered+=box.querySelectorAll('mjx-container').length
+              const errs=[...box.querySelectorAll('[data-mjx-error],[data-mml-node=merror],[fill=red]')]
+              if(errs.length || box.textContent.includes('$'))issues.push([q.id,errs[0]?.getAttribute('data-mjx-error')||errs[0]?.textContent||'delimiter'])
+              MathJax.typesetClear([box])
+            }
+          }
+          return {rendered,issues}
+        }""")
+        print('MathJax solution rendering',result,flush=True)
+        assert result['rendered']>10000 and not result['issues']
     with b.new_context(service_workers='block') as ctx:
         page=ctx.new_page()
         assert page.goto('http://127.0.0.1:8765/missing/nested').status==404
@@ -711,7 +751,17 @@ with sync_playwright() as p:
     page.get_by_text('答案已比對大考中心答案檔',exact=True).wait_for()
     tap(page,'來源與版本')
     assert not page.get_by_text('內容授權待確認',exact=True).count()
-    assert 'LearnCore 題庫草稿' in page.locator('.solution-body details').inner_text()
+    assert not any('/knowledge-' in u for u in requests)
+    tap(page,'顯示相關知識')
+    page.locator('.knowledge section h4').first.wait_for()
+    for selector in ('.knowledge section summary','.knowledge details details summary'):
+        link=page.locator(selector).first
+        link.evaluate("el=>el.scrollIntoView({block:'center',behavior:'instant'})")
+        link.click()
+    page.locator('.knowledge .question').first.wait_for()
+    page.locator('.knowledge > summary').evaluate("el=>el.scrollIntoView({block:'center',behavior:'instant'})")
+    tap(page,'顯示相關知識')
+    assert 'LearnCore 詳解（AI 複核）' in page.locator('.solution-body details').inner_text()
     tap(page,'來源與版本')
     assert any('/solution-' in u for u in requests)
     page.screenshot(path=str(qa/'04-result.png'),animations='disabled')
@@ -743,6 +793,8 @@ with sync_playwright() as p:
     chapter(page,'數與代數','多項式函數')
     tap(page,'114 學年度')
     page.get_by_role('button',name='跳過').click()
+    page.locator('.solution-body h3').wait_for()
+    assert page.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth')
     page.get_by_role('button',name='下一題').click()
     for i,v in enumerate(['-','6','3'],1): page.get_by_label('答題格 '+str(i)).fill(v)
     page.get_by_role('button',name='確認答案').click()
@@ -1120,7 +1172,7 @@ with sync_playwright() as playwright:
         page.get_by_role('heading', name='選擇科目', exact=True).wait_for()
         script = Path('tests/offline-collection.js').read_text(encoding='utf-8')
         result = page.evaluate('(' + script.strip().strip(';') + ')()')
-        assert result == {'exams': 30, 'graded': 1105, 'skipped': 10}, result
+        assert result == {'exams': 30, 'graded': 1105, 'skipped': 151}, result
         assert not errors, errors
         print('Offline GSAT browser coverage', result)
     finally:

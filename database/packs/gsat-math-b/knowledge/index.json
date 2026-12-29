@@ -1,0 +1,1597 @@
+{
+  "schemaVersion": 1,
+  "packId": "tw-gsat-math-b",
+  "subject": "math-b",
+  "conceptCount": 14,
+  "questionCount": 100,
+  "concepts": [
+    {
+      "id": "algebra-1",
+      "packId": "tw-gsat-math-b",
+      "subject": "math-b",
+      "title": "實數與指對數",
+      "category": "數與代數",
+      "topicIds": [
+        "algebra-1"
+      ],
+      "summary": "涵蓋實數運算、科學記號、常用對數與生活尺度（分貝、地震規模、pH 值）、指數成長與衰減模型。",
+      "questionCount": 18,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-math-b-111-q01",
+          "year": 111,
+          "number": "1",
+          "label": "111 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-math-b-111-q04",
+          "year": 111,
+          "number": "4",
+          "label": "111 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-math-b-111-q13",
+          "year": 111,
+          "number": "13",
+          "label": "111 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q02",
+          "year": 112,
+          "number": "2",
+          "label": "112 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q04",
+          "year": 112,
+          "number": "4",
+          "label": "112 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q09",
+          "year": 112,
+          "number": "9",
+          "label": "112 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q10",
+          "year": 112,
+          "number": "10",
+          "label": "112 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q13",
+          "year": 112,
+          "number": "13",
+          "label": "112 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q02",
+          "year": 113,
+          "number": "2",
+          "label": "113 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q05",
+          "year": 113,
+          "number": "5",
+          "label": "113 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q07",
+          "year": 113,
+          "number": "7",
+          "label": "113 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q08",
+          "year": 113,
+          "number": "8",
+          "label": "113 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q13",
+          "year": 113,
+          "number": "13",
+          "label": "113 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q01",
+          "year": 114,
+          "number": "1",
+          "label": "114 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q03",
+          "year": 114,
+          "number": "3",
+          "label": "114 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q18",
+          "year": 114,
+          "number": "18",
+          "label": "114 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q02",
+          "year": 115,
+          "number": "2",
+          "label": "115 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q03",
+          "year": 115,
+          "number": "3",
+          "label": "115 學測・第 3 題"
+        }
+      ],
+      "file": "knowledge/algebra-1.md"
+    },
+    {
+      "id": "algebra-2",
+      "packId": "tw-gsat-math-b",
+      "subject": "math-b",
+      "title": "多項式與函數",
+      "category": "數與代數",
+      "topicIds": [
+        "algebra-2"
+      ],
+      "summary": "聚焦二次函數配方法與極值、三次函數圖形對稱與局部特徵、多項式除法與餘式定理。",
+      "questionCount": 9,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-math-b-111-q09",
+          "year": 111,
+          "number": "9",
+          "label": "111 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q06",
+          "year": 112,
+          "number": "6",
+          "label": "112 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q05",
+          "year": 113,
+          "number": "5",
+          "label": "113 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q09",
+          "year": 113,
+          "number": "9",
+          "label": "113 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q20",
+          "year": 113,
+          "number": "20",
+          "label": "113 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q06",
+          "year": 114,
+          "number": "6",
+          "label": "114 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q08",
+          "year": 114,
+          "number": "8",
+          "label": "114 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q09",
+          "year": 115,
+          "number": "9",
+          "label": "115 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q16",
+          "year": 115,
+          "number": "16",
+          "label": "115 學測・第 16 題"
+        }
+      ],
+      "file": "knowledge/algebra-2.md"
+    },
+    {
+      "id": "algebra-3",
+      "packId": "tw-gsat-math-b",
+      "subject": "math-b",
+      "title": "數列與級數",
+      "category": "數與代數",
+      "topicIds": [
+        "algebra-3"
+      ],
+      "summary": "涵蓋等差與等比數列級數、遞迴關係與生活規律推演（如定額儲蓄、分期累積與圖形排列規律）。",
+      "questionCount": 6,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-math-b-112-q14",
+          "year": 112,
+          "number": "14",
+          "label": "112 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q08",
+          "year": 113,
+          "number": "8",
+          "label": "113 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q17",
+          "year": 113,
+          "number": "17",
+          "label": "113 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q12",
+          "year": 114,
+          "number": "12",
+          "label": "114 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q05",
+          "year": 115,
+          "number": "5",
+          "label": "115 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q12",
+          "year": 115,
+          "number": "12",
+          "label": "115 學測・第 12 題"
+        }
+      ],
+      "file": "knowledge/algebra-3.md"
+    },
+    {
+      "id": "algebra-4",
+      "packId": "tw-gsat-math-b",
+      "subject": "math-b",
+      "title": "方程式與不等式",
+      "category": "數與代數",
+      "topicIds": [
+        "algebra-4"
+      ],
+      "summary": "包含聯立一次方程組求解、二元一次不等式半平面圖解、線性規劃可行區域與最佳資源配置。",
+      "questionCount": 11,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-math-b-111-q10",
+          "year": 111,
+          "number": "10",
+          "label": "111 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-math-b-111-q12",
+          "year": 111,
+          "number": "12",
+          "label": "111 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q13",
+          "year": 112,
+          "number": "13",
+          "label": "112 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q19",
+          "year": 112,
+          "number": "19",
+          "label": "112 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q20",
+          "year": 112,
+          "number": "20",
+          "label": "112 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q20",
+          "year": 113,
+          "number": "20",
+          "label": "113 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q20",
+          "year": 114,
+          "number": "20",
+          "label": "114 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q01",
+          "year": 115,
+          "number": "1",
+          "label": "115 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q09",
+          "year": 115,
+          "number": "9",
+          "label": "115 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q15",
+          "year": 115,
+          "number": "15",
+          "label": "115 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q18",
+          "year": 115,
+          "number": "18",
+          "label": "115 學測・第 18 題"
+        }
+      ],
+      "file": "knowledge/algebra-4.md"
+    },
+    {
+      "id": "geometry-1",
+      "packId": "tw-gsat-math-b",
+      "subject": "math-b",
+      "title": "直線與圓",
+      "category": "幾何與測量",
+      "topicIds": [
+        "geometry-1"
+      ],
+      "summary": "涵蓋直線斜率、距離公式、圓方程式、圓與直線相交／相切判定及區域距離極值問題。",
+      "questionCount": 30,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-math-b-111-q06",
+          "year": 111,
+          "number": "6",
+          "label": "111 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-math-b-111-q07",
+          "year": 111,
+          "number": "7",
+          "label": "111 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-math-b-111-q08",
+          "year": 111,
+          "number": "8",
+          "label": "111 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-math-b-111-q09",
+          "year": 111,
+          "number": "9",
+          "label": "111 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-math-b-111-q14",
+          "year": 111,
+          "number": "14",
+          "label": "111 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-math-b-111-q17",
+          "year": 111,
+          "number": "17",
+          "label": "111 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q01",
+          "year": 112,
+          "number": "1",
+          "label": "112 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q07",
+          "year": 112,
+          "number": "7",
+          "label": "112 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q11",
+          "year": 112,
+          "number": "11",
+          "label": "112 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q12",
+          "year": 112,
+          "number": "12",
+          "label": "112 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q16",
+          "year": 112,
+          "number": "16",
+          "label": "112 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q17",
+          "year": 112,
+          "number": "17",
+          "label": "112 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q19",
+          "year": 112,
+          "number": "19",
+          "label": "112 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q20",
+          "year": 112,
+          "number": "20",
+          "label": "112 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q03",
+          "year": 113,
+          "number": "3",
+          "label": "113 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q10",
+          "year": 113,
+          "number": "10",
+          "label": "113 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q16",
+          "year": 113,
+          "number": "16",
+          "label": "113 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q17",
+          "year": 113,
+          "number": "17",
+          "label": "113 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q05",
+          "year": 114,
+          "number": "5",
+          "label": "114 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q08",
+          "year": 114,
+          "number": "8",
+          "label": "114 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q11",
+          "year": 114,
+          "number": "11",
+          "label": "114 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q14",
+          "year": 114,
+          "number": "14",
+          "label": "114 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q16",
+          "year": 114,
+          "number": "16",
+          "label": "114 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q04",
+          "year": 115,
+          "number": "4",
+          "label": "115 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q06",
+          "year": 115,
+          "number": "6",
+          "label": "115 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q10",
+          "year": 115,
+          "number": "10",
+          "label": "115 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q11",
+          "year": 115,
+          "number": "11",
+          "label": "115 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q13",
+          "year": 115,
+          "number": "13",
+          "label": "115 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q17",
+          "year": 115,
+          "number": "17",
+          "label": "115 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q19",
+          "year": 115,
+          "number": "19",
+          "label": "115 學測・第 19 題"
+        }
+      ],
+      "file": "knowledge/geometry-1.md"
+    },
+    {
+      "id": "geometry-2",
+      "packId": "tw-gsat-math-b",
+      "subject": "math-b",
+      "title": "三角比與測量",
+      "category": "幾何與測量",
+      "topicIds": [
+        "geometry-2"
+      ],
+      "summary": "掌握直角與廣義角三角比、正餘弦定理、面積公式、以及方位角、仰角、俯角等實地測量應用。",
+      "questionCount": 18,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-math-b-111-q14",
+          "year": 111,
+          "number": "14",
+          "label": "111 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-math-b-111-q19",
+          "year": 111,
+          "number": "19",
+          "label": "111 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-math-b-111-q20",
+          "year": 111,
+          "number": "20",
+          "label": "111 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q03",
+          "year": 112,
+          "number": "3",
+          "label": "112 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q16",
+          "year": 112,
+          "number": "16",
+          "label": "112 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q18",
+          "year": 112,
+          "number": "18",
+          "label": "112 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q03",
+          "year": 113,
+          "number": "3",
+          "label": "113 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q06",
+          "year": 113,
+          "number": "6",
+          "label": "113 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q17",
+          "year": 113,
+          "number": "17",
+          "label": "113 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q19",
+          "year": 113,
+          "number": "19",
+          "label": "113 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q07",
+          "year": 114,
+          "number": "7",
+          "label": "114 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q14",
+          "year": 114,
+          "number": "14",
+          "label": "114 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q16",
+          "year": 114,
+          "number": "16",
+          "label": "114 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q19",
+          "year": 114,
+          "number": "19",
+          "label": "114 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q20",
+          "year": 114,
+          "number": "20",
+          "label": "114 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q08",
+          "year": 115,
+          "number": "8",
+          "label": "115 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q13",
+          "year": 115,
+          "number": "13",
+          "label": "115 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q19",
+          "year": 115,
+          "number": "19",
+          "label": "115 學測・第 19 題"
+        }
+      ],
+      "file": "knowledge/geometry-2.md"
+    },
+    {
+      "id": "geometry-3",
+      "packId": "tw-gsat-math-b",
+      "subject": "math-b",
+      "title": "空間與視圖（含經緯度、圓錐截痕與單點透視）",
+      "category": "幾何與測量",
+      "topicIds": [
+        "geometry-3"
+      ],
+      "summary": "數 B 獨有特色單元！涵蓋空間坐標、球面經緯度與大圓航線、圓錐截痕（圓、橢圓、拋物線、雙曲線）及單點透視法。",
+      "questionCount": 13,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-math-b-111-q06",
+          "year": 111,
+          "number": "6",
+          "label": "111 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-math-b-111-q07",
+          "year": 111,
+          "number": "7",
+          "label": "111 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q05",
+          "year": 112,
+          "number": "5",
+          "label": "112 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q12",
+          "year": 112,
+          "number": "12",
+          "label": "112 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q16",
+          "year": 113,
+          "number": "16",
+          "label": "113 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q19",
+          "year": 113,
+          "number": "19",
+          "label": "113 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q20",
+          "year": 113,
+          "number": "20",
+          "label": "113 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q04",
+          "year": 114,
+          "number": "4",
+          "label": "114 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q07",
+          "year": 114,
+          "number": "7",
+          "label": "114 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q11",
+          "year": 114,
+          "number": "11",
+          "label": "114 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q16",
+          "year": 114,
+          "number": "16",
+          "label": "114 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q04",
+          "year": 115,
+          "number": "4",
+          "label": "115 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q17",
+          "year": 115,
+          "number": "17",
+          "label": "115 學測・第 17 題"
+        }
+      ],
+      "file": "knowledge/geometry-3.md"
+    },
+    {
+      "id": "geometry-4",
+      "packId": "tw-gsat-math-b",
+      "subject": "math-b",
+      "title": "向量與坐標",
+      "category": "幾何與測量",
+      "topicIds": [
+        "geometry-4"
+      ],
+      "summary": "涵蓋平面向量加減與係數積、坐標表示、分點公式、向量內積與夾角以及面積計算。",
+      "questionCount": 19,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-math-b-111-q04",
+          "year": 111,
+          "number": "4",
+          "label": "111 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-math-b-111-q11",
+          "year": 111,
+          "number": "11",
+          "label": "111 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-math-b-111-q14",
+          "year": 111,
+          "number": "14",
+          "label": "111 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q11",
+          "year": 112,
+          "number": "11",
+          "label": "112 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q12",
+          "year": 112,
+          "number": "12",
+          "label": "112 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q15",
+          "year": 112,
+          "number": "15",
+          "label": "112 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q18",
+          "year": 112,
+          "number": "18",
+          "label": "112 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q19",
+          "year": 112,
+          "number": "19",
+          "label": "112 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q20",
+          "year": 112,
+          "number": "20",
+          "label": "112 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q03",
+          "year": 113,
+          "number": "3",
+          "label": "113 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q04",
+          "year": 113,
+          "number": "4",
+          "label": "113 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q15",
+          "year": 113,
+          "number": "15",
+          "label": "113 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q16",
+          "year": 113,
+          "number": "16",
+          "label": "113 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q07",
+          "year": 114,
+          "number": "7",
+          "label": "114 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q09",
+          "year": 114,
+          "number": "9",
+          "label": "114 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q14",
+          "year": 114,
+          "number": "14",
+          "label": "114 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q03",
+          "year": 115,
+          "number": "3",
+          "label": "115 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q17",
+          "year": 115,
+          "number": "17",
+          "label": "115 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q20",
+          "year": 115,
+          "number": "20",
+          "label": "115 學測・第 20 題"
+        }
+      ],
+      "file": "knowledge/geometry-4.md"
+    },
+    {
+      "id": "data-1",
+      "packId": "tw-gsat-math-b",
+      "subject": "math-b",
+      "title": "排列組合",
+      "category": "資料與機率",
+      "topicIds": [
+        "data-1"
+      ],
+      "summary": "涵蓋計數原理、直線排列、組合計算、重複選取與生活中密碼／路線／分組計數問題。",
+      "questionCount": 13,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-math-b-111-q03",
+          "year": 111,
+          "number": "3",
+          "label": "111 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-math-b-111-q11",
+          "year": 111,
+          "number": "11",
+          "label": "111 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-math-b-111-q16",
+          "year": 111,
+          "number": "16",
+          "label": "111 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-math-b-111-q17",
+          "year": 111,
+          "number": "17",
+          "label": "111 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q14",
+          "year": 112,
+          "number": "14",
+          "label": "112 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q17",
+          "year": 112,
+          "number": "17",
+          "label": "112 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q01",
+          "year": 113,
+          "number": "1",
+          "label": "113 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q18",
+          "year": 113,
+          "number": "18",
+          "label": "113 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q04",
+          "year": 114,
+          "number": "4",
+          "label": "114 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q09",
+          "year": 114,
+          "number": "9",
+          "label": "114 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q15",
+          "year": 114,
+          "number": "15",
+          "label": "114 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q05",
+          "year": 115,
+          "number": "5",
+          "label": "115 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q14",
+          "year": 115,
+          "number": "14",
+          "label": "115 學測・第 14 題"
+        }
+      ],
+      "file": "knowledge/data-1.md"
+    },
+    {
+      "id": "data-2",
+      "packId": "tw-gsat-math-b",
+      "subject": "math-b",
+      "title": "機率與期望值",
+      "category": "資料與機率",
+      "topicIds": [
+        "data-2"
+      ],
+      "summary": "涵蓋古典機率、條件機率與貝氏推論、獨立事件、樹狀圖與遊戲／保險／抽獎期望值決策。",
+      "questionCount": 9,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-math-b-111-q15",
+          "year": 111,
+          "number": "15",
+          "label": "111 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-math-b-111-q16",
+          "year": 111,
+          "number": "16",
+          "label": "111 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q05",
+          "year": 112,
+          "number": "5",
+          "label": "112 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q12",
+          "year": 113,
+          "number": "12",
+          "label": "113 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q14",
+          "year": 113,
+          "number": "14",
+          "label": "113 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q04",
+          "year": 114,
+          "number": "4",
+          "label": "114 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q13",
+          "year": 114,
+          "number": "13",
+          "label": "114 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q07",
+          "year": 115,
+          "number": "7",
+          "label": "115 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q15",
+          "year": 115,
+          "number": "15",
+          "label": "115 學測・第 15 題"
+        }
+      ],
+      "file": "knowledge/data-2.md"
+    },
+    {
+      "id": "data-3",
+      "packId": "tw-gsat-math-b",
+      "subject": "math-b",
+      "title": "數據分析",
+      "category": "資料與機率",
+      "topicIds": [
+        "data-3"
+      ],
+      "summary": "涵蓋統計圖表判讀、平均數與中位數、四分位距與標準差、相關係數與迴歸直線預測。",
+      "questionCount": 5,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-math-b-111-q10",
+          "year": 111,
+          "number": "10",
+          "label": "111 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q11",
+          "year": 113,
+          "number": "11",
+          "label": "113 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q10",
+          "year": 114,
+          "number": "10",
+          "label": "114 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q01",
+          "year": 115,
+          "number": "1",
+          "label": "115 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q10",
+          "year": 115,
+          "number": "10",
+          "label": "115 學測・第 10 題"
+        }
+      ],
+      "file": "knowledge/data-3.md"
+    },
+    {
+      "id": "applications-1",
+      "packId": "tw-gsat-math-b",
+      "subject": "math-b",
+      "title": "矩陣與轉移",
+      "category": "數學應用",
+      "topicIds": [
+        "applications-1"
+      ],
+      "summary": "聚焦矩陣乘法意義、生活資料表運算、馬可夫鏈轉移矩陣與長期穩定分布。",
+      "questionCount": 6,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-math-b-111-q05",
+          "year": 111,
+          "number": "5",
+          "label": "111 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q02",
+          "year": 112,
+          "number": "2",
+          "label": "112 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q13",
+          "year": 113,
+          "number": "13",
+          "label": "113 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q02",
+          "year": 114,
+          "number": "2",
+          "label": "114 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q03",
+          "year": 115,
+          "number": "3",
+          "label": "115 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q20",
+          "year": 115,
+          "number": "20",
+          "label": "115 學測・第 20 題"
+        }
+      ],
+      "file": "knowledge/applications-1.md"
+    },
+    {
+      "id": "applications-2",
+      "packId": "tw-gsat-math-b",
+      "subject": "math-b",
+      "title": "週期性現象",
+      "category": "數學應用",
+      "topicIds": [
+        "applications-2"
+      ],
+      "summary": "數 B 特色單元：弧度制、正弦函數 $y = a\\sin(bx+c)+d$ 的圖形伸縮平移，應用於潮汐、摩天輪、氣溫與日照等週期模型。",
+      "questionCount": 10,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-math-b-111-q02",
+          "year": 111,
+          "number": "2",
+          "label": "111 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-math-b-111-q06",
+          "year": 111,
+          "number": "6",
+          "label": "111 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-math-b-111-q18",
+          "year": 111,
+          "number": "18",
+          "label": "111 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q08",
+          "year": 112,
+          "number": "8",
+          "label": "112 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-math-b-112-q10",
+          "year": 112,
+          "number": "10",
+          "label": "112 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-math-b-113-q10",
+          "year": 113,
+          "number": "10",
+          "label": "113 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q17",
+          "year": 114,
+          "number": "17",
+          "label": "114 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q19",
+          "year": 114,
+          "number": "19",
+          "label": "114 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-math-b-114-q20",
+          "year": 114,
+          "number": "20",
+          "label": "114 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-math-b-115-q08",
+          "year": 115,
+          "number": "8",
+          "label": "115 學測・第 8 題"
+        }
+      ],
+      "file": "knowledge/applications-2.md"
+    },
+    {
+      "id": "applications-3",
+      "packId": "tw-gsat-math-b",
+      "subject": "math-b",
+      "title": "金融與數學模型",
+      "category": "數學應用",
+      "topicIds": [
+        "applications-3"
+      ],
+      "summary": "數 B 特色單元：單利與複利、按月複利與有效年利率、定期定額儲蓄、本息平均攤還（房貸／分期付款）與實質成長率。",
+      "questionCount": 1,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-math-b-115-q02",
+          "year": 115,
+          "number": "2",
+          "label": "115 學測・第 2 題"
+        }
+      ],
+      "file": "knowledge/applications-3.md"
+    }
+  ],
+  "questionToConcepts": {
+    "tw-gsat-math-b-111-q01": [
+      "algebra-1"
+    ],
+    "tw-gsat-math-b-111-q02": [
+      "applications-2"
+    ],
+    "tw-gsat-math-b-111-q03": [
+      "data-1"
+    ],
+    "tw-gsat-math-b-111-q04": [
+      "geometry-4",
+      "algebra-1"
+    ],
+    "tw-gsat-math-b-111-q05": [
+      "applications-1"
+    ],
+    "tw-gsat-math-b-111-q06": [
+      "geometry-1",
+      "geometry-3",
+      "applications-2"
+    ],
+    "tw-gsat-math-b-111-q07": [
+      "geometry-1",
+      "geometry-3"
+    ],
+    "tw-gsat-math-b-111-q08": [
+      "geometry-1"
+    ],
+    "tw-gsat-math-b-111-q09": [
+      "geometry-1",
+      "algebra-2"
+    ],
+    "tw-gsat-math-b-111-q10": [
+      "data-3",
+      "algebra-4"
+    ],
+    "tw-gsat-math-b-111-q11": [
+      "geometry-4",
+      "data-1"
+    ],
+    "tw-gsat-math-b-111-q12": [
+      "algebra-4"
+    ],
+    "tw-gsat-math-b-111-q13": [
+      "algebra-1"
+    ],
+    "tw-gsat-math-b-111-q14": [
+      "geometry-1",
+      "geometry-2",
+      "geometry-4"
+    ],
+    "tw-gsat-math-b-111-q15": [
+      "data-2"
+    ],
+    "tw-gsat-math-b-111-q16": [
+      "data-2",
+      "data-1"
+    ],
+    "tw-gsat-math-b-111-q17": [
+      "geometry-1",
+      "data-1"
+    ],
+    "tw-gsat-math-b-111-q18": [
+      "applications-2"
+    ],
+    "tw-gsat-math-b-111-q19": [
+      "geometry-2"
+    ],
+    "tw-gsat-math-b-111-q20": [
+      "geometry-2"
+    ],
+    "tw-gsat-math-b-112-q01": [
+      "geometry-1"
+    ],
+    "tw-gsat-math-b-112-q02": [
+      "algebra-1",
+      "applications-1"
+    ],
+    "tw-gsat-math-b-112-q03": [
+      "geometry-2"
+    ],
+    "tw-gsat-math-b-112-q04": [
+      "algebra-1"
+    ],
+    "tw-gsat-math-b-112-q05": [
+      "data-2",
+      "geometry-3"
+    ],
+    "tw-gsat-math-b-112-q06": [
+      "algebra-2"
+    ],
+    "tw-gsat-math-b-112-q07": [
+      "geometry-1"
+    ],
+    "tw-gsat-math-b-112-q08": [
+      "applications-2"
+    ],
+    "tw-gsat-math-b-112-q09": [
+      "algebra-1"
+    ],
+    "tw-gsat-math-b-112-q10": [
+      "algebra-1",
+      "applications-2"
+    ],
+    "tw-gsat-math-b-112-q11": [
+      "geometry-1",
+      "geometry-4"
+    ],
+    "tw-gsat-math-b-112-q12": [
+      "geometry-1",
+      "geometry-3",
+      "geometry-4"
+    ],
+    "tw-gsat-math-b-112-q13": [
+      "algebra-1",
+      "algebra-4"
+    ],
+    "tw-gsat-math-b-112-q14": [
+      "algebra-3",
+      "data-1"
+    ],
+    "tw-gsat-math-b-112-q15": [
+      "geometry-4"
+    ],
+    "tw-gsat-math-b-112-q16": [
+      "geometry-2",
+      "geometry-1"
+    ],
+    "tw-gsat-math-b-112-q17": [
+      "geometry-1",
+      "data-1"
+    ],
+    "tw-gsat-math-b-112-q18": [
+      "geometry-4",
+      "geometry-2"
+    ],
+    "tw-gsat-math-b-112-q19": [
+      "geometry-1",
+      "geometry-4",
+      "algebra-4"
+    ],
+    "tw-gsat-math-b-112-q20": [
+      "geometry-1",
+      "geometry-4",
+      "algebra-4"
+    ],
+    "tw-gsat-math-b-113-q01": [
+      "data-1"
+    ],
+    "tw-gsat-math-b-113-q02": [
+      "algebra-1"
+    ],
+    "tw-gsat-math-b-113-q03": [
+      "geometry-4",
+      "geometry-1",
+      "geometry-2"
+    ],
+    "tw-gsat-math-b-113-q04": [
+      "geometry-4"
+    ],
+    "tw-gsat-math-b-113-q05": [
+      "algebra-1",
+      "algebra-2"
+    ],
+    "tw-gsat-math-b-113-q06": [
+      "geometry-2"
+    ],
+    "tw-gsat-math-b-113-q07": [
+      "algebra-1"
+    ],
+    "tw-gsat-math-b-113-q08": [
+      "algebra-3",
+      "algebra-1"
+    ],
+    "tw-gsat-math-b-113-q09": [
+      "algebra-2"
+    ],
+    "tw-gsat-math-b-113-q10": [
+      "applications-2",
+      "geometry-1"
+    ],
+    "tw-gsat-math-b-113-q11": [
+      "data-3"
+    ],
+    "tw-gsat-math-b-113-q12": [
+      "data-2"
+    ],
+    "tw-gsat-math-b-113-q13": [
+      "algebra-1",
+      "applications-1"
+    ],
+    "tw-gsat-math-b-113-q14": [
+      "data-2"
+    ],
+    "tw-gsat-math-b-113-q15": [
+      "geometry-4"
+    ],
+    "tw-gsat-math-b-113-q16": [
+      "geometry-4",
+      "geometry-1",
+      "geometry-3"
+    ],
+    "tw-gsat-math-b-113-q17": [
+      "geometry-2",
+      "algebra-3",
+      "geometry-1"
+    ],
+    "tw-gsat-math-b-113-q18": [
+      "data-1"
+    ],
+    "tw-gsat-math-b-113-q19": [
+      "geometry-2",
+      "geometry-3"
+    ],
+    "tw-gsat-math-b-113-q20": [
+      "geometry-3",
+      "algebra-2",
+      "algebra-4"
+    ],
+    "tw-gsat-math-b-114-q01": [
+      "algebra-1"
+    ],
+    "tw-gsat-math-b-114-q02": [
+      "applications-1"
+    ],
+    "tw-gsat-math-b-114-q03": [
+      "algebra-1"
+    ],
+    "tw-gsat-math-b-114-q04": [
+      "data-2",
+      "geometry-3",
+      "data-1"
+    ],
+    "tw-gsat-math-b-114-q05": [
+      "geometry-1"
+    ],
+    "tw-gsat-math-b-114-q06": [
+      "algebra-2"
+    ],
+    "tw-gsat-math-b-114-q07": [
+      "geometry-4",
+      "geometry-2",
+      "geometry-3"
+    ],
+    "tw-gsat-math-b-114-q08": [
+      "algebra-2",
+      "geometry-1"
+    ],
+    "tw-gsat-math-b-114-q09": [
+      "geometry-4",
+      "data-1"
+    ],
+    "tw-gsat-math-b-114-q10": [
+      "data-3"
+    ],
+    "tw-gsat-math-b-114-q11": [
+      "geometry-1",
+      "geometry-3"
+    ],
+    "tw-gsat-math-b-114-q12": [
+      "algebra-3"
+    ],
+    "tw-gsat-math-b-114-q13": [
+      "data-2"
+    ],
+    "tw-gsat-math-b-114-q14": [
+      "geometry-4",
+      "geometry-1",
+      "geometry-2"
+    ],
+    "tw-gsat-math-b-114-q15": [
+      "data-1"
+    ],
+    "tw-gsat-math-b-114-q16": [
+      "geometry-2",
+      "geometry-1",
+      "geometry-3"
+    ],
+    "tw-gsat-math-b-114-q17": [
+      "applications-2"
+    ],
+    "tw-gsat-math-b-114-q18": [
+      "algebra-1"
+    ],
+    "tw-gsat-math-b-114-q19": [
+      "geometry-2",
+      "applications-2"
+    ],
+    "tw-gsat-math-b-114-q20": [
+      "geometry-2",
+      "algebra-4",
+      "applications-2"
+    ],
+    "tw-gsat-math-b-115-q01": [
+      "data-3",
+      "algebra-4"
+    ],
+    "tw-gsat-math-b-115-q02": [
+      "algebra-1",
+      "applications-3"
+    ],
+    "tw-gsat-math-b-115-q03": [
+      "algebra-1",
+      "geometry-4",
+      "applications-1"
+    ],
+    "tw-gsat-math-b-115-q04": [
+      "geometry-1",
+      "geometry-3"
+    ],
+    "tw-gsat-math-b-115-q05": [
+      "data-1",
+      "algebra-3"
+    ],
+    "tw-gsat-math-b-115-q06": [
+      "geometry-1"
+    ],
+    "tw-gsat-math-b-115-q07": [
+      "data-2"
+    ],
+    "tw-gsat-math-b-115-q08": [
+      "geometry-2",
+      "applications-2"
+    ],
+    "tw-gsat-math-b-115-q09": [
+      "algebra-2",
+      "algebra-4"
+    ],
+    "tw-gsat-math-b-115-q10": [
+      "data-3",
+      "geometry-1"
+    ],
+    "tw-gsat-math-b-115-q11": [
+      "geometry-1"
+    ],
+    "tw-gsat-math-b-115-q12": [
+      "algebra-3"
+    ],
+    "tw-gsat-math-b-115-q13": [
+      "geometry-1",
+      "geometry-2"
+    ],
+    "tw-gsat-math-b-115-q14": [
+      "data-1"
+    ],
+    "tw-gsat-math-b-115-q15": [
+      "algebra-4",
+      "data-2"
+    ],
+    "tw-gsat-math-b-115-q16": [
+      "algebra-2"
+    ],
+    "tw-gsat-math-b-115-q17": [
+      "geometry-4",
+      "geometry-1",
+      "geometry-3"
+    ],
+    "tw-gsat-math-b-115-q18": [
+      "algebra-4"
+    ],
+    "tw-gsat-math-b-115-q19": [
+      "geometry-1",
+      "geometry-2"
+    ],
+    "tw-gsat-math-b-115-q20": [
+      "geometry-4",
+      "applications-1"
+    ]
+  }
+}

@@ -94,6 +94,7 @@ export type Question = {
   revision: number;
   subject: string;
   topics: string[];
+  concepts?: string[];
   source: Source;
   content: string;
   response: Response;

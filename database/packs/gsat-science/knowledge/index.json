@@ -1,0 +1,4519 @@
+{
+  "schemaVersion": 1,
+  "packId": "tw-gsat-science",
+  "subject": "science",
+  "conceptCount": 24,
+  "questionCount": 289,
+  "concepts": [
+    {
+      "id": "physics-1",
+      "packId": "tw-gsat-science",
+      "subject": "science",
+      "title": "運動與力",
+      "category": "物理",
+      "topicIds": [
+        "physics-1"
+      ],
+      "summary": "涵蓋直線運動圖形（$x$-$t$、$v$-$t$、$a$-$t$）、牛頓三大運動定律、摩擦力、彈力、圓周運動與萬有引力定律。",
+      "questionCount": 20,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-science-111-q02",
+          "year": 111,
+          "number": "2",
+          "label": "111 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q03",
+          "year": 111,
+          "number": "3",
+          "label": "111 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q37",
+          "year": 111,
+          "number": "37",
+          "label": "111 學測・第 37 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q58",
+          "year": 111,
+          "number": "58",
+          "label": "111 學測・第 58 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q33",
+          "year": 112,
+          "number": "33",
+          "label": "112 學測・第 33 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q35",
+          "year": 112,
+          "number": "35",
+          "label": "112 學測・第 35 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q37",
+          "year": 112,
+          "number": "37",
+          "label": "112 學測・第 37 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q43",
+          "year": 112,
+          "number": "43",
+          "label": "112 學測・第 43 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q55",
+          "year": 112,
+          "number": "55",
+          "label": "112 學測・第 55 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q24",
+          "year": 113,
+          "number": "24",
+          "label": "113 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q27",
+          "year": 113,
+          "number": "27",
+          "label": "113 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q44",
+          "year": 113,
+          "number": "44",
+          "label": "113 學測・第 44 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q19",
+          "year": 114,
+          "number": "19",
+          "label": "114 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q21",
+          "year": 114,
+          "number": "21",
+          "label": "114 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q23",
+          "year": 114,
+          "number": "23",
+          "label": "114 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q10",
+          "year": 115,
+          "number": "10",
+          "label": "115 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q11",
+          "year": 115,
+          "number": "11",
+          "label": "115 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q12",
+          "year": 115,
+          "number": "12",
+          "label": "115 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q40",
+          "year": 115,
+          "number": "40",
+          "label": "115 學測・第 40 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q52",
+          "year": 115,
+          "number": "52",
+          "label": "115 學測・第 52 題"
+        }
+      ],
+      "file": "knowledge/physics-1.md"
+    },
+    {
+      "id": "physics-2",
+      "packId": "tw-gsat-science",
+      "subject": "science",
+      "title": "能量與熱",
+      "category": "物理",
+      "topicIds": [
+        "physics-2"
+      ],
+      "summary": "涵蓋功與功率、動能與重力／彈性位能、力學能守恆、熱量計算與相變潛熱、熱平衡與能量轉換效率。",
+      "questionCount": 41,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-science-111-q05",
+          "year": 111,
+          "number": "5",
+          "label": "111 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q06",
+          "year": 111,
+          "number": "6",
+          "label": "111 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q07",
+          "year": 111,
+          "number": "7",
+          "label": "111 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q08",
+          "year": 111,
+          "number": "8",
+          "label": "111 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q21",
+          "year": 111,
+          "number": "21",
+          "label": "111 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q32",
+          "year": 111,
+          "number": "32",
+          "label": "111 學測・第 32 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q39",
+          "year": 111,
+          "number": "39",
+          "label": "111 學測・第 39 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q52",
+          "year": 111,
+          "number": "52",
+          "label": "111 學測・第 52 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q58",
+          "year": 111,
+          "number": "58",
+          "label": "111 學測・第 58 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q34",
+          "year": 112,
+          "number": "34",
+          "label": "112 學測・第 34 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q35",
+          "year": 112,
+          "number": "35",
+          "label": "112 學測・第 35 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q36",
+          "year": 112,
+          "number": "36",
+          "label": "112 學測・第 36 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q37",
+          "year": 112,
+          "number": "37",
+          "label": "112 學測・第 37 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q38",
+          "year": 112,
+          "number": "38",
+          "label": "112 學測・第 38 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q39",
+          "year": 112,
+          "number": "39",
+          "label": "112 學測・第 39 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q40",
+          "year": 112,
+          "number": "40",
+          "label": "112 學測・第 40 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q19",
+          "year": 113,
+          "number": "19",
+          "label": "113 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q22",
+          "year": 113,
+          "number": "22",
+          "label": "113 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q23",
+          "year": 113,
+          "number": "23",
+          "label": "113 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q24",
+          "year": 113,
+          "number": "24",
+          "label": "113 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q25",
+          "year": 113,
+          "number": "25",
+          "label": "113 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q02",
+          "year": 114,
+          "number": "2",
+          "label": "114 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q13",
+          "year": 114,
+          "number": "13",
+          "label": "114 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q19",
+          "year": 114,
+          "number": "19",
+          "label": "114 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q20",
+          "year": 114,
+          "number": "20",
+          "label": "114 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q21",
+          "year": 114,
+          "number": "21",
+          "label": "114 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q24",
+          "year": 114,
+          "number": "24",
+          "label": "114 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q27",
+          "year": 114,
+          "number": "27",
+          "label": "114 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q47",
+          "year": 114,
+          "number": "47",
+          "label": "114 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q50",
+          "year": 114,
+          "number": "50",
+          "label": "114 學測・第 50 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q51",
+          "year": 114,
+          "number": "51",
+          "label": "114 學測・第 51 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q52",
+          "year": 114,
+          "number": "52",
+          "label": "114 學測・第 52 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q57",
+          "year": 114,
+          "number": "57",
+          "label": "114 學測・第 57 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q12",
+          "year": 115,
+          "number": "12",
+          "label": "115 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q17",
+          "year": 115,
+          "number": "17",
+          "label": "115 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q18",
+          "year": 115,
+          "number": "18",
+          "label": "115 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q20",
+          "year": 115,
+          "number": "20",
+          "label": "115 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q47",
+          "year": 115,
+          "number": "47",
+          "label": "115 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q48",
+          "year": 115,
+          "number": "48",
+          "label": "115 學測・第 48 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q51",
+          "year": 115,
+          "number": "51",
+          "label": "115 學測・第 51 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q52",
+          "year": 115,
+          "number": "52",
+          "label": "115 學測・第 52 題"
+        }
+      ],
+      "file": "knowledge/physics-2.md"
+    },
+    {
+      "id": "physics-3",
+      "packId": "tw-gsat-science",
+      "subject": "science",
+      "title": "波動與光",
+      "category": "物理",
+      "topicIds": [
+        "physics-3"
+      ],
+      "summary": "涵蓋橫波與縱波、波速公式、反射與折射（司乃耳定律）、全反射、干涉繞射、都卜勒效應以及電磁波譜。",
+      "questionCount": 26,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-science-111-q31",
+          "year": 111,
+          "number": "31",
+          "label": "111 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q49",
+          "year": 111,
+          "number": "49",
+          "label": "111 學測・第 49 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q50",
+          "year": 111,
+          "number": "50",
+          "label": "111 學測・第 50 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q51",
+          "year": 111,
+          "number": "51",
+          "label": "111 學測・第 51 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q53",
+          "year": 111,
+          "number": "53",
+          "label": "111 學測・第 53 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q54",
+          "year": 111,
+          "number": "54",
+          "label": "111 學測・第 54 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q30",
+          "year": 112,
+          "number": "30",
+          "label": "112 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q31",
+          "year": 112,
+          "number": "31",
+          "label": "112 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q32",
+          "year": 112,
+          "number": "32",
+          "label": "112 學測・第 32 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q48",
+          "year": 112,
+          "number": "48",
+          "label": "112 學測・第 48 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q21",
+          "year": 113,
+          "number": "21",
+          "label": "113 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q22",
+          "year": 113,
+          "number": "22",
+          "label": "113 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q54",
+          "year": 113,
+          "number": "54",
+          "label": "113 學測・第 54 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q11",
+          "year": 114,
+          "number": "11",
+          "label": "114 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q18",
+          "year": 114,
+          "number": "18",
+          "label": "114 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q22",
+          "year": 114,
+          "number": "22",
+          "label": "114 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q23",
+          "year": 114,
+          "number": "23",
+          "label": "114 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q25",
+          "year": 114,
+          "number": "25",
+          "label": "114 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q50",
+          "year": 114,
+          "number": "50",
+          "label": "114 學測・第 50 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q51",
+          "year": 114,
+          "number": "51",
+          "label": "114 學測・第 51 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q01",
+          "year": 115,
+          "number": "1",
+          "label": "115 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q03",
+          "year": 115,
+          "number": "3",
+          "label": "115 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q13",
+          "year": 115,
+          "number": "13",
+          "label": "115 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q47",
+          "year": 115,
+          "number": "47",
+          "label": "115 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q48",
+          "year": 115,
+          "number": "48",
+          "label": "115 學測・第 48 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q49",
+          "year": 115,
+          "number": "49",
+          "label": "115 學測・第 49 題"
+        }
+      ],
+      "file": "knowledge/physics-3.md"
+    },
+    {
+      "id": "physics-4",
+      "packId": "tw-gsat-science",
+      "subject": "science",
+      "title": "電磁作用",
+      "category": "物理",
+      "topicIds": [
+        "physics-4"
+      ],
+      "summary": "包含庫侖靜電力、歐姆定律與電功率、電流磁效應（安培右手定則）、載流導線受磁力（右手開掌定則）與電磁感應（法拉第與冷次定律）。",
+      "questionCount": 30,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-science-111-q04",
+          "year": 111,
+          "number": "4",
+          "label": "111 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q06",
+          "year": 111,
+          "number": "6",
+          "label": "111 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q53",
+          "year": 111,
+          "number": "53",
+          "label": "111 學測・第 53 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q59",
+          "year": 111,
+          "number": "59",
+          "label": "111 學測・第 59 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q60",
+          "year": 111,
+          "number": "60",
+          "label": "111 學測・第 60 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q28",
+          "year": 112,
+          "number": "28",
+          "label": "112 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q30",
+          "year": 112,
+          "number": "30",
+          "label": "112 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q34",
+          "year": 112,
+          "number": "34",
+          "label": "112 學測・第 34 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q38",
+          "year": 112,
+          "number": "38",
+          "label": "112 學測・第 38 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q43",
+          "year": 112,
+          "number": "43",
+          "label": "112 學測・第 43 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q20",
+          "year": 113,
+          "number": "20",
+          "label": "113 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q43",
+          "year": 113,
+          "number": "43",
+          "label": "113 學測・第 43 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q44",
+          "year": 113,
+          "number": "44",
+          "label": "113 學測・第 44 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q45",
+          "year": 113,
+          "number": "45",
+          "label": "113 學測・第 45 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q46",
+          "year": 113,
+          "number": "46",
+          "label": "113 學測・第 46 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q54",
+          "year": 113,
+          "number": "54",
+          "label": "113 學測・第 54 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q11",
+          "year": 114,
+          "number": "11",
+          "label": "114 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q23",
+          "year": 114,
+          "number": "23",
+          "label": "114 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q26",
+          "year": 114,
+          "number": "26",
+          "label": "114 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q27",
+          "year": 114,
+          "number": "27",
+          "label": "114 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q48",
+          "year": 114,
+          "number": "48",
+          "label": "114 學測・第 48 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q49",
+          "year": 114,
+          "number": "49",
+          "label": "114 學測・第 49 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q01",
+          "year": 115,
+          "number": "1",
+          "label": "115 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q03",
+          "year": 115,
+          "number": "3",
+          "label": "115 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q14",
+          "year": 115,
+          "number": "14",
+          "label": "115 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q15",
+          "year": 115,
+          "number": "15",
+          "label": "115 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q16",
+          "year": 115,
+          "number": "16",
+          "label": "115 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q18",
+          "year": 115,
+          "number": "18",
+          "label": "115 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q52",
+          "year": 115,
+          "number": "52",
+          "label": "115 學測・第 52 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q53",
+          "year": 115,
+          "number": "53",
+          "label": "115 學測・第 53 題"
+        }
+      ],
+      "file": "knowledge/physics-4.md"
+    },
+    {
+      "id": "physics-5",
+      "packId": "tw-gsat-science",
+      "subject": "science",
+      "title": "量子與原子核",
+      "category": "物理",
+      "topicIds": [
+        "physics-5"
+      ],
+      "summary": "涵蓋光電效應、光子能量量子化、波耳氫原子能階與光譜、物質波（波粒二象性）、基本作用力與核反應（核分裂、核融合、質能互換）。",
+      "questionCount": 22,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-science-111-q04",
+          "year": 111,
+          "number": "4",
+          "label": "111 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q09",
+          "year": 111,
+          "number": "9",
+          "label": "111 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q44",
+          "year": 111,
+          "number": "44",
+          "label": "111 學測・第 44 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q28",
+          "year": 112,
+          "number": "28",
+          "label": "112 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q29",
+          "year": 112,
+          "number": "29",
+          "label": "112 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q31",
+          "year": 112,
+          "number": "31",
+          "label": "112 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q34",
+          "year": 112,
+          "number": "34",
+          "label": "112 學測・第 34 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q51",
+          "year": 112,
+          "number": "51",
+          "label": "112 學測・第 51 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q52",
+          "year": 112,
+          "number": "52",
+          "label": "112 學測・第 52 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q19",
+          "year": 113,
+          "number": "19",
+          "label": "113 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q20",
+          "year": 113,
+          "number": "20",
+          "label": "113 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q22",
+          "year": 113,
+          "number": "22",
+          "label": "113 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q24",
+          "year": 114,
+          "number": "24",
+          "label": "114 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q25",
+          "year": 114,
+          "number": "25",
+          "label": "114 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q26",
+          "year": 114,
+          "number": "26",
+          "label": "114 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q50",
+          "year": 114,
+          "number": "50",
+          "label": "114 學測・第 50 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q51",
+          "year": 114,
+          "number": "51",
+          "label": "114 學測・第 51 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q14",
+          "year": 115,
+          "number": "14",
+          "label": "115 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q16",
+          "year": 115,
+          "number": "16",
+          "label": "115 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q18",
+          "year": 115,
+          "number": "18",
+          "label": "115 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q47",
+          "year": 115,
+          "number": "47",
+          "label": "115 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q48",
+          "year": 115,
+          "number": "48",
+          "label": "115 學測・第 48 題"
+        }
+      ],
+      "file": "knowledge/physics-5.md"
+    },
+    {
+      "id": "physics-6",
+      "packId": "tw-gsat-science",
+      "subject": "science",
+      "title": "物理科學探究與實作",
+      "category": "物理",
+      "topicIds": [
+        "physics-6"
+      ],
+      "summary": "聚焦變因控制（操縱／應變／控制變因）、SI 基本單位與因次分析、誤差與有效數字、實驗圖表線性化與推論判讀。",
+      "questionCount": 13,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-science-111-q37",
+          "year": 111,
+          "number": "37",
+          "label": "111 學測・第 37 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q56",
+          "year": 111,
+          "number": "56",
+          "label": "111 學測・第 56 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q60",
+          "year": 111,
+          "number": "60",
+          "label": "111 學測・第 60 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q10",
+          "year": 112,
+          "number": "10",
+          "label": "112 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q33",
+          "year": 112,
+          "number": "33",
+          "label": "112 學測・第 33 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q40",
+          "year": 112,
+          "number": "40",
+          "label": "112 學測・第 40 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q47",
+          "year": 112,
+          "number": "47",
+          "label": "112 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q48",
+          "year": 112,
+          "number": "48",
+          "label": "112 學測・第 48 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q43",
+          "year": 113,
+          "number": "43",
+          "label": "113 學測・第 43 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q27",
+          "year": 114,
+          "number": "27",
+          "label": "114 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q37",
+          "year": 114,
+          "number": "37",
+          "label": "114 學測・第 37 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q47",
+          "year": 114,
+          "number": "47",
+          "label": "114 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q15",
+          "year": 115,
+          "number": "15",
+          "label": "115 學測・第 15 題"
+        }
+      ],
+      "file": "knowledge/physics-6.md"
+    },
+    {
+      "id": "chemistry-1",
+      "packId": "tw-gsat-science",
+      "subject": "science",
+      "title": "物質組成與分離",
+      "category": "化學",
+      "topicIds": [
+        "chemistry-1"
+      ],
+      "summary": "涵蓋純物質與混合物、元素與化合物、同素異形體、混合物分離法（過濾、結晶、蒸餾、萃取、層析）及定比／倍比定律。",
+      "questionCount": 10,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-science-111-q11",
+          "year": 111,
+          "number": "11",
+          "label": "111 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q20",
+          "year": 112,
+          "number": "20",
+          "label": "112 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q21",
+          "year": 112,
+          "number": "21",
+          "label": "112 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q25",
+          "year": 112,
+          "number": "25",
+          "label": "112 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q18",
+          "year": 113,
+          "number": "18",
+          "label": "113 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q28",
+          "year": 114,
+          "number": "28",
+          "label": "114 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q29",
+          "year": 114,
+          "number": "29",
+          "label": "114 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q30",
+          "year": 114,
+          "number": "30",
+          "label": "114 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q25",
+          "year": 115,
+          "number": "25",
+          "label": "115 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q33",
+          "year": 115,
+          "number": "33",
+          "label": "115 學測・第 33 題"
+        }
+      ],
+      "file": "knowledge/chemistry-1.md"
+    },
+    {
+      "id": "chemistry-2",
+      "packId": "tw-gsat-science",
+      "subject": "science",
+      "title": "原子結構、週期表與化學鍵",
+      "category": "化學",
+      "topicIds": [
+        "chemistry-2"
+      ],
+      "summary": "涵蓋原子序與質量數、電子組態與價電子、元素週期律（半徑、金屬性）、離子鍵／共價鍵／金屬鍵、八隅體規則與分子形狀極性。",
+      "questionCount": 15,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-science-111-q10",
+          "year": 111,
+          "number": "10",
+          "label": "111 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q16",
+          "year": 111,
+          "number": "16",
+          "label": "111 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q17",
+          "year": 111,
+          "number": "17",
+          "label": "111 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q23",
+          "year": 112,
+          "number": "23",
+          "label": "112 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q24",
+          "year": 112,
+          "number": "24",
+          "label": "112 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q27",
+          "year": 112,
+          "number": "27",
+          "label": "112 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q11",
+          "year": 113,
+          "number": "11",
+          "label": "113 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q47",
+          "year": 113,
+          "number": "47",
+          "label": "113 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q32",
+          "year": 114,
+          "number": "32",
+          "label": "114 學測・第 32 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q52",
+          "year": 114,
+          "number": "52",
+          "label": "114 學測・第 52 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q23",
+          "year": 115,
+          "number": "23",
+          "label": "115 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q24",
+          "year": 115,
+          "number": "24",
+          "label": "115 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q26",
+          "year": 115,
+          "number": "26",
+          "label": "115 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q42",
+          "year": 115,
+          "number": "42",
+          "label": "115 學測・第 42 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q43",
+          "year": 115,
+          "number": "43",
+          "label": "115 學測・第 43 題"
+        }
+      ],
+      "file": "knowledge/chemistry-2.md"
+    },
+    {
+      "id": "chemistry-3",
+      "packId": "tw-gsat-science",
+      "subject": "science",
+      "title": "化學反應、計量與反應熱",
+      "category": "化學",
+      "topicIds": [
+        "chemistry-3"
+      ],
+      "summary": "涵蓋莫耳概念與亞佛加厥數、反應式平衡、限量試劑與產率計算、氣體體積定律以及吸熱／放熱反應與赫斯定律。",
+      "questionCount": 34,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-science-111-q12",
+          "year": 111,
+          "number": "12",
+          "label": "111 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q13",
+          "year": 111,
+          "number": "13",
+          "label": "111 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q14",
+          "year": 111,
+          "number": "14",
+          "label": "111 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q15",
+          "year": 111,
+          "number": "15",
+          "label": "111 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q58",
+          "year": 111,
+          "number": "58",
+          "label": "111 學測・第 58 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q20",
+          "year": 112,
+          "number": "20",
+          "label": "112 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q22",
+          "year": 112,
+          "number": "22",
+          "label": "112 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q24",
+          "year": 112,
+          "number": "24",
+          "label": "112 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q25",
+          "year": 112,
+          "number": "25",
+          "label": "112 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q26",
+          "year": 112,
+          "number": "26",
+          "label": "112 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q47",
+          "year": 112,
+          "number": "47",
+          "label": "112 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q60",
+          "year": 112,
+          "number": "60",
+          "label": "112 學測・第 60 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q10",
+          "year": 113,
+          "number": "10",
+          "label": "113 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q13",
+          "year": 113,
+          "number": "13",
+          "label": "113 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q14",
+          "year": 113,
+          "number": "14",
+          "label": "113 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q15",
+          "year": 113,
+          "number": "15",
+          "label": "113 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q16",
+          "year": 113,
+          "number": "16",
+          "label": "113 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q48",
+          "year": 113,
+          "number": "48",
+          "label": "113 學測・第 48 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q49",
+          "year": 113,
+          "number": "49",
+          "label": "113 學測・第 49 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q51",
+          "year": 113,
+          "number": "51",
+          "label": "113 學測・第 51 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q31",
+          "year": 114,
+          "number": "31",
+          "label": "114 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q36",
+          "year": 114,
+          "number": "36",
+          "label": "114 學測・第 36 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q53",
+          "year": 114,
+          "number": "53",
+          "label": "114 學測・第 53 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q54",
+          "year": 114,
+          "number": "54",
+          "label": "114 學測・第 54 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q55",
+          "year": 114,
+          "number": "55",
+          "label": "114 學測・第 55 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q56",
+          "year": 114,
+          "number": "56",
+          "label": "114 學測・第 56 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q57",
+          "year": 114,
+          "number": "57",
+          "label": "114 學測・第 57 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q20",
+          "year": 115,
+          "number": "20",
+          "label": "115 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q22",
+          "year": 115,
+          "number": "22",
+          "label": "115 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q27",
+          "year": 115,
+          "number": "27",
+          "label": "115 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q41",
+          "year": 115,
+          "number": "41",
+          "label": "115 學測・第 41 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q43",
+          "year": 115,
+          "number": "43",
+          "label": "115 學測・第 43 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q45",
+          "year": 115,
+          "number": "45",
+          "label": "115 學測・第 45 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q46",
+          "year": 115,
+          "number": "46",
+          "label": "115 學測・第 46 題"
+        }
+      ],
+      "file": "knowledge/chemistry-3.md"
+    },
+    {
+      "id": "chemistry-4",
+      "packId": "tw-gsat-science",
+      "subject": "science",
+      "title": "溶液、溶解度與酸鹼反應",
+      "category": "化學",
+      "topicIds": [
+        "chemistry-4"
+      ],
+      "summary": "涵蓋重量百分率、體積莫耳濃度、ppm 與稀釋公式、電解質解離、酸鹼定義、pH 值計算與酸鹼中和滴定。",
+      "questionCount": 33,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-science-111-q08",
+          "year": 111,
+          "number": "8",
+          "label": "111 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q13",
+          "year": 111,
+          "number": "13",
+          "label": "111 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q15",
+          "year": 111,
+          "number": "15",
+          "label": "111 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q17",
+          "year": 111,
+          "number": "17",
+          "label": "111 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q18",
+          "year": 111,
+          "number": "18",
+          "label": "111 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q38",
+          "year": 111,
+          "number": "38",
+          "label": "111 學測・第 38 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q55",
+          "year": 111,
+          "number": "55",
+          "label": "111 學測・第 55 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q57",
+          "year": 111,
+          "number": "57",
+          "label": "111 學測・第 57 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q19",
+          "year": 112,
+          "number": "19",
+          "label": "112 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q20",
+          "year": 112,
+          "number": "20",
+          "label": "112 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q24",
+          "year": 112,
+          "number": "24",
+          "label": "112 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q27",
+          "year": 112,
+          "number": "27",
+          "label": "112 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q45",
+          "year": 112,
+          "number": "45",
+          "label": "112 學測・第 45 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q46",
+          "year": 112,
+          "number": "46",
+          "label": "112 學測・第 46 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q53",
+          "year": 112,
+          "number": "53",
+          "label": "112 學測・第 53 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q54",
+          "year": 112,
+          "number": "54",
+          "label": "112 學測・第 54 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q60",
+          "year": 112,
+          "number": "60",
+          "label": "112 學測・第 60 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q11",
+          "year": 113,
+          "number": "11",
+          "label": "113 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q12",
+          "year": 113,
+          "number": "12",
+          "label": "113 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q18",
+          "year": 113,
+          "number": "18",
+          "label": "113 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q48",
+          "year": 113,
+          "number": "48",
+          "label": "113 學測・第 48 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q51",
+          "year": 113,
+          "number": "51",
+          "label": "113 學測・第 51 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q28",
+          "year": 114,
+          "number": "28",
+          "label": "114 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q29",
+          "year": 114,
+          "number": "29",
+          "label": "114 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q30",
+          "year": 114,
+          "number": "30",
+          "label": "114 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q31",
+          "year": 114,
+          "number": "31",
+          "label": "114 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q34",
+          "year": 114,
+          "number": "34",
+          "label": "114 學測・第 34 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q35",
+          "year": 114,
+          "number": "35",
+          "label": "114 學測・第 35 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q19",
+          "year": 115,
+          "number": "19",
+          "label": "115 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q21",
+          "year": 115,
+          "number": "21",
+          "label": "115 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q24",
+          "year": 115,
+          "number": "24",
+          "label": "115 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q26",
+          "year": 115,
+          "number": "26",
+          "label": "115 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q44",
+          "year": 115,
+          "number": "44",
+          "label": "115 學測・第 44 題"
+        }
+      ],
+      "file": "knowledge/chemistry-4.md"
+    },
+    {
+      "id": "chemistry-5",
+      "packId": "tw-gsat-science",
+      "subject": "science",
+      "title": "氧化還原反應與電化學",
+      "category": "化學",
+      "topicIds": [
+        "chemistry-5"
+      ],
+      "summary": "涵蓋氧化數規則、氧化劑與還原劑判定、金屬活性順序、常見電池（伏打電池、乾電池、鋰電池）與電解應用。",
+      "questionCount": 15,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-science-111-q37",
+          "year": 111,
+          "number": "37",
+          "label": "111 學測・第 37 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q57",
+          "year": 111,
+          "number": "57",
+          "label": "111 學測・第 57 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q22",
+          "year": 112,
+          "number": "22",
+          "label": "112 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q27",
+          "year": 112,
+          "number": "27",
+          "label": "112 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q10",
+          "year": 113,
+          "number": "10",
+          "label": "113 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q12",
+          "year": 113,
+          "number": "12",
+          "label": "113 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q18",
+          "year": 113,
+          "number": "18",
+          "label": "113 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q50",
+          "year": 113,
+          "number": "50",
+          "label": "113 學測・第 50 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q31",
+          "year": 114,
+          "number": "31",
+          "label": "114 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q34",
+          "year": 114,
+          "number": "34",
+          "label": "114 學測・第 34 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q35",
+          "year": 114,
+          "number": "35",
+          "label": "114 學測・第 35 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q52",
+          "year": 114,
+          "number": "52",
+          "label": "114 學測・第 52 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q53",
+          "year": 114,
+          "number": "53",
+          "label": "114 學測・第 53 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q19",
+          "year": 115,
+          "number": "19",
+          "label": "115 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q27",
+          "year": 115,
+          "number": "27",
+          "label": "115 學測・第 27 題"
+        }
+      ],
+      "file": "knowledge/chemistry-5.md"
+    },
+    {
+      "id": "chemistry-6",
+      "packId": "tw-gsat-science",
+      "subject": "science",
+      "title": "有機化合物與生活材料",
+      "category": "化學",
+      "topicIds": [
+        "chemistry-6"
+      ],
+      "summary": "涵蓋烷烯炔與芳香烴、常見官能基（醇、醚、醛、酮、羧酸、酯、胺、醯胺）、同分異構物、聚合物（塑膠與生物巨分子）及綠色化學。",
+      "questionCount": 19,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-science-111-q12",
+          "year": 111,
+          "number": "12",
+          "label": "111 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q14",
+          "year": 111,
+          "number": "14",
+          "label": "111 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q18",
+          "year": 111,
+          "number": "18",
+          "label": "111 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q56",
+          "year": 111,
+          "number": "56",
+          "label": "111 學測・第 56 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q19",
+          "year": 112,
+          "number": "19",
+          "label": "112 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q23",
+          "year": 112,
+          "number": "23",
+          "label": "112 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q58",
+          "year": 112,
+          "number": "58",
+          "label": "112 學測・第 58 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q59",
+          "year": 112,
+          "number": "59",
+          "label": "112 學測・第 59 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q10",
+          "year": 113,
+          "number": "10",
+          "label": "113 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q17",
+          "year": 113,
+          "number": "17",
+          "label": "113 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q02",
+          "year": 114,
+          "number": "2",
+          "label": "114 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q28",
+          "year": 114,
+          "number": "28",
+          "label": "114 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q33",
+          "year": 114,
+          "number": "33",
+          "label": "114 學測・第 33 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q56",
+          "year": 114,
+          "number": "56",
+          "label": "114 學測・第 56 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q57",
+          "year": 114,
+          "number": "57",
+          "label": "114 學測・第 57 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q26",
+          "year": 115,
+          "number": "26",
+          "label": "115 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q33",
+          "year": 115,
+          "number": "33",
+          "label": "115 學測・第 33 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q42",
+          "year": 115,
+          "number": "42",
+          "label": "115 學測・第 42 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q43",
+          "year": 115,
+          "number": "43",
+          "label": "115 學測・第 43 題"
+        }
+      ],
+      "file": "knowledge/chemistry-6.md"
+    },
+    {
+      "id": "chemistry-7",
+      "packId": "tw-gsat-science",
+      "subject": "science",
+      "title": "化學實驗與分析探究",
+      "category": "化學",
+      "topicIds": [
+        "chemistry-7"
+      ],
+      "summary": "涵蓋常見器材操作規範、滴定與氣體收集、沉澱檢驗與定性分析、實驗數據解讀與誤差來源評估。",
+      "questionCount": 9,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-science-111-q13",
+          "year": 111,
+          "number": "13",
+          "label": "111 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q19",
+          "year": 112,
+          "number": "19",
+          "label": "112 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q13",
+          "year": 113,
+          "number": "13",
+          "label": "113 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q15",
+          "year": 113,
+          "number": "15",
+          "label": "113 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q16",
+          "year": 113,
+          "number": "16",
+          "label": "113 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q29",
+          "year": 114,
+          "number": "29",
+          "label": "114 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q21",
+          "year": 115,
+          "number": "21",
+          "label": "115 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q25",
+          "year": 115,
+          "number": "25",
+          "label": "115 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q44",
+          "year": 115,
+          "number": "44",
+          "label": "115 學測・第 44 題"
+        }
+      ],
+      "file": "knowledge/chemistry-7.md"
+    },
+    {
+      "id": "biology-1",
+      "packId": "tw-gsat-science",
+      "subject": "science",
+      "title": "細胞構造與功能",
+      "category": "生物",
+      "topicIds": [
+        "biology-1"
+      ],
+      "summary": "涵蓋原核與真核細胞比較、胞器結構與功能、細胞膜流動鑲嵌模型、物質進出細胞方式、酵素特性及光合／呼吸作用能量代謝。",
+      "questionCount": 28,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-science-111-q18",
+          "year": 111,
+          "number": "18",
+          "label": "111 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q19",
+          "year": 111,
+          "number": "19",
+          "label": "111 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q20",
+          "year": 111,
+          "number": "20",
+          "label": "111 學測・第 20 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q21",
+          "year": 111,
+          "number": "21",
+          "label": "111 學測・第 21 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q54",
+          "year": 111,
+          "number": "54",
+          "label": "111 學測・第 54 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q05",
+          "year": 112,
+          "number": "5",
+          "label": "112 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q11",
+          "year": 112,
+          "number": "11",
+          "label": "112 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q12",
+          "year": 112,
+          "number": "12",
+          "label": "112 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q13",
+          "year": 112,
+          "number": "13",
+          "label": "112 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q14",
+          "year": 112,
+          "number": "14",
+          "label": "112 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q01",
+          "year": 113,
+          "number": "1",
+          "label": "113 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q02",
+          "year": 113,
+          "number": "2",
+          "label": "113 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q03",
+          "year": 113,
+          "number": "3",
+          "label": "113 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q39",
+          "year": 113,
+          "number": "39",
+          "label": "113 學測・第 39 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q40",
+          "year": 113,
+          "number": "40",
+          "label": "113 學測・第 40 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q42",
+          "year": 113,
+          "number": "42",
+          "label": "113 學測・第 42 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q43",
+          "year": 113,
+          "number": "43",
+          "label": "113 學測・第 43 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q53",
+          "year": 113,
+          "number": "53",
+          "label": "113 學測・第 53 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q01",
+          "year": 114,
+          "number": "1",
+          "label": "114 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q02",
+          "year": 114,
+          "number": "2",
+          "label": "114 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q03",
+          "year": 114,
+          "number": "3",
+          "label": "114 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q05",
+          "year": 114,
+          "number": "5",
+          "label": "114 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q43",
+          "year": 114,
+          "number": "43",
+          "label": "114 學測・第 43 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q28",
+          "year": 115,
+          "number": "28",
+          "label": "115 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q29",
+          "year": 115,
+          "number": "29",
+          "label": "115 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q30",
+          "year": 115,
+          "number": "30",
+          "label": "115 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q32",
+          "year": 115,
+          "number": "32",
+          "label": "115 學測・第 32 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q41",
+          "year": 115,
+          "number": "41",
+          "label": "115 學測・第 41 題"
+        }
+      ],
+      "file": "knowledge/biology-1.md"
+    },
+    {
+      "id": "biology-2",
+      "packId": "tw-gsat-science",
+      "subject": "science",
+      "title": "遺傳與基因表現",
+      "category": "生物",
+      "topicIds": [
+        "biology-2"
+      ],
+      "summary": "涵蓋有絲分裂與減數分裂、孟德爾遺傳法則、性聯遺傳與系譜圖分析、DNA 複製、轉錄與轉譯（中心法則）及突變。",
+      "questionCount": 39,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-science-111-q19",
+          "year": 111,
+          "number": "19",
+          "label": "111 學測・第 19 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q22",
+          "year": 111,
+          "number": "22",
+          "label": "111 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q23",
+          "year": 111,
+          "number": "23",
+          "label": "111 學測・第 23 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q24",
+          "year": 111,
+          "number": "24",
+          "label": "111 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q25",
+          "year": 111,
+          "number": "25",
+          "label": "111 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q27",
+          "year": 111,
+          "number": "27",
+          "label": "111 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q46",
+          "year": 111,
+          "number": "46",
+          "label": "111 學測・第 46 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q47",
+          "year": 111,
+          "number": "47",
+          "label": "111 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q10",
+          "year": 112,
+          "number": "10",
+          "label": "112 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q11",
+          "year": 112,
+          "number": "11",
+          "label": "112 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q12",
+          "year": 112,
+          "number": "12",
+          "label": "112 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q15",
+          "year": 112,
+          "number": "15",
+          "label": "112 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q18",
+          "year": 112,
+          "number": "18",
+          "label": "112 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q48",
+          "year": 112,
+          "number": "48",
+          "label": "112 學測・第 48 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q49",
+          "year": 112,
+          "number": "49",
+          "label": "112 學測・第 49 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q50",
+          "year": 112,
+          "number": "50",
+          "label": "112 學測・第 50 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q56",
+          "year": 112,
+          "number": "56",
+          "label": "112 學測・第 56 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q59",
+          "year": 112,
+          "number": "59",
+          "label": "112 學測・第 59 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q04",
+          "year": 113,
+          "number": "4",
+          "label": "113 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q05",
+          "year": 113,
+          "number": "5",
+          "label": "113 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q06",
+          "year": 113,
+          "number": "6",
+          "label": "113 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q07",
+          "year": 113,
+          "number": "7",
+          "label": "113 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q37",
+          "year": 113,
+          "number": "37",
+          "label": "113 學測・第 37 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q38",
+          "year": 113,
+          "number": "38",
+          "label": "113 學測・第 38 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q01",
+          "year": 114,
+          "number": "1",
+          "label": "114 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q04",
+          "year": 114,
+          "number": "4",
+          "label": "114 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q05",
+          "year": 114,
+          "number": "5",
+          "label": "114 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q06",
+          "year": 114,
+          "number": "6",
+          "label": "114 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q09",
+          "year": 114,
+          "number": "9",
+          "label": "114 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q33",
+          "year": 114,
+          "number": "33",
+          "label": "114 學測・第 33 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q38",
+          "year": 114,
+          "number": "38",
+          "label": "114 學測・第 38 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q39",
+          "year": 114,
+          "number": "39",
+          "label": "114 學測・第 39 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q28",
+          "year": 115,
+          "number": "28",
+          "label": "115 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q31",
+          "year": 115,
+          "number": "31",
+          "label": "115 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q33",
+          "year": 115,
+          "number": "33",
+          "label": "115 學測・第 33 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q36",
+          "year": 115,
+          "number": "36",
+          "label": "115 學測・第 36 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q37",
+          "year": 115,
+          "number": "37",
+          "label": "115 學測・第 37 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q38",
+          "year": 115,
+          "number": "38",
+          "label": "115 學測・第 38 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q39",
+          "year": 115,
+          "number": "39",
+          "label": "115 學測・第 39 題"
+        }
+      ],
+      "file": "knowledge/biology-2.md"
+    },
+    {
+      "id": "biology-3",
+      "packId": "tw-gsat-science",
+      "subject": "science",
+      "title": "演化與生物分類",
+      "category": "生物",
+      "topicIds": [
+        "biology-3"
+      ],
+      "summary": "涵蓋達爾文天擇說與演化證據（化石、同源器官、分子生物學）、種化與生殖隔離、三域六界分類系統及親緣關係樹判讀。",
+      "questionCount": 32,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-science-111-q26",
+          "year": 111,
+          "number": "26",
+          "label": "111 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q27",
+          "year": 111,
+          "number": "27",
+          "label": "111 學測・第 27 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q28",
+          "year": 111,
+          "number": "28",
+          "label": "111 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q47",
+          "year": 111,
+          "number": "47",
+          "label": "111 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q48",
+          "year": 111,
+          "number": "48",
+          "label": "111 學測・第 48 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q03",
+          "year": 112,
+          "number": "3",
+          "label": "112 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q04",
+          "year": 112,
+          "number": "4",
+          "label": "112 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q12",
+          "year": 112,
+          "number": "12",
+          "label": "112 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q16",
+          "year": 112,
+          "number": "16",
+          "label": "112 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q17",
+          "year": 112,
+          "number": "17",
+          "label": "112 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q49",
+          "year": 112,
+          "number": "49",
+          "label": "112 學測・第 49 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q56",
+          "year": 112,
+          "number": "56",
+          "label": "112 學測・第 56 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q57",
+          "year": 112,
+          "number": "57",
+          "label": "112 學測・第 57 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q07",
+          "year": 113,
+          "number": "7",
+          "label": "113 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q08",
+          "year": 113,
+          "number": "8",
+          "label": "113 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q09",
+          "year": 113,
+          "number": "9",
+          "label": "113 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q37",
+          "year": 113,
+          "number": "37",
+          "label": "113 學測・第 37 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q41",
+          "year": 113,
+          "number": "41",
+          "label": "113 學測・第 41 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q50",
+          "year": 113,
+          "number": "50",
+          "label": "113 學測・第 50 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q52",
+          "year": 113,
+          "number": "52",
+          "label": "113 學測・第 52 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q04",
+          "year": 114,
+          "number": "4",
+          "label": "114 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q06",
+          "year": 114,
+          "number": "6",
+          "label": "114 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q07",
+          "year": 114,
+          "number": "7",
+          "label": "114 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q08",
+          "year": 114,
+          "number": "8",
+          "label": "114 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q09",
+          "year": 114,
+          "number": "9",
+          "label": "114 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q10",
+          "year": 114,
+          "number": "10",
+          "label": "114 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q39",
+          "year": 114,
+          "number": "39",
+          "label": "114 學測・第 39 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q02",
+          "year": 115,
+          "number": "2",
+          "label": "115 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q34",
+          "year": 115,
+          "number": "34",
+          "label": "115 學測・第 34 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q35",
+          "year": 115,
+          "number": "35",
+          "label": "115 學測・第 35 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q36",
+          "year": 115,
+          "number": "36",
+          "label": "115 學測・第 36 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q39",
+          "year": 115,
+          "number": "39",
+          "label": "115 學測・第 39 題"
+        }
+      ],
+      "file": "knowledge/biology-3.md"
+    },
+    {
+      "id": "biology-4",
+      "packId": "tw-gsat-science",
+      "subject": "science",
+      "title": "生命系統與生理恆定",
+      "category": "生物",
+      "topicIds": [
+        "biology-4"
+      ],
+      "summary": "涵蓋植物構造與運輸（木質部／韌皮部、光週期與激素）、動物循環、消化、呼吸、排泄、神經與內分泌調節以及免疫防禦機制。",
+      "questionCount": 20,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-science-111-q24",
+          "year": 111,
+          "number": "24",
+          "label": "111 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q25",
+          "year": 111,
+          "number": "25",
+          "label": "111 學測・第 25 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q42",
+          "year": 111,
+          "number": "42",
+          "label": "111 學測・第 42 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q46",
+          "year": 111,
+          "number": "46",
+          "label": "111 學測・第 46 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q47",
+          "year": 111,
+          "number": "47",
+          "label": "111 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q48",
+          "year": 111,
+          "number": "48",
+          "label": "111 學測・第 48 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q52",
+          "year": 111,
+          "number": "52",
+          "label": "111 學測・第 52 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q54",
+          "year": 111,
+          "number": "54",
+          "label": "111 學測・第 54 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q17",
+          "year": 112,
+          "number": "17",
+          "label": "112 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q57",
+          "year": 112,
+          "number": "57",
+          "label": "112 學測・第 57 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q05",
+          "year": 113,
+          "number": "5",
+          "label": "113 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q24",
+          "year": 113,
+          "number": "24",
+          "label": "113 學測・第 24 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q36",
+          "year": 113,
+          "number": "36",
+          "label": "113 學測・第 36 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q38",
+          "year": 113,
+          "number": "38",
+          "label": "113 學測・第 38 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q41",
+          "year": 113,
+          "number": "41",
+          "label": "113 學測・第 41 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q16",
+          "year": 114,
+          "number": "16",
+          "label": "114 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q37",
+          "year": 114,
+          "number": "37",
+          "label": "114 學測・第 37 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q38",
+          "year": 114,
+          "number": "38",
+          "label": "114 學測・第 38 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q42",
+          "year": 114,
+          "number": "42",
+          "label": "114 學測・第 42 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q29",
+          "year": 115,
+          "number": "29",
+          "label": "115 學測・第 29 題"
+        }
+      ],
+      "file": "knowledge/biology-4.md"
+    },
+    {
+      "id": "biology-5",
+      "packId": "tw-gsat-science",
+      "subject": "science",
+      "title": "生態與環境",
+      "category": "生物",
+      "topicIds": [
+        "biology-5"
+      ],
+      "summary": "涵蓋族群成長曲線與年齡結構、群集交互作用（競爭、捕食、共生）、食物網與能量金字塔（10% 定律）、碳氮物質循環與生物多樣性保育。",
+      "questionCount": 10,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-science-111-q42",
+          "year": 111,
+          "number": "42",
+          "label": "111 學測・第 42 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q16",
+          "year": 112,
+          "number": "16",
+          "label": "112 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q46",
+          "year": 112,
+          "number": "46",
+          "label": "112 學測・第 46 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q47",
+          "year": 112,
+          "number": "47",
+          "label": "112 學測・第 47 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q56",
+          "year": 112,
+          "number": "56",
+          "label": "112 學測・第 56 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q07",
+          "year": 113,
+          "number": "7",
+          "label": "113 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q37",
+          "year": 113,
+          "number": "37",
+          "label": "113 學測・第 37 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q39",
+          "year": 113,
+          "number": "39",
+          "label": "113 學測・第 39 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q42",
+          "year": 114,
+          "number": "42",
+          "label": "114 學測・第 42 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q43",
+          "year": 114,
+          "number": "43",
+          "label": "114 學測・第 43 題"
+        }
+      ],
+      "file": "knowledge/biology-5.md"
+    },
+    {
+      "id": "biology-6",
+      "packId": "tw-gsat-science",
+      "subject": "science",
+      "title": "生物科技與分子技術",
+      "category": "生物",
+      "topicIds": [
+        "biology-6"
+      ],
+      "summary": "涵蓋重組 DNA 技術（限制酶、載體質體、DNA 連接酶）、PCR 聚合酶連鎖反應、凝膠電泳、CRISPR 基因編輯與幹細胞應用。",
+      "questionCount": 1,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-science-111-q23",
+          "year": 111,
+          "number": "23",
+          "label": "111 學測・第 23 題"
+        }
+      ],
+      "file": "knowledge/biology-6.md"
+    },
+    {
+      "id": "earth-science-1",
+      "packId": "tw-gsat-science",
+      "subject": "science",
+      "title": "地質與板塊構造",
+      "category": "地球科學",
+      "topicIds": [
+        "earth-science-1"
+      ],
+      "summary": "涵蓋地球內部圈層、三大岩類與岩石循環、地層定年原則、板塊三類邊界（張裂、聚合、錯動）、臺灣造山與地震斷層。",
+      "questionCount": 20,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-science-111-q29",
+          "year": 111,
+          "number": "29",
+          "label": "111 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q36",
+          "year": 111,
+          "number": "36",
+          "label": "111 學測・第 36 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q41",
+          "year": 111,
+          "number": "41",
+          "label": "111 學測・第 41 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q42",
+          "year": 111,
+          "number": "42",
+          "label": "111 學測・第 42 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q43",
+          "year": 111,
+          "number": "43",
+          "label": "111 學測・第 43 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q44",
+          "year": 111,
+          "number": "44",
+          "label": "111 學測・第 44 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q45",
+          "year": 111,
+          "number": "45",
+          "label": "111 學測・第 45 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q09",
+          "year": 112,
+          "number": "9",
+          "label": "112 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q28",
+          "year": 113,
+          "number": "28",
+          "label": "113 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q31",
+          "year": 113,
+          "number": "31",
+          "label": "113 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q52",
+          "year": 113,
+          "number": "52",
+          "label": "113 學測・第 52 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q53",
+          "year": 113,
+          "number": "53",
+          "label": "113 學測・第 53 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q14",
+          "year": 114,
+          "number": "14",
+          "label": "114 學測・第 14 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q15",
+          "year": 114,
+          "number": "15",
+          "label": "114 學測・第 15 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q16",
+          "year": 114,
+          "number": "16",
+          "label": "114 學測・第 16 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q07",
+          "year": 115,
+          "number": "7",
+          "label": "115 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q08",
+          "year": 115,
+          "number": "8",
+          "label": "115 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q09",
+          "year": 115,
+          "number": "9",
+          "label": "115 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q54",
+          "year": 115,
+          "number": "54",
+          "label": "115 學測・第 54 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q55",
+          "year": 115,
+          "number": "55",
+          "label": "115 學測・第 55 題"
+        }
+      ],
+      "file": "knowledge/earth-science-1.md"
+    },
+    {
+      "id": "earth-science-2",
+      "packId": "tw-gsat-science",
+      "subject": "science",
+      "title": "天氣與大氣",
+      "category": "地球科學",
+      "topicIds": [
+        "earth-science-2"
+      ],
+      "summary": "涵蓋大氣分層、氣壓梯度力／科氏力／摩擦力與風向、鋒面與氣旋系統、臺灣季風與颱風、聖嬰現象與絕熱升降溫。",
+      "questionCount": 25,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-science-111-q01",
+          "year": 111,
+          "number": "1",
+          "label": "111 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q34",
+          "year": 111,
+          "number": "34",
+          "label": "111 學測・第 34 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q39",
+          "year": 111,
+          "number": "39",
+          "label": "111 學測・第 39 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q40",
+          "year": 111,
+          "number": "40",
+          "label": "111 學測・第 40 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q01",
+          "year": 112,
+          "number": "1",
+          "label": "112 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q04",
+          "year": 112,
+          "number": "4",
+          "label": "112 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q06",
+          "year": 112,
+          "number": "6",
+          "label": "112 學測・第 6 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q07",
+          "year": 112,
+          "number": "7",
+          "label": "112 學測・第 7 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q08",
+          "year": 112,
+          "number": "8",
+          "label": "112 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q41",
+          "year": 112,
+          "number": "41",
+          "label": "112 學測・第 41 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q54",
+          "year": 112,
+          "number": "54",
+          "label": "112 學測・第 54 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q26",
+          "year": 113,
+          "number": "26",
+          "label": "113 學測・第 26 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q30",
+          "year": 113,
+          "number": "30",
+          "label": "113 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q32",
+          "year": 113,
+          "number": "32",
+          "label": "113 學測・第 32 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q34",
+          "year": 113,
+          "number": "34",
+          "label": "113 學測・第 34 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q53",
+          "year": 113,
+          "number": "53",
+          "label": "113 學測・第 53 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q54",
+          "year": 113,
+          "number": "54",
+          "label": "113 學測・第 54 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q56",
+          "year": 113,
+          "number": "56",
+          "label": "113 學測・第 56 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q40",
+          "year": 114,
+          "number": "40",
+          "label": "114 學測・第 40 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q41",
+          "year": 114,
+          "number": "41",
+          "label": "114 學測・第 41 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q44",
+          "year": 114,
+          "number": "44",
+          "label": "114 學測・第 44 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q45",
+          "year": 114,
+          "number": "45",
+          "label": "114 學測・第 45 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q46",
+          "year": 114,
+          "number": "46",
+          "label": "114 學測・第 46 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q04",
+          "year": 115,
+          "number": "4",
+          "label": "115 學測・第 4 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q06",
+          "year": 115,
+          "number": "6",
+          "label": "115 學測・第 6 題"
+        }
+      ],
+      "file": "knowledge/earth-science-2.md"
+    },
+    {
+      "id": "earth-science-3",
+      "packId": "tw-gsat-science",
+      "subject": "science",
+      "title": "海洋與水文",
+      "category": "地球科學",
+      "topicIds": [
+        "earth-science-3"
+      ],
+      "summary": "涵蓋海水鹽度與溫鹽躍層、表層洋流（黑潮與沿岸流）與溫鹽環流、湧升流、潮汐（大潮／小潮與日潮不等）及波浪海岸地形。",
+      "questionCount": 16,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-science-111-q35",
+          "year": 111,
+          "number": "35",
+          "label": "111 學測・第 35 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q36",
+          "year": 111,
+          "number": "36",
+          "label": "111 學測・第 36 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q05",
+          "year": 112,
+          "number": "5",
+          "label": "112 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q08",
+          "year": 112,
+          "number": "8",
+          "label": "112 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q29",
+          "year": 113,
+          "number": "29",
+          "label": "113 學測・第 29 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q33",
+          "year": 113,
+          "number": "33",
+          "label": "113 學測・第 33 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q36",
+          "year": 113,
+          "number": "36",
+          "label": "113 學測・第 36 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q50",
+          "year": 113,
+          "number": "50",
+          "label": "113 學測・第 50 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q17",
+          "year": 114,
+          "number": "17",
+          "label": "114 學測・第 17 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q40",
+          "year": 114,
+          "number": "40",
+          "label": "114 學測・第 40 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q41",
+          "year": 114,
+          "number": "41",
+          "label": "114 學測・第 41 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q42",
+          "year": 114,
+          "number": "42",
+          "label": "114 學測・第 42 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q43",
+          "year": 114,
+          "number": "43",
+          "label": "114 學測・第 43 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q05",
+          "year": 115,
+          "number": "5",
+          "label": "115 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q50",
+          "year": 115,
+          "number": "50",
+          "label": "115 學測・第 50 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q51",
+          "year": 115,
+          "number": "51",
+          "label": "115 學測・第 51 題"
+        }
+      ],
+      "file": "knowledge/earth-science-3.md"
+    },
+    {
+      "id": "earth-science-4",
+      "packId": "tw-gsat-science",
+      "subject": "science",
+      "title": "天文觀測與宇宙",
+      "category": "地球科學",
+      "topicIds": [
+        "earth-science-4"
+      ],
+      "summary": "涵蓋天球坐標與周日／周年運動、四季成因與太陽仰角、月相與日月食、恆星亮度（視星等／絕對星等）與顏色溫度、都卜勒紅移與大霹靂宇宙膨脹。",
+      "questionCount": 26,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-science-111-q09",
+          "year": 111,
+          "number": "9",
+          "label": "111 學測・第 9 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q28",
+          "year": 111,
+          "number": "28",
+          "label": "111 學測・第 28 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q30",
+          "year": 111,
+          "number": "30",
+          "label": "111 學測・第 30 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q31",
+          "year": 111,
+          "number": "31",
+          "label": "111 學測・第 31 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q33",
+          "year": 111,
+          "number": "33",
+          "label": "111 學測・第 33 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q03",
+          "year": 112,
+          "number": "3",
+          "label": "112 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q41",
+          "year": 112,
+          "number": "41",
+          "label": "112 學測・第 41 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q42",
+          "year": 112,
+          "number": "42",
+          "label": "112 學測・第 42 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q43",
+          "year": 112,
+          "number": "43",
+          "label": "112 學測・第 43 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q44",
+          "year": 112,
+          "number": "44",
+          "label": "112 學測・第 44 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q35",
+          "year": 113,
+          "number": "35",
+          "label": "113 學測・第 35 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q55",
+          "year": 113,
+          "number": "55",
+          "label": "113 學測・第 55 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q56",
+          "year": 113,
+          "number": "56",
+          "label": "113 學測・第 56 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q10",
+          "year": 114,
+          "number": "10",
+          "label": "114 學測・第 10 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q11",
+          "year": 114,
+          "number": "11",
+          "label": "114 學測・第 11 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q12",
+          "year": 114,
+          "number": "12",
+          "label": "114 學測・第 12 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q13",
+          "year": 114,
+          "number": "13",
+          "label": "114 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-science-114-q18",
+          "year": 114,
+          "number": "18",
+          "label": "114 學測・第 18 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q01",
+          "year": 115,
+          "number": "1",
+          "label": "115 學測・第 1 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q02",
+          "year": 115,
+          "number": "2",
+          "label": "115 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q03",
+          "year": 115,
+          "number": "3",
+          "label": "115 學測・第 3 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q05",
+          "year": 115,
+          "number": "5",
+          "label": "115 學測・第 5 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q13",
+          "year": 115,
+          "number": "13",
+          "label": "115 學測・第 13 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q54",
+          "year": 115,
+          "number": "54",
+          "label": "115 學測・第 54 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q55",
+          "year": 115,
+          "number": "55",
+          "label": "115 學測・第 55 題"
+        },
+        {
+          "id": "tw-gsat-science-115-q56",
+          "year": 115,
+          "number": "56",
+          "label": "115 學測・第 56 題"
+        }
+      ],
+      "file": "knowledge/earth-science-4.md"
+    },
+    {
+      "id": "earth-science-5",
+      "packId": "tw-gsat-science",
+      "subject": "science",
+      "title": "地球環境變遷與永續",
+      "category": "地球科學",
+      "topicIds": [
+        "earth-science-5"
+      ],
+      "summary": "涵蓋溫室效應與全球暖化、冰芯與古氣候紀錄、臭氧層破洞、海平面上升、海洋酸化、極端氣候與淨零碳排調適策略。",
+      "questionCount": 6,
+      "relatedQuestions": [
+        {
+          "id": "tw-gsat-science-111-q08",
+          "year": 111,
+          "number": "8",
+          "label": "111 學測・第 8 題"
+        },
+        {
+          "id": "tw-gsat-science-111-q40",
+          "year": 111,
+          "number": "40",
+          "label": "111 學測・第 40 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q02",
+          "year": 112,
+          "number": "2",
+          "label": "112 學測・第 2 題"
+        },
+        {
+          "id": "tw-gsat-science-112-q22",
+          "year": 112,
+          "number": "22",
+          "label": "112 學測・第 22 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q36",
+          "year": 113,
+          "number": "36",
+          "label": "113 學測・第 36 題"
+        },
+        {
+          "id": "tw-gsat-science-113-q56",
+          "year": 113,
+          "number": "56",
+          "label": "113 學測・第 56 題"
+        }
+      ],
+      "file": "knowledge/earth-science-5.md"
+    }
+  ],
+  "questionToConcepts": {
+    "tw-gsat-science-111-q01": [
+      "earth-science-2"
+    ],
+    "tw-gsat-science-111-q02": [
+      "physics-1"
+    ],
+    "tw-gsat-science-111-q03": [
+      "physics-1"
+    ],
+    "tw-gsat-science-111-q04": [
+      "physics-5",
+      "physics-4"
+    ],
+    "tw-gsat-science-111-q05": [
+      "physics-2"
+    ],
+    "tw-gsat-science-111-q06": [
+      "physics-2",
+      "physics-4"
+    ],
+    "tw-gsat-science-111-q07": [
+      "physics-2"
+    ],
+    "tw-gsat-science-111-q08": [
+      "physics-2",
+      "chemistry-4",
+      "earth-science-5"
+    ],
+    "tw-gsat-science-111-q09": [
+      "physics-5",
+      "earth-science-4"
+    ],
+    "tw-gsat-science-111-q10": [
+      "chemistry-2"
+    ],
+    "tw-gsat-science-111-q11": [
+      "chemistry-1"
+    ],
+    "tw-gsat-science-111-q12": [
+      "chemistry-3",
+      "chemistry-6"
+    ],
+    "tw-gsat-science-111-q13": [
+      "chemistry-7",
+      "chemistry-3",
+      "chemistry-4"
+    ],
+    "tw-gsat-science-111-q14": [
+      "chemistry-6",
+      "chemistry-3"
+    ],
+    "tw-gsat-science-111-q15": [
+      "chemistry-4",
+      "chemistry-3"
+    ],
+    "tw-gsat-science-111-q16": [
+      "chemistry-2"
+    ],
+    "tw-gsat-science-111-q17": [
+      "chemistry-4",
+      "chemistry-2"
+    ],
+    "tw-gsat-science-111-q18": [
+      "chemistry-4",
+      "chemistry-6",
+      "biology-1"
+    ],
+    "tw-gsat-science-111-q19": [
+      "biology-1",
+      "biology-2"
+    ],
+    "tw-gsat-science-111-q20": [
+      "biology-1"
+    ],
+    "tw-gsat-science-111-q21": [
+      "biology-1",
+      "physics-2"
+    ],
+    "tw-gsat-science-111-q22": [
+      "biology-2"
+    ],
+    "tw-gsat-science-111-q23": [
+      "biology-2",
+      "biology-6"
+    ],
+    "tw-gsat-science-111-q24": [
+      "biology-2",
+      "biology-4"
+    ],
+    "tw-gsat-science-111-q25": [
+      "biology-2",
+      "biology-4"
+    ],
+    "tw-gsat-science-111-q26": [
+      "biology-3"
+    ],
+    "tw-gsat-science-111-q27": [
+      "biology-2",
+      "biology-3"
+    ],
+    "tw-gsat-science-111-q28": [
+      "earth-science-4",
+      "biology-3"
+    ],
+    "tw-gsat-science-111-q29": [
+      "earth-science-1"
+    ],
+    "tw-gsat-science-111-q30": [
+      "earth-science-4"
+    ],
+    "tw-gsat-science-111-q31": [
+      "earth-science-4",
+      "physics-3"
+    ],
+    "tw-gsat-science-111-q32": [
+      "physics-2"
+    ],
+    "tw-gsat-science-111-q33": [
+      "earth-science-4"
+    ],
+    "tw-gsat-science-111-q34": [
+      "earth-science-2"
+    ],
+    "tw-gsat-science-111-q35": [
+      "earth-science-3"
+    ],
+    "tw-gsat-science-111-q36": [
+      "earth-science-1",
+      "earth-science-3"
+    ],
+    "tw-gsat-science-111-q37": [
+      "physics-1",
+      "physics-6",
+      "chemistry-5"
+    ],
+    "tw-gsat-science-111-q38": [
+      "chemistry-4"
+    ],
+    "tw-gsat-science-111-q39": [
+      "earth-science-2",
+      "physics-2"
+    ],
+    "tw-gsat-science-111-q40": [
+      "earth-science-2",
+      "earth-science-5"
+    ],
+    "tw-gsat-science-111-q41": [
+      "earth-science-1"
+    ],
+    "tw-gsat-science-111-q42": [
+      "earth-science-1",
+      "biology-4",
+      "biology-5"
+    ],
+    "tw-gsat-science-111-q43": [
+      "earth-science-1"
+    ],
+    "tw-gsat-science-111-q44": [
+      "physics-5",
+      "earth-science-1"
+    ],
+    "tw-gsat-science-111-q45": [
+      "earth-science-1"
+    ],
+    "tw-gsat-science-111-q46": [
+      "biology-4",
+      "biology-2"
+    ],
+    "tw-gsat-science-111-q47": [
+      "biology-4",
+      "biology-2",
+      "biology-3"
+    ],
+    "tw-gsat-science-111-q48": [
+      "biology-4",
+      "biology-3"
+    ],
+    "tw-gsat-science-111-q49": [
+      "physics-3"
+    ],
+    "tw-gsat-science-111-q50": [
+      "physics-3"
+    ],
+    "tw-gsat-science-111-q51": [
+      "physics-3"
+    ],
+    "tw-gsat-science-111-q52": [
+      "physics-2",
+      "biology-4"
+    ],
+    "tw-gsat-science-111-q53": [
+      "physics-3",
+      "physics-4"
+    ],
+    "tw-gsat-science-111-q54": [
+      "biology-1",
+      "physics-3",
+      "biology-4"
+    ],
+    "tw-gsat-science-111-q55": [
+      "chemistry-4"
+    ],
+    "tw-gsat-science-111-q56": [
+      "chemistry-6",
+      "physics-6"
+    ],
+    "tw-gsat-science-111-q57": [
+      "chemistry-4",
+      "chemistry-5"
+    ],
+    "tw-gsat-science-111-q58": [
+      "chemistry-3",
+      "physics-1",
+      "physics-2"
+    ],
+    "tw-gsat-science-111-q59": [
+      "physics-4"
+    ],
+    "tw-gsat-science-111-q60": [
+      "physics-4",
+      "physics-6"
+    ],
+    "tw-gsat-science-112-q01": [
+      "earth-science-2"
+    ],
+    "tw-gsat-science-112-q02": [
+      "earth-science-5"
+    ],
+    "tw-gsat-science-112-q03": [
+      "earth-science-4",
+      "biology-3"
+    ],
+    "tw-gsat-science-112-q04": [
+      "earth-science-2",
+      "biology-3"
+    ],
+    "tw-gsat-science-112-q05": [
+      "earth-science-3",
+      "biology-1"
+    ],
+    "tw-gsat-science-112-q06": [
+      "earth-science-2"
+    ],
+    "tw-gsat-science-112-q07": [
+      "earth-science-2"
+    ],
+    "tw-gsat-science-112-q08": [
+      "earth-science-2",
+      "earth-science-3"
+    ],
+    "tw-gsat-science-112-q09": [
+      "earth-science-1"
+    ],
+    "tw-gsat-science-112-q10": [
+      "biology-2",
+      "physics-6"
+    ],
+    "tw-gsat-science-112-q11": [
+      "biology-2",
+      "biology-1"
+    ],
+    "tw-gsat-science-112-q12": [
+      "biology-2",
+      "biology-1",
+      "biology-3"
+    ],
+    "tw-gsat-science-112-q13": [
+      "biology-1"
+    ],
+    "tw-gsat-science-112-q14": [
+      "biology-1"
+    ],
+    "tw-gsat-science-112-q15": [
+      "biology-2"
+    ],
+    "tw-gsat-science-112-q16": [
+      "biology-3",
+      "biology-5"
+    ],
+    "tw-gsat-science-112-q17": [
+      "biology-4",
+      "biology-3"
+    ],
+    "tw-gsat-science-112-q18": [
+      "biology-2"
+    ],
+    "tw-gsat-science-112-q19": [
+      "chemistry-4",
+      "chemistry-6",
+      "chemistry-7"
+    ],
+    "tw-gsat-science-112-q20": [
+      "chemistry-4",
+      "chemistry-1",
+      "chemistry-3"
+    ],
+    "tw-gsat-science-112-q21": [
+      "chemistry-1"
+    ],
+    "tw-gsat-science-112-q22": [
+      "chemistry-3",
+      "chemistry-5",
+      "earth-science-5"
+    ],
+    "tw-gsat-science-112-q23": [
+      "chemistry-2",
+      "chemistry-6"
+    ],
+    "tw-gsat-science-112-q24": [
+      "chemistry-3",
+      "chemistry-2",
+      "chemistry-4"
+    ],
+    "tw-gsat-science-112-q25": [
+      "chemistry-3",
+      "chemistry-1"
+    ],
+    "tw-gsat-science-112-q26": [
+      "chemistry-3"
+    ],
+    "tw-gsat-science-112-q27": [
+      "chemistry-4",
+      "chemistry-2",
+      "chemistry-5"
+    ],
+    "tw-gsat-science-112-q28": [
+      "physics-5",
+      "physics-4"
+    ],
+    "tw-gsat-science-112-q29": [
+      "physics-5"
+    ],
+    "tw-gsat-science-112-q30": [
+      "physics-3",
+      "physics-4"
+    ],
+    "tw-gsat-science-112-q31": [
+      "physics-5",
+      "physics-3"
+    ],
+    "tw-gsat-science-112-q32": [
+      "physics-3"
+    ],
+    "tw-gsat-science-112-q33": [
+      "physics-6",
+      "physics-1"
+    ],
+    "tw-gsat-science-112-q34": [
+      "physics-2",
+      "physics-4",
+      "physics-5"
+    ],
+    "tw-gsat-science-112-q35": [
+      "physics-2",
+      "physics-1"
+    ],
+    "tw-gsat-science-112-q36": [
+      "physics-2"
+    ],
+    "tw-gsat-science-112-q37": [
+      "physics-1",
+      "physics-2"
+    ],
+    "tw-gsat-science-112-q38": [
+      "physics-2",
+      "physics-4"
+    ],
+    "tw-gsat-science-112-q39": [
+      "physics-2"
+    ],
+    "tw-gsat-science-112-q40": [
+      "physics-2",
+      "physics-6"
+    ],
+    "tw-gsat-science-112-q41": [
+      "earth-science-4",
+      "earth-science-2"
+    ],
+    "tw-gsat-science-112-q42": [
+      "earth-science-4"
+    ],
+    "tw-gsat-science-112-q43": [
+      "earth-science-4",
+      "physics-1",
+      "physics-4"
+    ],
+    "tw-gsat-science-112-q44": [
+      "earth-science-4"
+    ],
+    "tw-gsat-science-112-q45": [
+      "chemistry-4"
+    ],
+    "tw-gsat-science-112-q46": [
+      "biology-5",
+      "chemistry-4"
+    ],
+    "tw-gsat-science-112-q47": [
+      "chemistry-3",
+      "biology-5",
+      "physics-6"
+    ],
+    "tw-gsat-science-112-q48": [
+      "biology-2",
+      "physics-3",
+      "physics-6"
+    ],
+    "tw-gsat-science-112-q49": [
+      "biology-2",
+      "biology-3"
+    ],
+    "tw-gsat-science-112-q50": [
+      "biology-2"
+    ],
+    "tw-gsat-science-112-q51": [
+      "physics-5"
+    ],
+    "tw-gsat-science-112-q52": [
+      "physics-5"
+    ],
+    "tw-gsat-science-112-q53": [
+      "chemistry-4"
+    ],
+    "tw-gsat-science-112-q54": [
+      "earth-science-2",
+      "chemistry-4"
+    ],
+    "tw-gsat-science-112-q55": [
+      "physics-1"
+    ],
+    "tw-gsat-science-112-q56": [
+      "biology-2",
+      "biology-3",
+      "biology-5"
+    ],
+    "tw-gsat-science-112-q57": [
+      "biology-4",
+      "biology-3"
+    ],
+    "tw-gsat-science-112-q58": [
+      "chemistry-6"
+    ],
+    "tw-gsat-science-112-q59": [
+      "biology-2",
+      "chemistry-6"
+    ],
+    "tw-gsat-science-112-q60": [
+      "chemistry-3",
+      "chemistry-4"
+    ],
+    "tw-gsat-science-113-q01": [
+      "biology-1"
+    ],
+    "tw-gsat-science-113-q02": [
+      "biology-1"
+    ],
+    "tw-gsat-science-113-q03": [
+      "biology-1"
+    ],
+    "tw-gsat-science-113-q04": [
+      "biology-2"
+    ],
+    "tw-gsat-science-113-q05": [
+      "biology-2",
+      "biology-4"
+    ],
+    "tw-gsat-science-113-q06": [
+      "biology-2"
+    ],
+    "tw-gsat-science-113-q07": [
+      "biology-2",
+      "biology-3",
+      "biology-5"
+    ],
+    "tw-gsat-science-113-q08": [
+      "biology-3"
+    ],
+    "tw-gsat-science-113-q09": [
+      "biology-3"
+    ],
+    "tw-gsat-science-113-q10": [
+      "chemistry-5",
+      "chemistry-3",
+      "chemistry-6"
+    ],
+    "tw-gsat-science-113-q11": [
+      "chemistry-4",
+      "chemistry-2"
+    ],
+    "tw-gsat-science-113-q12": [
+      "chemistry-4",
+      "chemistry-5"
+    ],
+    "tw-gsat-science-113-q13": [
+      "chemistry-7",
+      "chemistry-3"
+    ],
+    "tw-gsat-science-113-q14": [
+      "chemistry-3"
+    ],
+    "tw-gsat-science-113-q15": [
+      "chemistry-7",
+      "chemistry-3"
+    ],
+    "tw-gsat-science-113-q16": [
+      "chemistry-7",
+      "chemistry-3"
+    ],
+    "tw-gsat-science-113-q17": [
+      "chemistry-6"
+    ],
+    "tw-gsat-science-113-q18": [
+      "chemistry-1",
+      "chemistry-4",
+      "chemistry-5"
+    ],
+    "tw-gsat-science-113-q19": [
+      "physics-5",
+      "physics-2"
+    ],
+    "tw-gsat-science-113-q20": [
+      "physics-5",
+      "physics-4"
+    ],
+    "tw-gsat-science-113-q21": [
+      "physics-3"
+    ],
+    "tw-gsat-science-113-q22": [
+      "physics-5",
+      "physics-2",
+      "physics-3"
+    ],
+    "tw-gsat-science-113-q23": [
+      "physics-2"
+    ],
+    "tw-gsat-science-113-q24": [
+      "physics-2",
+      "physics-1",
+      "biology-4"
+    ],
+    "tw-gsat-science-113-q25": [
+      "physics-2"
+    ],
+    "tw-gsat-science-113-q26": [
+      "earth-science-2"
+    ],
+    "tw-gsat-science-113-q27": [
+      "physics-1"
+    ],
+    "tw-gsat-science-113-q28": [
+      "earth-science-1"
+    ],
+    "tw-gsat-science-113-q29": [
+      "earth-science-3"
+    ],
+    "tw-gsat-science-113-q30": [
+      "earth-science-2"
+    ],
+    "tw-gsat-science-113-q31": [
+      "earth-science-1"
+    ],
+    "tw-gsat-science-113-q32": [
+      "earth-science-2"
+    ],
+    "tw-gsat-science-113-q33": [
+      "earth-science-3"
+    ],
+    "tw-gsat-science-113-q34": [
+      "earth-science-2"
+    ],
+    "tw-gsat-science-113-q35": [
+      "earth-science-4"
+    ],
+    "tw-gsat-science-113-q36": [
+      "earth-science-3",
+      "biology-4",
+      "earth-science-5"
+    ],
+    "tw-gsat-science-113-q37": [
+      "biology-2",
+      "biology-3",
+      "biology-5"
+    ],
+    "tw-gsat-science-113-q38": [
+      "biology-2",
+      "biology-4"
+    ],
+    "tw-gsat-science-113-q39": [
+      "biology-1",
+      "biology-5"
+    ],
+    "tw-gsat-science-113-q40": [
+      "biology-1"
+    ],
+    "tw-gsat-science-113-q41": [
+      "biology-4",
+      "biology-3"
+    ],
+    "tw-gsat-science-113-q42": [
+      "biology-1"
+    ],
+    "tw-gsat-science-113-q43": [
+      "biology-1",
+      "physics-4",
+      "physics-6"
+    ],
+    "tw-gsat-science-113-q44": [
+      "physics-4",
+      "physics-1"
+    ],
+    "tw-gsat-science-113-q45": [
+      "physics-4"
+    ],
+    "tw-gsat-science-113-q46": [
+      "physics-4"
+    ],
+    "tw-gsat-science-113-q47": [
+      "chemistry-2"
+    ],
+    "tw-gsat-science-113-q48": [
+      "chemistry-3",
+      "chemistry-4"
+    ],
+    "tw-gsat-science-113-q49": [
+      "chemistry-3"
+    ],
+    "tw-gsat-science-113-q50": [
+      "earth-science-3",
+      "chemistry-5",
+      "biology-3"
+    ],
+    "tw-gsat-science-113-q51": [
+      "chemistry-3",
+      "chemistry-4"
+    ],
+    "tw-gsat-science-113-q52": [
+      "earth-science-1",
+      "biology-3"
+    ],
+    "tw-gsat-science-113-q53": [
+      "earth-science-1",
+      "earth-science-2",
+      "biology-1"
+    ],
+    "tw-gsat-science-113-q54": [
+      "earth-science-2",
+      "physics-3",
+      "physics-4"
+    ],
+    "tw-gsat-science-113-q55": [
+      "earth-science-4"
+    ],
+    "tw-gsat-science-113-q56": [
+      "earth-science-2",
+      "earth-science-4",
+      "earth-science-5"
+    ],
+    "tw-gsat-science-114-q01": [
+      "biology-1",
+      "biology-2"
+    ],
+    "tw-gsat-science-114-q02": [
+      "biology-1",
+      "physics-2",
+      "chemistry-6"
+    ],
+    "tw-gsat-science-114-q03": [
+      "biology-1"
+    ],
+    "tw-gsat-science-114-q04": [
+      "biology-2",
+      "biology-3"
+    ],
+    "tw-gsat-science-114-q05": [
+      "biology-2",
+      "biology-1"
+    ],
+    "tw-gsat-science-114-q06": [
+      "biology-3",
+      "biology-2"
+    ],
+    "tw-gsat-science-114-q07": [
+      "biology-3"
+    ],
+    "tw-gsat-science-114-q08": [
+      "biology-3"
+    ],
+    "tw-gsat-science-114-q09": [
+      "biology-2",
+      "biology-3"
+    ],
+    "tw-gsat-science-114-q10": [
+      "earth-science-4",
+      "biology-3"
+    ],
+    "tw-gsat-science-114-q11": [
+      "earth-science-4",
+      "physics-3",
+      "physics-4"
+    ],
+    "tw-gsat-science-114-q12": [
+      "earth-science-4"
+    ],
+    "tw-gsat-science-114-q13": [
+      "earth-science-4",
+      "physics-2"
+    ],
+    "tw-gsat-science-114-q14": [
+      "earth-science-1"
+    ],
+    "tw-gsat-science-114-q15": [
+      "earth-science-1"
+    ],
+    "tw-gsat-science-114-q16": [
+      "earth-science-1",
+      "biology-4"
+    ],
+    "tw-gsat-science-114-q17": [
+      "earth-science-3"
+    ],
+    "tw-gsat-science-114-q18": [
+      "earth-science-4",
+      "physics-3"
+    ],
+    "tw-gsat-science-114-q19": [
+      "physics-1",
+      "physics-2"
+    ],
+    "tw-gsat-science-114-q20": [
+      "physics-2"
+    ],
+    "tw-gsat-science-114-q21": [
+      "physics-1",
+      "physics-2"
+    ],
+    "tw-gsat-science-114-q22": [
+      "physics-3"
+    ],
+    "tw-gsat-science-114-q23": [
+      "physics-3",
+      "physics-1",
+      "physics-4"
+    ],
+    "tw-gsat-science-114-q24": [
+      "physics-5",
+      "physics-2"
+    ],
+    "tw-gsat-science-114-q25": [
+      "physics-5",
+      "physics-3"
+    ],
+    "tw-gsat-science-114-q26": [
+      "physics-5",
+      "physics-4"
+    ],
+    "tw-gsat-science-114-q27": [
+      "physics-6",
+      "physics-2",
+      "physics-4"
+    ],
+    "tw-gsat-science-114-q28": [
+      "chemistry-4",
+      "chemistry-1",
+      "chemistry-6"
+    ],
+    "tw-gsat-science-114-q29": [
+      "chemistry-7",
+      "chemistry-1",
+      "chemistry-4"
+    ],
+    "tw-gsat-science-114-q30": [
+      "chemistry-4",
+      "chemistry-1"
+    ],
+    "tw-gsat-science-114-q31": [
+      "chemistry-4",
+      "chemistry-3",
+      "chemistry-5"
+    ],
+    "tw-gsat-science-114-q32": [
+      "chemistry-2"
+    ],
+    "tw-gsat-science-114-q33": [
+      "chemistry-6",
+      "biology-2"
+    ],
+    "tw-gsat-science-114-q34": [
+      "chemistry-5",
+      "chemistry-4"
+    ],
+    "tw-gsat-science-114-q35": [
+      "chemistry-5",
+      "chemistry-4"
+    ],
+    "tw-gsat-science-114-q36": [
+      "chemistry-3"
+    ],
+    "tw-gsat-science-114-q37": [
+      "biology-4",
+      "physics-6"
+    ],
+    "tw-gsat-science-114-q38": [
+      "biology-2",
+      "biology-4"
+    ],
+    "tw-gsat-science-114-q39": [
+      "biology-2",
+      "biology-3"
+    ],
+    "tw-gsat-science-114-q40": [
+      "earth-science-3",
+      "earth-science-2"
+    ],
+    "tw-gsat-science-114-q41": [
+      "earth-science-2",
+      "earth-science-3"
+    ],
+    "tw-gsat-science-114-q42": [
+      "earth-science-3",
+      "biology-4",
+      "biology-5"
+    ],
+    "tw-gsat-science-114-q43": [
+      "biology-1",
+      "earth-science-3",
+      "biology-5"
+    ],
+    "tw-gsat-science-114-q44": [
+      "earth-science-2"
+    ],
+    "tw-gsat-science-114-q45": [
+      "earth-science-2"
+    ],
+    "tw-gsat-science-114-q46": [
+      "earth-science-2"
+    ],
+    "tw-gsat-science-114-q47": [
+      "physics-2",
+      "physics-6"
+    ],
+    "tw-gsat-science-114-q48": [
+      "physics-4"
+    ],
+    "tw-gsat-science-114-q49": [
+      "physics-4"
+    ],
+    "tw-gsat-science-114-q50": [
+      "physics-3",
+      "physics-2",
+      "physics-5"
+    ],
+    "tw-gsat-science-114-q51": [
+      "physics-3",
+      "physics-5",
+      "physics-2"
+    ],
+    "tw-gsat-science-114-q52": [
+      "chemistry-5",
+      "physics-2",
+      "chemistry-2"
+    ],
+    "tw-gsat-science-114-q53": [
+      "chemistry-3",
+      "chemistry-5"
+    ],
+    "tw-gsat-science-114-q54": [
+      "chemistry-3"
+    ],
+    "tw-gsat-science-114-q55": [
+      "chemistry-3"
+    ],
+    "tw-gsat-science-114-q56": [
+      "chemistry-3",
+      "chemistry-6"
+    ],
+    "tw-gsat-science-114-q57": [
+      "chemistry-3",
+      "physics-2",
+      "chemistry-6"
+    ],
+    "tw-gsat-science-115-q01": [
+      "earth-science-4",
+      "physics-3",
+      "physics-4"
+    ],
+    "tw-gsat-science-115-q02": [
+      "earth-science-4",
+      "biology-3"
+    ],
+    "tw-gsat-science-115-q03": [
+      "earth-science-4",
+      "physics-3",
+      "physics-4"
+    ],
+    "tw-gsat-science-115-q04": [
+      "earth-science-2"
+    ],
+    "tw-gsat-science-115-q05": [
+      "earth-science-4",
+      "earth-science-3"
+    ],
+    "tw-gsat-science-115-q06": [
+      "earth-science-2"
+    ],
+    "tw-gsat-science-115-q07": [
+      "earth-science-1"
+    ],
+    "tw-gsat-science-115-q08": [
+      "earth-science-1"
+    ],
+    "tw-gsat-science-115-q09": [
+      "earth-science-1"
+    ],
+    "tw-gsat-science-115-q10": [
+      "physics-1"
+    ],
+    "tw-gsat-science-115-q11": [
+      "physics-1"
+    ],
+    "tw-gsat-science-115-q12": [
+      "physics-1",
+      "physics-2"
+    ],
+    "tw-gsat-science-115-q13": [
+      "physics-3",
+      "earth-science-4"
+    ],
+    "tw-gsat-science-115-q14": [
+      "physics-5",
+      "physics-4"
+    ],
+    "tw-gsat-science-115-q15": [
+      "physics-4",
+      "physics-6"
+    ],
+    "tw-gsat-science-115-q16": [
+      "physics-5",
+      "physics-4"
+    ],
+    "tw-gsat-science-115-q17": [
+      "physics-2"
+    ],
+    "tw-gsat-science-115-q18": [
+      "physics-5",
+      "physics-2",
+      "physics-4"
+    ],
+    "tw-gsat-science-115-q19": [
+      "chemistry-5",
+      "chemistry-4"
+    ],
+    "tw-gsat-science-115-q20": [
+      "chemistry-3",
+      "physics-2"
+    ],
+    "tw-gsat-science-115-q21": [
+      "chemistry-4",
+      "chemistry-7"
+    ],
+    "tw-gsat-science-115-q22": [
+      "chemistry-3"
+    ],
+    "tw-gsat-science-115-q23": [
+      "chemistry-2"
+    ],
+    "tw-gsat-science-115-q24": [
+      "chemistry-4",
+      "chemistry-2"
+    ],
+    "tw-gsat-science-115-q25": [
+      "chemistry-7",
+      "chemistry-1"
+    ],
+    "tw-gsat-science-115-q26": [
+      "chemistry-2",
+      "chemistry-4",
+      "chemistry-6"
+    ],
+    "tw-gsat-science-115-q27": [
+      "chemistry-3",
+      "chemistry-5"
+    ],
+    "tw-gsat-science-115-q28": [
+      "biology-1",
+      "biology-2"
+    ],
+    "tw-gsat-science-115-q29": [
+      "biology-1",
+      "biology-4"
+    ],
+    "tw-gsat-science-115-q30": [
+      "biology-1"
+    ],
+    "tw-gsat-science-115-q31": [
+      "biology-2"
+    ],
+    "tw-gsat-science-115-q32": [
+      "biology-1"
+    ],
+    "tw-gsat-science-115-q33": [
+      "biology-2",
+      "chemistry-1",
+      "chemistry-6"
+    ],
+    "tw-gsat-science-115-q34": [
+      "biology-3"
+    ],
+    "tw-gsat-science-115-q35": [
+      "biology-3"
+    ],
+    "tw-gsat-science-115-q36": [
+      "biology-2",
+      "biology-3"
+    ],
+    "tw-gsat-science-115-q37": [
+      "biology-2"
+    ],
+    "tw-gsat-science-115-q38": [
+      "biology-2"
+    ],
+    "tw-gsat-science-115-q39": [
+      "biology-2",
+      "biology-3"
+    ],
+    "tw-gsat-science-115-q40": [
+      "physics-1"
+    ],
+    "tw-gsat-science-115-q41": [
+      "biology-1",
+      "chemistry-3"
+    ],
+    "tw-gsat-science-115-q42": [
+      "chemistry-2",
+      "chemistry-6"
+    ],
+    "tw-gsat-science-115-q43": [
+      "chemistry-3",
+      "chemistry-2",
+      "chemistry-6"
+    ],
+    "tw-gsat-science-115-q44": [
+      "chemistry-7",
+      "chemistry-4"
+    ],
+    "tw-gsat-science-115-q45": [
+      "chemistry-3"
+    ],
+    "tw-gsat-science-115-q46": [
+      "chemistry-3"
+    ],
+    "tw-gsat-science-115-q47": [
+      "physics-3",
+      "physics-2",
+      "physics-5"
+    ],
+    "tw-gsat-science-115-q48": [
+      "physics-3",
+      "physics-2",
+      "physics-5"
+    ],
+    "tw-gsat-science-115-q49": [
+      "physics-3"
+    ],
+    "tw-gsat-science-115-q50": [
+      "earth-science-3"
+    ],
+    "tw-gsat-science-115-q51": [
+      "physics-2",
+      "earth-science-3"
+    ],
+    "tw-gsat-science-115-q52": [
+      "physics-2",
+      "physics-1",
+      "physics-4"
+    ],
+    "tw-gsat-science-115-q53": [
+      "physics-4"
+    ],
+    "tw-gsat-science-115-q54": [
+      "earth-science-1",
+      "earth-science-4"
+    ],
+    "tw-gsat-science-115-q55": [
+      "earth-science-4",
+      "earth-science-1"
+    ],
+    "tw-gsat-science-115-q56": [
+      "earth-science-4"
+    ]
+  }
+}

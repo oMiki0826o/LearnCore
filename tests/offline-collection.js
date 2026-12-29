@@ -94,6 +94,13 @@
           expect(document.querySelector('h2.correct')?.textContent === '答對了', q.id + ' grading')
         }
         await waitFor(() => document.querySelector('.solution-body h3'), q.id + ' solution')
+        if (r.type === 'manual') {
+          expect(
+            document.querySelector('.solution-body').textContent.includes('參考答案：'),
+            q.id + ' sample answer',
+          )
+          expect(document.querySelector('a[href="' + q.source.rubricUrl + '"]'), q.id + ' rubric')
+        }
         await waitFor(() => button('下一題')?.disabled === false, 'Answer was not saved')
         await click('下一題')
       }

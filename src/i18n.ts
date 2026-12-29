@@ -199,7 +199,7 @@ const en: Record<string, string> = {
   答案: 'Answer',
   跳過: 'Skip',
   確認答案: 'Check answer',
-  查看評分原則: 'View rubric',
+  查看參考答案與評分原則: 'View sample answer and rubric',
   自行評閱: 'Self-assessment',
   官方評分原則: 'Official rubric',
   已掌握: 'Mastered',

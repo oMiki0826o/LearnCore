@@ -42,7 +42,7 @@ test('constant arithmetic equivalence and malformed input', () => {
   assert.equal(equivalent('0', '0.1'), false);
 });
 
-test('every question has independent source regions and an original solution draft', () => {
+test('every question has independent source regions and a worked solution', () => {
   assert.equal(bank.questions.filter((q) => q.contentMode === 'pdf').length, 0);
   assert.ok(
     bank.questions.every(
@@ -50,7 +50,8 @@ test('every question has independent source regions and an original solution dra
         q.source.regions?.length &&
         q.title &&
         q.solution.length > 20 &&
-        q.solutionStatus === 'draft',
+        q.solutionStatus ===
+          (q.source.year === 115 || q.id === 'tw-gsat-math-a-111-q01' ? 'reviewed' : 'draft'),
     ),
   );
   assert.ok(
