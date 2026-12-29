@@ -35,7 +35,7 @@ import {
   type Mode,
   type TopicGroup,
 } from './session.js';
-import { fileImport, fetchImport, validateReplacement } from './bank-import.js';
+import { fileImport, folderImport, fetchImport, validateReplacement } from './bank-import.js';
 import { collection, bundled, bundledFamilies, bundledSubjects } from './collection.js';
 import { indexTopics, indexQuestions } from './curriculum.js';
 import {
@@ -1599,6 +1599,33 @@ export function createNavigation(p: Ports) {
       if (x) void inspect(() => fileImport(x));
       file.value = '';
     };
+    const pickers = el('div', '', 'bank-pickers');
+    file.hidden = true;
+    pickers.append(
+      btn(t('選擇 ZIP 或 JSON'), () => file.click()),
+      file,
+    );
+    const folder = el('input');
+    folder.type = 'file';
+    if ('webkitdirectory' in folder) {
+      folder.hidden = true;
+      folder.webkitdirectory = true;
+      folder.setAttribute('aria-label', t('匯入題庫資料夾'));
+      folder.onchange = () => {
+        if (folder.files?.length) {
+          const selection = folder.files;
+          void inspect(() => folderImport(selection));
+        }
+        folder.value = '';
+      };
+      pickers.append(
+        btn(t('選擇資料夾'), () => folder.click()),
+        folder,
+      );
+      pickers.append(
+        el('small', t('請選擇含有 pack.json 或 manifest.json 的題庫資料夾。'), 'muted'),
+      );
+    }
     const samples = el('div', '', 'sample-links');
     const notice = el('span', '', 'muted');
     notice.setAttribute('role', 'status');
@@ -1655,8 +1682,8 @@ export function createNavigation(p: Ports) {
     }
     samples.append(notice);
     panel.append(
+      pickers,
       samples,
-      file,
       url,
       btn(t('讀取網址'), () => void inspect(() => fetchImport(url.value))),
       status,

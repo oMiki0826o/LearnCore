@@ -350,6 +350,28 @@ def check_same_slot(browser):
         }''')==[1,True,1,[True]]
     print('Two tabs retained one grade and resumed at question two')
 
+def check_folder_import(browser):
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+    from zipfile import ZipFile
+    page=browser.new_page()
+    page.goto('http://127.0.0.1:8765/')
+    tab(page,'設定')
+    tap(page,'＋ 匯入題庫')
+    with TemporaryDirectory(dir='qa-screenshots') as folder:
+        with ZipFile('dist/packs/import-example.zip') as archive:
+            archive.extractall(folder)
+        with page.expect_file_chooser() as chooser:
+            tap(page,'選擇資料夾')
+        chooser.value.set_files(str(Path(folder).resolve()))
+        tap(page,'確認匯入')
+        page.locator('.bank-list .browse-card').filter(has_text='自訂科目').wait_for()
+    page.reload()
+    tab(page,'設定')
+    page.locator('.bank-list .browse-card').filter(has_text='自訂科目').wait_for()
+    page.close()
+    print('Extracted ZIP folder picker, preview, installation and reload passed')
+
 def check_session_retry(browser):
     context=browser.new_context()
     page=context.new_page()
@@ -778,6 +800,7 @@ with sync_playwright() as p:
     check_partial_credit(b)
     check_index_isolation(b)
     check_lazy_math(b)
+    check_folder_import(b)
     check_session_retry(b)
     check_answer_storage(b)
     check_migration(b)

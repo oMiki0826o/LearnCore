@@ -13,7 +13,7 @@
 
 [第一階段與長期 Backlog](docs/master-backlog.md) · [驗證紀錄](docs/phase-1-verification.md) · [更新日誌](CHANGELOG.md)
 
-在「設定」展開「＋ 匯入題庫」可選用 JSON、Markdown ZIP 或題庫網址。點內建科目進入詳情，下載後可離線讀取試卷、題圖與解答。展開科目下的章節樹可直接選擇練習範圍。
+在「設定」展開「＋ 匯入題庫」可選用 JSON、Markdown ZIP 或題庫網址。支援「選擇資料夾」的瀏覽器也能直接匯入解壓後的資料夾。請選擇直接包含 `pack.json` 或 `manifest.json` 的那一層，結構與 ZIP 相同。預覽後再確認儲存。點內建科目進入詳情，下載後可離線讀取試卷、題圖與解答。展開科目下的章節樹可直接選擇練習範圍。
 
 製作自訂題庫時請固定題庫和題目的 ID。若出版識別碼必須更名，新版可填入 `"previousId": "old-bank"`（v1 放根層，v2 放 manifest），並提高版本號。已安裝 old-bank 的裝置會在預覽時顯示沿用提示，確認後保留原本的本機 ID，同題號的舊紀錄可繼續查閱。後續各版請持續提供原始 previousId。若新舊兩份已同時安裝，請先備份再整理，不會自動合併。題號也變更時不推測對應關係。
 
@@ -138,7 +138,7 @@ npm test
 npm run build
 ```
 
-Prefill the import preview using `?pack=<JSON question bank URL>`. The host must permit CORS. See the [core types](./src/core.ts) and [architecture documentation](./docs/architecture.md), [question database](./database/README.md) for the data contract and module boundaries.
+Choose a ZIP or JSON file, or select the extracted folder containing `pack.json` or `manifest.json` where folder selection is supported. Prefill the import preview using `?pack=<JSON question bank URL>`. The host must permit CORS. See the [core types](./src/core.ts) and [architecture documentation](./docs/architecture.md), [question database](./database/README.md) for the data contract and module boundaries.
 
 For GitHub Pages, navigate to Settings > Pages and select GitHub Actions as the source. The main branch workflow tests and builds the project before deployment.
 

@@ -134,6 +134,11 @@ const en: Record<string, string> = {
   匯入題庫: 'Import a bank',
   '支援 JSON 或 ZIP（含 Markdown 題目）。先驗證預覽，再確認儲存。':
     'Import JSON or ZIP (including Markdown). Validate and preview before saving.',
+  '選擇 ZIP 或 JSON': 'Choose ZIP or JSON',
+  選擇資料夾: 'Choose folder',
+  匯入題庫資料夾: 'Import bank folder',
+  '請選擇含有 pack.json 或 manifest.json 的題庫資料夾。':
+    'Select the folder containing pack.json or manifest.json.',
   '匯入 JSON 或 ZIP 題庫': 'Import JSON or ZIP bank',
   題庫網址: 'Question bank URL',
   '驗證中…': 'Validating…',

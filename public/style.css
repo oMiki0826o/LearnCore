@@ -1108,7 +1108,22 @@ progress::-webkit-progress-value {
 .setting-row {
   text-align: left;
 }
-.import-panel input {
+.bank-pickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+}
+.bank-pickers button {
+  flex: 1 1 9rem;
+}
+.bank-pickers small {
+  flex-basis: 100%;
+}
+.import-panel input[hidden] {
+  display: none;
+}
+.import-panel input:not([hidden]) {
   display: block;
   width: 100%;
   margin: 10px 0;

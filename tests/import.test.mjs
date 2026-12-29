@@ -6,6 +6,7 @@ import {
   validateReplacement,
   readBounded,
   parseArchive,
+  folderImport,
   parseBytes,
 } from '../dist/src/bank-import.js';
 const pack = {
@@ -174,4 +175,34 @@ test('reject oversized PNG before decoding and ignore JSON key order', async () 
   const { sameData } = await import('../dist/src/same-data.js');
   assert.ok(sameData({ a: 1, b: [2] }, { b: [2], a: 1 }));
   assert.ok(!sameData([1, 2], [2, 1]));
+});
+
+test('folder imports match ZIP and validate the selection before reading', async () => {
+  const entry = (path, body) =>
+    Object.assign(new File([body], path.split('/').pop()), { webkitRelativePath: path });
+  const raw = JSON.stringify(pack);
+  const main = entry('題庫/pack.json', raw);
+  assert.deepEqual(await folderImport([main, entry('題庫/.DS_Store', '')]), parseImport(raw));
+  const { questions, ...manifest } = pack;
+  const files = {
+    'manifest.json': strToU8(JSON.stringify(manifest)),
+    'questions/q.json': strToU8(JSON.stringify(questions[0])),
+  };
+  assert.deepEqual(
+    await folderImport(Object.entries(files).map(([n, data]) => entry('example/' + n, data))),
+    await parseArchive(zipSync(files)),
+  );
+  for (const selection of [
+    [],
+    [main, main],
+    [entry('bad/../pack.json', raw)],
+    [entry('題庫/questions/q.json', '{}')],
+    [main, entry('other/assets/chart.png', '')],
+    [main, entry('題庫/manifest.json', '{}')],
+  ]) {
+    await assert.rejects(folderImport(selection));
+  }
+  const tooLarge = { webkitRelativePath: '題庫/pack.json', size: 12 * 1024 * 1024 + 1 };
+  await assert.rejects(folderImport([tooLarge]), /12 MB/);
+  await assert.rejects(folderImport(Array(5002).fill(main)), /5,001/);
 });

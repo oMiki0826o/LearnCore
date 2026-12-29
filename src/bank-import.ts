@@ -148,6 +148,48 @@ const decode = (bytes: Uint8Array) => new TextDecoder('utf-8', { fatal: true }).
 export async function readBounded(response: Response, max = MAX_BYTES): Promise<string> {
   return decode(await readBytesBounded(response, max));
 }
+function validEntry(name: string) {
+  return /^(?:assets\/[A-Za-z0-9_-]{1,120}\.(?:webp|jpg|png)|pack\.json|manifest\.json|questions\/[A-Za-z0-9][A-Za-z0-9._-]{0,127}\.(?:md|json))$/.test(
+    name,
+  );
+}
+
+export async function folderImport(selection: ArrayLike<File>): Promise<Pack> {
+  if (!selection.length || selection.length > 5001)
+    throw Error('請選擇含有題庫的資料夾，最多 5,001 個檔案。');
+  const entries = new Map<string, File>();
+  let root: string | undefined,
+    total = 0;
+  for (const file of Array.from(selection)) {
+    const path = file.webkitRelativePath;
+    const split = path.indexOf('/');
+    const folder = path.slice(0, split);
+    if (
+      split < 1 ||
+      folder === '.' ||
+      folder === '..' ||
+      folder.includes('\\') ||
+      (root !== undefined && root !== folder)
+    )
+      throw Error('請一次選擇一個題庫資料夾。');
+    root = folder;
+    const name = path.slice(split + 1);
+    if (/^(?:(?:questions|assets)\/)?(?:\.DS_Store|Thumbs\.db|desktop\.ini)$/i.test(name)) continue;
+    if (!validEntry(name) || entries.has(name)) throw Error('題庫含不支援或重複的路徑：' + name);
+    total += file.size;
+    if (total > MAX_BYTES) throw Error('題庫資料夾超過 12 MB');
+    entries.set(name, file);
+  }
+  if (!entries.has('pack.json') && !entries.has('manifest.json'))
+    throw Error('請選擇直接包含 pack.json 或 manifest.json 的資料夾。');
+  const files: Record<string, Uint8Array> = Object.create(null);
+  for (const [name, file] of entries) {
+    const data = new Uint8Array(await file.arrayBuffer());
+    if (data.length !== file.size) throw Error('檔案大小已變更：' + name);
+    files[name] = data;
+  }
+  return parseEntries(files);
+}
 export async function parseArchive(data: Uint8Array): Promise<Pack> {
   if (data.byteLength > MAX_BYTES) throw Error('ZIP 超過 12 MB');
   const seen = new Map<string, number>();
@@ -163,13 +205,7 @@ export async function parseArchive(data: Uint8Array): Promise<Pack> {
             const name = file.name;
             if ((name === 'questions/' || name === 'assets/') && file.originalSize === 0)
               return false;
-            if (
-              !/^(?:assets\/[A-Za-z0-9_-]{1,120}\.(?:webp|jpg|png)|pack\.json|manifest\.json|questions\/[A-Za-z0-9][A-Za-z0-9._-]{0,127}\.(?:md|json))$/.test(
-                name,
-              ) ||
-              name.split('/').some((s) => s === '..' || s === '.') ||
-              seen.has(name)
-            )
+            if (!validEntry(name) || seen.has(name))
               throw Error('ZIP 含不支援或重複的路徑：' + name);
             if (
               !Number.isSafeInteger(file.originalSize) ||
@@ -195,10 +231,13 @@ export async function parseArchive(data: Uint8Array): Promise<Pack> {
     if (!Object.hasOwn(files, name) || files[name].length !== size)
       throw Error('ZIP 檔案大小不符：' + name);
   }
+  return parseEntries(files);
+}
+function parseEntries(files: Record<string, Uint8Array>): Pack {
   const images = Object.entries(files).filter(([path]) => path.startsWith('assets/'));
   function withImages(pack: Record<string, unknown>) {
     if (!images.length) return parseImport(JSON.stringify(pack));
-    if (Object.hasOwn(pack, 'images')) throw Error('ZIP 圖庫不可重複定義');
+    if (Object.hasOwn(pack, 'images')) throw Error('題庫圖片不可重複定義');
     return parseImport(
       JSON.stringify({
         ...pack,
@@ -212,7 +251,8 @@ export async function parseArchive(data: Uint8Array): Promise<Pack> {
     );
   }
   if (Object.hasOwn(files, 'pack.json')) {
-    if (seen.size !== images.length + 1) throw Error('pack.json 不可與其他題庫檔混用');
+    if (Object.keys(files).length !== images.length + 1)
+      throw Error('pack.json 不可與其他題庫檔混用');
     return withImages(JSON.parse(decode(files['pack.json'])));
   }
   if (!Object.hasOwn(files, 'manifest.json')) throw Error('ZIP 需要 pack.json 或 manifest.json');
