@@ -105,6 +105,7 @@ export type Question = {
 };
 export type Subject = { id: string; name: string; topics: Topic[]; category?: string };
 export type Pack = {
+  previousId?: string;
   images?: Record<string, string>;
   schemaVersion: 1;
   id: string;

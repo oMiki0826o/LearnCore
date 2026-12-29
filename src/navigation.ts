@@ -210,10 +210,40 @@ export function createNavigation(p: Ports) {
     () => render(),
     () => (inPractice ? undefined : capture()),
   );
+  let clicked: HTMLElement | null = null;
+  p.root.addEventListener(
+    'click',
+    (event) => {
+      clicked =
+        event.target instanceof Element
+          ? event.target.closest<HTMLElement>('button,a,summary')
+          : null;
+      const trigger = clicked;
+      setTimeout(() => {
+        if (clicked === trigger) clicked = null;
+      }, 0);
+    },
+    true,
+  );
   function capture() {
     const previous = route;
     const bank = displayed;
     const y = window.scrollY;
+    const control = clicked ?? document.activeElement;
+    const key = (element: Element) =>
+      [
+        element.tagName,
+        element.getAttribute('aria-label') ??
+          element.querySelector('strong')?.textContent ??
+          element.textContent,
+      ].join('|');
+    const controls = () => Array.from(p.root.querySelectorAll<HTMLElement>('button,a,summary'));
+    const focusKey = control && p.root.contains(control) ? key(control) : undefined;
+    const occurrence = focusKey
+      ? controls()
+          .filter((item) => key(item) === focusKey)
+          .indexOf(control as HTMLElement)
+      : -1;
     const opened = [...p.root.querySelectorAll('details[open]>summary')].map(
       (el) => el.textContent,
     );
@@ -228,16 +258,46 @@ export function createNavigation(p: Ports) {
       if (bank && bank.id !== p.pack().id && (route.subject || route.course)) p.activate(bank);
       render();
       const token = renderId;
-      const resume = () => {
-        if (renderId !== token) return;
+      // The announcement list and bank cards arrive independently. Do not let
+      // browser scroll anchoring offset our saved position as either expands.
+      const observer = new MutationObserver(resume);
+      let frame = 0;
+      let finished = false;
+      function stop() {
+        finished = true;
+        cancelAnimationFrame(frame);
+        observer.disconnect();
+        for (const event of ['pointerdown', 'keydown', 'wheel', 'touchstart'])
+          window.removeEventListener(event, stop, true);
+      }
+      function resume() {
+        if (finished || renderId !== token) return stop();
         for (const summary of p.root.querySelectorAll('details>summary')) {
           if (opened.includes(summary.textContent))
             (summary.parentElement as HTMLDetailsElement).open = true;
         }
+        const target = focusKey
+          ? controls().filter((item) => key(item) === focusKey)[occurrence]
+          : undefined;
+        if (target && document.activeElement !== target) target.focus({ preventScroll: true });
         window.scrollTo(0, y);
-      };
-      requestAnimationFrame(resume);
-      if (route.tab === 'settings' || route.tab === 'stats') setTimeout(resume, 100);
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          if (renderId !== token) return stop();
+          window.scrollTo(0, y);
+          if (
+            (!focusKey || target) &&
+            Math.abs(window.scrollY - y) < 2 &&
+            !p.root.querySelector('[aria-busy="true"]')
+          )
+            stop();
+        });
+      }
+      for (const event of ['pointerdown', 'keydown', 'wheel', 'touchstart'])
+        window.addEventListener(event, stop, true);
+      observer.observe(p.root, { childList: true, subtree: true });
+      setTimeout(stop, 3000);
+      resume();
     };
   }
   function remember() {
@@ -1444,9 +1504,23 @@ export function createNavigation(p: Ports) {
       preview.replaceChildren();
       status.textContent = t('驗證中…');
       try {
-        const candidate = await load();
-        const previous = await getBank(candidate.id);
-        if (bundled(candidate.id)) throw Error(t('不可覆蓋內建題庫'));
+        const incoming = await load();
+        if (bundled(incoming.id)) throw Error(t('不可覆蓋內建題庫'));
+        const current = await getBank(incoming.id);
+        const original =
+          incoming.previousId &&
+          incoming.previousId !== incoming.id &&
+          !bundled(incoming.previousId)
+            ? await getBank(incoming.previousId)
+            : undefined;
+        if (original && current) throw Error('新舊題庫都已存在，請先備份並確認要保留的版本。');
+        const previous = current ?? original;
+        const candidate = original ? { ...incoming, id: original.id } : incoming;
+        if (original) {
+          const ids = new Set(original.questions.map((q) => q.id));
+          if (!candidate.questions.some((q) => ids.has(q.id)))
+            throw Error('新舊題庫沒有相同題號，無法沿用紀錄。');
+        }
         validateReplacement(candidate, previous);
         if (seq !== request || id !== renderId) return;
         status.textContent = t('驗證通過');
@@ -1462,11 +1536,23 @@ export function createNavigation(p: Ports) {
             'muted',
           ),
         );
+        if (original)
+          preview.append(
+            el(
+              'p',
+              '題庫已更名為 ' +
+                incoming.id +
+                '。確認後將更新 ' +
+                original.id +
+                '，沿用原本的本機識別碼與相同題號的學習紀錄。',
+              'notice',
+            ),
+          );
         const confirm = btn(
           t('確認匯入'),
           () => {
             confirm.disabled = true;
-            void putBank(candidate)
+            void putBank(candidate, previous, original ? incoming.id : incoming.previousId)
               .then(() => {
                 if (id === renderId) {
                   pages.invalidate();

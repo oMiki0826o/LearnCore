@@ -40,15 +40,37 @@ async function snapshot() {
   return file;
 }
 
+function filename(file: Blob, prefix: string) {
+  return (
+    prefix +
+    '-' +
+    new Date().toISOString().slice(0, 10) +
+    (file.type === 'application/zip' ? '.zip' : '.json')
+  );
+}
+
+async function exportBackup(blob: Blob) {
+  if (navigator.maxTouchPoints && navigator.share && typeof File === 'function') {
+    try {
+      const file = new File([blob], filename(blob, 'LearnCore'), { type: blob.type });
+      if (navigator.canShare?.({ files: [file] })) {
+        await navigator.share({ files: [file] });
+        return 'shared';
+      }
+    } catch (error) {
+      if ((error as Error)?.name === 'AbortError') return 'cancelled';
+      // Large archives can outlive the transient user gesture. Keep download available.
+    }
+  }
+  download(blob, 'LearnCore');
+  return 'requested';
+}
+
 function download(file: Blob, prefix: string) {
   const href = URL.createObjectURL(file);
   const a = document.createElement('a');
   a.href = href;
-  a.download =
-    prefix +
-    '-' +
-    new Date().toISOString().slice(0, 10) +
-    (file.type === 'application/zip' ? '.zip' : '.json');
+  a.download = filename(file, prefix);
   a.click();
   setTimeout(() => URL.revokeObjectURL(href), 30000);
 }
@@ -133,7 +155,13 @@ async function preview(file: Blob) {
         throw Error('公式格式錯誤');
     }
   }
-  return { events, packs, old, entries: entries as [string, string][] };
+  return {
+    events,
+    packs,
+    old,
+    entries: entries as [string, string][],
+    bodyBytes: new Blob([data.body]).size,
+  };
 }
 
 function replaceLocal(entries: [string, string][]) {
@@ -241,27 +269,127 @@ export function showRecovery(error: unknown) {
   document.body.append(alert);
 }
 
+// The estimate covers the entire origin. Existing records may be reused, and
+// localStorage has a separate limit, so never treat this as a reservation.
+async function prepareRestore(bodyBytes: number) {
+  const before = await snapshot();
+  let estimate: StorageEstimate | undefined;
+  try {
+    estimate = await navigator.storage?.estimate?.();
+  } catch {
+    // Some browsers restrict estimates. The snapshot and rollback still apply.
+  }
+  const { quota, usage } = estimate ?? {};
+  if (
+    typeof quota === 'number' &&
+    typeof usage === 'number' &&
+    Number.isFinite(quota) &&
+    Number.isFinite(usage) &&
+    quota >= 0 &&
+    usage >= 0
+  ) {
+    const available = Math.max(0, quota - usage);
+    const required = before.size + bodyBytes;
+    if (available < required) {
+      const size = (bytes: number) => Math.ceil(bytes / 1024).toLocaleString() + ' KiB';
+      const proceed = confirm(
+        '儲存空間可能不足。還原前副本與解開後的資料共約 ' +
+          size(required) +
+          '，網站可用空間估計為 ' +
+          size(available) +
+          '。建議先取消，到題庫管理移除不需要的離線內容。仍要繼續嗎？',
+      );
+      if (!proceed) return;
+    }
+  }
+  await safetyCopy(before);
+  return before;
+}
+
+const reminderStart = 'learncore:backup-reminder-start';
+
+export function startBackupReminder() {
+  try {
+    const now = Date.now();
+    const current = Number(localStorage.getItem(reminderStart));
+    if (current > 0 && current <= now) return;
+    // Only migrate unambiguous year-first dates from the previous locale string.
+    const old = localStorage.getItem('learncore:last-export') ?? '';
+    const date = /^上次點選下載 (\d{4})[/-](\d{1,2})[/-](\d{1,2})\b/.exec(old);
+    const since = date ? new Date(+date[1], +date[2] - 1, +date[3]).getTime() : now;
+    localStorage.setItem(reminderStart, String(since > 0 && since <= now ? since : now));
+  } catch {
+    // Storage may be unavailable. The panel reports this when opened.
+  }
+}
+
 export function backupPanel(panel: HTMLElement) {
   const status = document.createElement('p');
   status.setAttribute('role', 'status');
   const last = document.createElement('p');
-  try {
-    last.textContent = localStorage.getItem('learncore:last-export') ?? '尚未下載過備份';
-  } catch {}
+  const reminder = document.createElement('p');
+  reminder.className = 'notice';
+  reminder.textContent = '建議每 30 天備份一次。若尚未保存最近的紀錄，請下載新備份。';
+  reminder.hidden = true;
+  panel.querySelector('summary')?.after(reminder);
+  const summary = panel.querySelector('summary');
+  const due = document.createElement('small');
+  due.textContent = ' · 建議備份';
+  due.hidden = true;
+
+  function refreshReminder() {
+    try {
+      const start = Number(localStorage.getItem(reminderStart));
+      const overdue = start > 0 && Date.now() - start >= 30 * 86400000;
+      reminder.hidden = !overdue;
+      due.hidden = !overdue;
+      if (overdue && !due.isConnected) summary?.append(due);
+      last.textContent = localStorage.getItem('learncore:last-export') ?? '尚無備份匯出紀錄';
+    } catch {
+      last.textContent = '無法讀取上次匯出時間。';
+    }
+  }
+  refreshReminder();
+  panel.addEventListener('toggle', refreshReminder);
+  const confirmed = document.createElement('button');
+  confirmed.textContent = '我已確認檔案存好了';
+  confirmed.hidden = true;
+  confirmed.onclick = () => {
+    try {
+      localStorage.setItem(reminderStart, String(Date.now()));
+      refreshReminder();
+      confirmed.hidden = true;
+      status.textContent = '30 天後會再次提醒你備份。';
+    } catch {
+      status.textContent = '無法儲存提醒時間，請確認瀏覽器允許儲存網站資料。';
+    }
+  };
   const save = document.createElement('button');
   save.textContent = '下載備份';
   save.className = 'primary backup-save';
   save.onclick = async () => {
     save.disabled = open.disabled = overwriteButton.disabled = true;
+    confirmed.hidden = true;
     status.textContent = '正在建立備份…';
     try {
       const file = await snapshot();
-      download(await compressBackup(file).catch(() => file), 'LearnCore');
-      last.textContent = '上次點選下載 ' + new Date().toLocaleString();
+      const result = await exportBackup(await compressBackup(file).catch(() => file));
+      if (result === 'cancelled') {
+        status.textContent = '已取消分享。';
+        return;
+      }
+      last.textContent =
+        (result === 'shared' ? '上次分享備份 ' : '上次點選下載 ') + new Date().toLocaleString();
       try {
         localStorage.setItem('learncore:last-export', last.textContent);
-      } catch {}
-      status.textContent = '已要求下載，請確認檔案已存至裝置。';
+        confirmed.hidden = false;
+      } catch {
+        last.textContent += '（無法記住此次時間）';
+      }
+      status.textContent =
+        result === 'shared'
+          ? '已交給分享目標，請確認檔案已保存。'
+          : '已要求下載，請確認檔案已存至裝置。';
     } catch (error) {
       status.textContent = '匯出失敗 · ' + String(error);
     } finally {
@@ -315,8 +443,10 @@ export function backupPanel(panel: HTMLElement) {
           )
             return;
           if (!confirm('確定覆蓋本機資料？還原前會保留一份安全快照。')) return;
-          const before = await snapshot();
-          await safetyCopy(before);
+          if (!(await prepareRestore(data.bodyBytes))) {
+            status.textContent = '已取消覆蓋，原有資料未變更。';
+            return;
+          }
           started = true;
           await overwrite(data);
           started = false;
@@ -341,8 +471,11 @@ export function backupPanel(panel: HTMLElement) {
           )
         )
           return;
-        const before = await snapshot();
-        await safetyCopy(before);
+        const before = await prepareRestore(data.bodyBytes);
+        if (!before) {
+          status.textContent = '已取消合併，原有資料未變更。';
+          return;
+        }
         started = true;
         download(before, 'LearnCore-before-restore');
         for (const [key, value] of entries) {
@@ -403,5 +536,5 @@ export function backupPanel(panel: HTMLElement) {
   caution.textContent =
     '「覆蓋」會用備份取代目前的紀錄、設定與自訂題庫。若想復原，可下載上次還原前的副本，再用它覆蓋目前資料。';
   advanced.append(title, caution, overwriteButton, rescue);
-  panel.append(save, last, open, hint, advanced, input, status);
+  panel.append(save, last, status, confirmed, open, hint, advanced, input);
 }

@@ -51,6 +51,32 @@ def year(page, n):
     tap(page,str(n)+' 學年度')
 def back(page):
     page.get_by_role('button',name='返回題庫',exact=True).click()
+def check_backup_share(browser):
+    with browser.new_context(has_touch=True,is_mobile=True,viewport={'width':390,'height':844}) as ctx:
+        page=ctx.new_page()
+        page.add_init_script('''localStorage.setItem('learncore:backup-reminder-start',String(Date.now()-31*86400000));
+          Object.defineProperties(navigator,{
+            canShare:{value:data=>data.files[0].size>0},
+            share:{value:async data=>{
+              window.sharedFile=data.files[0].name;
+              if(!window.acceptShare)throw new DOMException('cancel','AbortError');
+            }}
+          })''')
+        page.goto('http://127.0.0.1:8765/')
+        tab(page,'設定')
+        page.get_by_text('· 建議備份',exact=True).click()
+        tap(page,'下載備份')
+        page.get_by_text('已取消分享。',exact=True).wait_for()
+        assert page.evaluate("!localStorage.getItem('learncore:last-export') && window.sharedFile.endsWith('.zip')")
+        page.evaluate('window.acceptShare=true')
+        tap(page,'下載備份')
+        page.get_by_text('已交給分享目標',exact=False).wait_for()
+        assert page.get_by_text('· 建議備份',exact=True).is_visible()
+        tap(page,'我已確認檔案存好了')
+        assert not page.get_by_text('· 建議備份',exact=True).is_visible()
+        assert page.evaluate("Date.now()-Number(localStorage.getItem('learncore:backup-reminder-start'))<60000")
+    print('Backup reminder, share cancellation and accepted share passed')
+
 def check_report_cancel(browser):
     with browser.new_context(has_touch=True,is_mobile=True,viewport={'width':390,'height':844}) as context:
         page=context.new_page()
@@ -122,7 +148,54 @@ def check_reinstall(browser):
         page.reload()
         install()
         verify()
-    print('Custom bank revision, removal and reinstall retained one correct attempt')
+        pack['previousId']=pack['id']
+        pack['id']='renamed-custom-bank'
+        pack['version']='1.2.0'
+        install()
+        verify()
+        state=page.evaluate("async()=>await (await import('./src/bank-store.js')).bankSnapshot()")
+        assert [row['id'] for row in state['banks']]==[pack['previousId']]
+        assert state['previous'][0]['version']=='1.1.0'
+    print('Custom bank revision, removal, reinstall and ID rename retained one correct attempt')
+
+def check_import_race(browser):
+    with browser.new_context(service_workers='block') as ctx:
+        page=ctx.new_page()
+        page.goto('http://127.0.0.1:8765/')
+        tab(page,'設定')
+        tap(page,'＋ 匯入題庫')
+        pack=page.request.get('http://127.0.0.1:8765/packs/import-example.json').json()
+        candidate={**pack,'id':'new-name','previousId':pack['id'],'version':'2.0.0'}
+        page.get_by_label('匯入 JSON 或 ZIP 題庫').set_input_files(
+            dict(name='new.json',mimeType='application/json',buffer=json.dumps(candidate).encode()))
+        page.get_by_text('驗證通過',exact=True).wait_for()
+        other=ctx.new_page()
+        other.goto(page.url)
+        other.evaluate("async pack=>await (await import('./src/bank-store.js')).putBank(pack,undefined)",pack)
+        tap(page,'確認匯入')
+        page.get_by_text('題庫已變更，請重新匯入。',exact=True).wait_for()
+        saved=page.evaluate("async()=>await (await import('./src/bank-store.js')).bankSnapshot()")
+        assert [row['id'] for row in saved['banks']]==[pack['id']]
+    print('Cross-tab rename conflict left the original bank intact')
+
+def check_fallbacks(browser):
+    with browser.new_context(service_workers='block',viewport={'width':320,'height':640},
+                             has_touch=True,reduced_motion='reduce',color_scheme='dark') as ctx:
+        page=ctx.new_page()
+        page.add_init_script('''for(const key of ['locks','share','canShare','storage']){
+          Object.defineProperty(navigator,key,{value:undefined});
+        }''')
+        page.goto('http://127.0.0.1:8765/')
+        tab(page,'設定')
+        tap(page,'本機備份與還原')
+        with page.expect_download() as saved:
+            tap(page,'下載備份')
+        assert backup_payload(saved)['events']==[]
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        page.on('dialog',lambda d:d.accept())
+        page.locator('.info-row input[type=file]').set_input_files(saved.value.path())
+        page.get_by_text('已新增 0 筆作答',exact=False).wait_for()
+    print('Narrow Chromium backup and restore without storage estimates, Web Locks or share passed')
 
 def check_return_paths(browser):
     with browser.new_context(service_workers='block') as context:
@@ -131,11 +204,14 @@ def check_return_paths(browser):
         page.goto('http://127.0.0.1:8765/')
         tap(page,'自然')
         tap(page,'分科物理')
+        # Touch browsers can dispatch clicks without automatically focusing the button.
+        page.evaluate("document.addEventListener('mousedown',event=>event.preventDefault(),{once:true})")
         tap(page,'運動與力')
         page.get_by_text('直線運動',exact=True).wait_for()
         assert page.get_by_role('navigation').count()==1
         page.go_back()
         page.get_by_text('動量與能量',exact=True).wait_for()
+        wait_until(page,"document.activeElement.textContent.includes('運動與力') && document.activeElement.tagName==='BUTTON'")
         assert page.get_by_role('navigation').count()==1
         page.get_by_role('button',name='返回',exact=True).click()
         page.get_by_text('學測自然',exact=True).wait_for()
@@ -454,7 +530,10 @@ with sync_playwright() as p:
             snapshot=restored.evaluate("async()=>await (await import('./src/bank-store.js')).bankSnapshot()")
             assert snapshot['banks'][0]['id']=='example-custom-bank' and snapshot['previous']==[]
         print('404 return, issue list, bank recovery and backup round trip passed')
+    check_backup_share(b)
     check_report_cancel(b)
+    check_import_race(b)
+    check_fallbacks(b)
     check_reinstall(b)
     check_return_paths(b)
     check_same_slot(b)
@@ -682,11 +761,14 @@ with sync_playwright() as p:
     assert page.get_by_label('回報內容預覽').input_value()==''
     tap(page,'意見回饋')
     assert page.locator('.bank-tree,.overview-panel').count()==0
+    nature.evaluate("el=>el.scrollIntoView({block:'center'})")
+    source_y=page.evaluate('window.scrollY')
     nature.click()
     tap(page,'自然 章節')
     page.locator('.bank-tree summary').filter(has_text='物理 ·').first.click()
     page.get_by_role('button',name='練習整個單元').first.wait_for()
     page.get_by_role('button',name='返回',exact=True).click()
+    wait_until(page,"y=>Math.abs(window.scrollY-y)<2 && document.activeElement.querySelector('strong')?.textContent==='自然'",arg=source_y)
     tap(page,'＋ 匯入題庫')
     upload=page.get_by_label('匯入 JSON 或 ZIP 題庫')
     upload.set_input_files({'name':'bad.json','mimeType':'application/json','buffer':b'{'})
@@ -761,6 +843,32 @@ with sync_playwright() as p:
     upload.set_input_files(archive)
     restored.get_by_text('請先關閉其他 LearnCore 分頁',exact=False).wait_for()
     other.close()
+    # A quota estimate is advisory. Declining must leave the recovery snapshot untouched.
+    restored.evaluate("""()=>{
+      Object.defineProperty(navigator.storage,'estimate',{
+        configurable:true,value:async()=>({quota:1,usage:1})
+      });
+      window.previousConfirm=window.confirm;
+      window.confirm=message=>!message.includes('儲存空間可能不足');
+      window.restoreState=async()=>{
+        const data=await (await import('./src/learning.js')).safetyCopy();
+        return {
+          snapshot:data ? await data.text() : null,
+          events:await (await import('./src/learning.js')).historyRows(),
+          library:await (await import('./src/bank-store.js')).bankSnapshot(),
+          preferences:{...localStorage}
+        };
+      };
+    }""")
+    before_cancel=restored.evaluate('window.restoreState()')
+    for action in ('合併','覆蓋'):
+        with restored.expect_file_chooser() as choice:
+            tap(restored,'覆蓋目前資料' if action=='覆蓋' else '從備份檔還原')
+        choice.value.set_files(archive)
+        restored.get_by_text('已取消'+action+'，原有資料未變更。',exact=True).wait_for()
+        assert restored.evaluate('window.restoreState()')==before_cancel
+        assert not restored.evaluate("async()=>await (await import('./src/learning.js')).recoveryPending()")
+    restored.evaluate("()=>{delete navigator.storage.estimate;window.confirm=window.previousConfirm}")
     # Simulate local writes failing once (rollback succeeds) or repeatedly (restart required).
     quota_body=json.dumps(dict(events=[],banks=[],local={'learncore:theme':'"light"'}))
     quota_file=dict(name='quota.json',mimeType='application/json',buffer=json.dumps(dict(

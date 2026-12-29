@@ -21,6 +21,7 @@ export function parseImport(raw: string, bundled = false): Pack {
   }
   if (
     !safeId(p.id) ||
+    (p.previousId !== undefined && (typeof p.previousId !== 'string' || !safeId(p.previousId))) ||
     !p.subjects.length ||
     !p.questions.length ||
     p.questions.length > 20000 ||

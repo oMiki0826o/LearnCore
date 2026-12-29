@@ -1,6 +1,6 @@
 import { describeIssue } from './issues.js';
 import { reading } from './reading.js';
-import { recoverInterrupted, showRecovery } from './backup.js';
+import { recoverInterrupted, showRecovery, startBackupReminder } from './backup.js';
 import { reportPanel } from './extras.js';
 import {
   revisionKeys,
@@ -1196,6 +1196,7 @@ loadDefault()
       return;
     }
     loadLocalState();
+    startBackupReminder();
     builtin = p;
     pack = p;
     try {

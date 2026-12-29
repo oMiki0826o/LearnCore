@@ -19,6 +19,7 @@ export function announcements(viewAll?: () => void, expanded = false) {
   if (viewAll) news.append(label, list);
   else news.append(list);
   async function load() {
+    list.setAttribute('aria-busy', 'true');
     list.textContent = '讀取公告中…';
     try {
       const entries: Announcement[] = JSON.parse(await readResource('./announcements/index.json'));
@@ -91,6 +92,8 @@ export function announcements(viewAll?: () => void, expanded = false) {
       retry.textContent = '無法讀取公告，重試';
       retry.onclick = load;
       list.replaceChildren(retry);
+    } finally {
+      list.removeAttribute('aria-busy');
     }
   }
   void load();

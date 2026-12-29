@@ -66,6 +66,13 @@ try:
             .filter(path=>path.includes('/tw-gsat-math-a/') && !path.endsWith('manifest.json'));
         }""")
         assert len(partial)==2, partial
+        # Discard all in-page progress; the reopened view must recover from cache keys.
+        page.add_init_script("Object.defineProperty(navigator,'locks',{value:undefined})")
+        page.reload()
+        page.get_by_role('navigation').get_by_text('設定').click()
+        page.locator('.bank-list .browse-card').filter(has_text='數學 A').first.click()
+        page.get_by_text('部分可用',exact=True).wait_for()
+        assert page.evaluate("navigator.locks===undefined")
         changed.clear()
         page.get_by_text('下載此科供離線練習').click()
         page.get_by_text('已下載，可離線練習').wait_for(timeout=60000)
@@ -77,6 +84,21 @@ try:
             }""", paths[4].name)
         first_keys=solution_keys()
         assert len(first_keys)==1
+        # Simulate eviction after a completed download, then reopen and repair only the missing file.
+        page.evaluate('''async url=>{
+          const cache=await caches.open('learncore-content:'+location.origin+'/');
+          if(!await cache.delete(url))throw Error('missing fixture');
+        }''',first_keys[0])
+        page.reload()
+        page.get_by_role('navigation').get_by_text('設定').click()
+        page.locator('.bank-list .browse-card').filter(has_text='數學 A').first.click()
+        page.get_by_text('部分可用',exact=True).wait_for()
+        changed.clear()
+        page.get_by_text('下載此科供離線練習').click()
+        page.get_by_text('已下載，可離線練習').wait_for(timeout=60000)
+        assert solution_keys()==first_keys
+        assert [path for path in changed if '/tw-gsat-math-a/' in path]==['/packs/content/tw-gsat-math-a/'+paths[4].name],changed
+        print('Evicted solution repaired without fetching intact content')
         other=page.context.new_page()
         other.goto(page.url)
         for name in ['歷屆','學測歷屆','數學 A','115 學年度','開始練習']:

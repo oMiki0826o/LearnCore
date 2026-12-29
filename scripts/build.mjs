@@ -125,7 +125,14 @@ for (const file of readdirSync('database/announcements')
   news.push({ ...meta, file, hash: createHash('sha256').update(source).digest('hex') });
   writeFileSync('dist/announcements/' + file, body);
 }
-news.sort((a, b) => b.date.localeCompare(a.date) || b.file.localeCompare(a.file));
+// For the same date, numbered follow-ups come after the unsuffixed original.
+const sequence = (file) => Number(file.match(/^(?:\d{4}-\d{2}-\d{2})-(\d+)\.md$/)?.[1] ?? -1);
+news.sort(
+  (a, b) =>
+    b.date.localeCompare(a.date) ||
+    sequence(b.file) - sequence(a.file) ||
+    b.file.localeCompare(a.file),
+);
 writeFileSync('dist/announcements/index.json', JSON.stringify(news));
 // HTML normalizes line endings before checking the exact inline script text.
 const indexPath = 'dist/index.html';

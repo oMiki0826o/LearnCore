@@ -168,13 +168,22 @@ export async function rollbackState() {
   const { banks, invalid } = await readBanks('previous');
   return { ids: banks.map((bank) => bank.id), invalid };
 }
-export async function putBank(p: Pack): Promise<void> {
+export async function putBank(
+  p: Pack,
+  expected: Pack | undefined,
+  alternate?: string,
+): Promise<void> {
   const next = validate(p);
   return transact<void>('readwrite', ({ active, previous }, done, fail) => {
+    // Check both IDs in the same transaction as the write. Neither tab may
+    // silently convert an approved new install into an update or vice versa.
+    const conflict = alternate && alternate !== next.id ? active.getKey(alternate) : undefined;
     const r = active.get(next.id);
     r.onsuccess = () => {
       try {
         const old = r.result === undefined ? undefined : validate(r.result);
+        if (conflict?.result !== undefined || JSON.stringify(old) !== JSON.stringify(expected))
+          throw Error('題庫已變更，請重新匯入。');
         validateReplacement(next, old);
         if (old?.version === next.version) return done(undefined);
         if (old) previous.put(old);

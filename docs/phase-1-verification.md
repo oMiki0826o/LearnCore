@@ -107,3 +107,13 @@ tests/browser.py 的 check_answer_storage 在各自獨立的暫時 Chromium 環�
 ### 合併與匯入
 - 同一場次的另一個裝置產生不同事件 ID 時，合併保留同題同位置的本機事件。check_same_slot 檢查新增事件數為零，原答案和次數不變。未在兩台實體手機測試。
 - 啟動恢復自訂題庫與匯入預覽使用 packs.get(id)，避免為單一 ID 讀取所有題庫。全科統計及管理清單仍需彙整其他題庫。
+
+## 2026-12-29 追加驗證
+
+以 03c37ec 後的工作樹建置。Node 24.24.0 執行 scripts/build.mjs、TypeScript --noEmit、65 項 Node 測試、Prettier 3.8.3 檢查、git diff --check 通過。以下均使用暫時 Chromium。
+
+- tests/browser.py 驗證從自然科返回設定並恢復焦點與位置。獨立重現已讀公告載入造成的偏移，修正前從 955 移到 1032，修正後保持 955。分科物理返回測試抑制滑鼠預設聚焦。
+- check_reinstall 以 previousId 更名，驗證仍只有一筆正確紀錄。check_import_race 在預覽後由另一分頁安裝舊 ID，確認匯入被拒且只留下原題庫。
+- check_backup_share 模擬分享取消與接受，只有使用者確認保存才重設提醒。check_fallbacks 在 320 像素、深色、減少動態的觸控環境停用分享、StorageManager 及 Web Locks，完成下載和合併。模擬容量不足時取消合併和覆蓋，核對快照、作答、設定、題庫與恢復旗標。
+- tests/update-browser.py 在下載額度錯誤後重載，驗證從快取續傳。刪除一份離線解答後重載，顯示部分可用，補抓該科時只請求該解答。更新頁停用 Web Locks，確認更新等待另一分頁、搬移失敗保留舊版、重試與離線啟動。
+- 30 卷斷網操作完成 1,105 題評分，跳過 10 題自評。未驗證實體裝置、其他瀏覽器引擎、整個網站資料被清除或作業系統強制終止。
