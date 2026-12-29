@@ -1,0 +1,1814 @@
+{
+  "schemaVersion": 1,
+  "packId": "tw-ast-chemistry",
+  "subject": "chemistry",
+  "conceptCount": 14,
+  "questionCount": 149,
+  "concepts": [
+    {
+      "id": "atomic-spectra",
+      "title": "原子結構、光譜與週期性",
+      "category": "物質的組成與構造",
+      "topicIds": [
+        "structure-1"
+      ],
+      "summary": "掌握波耳氫原子模型、芮得柏光譜方程式、電子組態、游離能與原子半徑及電負度的週期性趨勢。",
+      "questionCount": 9,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-chemistry-111-q07",
+          "year": 111,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q16",
+          "year": 111,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q02",
+          "year": 112,
+          "number": "2"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q03",
+          "year": 112,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q01",
+          "year": 113,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q09",
+          "year": 114,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q10",
+          "year": 114,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q09",
+          "year": 115,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q14",
+          "year": 115,
+          "number": "14"
+        }
+      ],
+      "packId": "tw-ast-chemistry",
+      "subject": "chemistry"
+    },
+    {
+      "id": "bonding-structure",
+      "title": "化學鍵、分子形狀與混成軌域",
+      "category": "物質的組成與構造",
+      "topicIds": [
+        "structure-2"
+      ],
+      "summary": "判斷路易斯結構、共振結構、混成軌域、VSEPR 分子幾何形狀、鍵級與鍵長關係及分子極性。",
+      "questionCount": 12,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-chemistry-111-q08",
+          "year": 111,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q17",
+          "year": 111,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q09",
+          "year": 112,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q16",
+          "year": 112,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q02",
+          "year": 113,
+          "number": "2"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q11",
+          "year": 113,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q01",
+          "year": 114,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q08",
+          "year": 114,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q12",
+          "year": 114,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q05",
+          "year": 115,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q08",
+          "year": 115,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q15",
+          "year": 115,
+          "number": "15"
+        }
+      ],
+      "packId": "tw-ast-chemistry",
+      "subject": "chemistry"
+    },
+    {
+      "id": "intermolecular-forces",
+      "title": "分子間作用力與物質性質",
+      "category": "物質的組成與構造",
+      "topicIds": [
+        "structure-2",
+        "structure-3"
+      ],
+      "summary": "比較凡得瓦力（分散力、偶極-偶極力）與氫鍵的強弱，並用以解釋沸點、溶解度、晶體構造與分子堆疊。",
+      "questionCount": 12,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-chemistry-111-q05",
+          "year": 111,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q19",
+          "year": 111,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q06",
+          "year": 112,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q13",
+          "year": 112,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q19",
+          "year": 113,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q08",
+          "year": 114,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q10",
+          "year": 114,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q18",
+          "year": 114,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q23",
+          "year": 114,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q25",
+          "year": 114,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q15",
+          "year": 115,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q16",
+          "year": 115,
+          "number": "16"
+        }
+      ],
+      "packId": "tw-ast-chemistry",
+      "subject": "chemistry"
+    },
+    {
+      "id": "gas-laws-phase",
+      "title": "理想氣體定律、擴散與相圖",
+      "category": "物質的組成與構造",
+      "topicIds": [
+        "structure-3"
+      ],
+      "summary": "運用理想氣體方程式、道耳頓分壓定律、格雷姆擴散定律與三相圖分析壓力、體積、莫耳數與相變化關係。",
+      "questionCount": 11,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-chemistry-111-q01",
+          "year": 111,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q10",
+          "year": 112,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q26",
+          "year": 112,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q30",
+          "year": 112,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q13",
+          "year": 113,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q02",
+          "year": 114,
+          "number": "2"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q01",
+          "year": 115,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q10",
+          "year": 115,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q26",
+          "year": 115,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q27",
+          "year": 115,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q28",
+          "year": 115,
+          "number": "28"
+        }
+      ],
+      "packId": "tw-ast-chemistry",
+      "subject": "chemistry"
+    },
+    {
+      "id": "stoichiometry-thermo",
+      "title": "化學計量、反應熱與赫斯定律",
+      "category": "化學反應與計量",
+      "topicIds": [
+        "reaction-1"
+      ],
+      "summary": "熟練化學反應式平衡、限量試劑計算、莫耳生成熱與燃燒熱應用，以及透過赫斯定律推導未知反應熱。",
+      "questionCount": 19,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-chemistry-111-q01",
+          "year": 111,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q05",
+          "year": 112,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q12",
+          "year": 112,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q16",
+          "year": 112,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q04",
+          "year": 113,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q05",
+          "year": 113,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q09",
+          "year": 113,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q20",
+          "year": 113,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q21",
+          "year": 113,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q23",
+          "year": 113,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q25",
+          "year": 113,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q05",
+          "year": 114,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q16",
+          "year": 114,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q17",
+          "year": 114,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q19",
+          "year": 114,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q27",
+          "year": 114,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q08",
+          "year": 115,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q14",
+          "year": 115,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q29",
+          "year": 115,
+          "number": "29"
+        }
+      ],
+      "packId": "tw-ast-chemistry",
+      "subject": "chemistry"
+    },
+    {
+      "id": "redox-electrochem",
+      "title": "氧化還原、電化學電池與電解",
+      "category": "化學反應與計量",
+      "topicIds": [
+        "reaction-2"
+      ],
+      "summary": "判斷氧化劑與還原劑、平衡離子反應式、比較標準還原電位，並運用法拉第電解定律計算產物質量。",
+      "questionCount": 23,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-chemistry-111-q03",
+          "year": 111,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q04",
+          "year": 111,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q13",
+          "year": 111,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q17",
+          "year": 111,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q26",
+          "year": 111,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q27",
+          "year": 111,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q09",
+          "year": 112,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q19",
+          "year": 112,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q20",
+          "year": 112,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q21",
+          "year": 112,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q22",
+          "year": 112,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q04",
+          "year": 113,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q05",
+          "year": 113,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q16",
+          "year": 113,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q25",
+          "year": 113,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q03",
+          "year": 114,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q12",
+          "year": 114,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q19",
+          "year": 114,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q11",
+          "year": 115,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q12",
+          "year": 115,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q17",
+          "year": 115,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q18",
+          "year": 115,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q19",
+          "year": 115,
+          "number": "19"
+        }
+      ],
+      "packId": "tw-ast-chemistry",
+      "subject": "chemistry"
+    },
+    {
+      "id": "solution-colligative",
+      "title": "溶液、蒸氣壓與依數性質",
+      "category": "化學反應與計量",
+      "topicIds": [
+        "reaction-3"
+      ],
+      "summary": "應用拉午耳定律、凝固點下降、沸點上升、滲透壓與凡特何夫因子 $i$，並分析不互溶液體蒸氣蒸餾與非理想溶液偏差。",
+      "questionCount": 12,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-chemistry-111-q20",
+          "year": 111,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q23",
+          "year": 111,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q24",
+          "year": 111,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q04",
+          "year": 112,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q29",
+          "year": 112,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q30",
+          "year": 112,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q31",
+          "year": 112,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q07",
+          "year": 113,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q23",
+          "year": 114,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q24",
+          "year": 114,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q25",
+          "year": 114,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q03",
+          "year": 115,
+          "number": "3"
+        }
+      ],
+      "packId": "tw-ast-chemistry",
+      "subject": "chemistry"
+    },
+    {
+      "id": "kinetics-mechanism",
+      "title": "反應速率、級數與反應機構",
+      "category": "反應速率與化學平衡",
+      "topicIds": [
+        "equilibrium-1"
+      ],
+      "summary": "掌握速率定律式、反應級數與速率常數單位判定、半生期特性、催化劑與中間產物辨識及反應機構能量圖。",
+      "questionCount": 17,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-chemistry-111-q02",
+          "year": 111,
+          "number": "2"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q10",
+          "year": 111,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q13",
+          "year": 111,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q26",
+          "year": 112,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q27",
+          "year": 112,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q28",
+          "year": 112,
+          "number": "28"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q17",
+          "year": 113,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q18",
+          "year": 113,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q02",
+          "year": 114,
+          "number": "2"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q14",
+          "year": 114,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q15",
+          "year": 114,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q17",
+          "year": 114,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q17",
+          "year": 115,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q19",
+          "year": 115,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q22",
+          "year": 115,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q23",
+          "year": 115,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q25",
+          "year": 115,
+          "number": "25"
+        }
+      ],
+      "packId": "tw-ast-chemistry",
+      "subject": "chemistry"
+    },
+    {
+      "id": "equilibrium-lechatelier",
+      "title": "化學平衡常數與勒沙特列原理",
+      "category": "反應速率與化學平衡",
+      "topicIds": [
+        "equilibrium-2"
+      ],
+      "summary": "計算 $K_c$ 與 $K_p$ 及其換算，並運用勒沙特列原理預測濃度、壓力、體積與溫度改變對平衡移動與反應速率的影響。",
+      "questionCount": 10,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-chemistry-111-q05",
+          "year": 111,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q06",
+          "year": 111,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q09",
+          "year": 111,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q10",
+          "year": 111,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q22",
+          "year": 111,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q07",
+          "year": 112,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q15",
+          "year": 112,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q13",
+          "year": 113,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q05",
+          "year": 114,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q12",
+          "year": 115,
+          "number": "12"
+        }
+      ],
+      "packId": "tw-ast-chemistry",
+      "subject": "chemistry"
+    },
+    {
+      "id": "acid-base-titration",
+      "title": "酸鹼理論、緩衝溶液與滴定曲線",
+      "category": "反應速率與化學平衡",
+      "topicIds": [
+        "equilibrium-3"
+      ],
+      "summary": "理解共軛酸鹼對、弱酸弱鹼游離平衡、稀釋效應、緩衝區間與酸鹼滴定曲線（含當量點 pH 與導電度變化）判讀。",
+      "questionCount": 14,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-chemistry-111-q12",
+          "year": 111,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q15",
+          "year": 111,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q01",
+          "year": 112,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q11",
+          "year": 112,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q03",
+          "year": 113,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q06",
+          "year": 113,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q12",
+          "year": 113,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q04",
+          "year": 114,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q22",
+          "year": 114,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q29",
+          "year": 114,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q30",
+          "year": 114,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q31",
+          "year": 114,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q04",
+          "year": 115,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q21",
+          "year": 115,
+          "number": "21"
+        }
+      ],
+      "packId": "tw-ast-chemistry",
+      "subject": "chemistry"
+    },
+    {
+      "id": "solubility-ksp",
+      "title": "溶解度、溶度積常數與沉澱反應",
+      "category": "反應速率與化學平衡",
+      "topicIds": [
+        "equilibrium-4"
+      ],
+      "summary": "利用 $K_{sp}$ 與同離子效應比較飽和溶液離子濃度，分析常見陽離子與陰離子的定性沉澱分離流程。",
+      "questionCount": 12,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-chemistry-111-q14",
+          "year": 111,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q22",
+          "year": 111,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q15",
+          "year": 112,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q18",
+          "year": 112,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q06",
+          "year": 113,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q08",
+          "year": 113,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q16",
+          "year": 113,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q11",
+          "year": 114,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q20",
+          "year": 114,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q21",
+          "year": 114,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q22",
+          "year": 114,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q02",
+          "year": 115,
+          "number": "2"
+        }
+      ],
+      "packId": "tw-ast-chemistry",
+      "subject": "chemistry"
+    },
+    {
+      "id": "organic-functional-groups",
+      "title": "有機化合物命名、官能基與異構物",
+      "category": "有機化學與生活應用",
+      "topicIds": [
+        "organic-1"
+      ],
+      "summary": "辨識烷、烯、炔、芳香烴、醇、酚、醚、醛、酮、羧酸、酯、胺、醯胺等官能基結構，判斷同分異構物與檢驗試劑呈色。",
+      "questionCount": 24,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-chemistry-111-q18",
+          "year": 111,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q28",
+          "year": 111,
+          "number": "28"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q29",
+          "year": 111,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q30",
+          "year": 111,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q13",
+          "year": 112,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q14",
+          "year": 112,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q23",
+          "year": 112,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q24",
+          "year": 112,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q10",
+          "year": 113,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q11",
+          "year": 113,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q14",
+          "year": 113,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q15",
+          "year": 113,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q19",
+          "year": 113,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q26",
+          "year": 113,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q27",
+          "year": 113,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q13",
+          "year": 114,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q26",
+          "year": 114,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q28",
+          "year": 114,
+          "number": "28"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q31",
+          "year": 114,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q06",
+          "year": 115,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q07",
+          "year": 115,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q18",
+          "year": 115,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q20",
+          "year": 115,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q24",
+          "year": 115,
+          "number": "24"
+        }
+      ],
+      "packId": "tw-ast-chemistry",
+      "subject": "chemistry"
+    },
+    {
+      "id": "organic-reactions-polymers",
+      "title": "有機反應、生質能源與高分子聚合物",
+      "category": "有機化學與生活應用",
+      "topicIds": [
+        "organic-2"
+      ],
+      "summary": "掌握酯化與酯交換、水解、氧化、加成、縮合聚合與交聯反應，並連結阿司匹靈合成、生質柴油、蛋白質及 MOF 等跨領域應用。",
+      "questionCount": 19,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-chemistry-111-q11",
+          "year": 111,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q15",
+          "year": 111,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q18",
+          "year": 111,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q19",
+          "year": 111,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q28",
+          "year": 111,
+          "number": "28"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q04",
+          "year": 112,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q08",
+          "year": 112,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q17",
+          "year": 112,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q25",
+          "year": 112,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q15",
+          "year": 113,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q22",
+          "year": 113,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q27",
+          "year": 113,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q06",
+          "year": 114,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q07",
+          "year": 114,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q13",
+          "year": 114,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q18",
+          "year": 114,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q27",
+          "year": 114,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q07",
+          "year": 115,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q13",
+          "year": 115,
+          "number": "13"
+        }
+      ],
+      "packId": "tw-ast-chemistry",
+      "subject": "chemistry"
+    },
+    {
+      "id": "lab-experiments-analysis",
+      "title": "化學實驗操作、分離純化與誤差分析",
+      "category": "有機化學與生活應用",
+      "topicIds": [
+        "lab-1"
+      ],
+      "summary": "熟悉常見玻璃器材、萃取分層、再結晶、氣體收集法、滴定標準化操作，並精確分析操作不當造成的測量誤差方向。",
+      "questionCount": 24,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-chemistry-111-q11",
+          "year": 111,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q14",
+          "year": 111,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q20",
+          "year": 111,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q21",
+          "year": 111,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q25",
+          "year": 111,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q26",
+          "year": 111,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-chemistry-111-q30",
+          "year": 111,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q08",
+          "year": 112,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q20",
+          "year": 112,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-chemistry-112-q21",
+          "year": 112,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q03",
+          "year": 113,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q14",
+          "year": 113,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q23",
+          "year": 113,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-chemistry-113-q24",
+          "year": 113,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q11",
+          "year": 114,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q14",
+          "year": 114,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q20",
+          "year": 114,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-chemistry-114-q21",
+          "year": 114,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q10",
+          "year": 115,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q11",
+          "year": 115,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q21",
+          "year": 115,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q23",
+          "year": 115,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q29",
+          "year": 115,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-chemistry-115-q30",
+          "year": 115,
+          "number": "30"
+        }
+      ],
+      "packId": "tw-ast-chemistry",
+      "subject": "chemistry"
+    }
+  ],
+  "questionToConcepts": {
+    "tw-ast-chemistry-111-q01": [
+      "gas-laws-phase",
+      "stoichiometry-thermo"
+    ],
+    "tw-ast-chemistry-111-q02": [
+      "kinetics-mechanism"
+    ],
+    "tw-ast-chemistry-111-q03": [
+      "redox-electrochem"
+    ],
+    "tw-ast-chemistry-111-q04": [
+      "redox-electrochem"
+    ],
+    "tw-ast-chemistry-111-q05": [
+      "equilibrium-lechatelier",
+      "intermolecular-forces"
+    ],
+    "tw-ast-chemistry-111-q06": [
+      "equilibrium-lechatelier"
+    ],
+    "tw-ast-chemistry-111-q07": [
+      "atomic-spectra"
+    ],
+    "tw-ast-chemistry-111-q08": [
+      "bonding-structure"
+    ],
+    "tw-ast-chemistry-111-q09": [
+      "equilibrium-lechatelier"
+    ],
+    "tw-ast-chemistry-111-q10": [
+      "equilibrium-lechatelier",
+      "kinetics-mechanism"
+    ],
+    "tw-ast-chemistry-111-q11": [
+      "organic-reactions-polymers",
+      "lab-experiments-analysis"
+    ],
+    "tw-ast-chemistry-111-q12": [
+      "acid-base-titration"
+    ],
+    "tw-ast-chemistry-111-q13": [
+      "kinetics-mechanism",
+      "redox-electrochem"
+    ],
+    "tw-ast-chemistry-111-q14": [
+      "lab-experiments-analysis",
+      "solubility-ksp"
+    ],
+    "tw-ast-chemistry-111-q15": [
+      "organic-reactions-polymers",
+      "acid-base-titration"
+    ],
+    "tw-ast-chemistry-111-q16": [
+      "atomic-spectra"
+    ],
+    "tw-ast-chemistry-111-q17": [
+      "bonding-structure",
+      "redox-electrochem"
+    ],
+    "tw-ast-chemistry-111-q18": [
+      "organic-functional-groups",
+      "organic-reactions-polymers"
+    ],
+    "tw-ast-chemistry-111-q19": [
+      "intermolecular-forces",
+      "organic-reactions-polymers"
+    ],
+    "tw-ast-chemistry-111-q20": [
+      "solution-colligative",
+      "lab-experiments-analysis"
+    ],
+    "tw-ast-chemistry-111-q21": [
+      "lab-experiments-analysis"
+    ],
+    "tw-ast-chemistry-111-q22": [
+      "equilibrium-lechatelier",
+      "solubility-ksp"
+    ],
+    "tw-ast-chemistry-111-q23": [
+      "solution-colligative"
+    ],
+    "tw-ast-chemistry-111-q24": [
+      "solution-colligative"
+    ],
+    "tw-ast-chemistry-111-q25": [
+      "lab-experiments-analysis"
+    ],
+    "tw-ast-chemistry-111-q26": [
+      "redox-electrochem",
+      "lab-experiments-analysis"
+    ],
+    "tw-ast-chemistry-111-q27": [
+      "redox-electrochem"
+    ],
+    "tw-ast-chemistry-111-q28": [
+      "organic-functional-groups",
+      "organic-reactions-polymers"
+    ],
+    "tw-ast-chemistry-111-q29": [
+      "organic-functional-groups"
+    ],
+    "tw-ast-chemistry-111-q30": [
+      "organic-functional-groups",
+      "lab-experiments-analysis"
+    ],
+    "tw-ast-chemistry-112-q01": [
+      "acid-base-titration"
+    ],
+    "tw-ast-chemistry-112-q02": [
+      "atomic-spectra"
+    ],
+    "tw-ast-chemistry-112-q03": [
+      "atomic-spectra"
+    ],
+    "tw-ast-chemistry-112-q04": [
+      "solution-colligative",
+      "organic-reactions-polymers"
+    ],
+    "tw-ast-chemistry-112-q05": [
+      "stoichiometry-thermo"
+    ],
+    "tw-ast-chemistry-112-q06": [
+      "intermolecular-forces"
+    ],
+    "tw-ast-chemistry-112-q07": [
+      "equilibrium-lechatelier"
+    ],
+    "tw-ast-chemistry-112-q08": [
+      "organic-reactions-polymers",
+      "lab-experiments-analysis"
+    ],
+    "tw-ast-chemistry-112-q09": [
+      "bonding-structure",
+      "redox-electrochem"
+    ],
+    "tw-ast-chemistry-112-q10": [
+      "gas-laws-phase"
+    ],
+    "tw-ast-chemistry-112-q11": [
+      "acid-base-titration"
+    ],
+    "tw-ast-chemistry-112-q12": [
+      "stoichiometry-thermo"
+    ],
+    "tw-ast-chemistry-112-q13": [
+      "organic-functional-groups",
+      "intermolecular-forces"
+    ],
+    "tw-ast-chemistry-112-q14": [
+      "organic-functional-groups"
+    ],
+    "tw-ast-chemistry-112-q15": [
+      "equilibrium-lechatelier",
+      "solubility-ksp"
+    ],
+    "tw-ast-chemistry-112-q16": [
+      "bonding-structure",
+      "stoichiometry-thermo"
+    ],
+    "tw-ast-chemistry-112-q17": [
+      "organic-reactions-polymers"
+    ],
+    "tw-ast-chemistry-112-q18": [
+      "solubility-ksp"
+    ],
+    "tw-ast-chemistry-112-q19": [
+      "redox-electrochem"
+    ],
+    "tw-ast-chemistry-112-q20": [
+      "redox-electrochem",
+      "lab-experiments-analysis"
+    ],
+    "tw-ast-chemistry-112-q21": [
+      "redox-electrochem",
+      "lab-experiments-analysis"
+    ],
+    "tw-ast-chemistry-112-q22": [
+      "redox-electrochem"
+    ],
+    "tw-ast-chemistry-112-q23": [
+      "organic-functional-groups"
+    ],
+    "tw-ast-chemistry-112-q24": [
+      "organic-functional-groups"
+    ],
+    "tw-ast-chemistry-112-q25": [
+      "organic-reactions-polymers"
+    ],
+    "tw-ast-chemistry-112-q26": [
+      "kinetics-mechanism",
+      "gas-laws-phase"
+    ],
+    "tw-ast-chemistry-112-q27": [
+      "kinetics-mechanism"
+    ],
+    "tw-ast-chemistry-112-q28": [
+      "kinetics-mechanism"
+    ],
+    "tw-ast-chemistry-112-q29": [
+      "solution-colligative"
+    ],
+    "tw-ast-chemistry-112-q30": [
+      "solution-colligative",
+      "gas-laws-phase"
+    ],
+    "tw-ast-chemistry-112-q31": [
+      "solution-colligative"
+    ],
+    "tw-ast-chemistry-113-q01": [
+      "atomic-spectra"
+    ],
+    "tw-ast-chemistry-113-q02": [
+      "bonding-structure"
+    ],
+    "tw-ast-chemistry-113-q03": [
+      "lab-experiments-analysis",
+      "acid-base-titration"
+    ],
+    "tw-ast-chemistry-113-q04": [
+      "stoichiometry-thermo",
+      "redox-electrochem"
+    ],
+    "tw-ast-chemistry-113-q05": [
+      "stoichiometry-thermo",
+      "redox-electrochem"
+    ],
+    "tw-ast-chemistry-113-q06": [
+      "acid-base-titration",
+      "solubility-ksp"
+    ],
+    "tw-ast-chemistry-113-q07": [
+      "solution-colligative"
+    ],
+    "tw-ast-chemistry-113-q08": [
+      "solubility-ksp"
+    ],
+    "tw-ast-chemistry-113-q09": [
+      "stoichiometry-thermo"
+    ],
+    "tw-ast-chemistry-113-q10": [
+      "organic-functional-groups"
+    ],
+    "tw-ast-chemistry-113-q11": [
+      "bonding-structure",
+      "organic-functional-groups"
+    ],
+    "tw-ast-chemistry-113-q12": [
+      "acid-base-titration"
+    ],
+    "tw-ast-chemistry-113-q13": [
+      "equilibrium-lechatelier",
+      "gas-laws-phase"
+    ],
+    "tw-ast-chemistry-113-q14": [
+      "organic-functional-groups",
+      "lab-experiments-analysis"
+    ],
+    "tw-ast-chemistry-113-q15": [
+      "organic-functional-groups",
+      "organic-reactions-polymers"
+    ],
+    "tw-ast-chemistry-113-q16": [
+      "redox-electrochem",
+      "solubility-ksp"
+    ],
+    "tw-ast-chemistry-113-q17": [
+      "kinetics-mechanism"
+    ],
+    "tw-ast-chemistry-113-q18": [
+      "kinetics-mechanism"
+    ],
+    "tw-ast-chemistry-113-q19": [
+      "intermolecular-forces",
+      "organic-functional-groups"
+    ],
+    "tw-ast-chemistry-113-q20": [
+      "stoichiometry-thermo"
+    ],
+    "tw-ast-chemistry-113-q21": [
+      "stoichiometry-thermo"
+    ],
+    "tw-ast-chemistry-113-q22": [
+      "organic-reactions-polymers"
+    ],
+    "tw-ast-chemistry-113-q23": [
+      "lab-experiments-analysis",
+      "stoichiometry-thermo"
+    ],
+    "tw-ast-chemistry-113-q24": [
+      "lab-experiments-analysis"
+    ],
+    "tw-ast-chemistry-113-q25": [
+      "stoichiometry-thermo",
+      "redox-electrochem"
+    ],
+    "tw-ast-chemistry-113-q26": [
+      "organic-functional-groups"
+    ],
+    "tw-ast-chemistry-113-q27": [
+      "organic-functional-groups",
+      "organic-reactions-polymers"
+    ],
+    "tw-ast-chemistry-114-q01": [
+      "bonding-structure"
+    ],
+    "tw-ast-chemistry-114-q02": [
+      "gas-laws-phase",
+      "kinetics-mechanism"
+    ],
+    "tw-ast-chemistry-114-q03": [
+      "redox-electrochem"
+    ],
+    "tw-ast-chemistry-114-q04": [
+      "acid-base-titration"
+    ],
+    "tw-ast-chemistry-114-q05": [
+      "equilibrium-lechatelier",
+      "stoichiometry-thermo"
+    ],
+    "tw-ast-chemistry-114-q06": [
+      "organic-reactions-polymers"
+    ],
+    "tw-ast-chemistry-114-q07": [
+      "organic-reactions-polymers"
+    ],
+    "tw-ast-chemistry-114-q08": [
+      "intermolecular-forces",
+      "bonding-structure"
+    ],
+    "tw-ast-chemistry-114-q09": [
+      "atomic-spectra"
+    ],
+    "tw-ast-chemistry-114-q10": [
+      "atomic-spectra",
+      "intermolecular-forces"
+    ],
+    "tw-ast-chemistry-114-q11": [
+      "solubility-ksp",
+      "lab-experiments-analysis"
+    ],
+    "tw-ast-chemistry-114-q12": [
+      "redox-electrochem",
+      "bonding-structure"
+    ],
+    "tw-ast-chemistry-114-q13": [
+      "organic-functional-groups",
+      "organic-reactions-polymers"
+    ],
+    "tw-ast-chemistry-114-q14": [
+      "kinetics-mechanism",
+      "lab-experiments-analysis"
+    ],
+    "tw-ast-chemistry-114-q15": [
+      "kinetics-mechanism"
+    ],
+    "tw-ast-chemistry-114-q16": [
+      "stoichiometry-thermo"
+    ],
+    "tw-ast-chemistry-114-q17": [
+      "kinetics-mechanism",
+      "stoichiometry-thermo"
+    ],
+    "tw-ast-chemistry-114-q18": [
+      "organic-reactions-polymers",
+      "intermolecular-forces"
+    ],
+    "tw-ast-chemistry-114-q19": [
+      "stoichiometry-thermo",
+      "redox-electrochem"
+    ],
+    "tw-ast-chemistry-114-q20": [
+      "lab-experiments-analysis",
+      "solubility-ksp"
+    ],
+    "tw-ast-chemistry-114-q21": [
+      "solubility-ksp",
+      "lab-experiments-analysis"
+    ],
+    "tw-ast-chemistry-114-q22": [
+      "solubility-ksp",
+      "acid-base-titration"
+    ],
+    "tw-ast-chemistry-114-q23": [
+      "solution-colligative",
+      "intermolecular-forces"
+    ],
+    "tw-ast-chemistry-114-q24": [
+      "solution-colligative"
+    ],
+    "tw-ast-chemistry-114-q25": [
+      "intermolecular-forces",
+      "solution-colligative"
+    ],
+    "tw-ast-chemistry-114-q26": [
+      "organic-functional-groups"
+    ],
+    "tw-ast-chemistry-114-q27": [
+      "stoichiometry-thermo",
+      "organic-reactions-polymers"
+    ],
+    "tw-ast-chemistry-114-q28": [
+      "organic-functional-groups"
+    ],
+    "tw-ast-chemistry-114-q29": [
+      "acid-base-titration"
+    ],
+    "tw-ast-chemistry-114-q30": [
+      "acid-base-titration"
+    ],
+    "tw-ast-chemistry-114-q31": [
+      "acid-base-titration",
+      "organic-functional-groups"
+    ],
+    "tw-ast-chemistry-115-q01": [
+      "gas-laws-phase"
+    ],
+    "tw-ast-chemistry-115-q02": [
+      "solubility-ksp"
+    ],
+    "tw-ast-chemistry-115-q03": [
+      "solution-colligative"
+    ],
+    "tw-ast-chemistry-115-q04": [
+      "acid-base-titration"
+    ],
+    "tw-ast-chemistry-115-q05": [
+      "bonding-structure"
+    ],
+    "tw-ast-chemistry-115-q06": [
+      "organic-functional-groups"
+    ],
+    "tw-ast-chemistry-115-q07": [
+      "organic-functional-groups",
+      "organic-reactions-polymers"
+    ],
+    "tw-ast-chemistry-115-q08": [
+      "stoichiometry-thermo",
+      "bonding-structure"
+    ],
+    "tw-ast-chemistry-115-q09": [
+      "atomic-spectra"
+    ],
+    "tw-ast-chemistry-115-q10": [
+      "lab-experiments-analysis",
+      "gas-laws-phase"
+    ],
+    "tw-ast-chemistry-115-q11": [
+      "redox-electrochem",
+      "lab-experiments-analysis"
+    ],
+    "tw-ast-chemistry-115-q12": [
+      "equilibrium-lechatelier",
+      "redox-electrochem"
+    ],
+    "tw-ast-chemistry-115-q13": [
+      "organic-reactions-polymers"
+    ],
+    "tw-ast-chemistry-115-q14": [
+      "stoichiometry-thermo",
+      "atomic-spectra"
+    ],
+    "tw-ast-chemistry-115-q15": [
+      "intermolecular-forces",
+      "bonding-structure"
+    ],
+    "tw-ast-chemistry-115-q16": [
+      "intermolecular-forces"
+    ],
+    "tw-ast-chemistry-115-q17": [
+      "kinetics-mechanism",
+      "redox-electrochem"
+    ],
+    "tw-ast-chemistry-115-q18": [
+      "organic-functional-groups",
+      "redox-electrochem"
+    ],
+    "tw-ast-chemistry-115-q19": [
+      "kinetics-mechanism",
+      "redox-electrochem"
+    ],
+    "tw-ast-chemistry-115-q20": [
+      "organic-functional-groups"
+    ],
+    "tw-ast-chemistry-115-q21": [
+      "acid-base-titration",
+      "lab-experiments-analysis"
+    ],
+    "tw-ast-chemistry-115-q22": [
+      "kinetics-mechanism"
+    ],
+    "tw-ast-chemistry-115-q23": [
+      "kinetics-mechanism",
+      "lab-experiments-analysis"
+    ],
+    "tw-ast-chemistry-115-q24": [
+      "organic-functional-groups"
+    ],
+    "tw-ast-chemistry-115-q25": [
+      "kinetics-mechanism"
+    ],
+    "tw-ast-chemistry-115-q26": [
+      "gas-laws-phase"
+    ],
+    "tw-ast-chemistry-115-q27": [
+      "gas-laws-phase"
+    ],
+    "tw-ast-chemistry-115-q28": [
+      "gas-laws-phase"
+    ],
+    "tw-ast-chemistry-115-q29": [
+      "stoichiometry-thermo",
+      "lab-experiments-analysis"
+    ],
+    "tw-ast-chemistry-115-q30": [
+      "lab-experiments-analysis"
+    ]
+  }
+}

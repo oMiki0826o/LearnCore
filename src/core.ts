@@ -21,6 +21,7 @@ export function validRegion(v: unknown): v is PdfRegion {
   );
 }
 export type Source = {
+  pageAssets?: string[];
   paperPages?: number;
   paperSha256?: string;
   objectiveOnly?: boolean;
@@ -224,6 +225,14 @@ export function parsePack(value: unknown): Pack {
     if (s.objectiveOnly !== undefined && typeof s.objectiveOnly !== 'boolean') return fail();
 
     q.response = normalizeResponse(q.response);
+    if (
+      s.pageAssets !== undefined &&
+      (!validAssets(s.pageAssets) ||
+        !s.page ||
+        s.page > s.pageAssets.length ||
+        s.pageAssets.length + 1 !== s.paperPages)
+    )
+      return fail();
     if (q.assets !== undefined && !validAssets(q.assets)) return fail();
     if (
       q.visualOptions !== undefined &&

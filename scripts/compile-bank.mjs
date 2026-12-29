@@ -123,6 +123,7 @@ export function compileBank(root) {
       const source = {
         ...o.source,
         paperPages: e.paperPages,
+        pageAssets: e.pageAssets,
         paperSha256: e.paperSha256,
         objectiveOnly: e.objectiveOnly,
         kind: e.kind ?? 'official',
@@ -180,7 +181,11 @@ export function compileCollection(root = 'database/packs', out = 'dist/packs') {
     if (ids.has(pack.id)) throw Error('Duplicate pack: ' + pack.id);
     ids.add(pack.id);
     const assets = new Set(
-      pack.questions.flatMap((q) => [...(q.assets ?? []), ...(q.material?.assets ?? [])]),
+      pack.questions.flatMap((q) => [
+        ...(q.assets ?? []),
+        ...(q.material?.assets ?? []),
+        ...(q.source.pageAssets ?? []),
+      ]),
     );
     if (assets.size) {
       const src = join(root, folder, 'assets'),

@@ -54,7 +54,7 @@ const registry = new Map<string, Handler>([
         r.type === 'slots' &&
         texts(r.answer) &&
         !!r.answer.length &&
-        r.answer.every((x) => /^[-0-9]$/.test(x)),
+        r.answer.every((x) => /^[-±0-9]$/.test(x)),
       score: (r, a) =>
         Number(
           r.type === 'slots' &&

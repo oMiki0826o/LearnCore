@@ -26,13 +26,11 @@
   expect(!navigator.onLine, 'This test must be offline')
   const { expandIndex } = await import('./src/pack-index.js')
   const entries = await (await fetch('./packs/index.json')).json()
-  for (const entry of entries.filter((e) =>
-    /^tw-gsat-(chinese|english|math-a|math-b|science|social)$/.test(e.id),
-  )) {
+  for (const entry of entries) {
     const questions = expandIndex(entry)
-    for (let year = 111; year <= 115; year++) {
+    for (const year of new Set(questions.map((q) => q.source.year))) {
       await click('歷屆')
-      await click('學測歷屆')
+      await click(entry.families.includes('ast') ? '分科測驗歷屆' : '學測歷屆')
       await click(entry.subjects[0].name)
       await click(year + ' 學年度')
       const rows = questions
@@ -60,6 +58,19 @@
           () => document.querySelector('.answer-controls')?.hidden === false,
           q.id + ' controls',
         )
+        if (!i && q.source.family === 'ast') {
+          const panel = document.querySelector('.original-pages')
+          panel.open = true
+          const img = panel.querySelector('img')
+          await waitFor(() => img.complete && img.naturalWidth > 0, q.id + ' offline paper')
+          const first = img.src
+          panel.querySelectorAll('button')[1].click()
+          await waitFor(
+            () => img.src !== first && img.complete && img.naturalWidth > 0,
+            q.id + ' next page',
+          )
+          panel.open = false
+        }
         const images = [...document.querySelectorAll('.exam-illustration')]
         const refs = [...(q.material?.assets ?? []), ...(q.assets ?? [])]
         expect(

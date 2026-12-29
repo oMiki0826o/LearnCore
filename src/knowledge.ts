@@ -1,3 +1,4 @@
+import { relatedTitle } from './catalog.js';
 import { readResource } from './resource.js';
 import { safeId } from './identifiers.js';
 import { reading } from './reading.js';
@@ -53,7 +54,7 @@ export function knowledgePanel(
           for (const other of list.reverse()) {
             const item = document.createElement('details');
             const title = document.createElement('summary');
-            title.textContent = other.source.year + ' 學測・第 ' + other.source.number + ' 題';
+            title.textContent = relatedTitle(other);
             item.append(title);
             const preview = document.createElement('div');
             item.append(preview);

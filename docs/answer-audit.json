@@ -2,6 +2,524 @@
   "schemaVersion": 1,
   "papers": [
     {
+      "pack": "tw-ast-biology",
+      "version": "1.0.0",
+      "year": 111,
+      "objective": 38,
+      "manual": 9,
+      "answerPdfSha256": "f0b57f5a16b6d53d9c1b61648089f29c4e6c62075f356a188f76469fae69258a",
+      "paperSha256": "b792a8e967b5ab6a2224a9ecc9e5f7bb09d3b0aecbab702497bea3d8f0ed4ff3",
+      "registeredPaperHashes": 47,
+      "compiledPackSha256": "adffd62342af23baaddade86585e7e00be38afe6c2fd713903bfa5eea012b936",
+      "solutionStatus": {
+        "draft": 47
+      }
+    },
+    {
+      "pack": "tw-ast-biology",
+      "version": "1.0.0",
+      "year": 112,
+      "objective": 37,
+      "manual": 11,
+      "answerPdfSha256": "2faf48cb84a09e8a0ad5182e9b6d4af74213465eac8ce585cd6eea638090ecf9",
+      "paperSha256": "211115340cd464fe00ca3e650bfa1736c4e2a59ab6ba56bb431f9aeb7cae057f",
+      "registeredPaperHashes": 48,
+      "compiledPackSha256": "adffd62342af23baaddade86585e7e00be38afe6c2fd713903bfa5eea012b936",
+      "solutionStatus": {
+        "draft": 48
+      }
+    },
+    {
+      "pack": "tw-ast-biology",
+      "version": "1.0.0",
+      "year": 113,
+      "objective": 37,
+      "manual": 12,
+      "answerPdfSha256": "cdf92c63909ced6150bf992d71b3b661c9c14c68e3ee69d39d120616dcf82b53",
+      "paperSha256": "46702088aa59a4f34c834f54e00f469bf1821917cd529ac9a6d7ad1c21af5a04",
+      "registeredPaperHashes": 49,
+      "compiledPackSha256": "adffd62342af23baaddade86585e7e00be38afe6c2fd713903bfa5eea012b936",
+      "solutionStatus": {
+        "draft": 49
+      }
+    },
+    {
+      "pack": "tw-ast-biology",
+      "version": "1.0.0",
+      "year": 114,
+      "objective": 37,
+      "manual": 12,
+      "answerPdfSha256": "fa444a17d5c2eb4b2a505d5e7d96204ef359f9bf36579a0a88d7bb7916295bd1",
+      "paperSha256": "0e6b10747324b03882996595841fa89073adc16d22c0c9c88b348af18ed65c07",
+      "registeredPaperHashes": 49,
+      "compiledPackSha256": "adffd62342af23baaddade86585e7e00be38afe6c2fd713903bfa5eea012b936",
+      "solutionStatus": {
+        "draft": 49
+      }
+    },
+    {
+      "pack": "tw-ast-biology",
+      "version": "1.0.0",
+      "year": 115,
+      "objective": 37,
+      "manual": 12,
+      "answerPdfSha256": "220a606dae3e15ee332ff740a37cdf74f1d32db7fc8ec75c5539acc7d71a9870",
+      "paperSha256": "05ab081e8c65cb06d43b5cf6b8687227bab8371ad0558702c883606fa0530050",
+      "registeredPaperHashes": 49,
+      "compiledPackSha256": "adffd62342af23baaddade86585e7e00be38afe6c2fd713903bfa5eea012b936",
+      "solutionStatus": {
+        "draft": 49
+      }
+    },
+    {
+      "pack": "tw-ast-chemistry",
+      "version": "1.0.0",
+      "year": 111,
+      "objective": 21,
+      "manual": 9,
+      "answerPdfSha256": "192bcaa1fd7e5b3ae3f178c46e5655dbc156c76f52b03e853be784b169342d8b",
+      "paperSha256": "e33e68f9e39054d51dfdf7dbb7bd26803476a05abc8f8f1c56d4c79de055a49c",
+      "registeredPaperHashes": 30,
+      "compiledPackSha256": "d24f943d90ec495694512bef168a8941a8129e303618acbe50b4e746beaa35dd",
+      "solutionStatus": {
+        "draft": 30
+      }
+    },
+    {
+      "pack": "tw-ast-chemistry",
+      "version": "1.0.0",
+      "year": 112,
+      "objective": 21,
+      "manual": 10,
+      "answerPdfSha256": "6923cc855bbd6d823f036cf87f9e35b6e10be763f556f4ab34cffc55d2fa5697",
+      "paperSha256": "9f0c18fe58c71407658d419cccb52ae929d942a35ae434b544285ee3f7ce0784",
+      "registeredPaperHashes": 31,
+      "compiledPackSha256": "d24f943d90ec495694512bef168a8941a8129e303618acbe50b4e746beaa35dd",
+      "solutionStatus": {
+        "draft": 31
+      }
+    },
+    {
+      "pack": "tw-ast-chemistry",
+      "version": "1.0.0",
+      "year": 113,
+      "objective": 21,
+      "manual": 6,
+      "answerPdfSha256": "ed3eceb7d4822575ad97a30a9720a97ffd4e25e8a8fc954876132b7e1e975557",
+      "paperSha256": "7e37a07aefd680704c0c327d859e85dd983a18ff9250d638394b54d34e26e0a5",
+      "registeredPaperHashes": 27,
+      "compiledPackSha256": "d24f943d90ec495694512bef168a8941a8129e303618acbe50b4e746beaa35dd",
+      "solutionStatus": {
+        "draft": 27
+      }
+    },
+    {
+      "pack": "tw-ast-chemistry",
+      "version": "1.0.0",
+      "year": 114,
+      "objective": 22,
+      "manual": 9,
+      "answerPdfSha256": "3160e4f097cc7bc4d11132213b72ab8095ae1fea1fdce9660d906a572ec28d08",
+      "paperSha256": "8f62f8cb97ffd5d2878012797d89c60c174c284beadf7762814ceb4a476e4624",
+      "registeredPaperHashes": 31,
+      "compiledPackSha256": "d24f943d90ec495694512bef168a8941a8129e303618acbe50b4e746beaa35dd",
+      "solutionStatus": {
+        "draft": 31
+      }
+    },
+    {
+      "pack": "tw-ast-chemistry",
+      "version": "1.0.0",
+      "year": 115,
+      "objective": 22,
+      "manual": 8,
+      "answerPdfSha256": "57b8e4969e85df66cac27548a3b807b39b037b5c62e8d4ef9cf8bf491b6e2446",
+      "paperSha256": "738943897b75911b0724e505e7f51a1b84c7ba5631fb098afb7c938c75ddb921",
+      "registeredPaperHashes": 30,
+      "compiledPackSha256": "d24f943d90ec495694512bef168a8941a8129e303618acbe50b4e746beaa35dd",
+      "solutionStatus": {
+        "draft": 30
+      }
+    },
+    {
+      "pack": "tw-ast-civics",
+      "version": "1.0.0",
+      "year": 111,
+      "objective": 40,
+      "manual": 4,
+      "answerPdfSha256": "7b87f216be5e7053fd9c7e1ce72387e1ac81ef92ae57f4a02d1e1978343cf2fc",
+      "paperSha256": "f62a59b286ea96aeff40cc263655eb562946c67942be0a40b8fe8527121a3ecc",
+      "registeredPaperHashes": 44,
+      "compiledPackSha256": "f4cf714f3de859e4951c29185918bd8c34f899286711ecc21a834848be95eb19",
+      "solutionStatus": {
+        "draft": 44
+      }
+    },
+    {
+      "pack": "tw-ast-civics",
+      "version": "1.0.0",
+      "year": 112,
+      "objective": 39,
+      "manual": 4,
+      "answerPdfSha256": "967c639a609b0e0da87da37268c7b67a78a26ace38784e77f84b265c042c285c",
+      "paperSha256": "344800173e1e3f93a991bb696e5bd80052c74e2672dc3825623420fa3dc90df1",
+      "registeredPaperHashes": 43,
+      "compiledPackSha256": "f4cf714f3de859e4951c29185918bd8c34f899286711ecc21a834848be95eb19",
+      "solutionStatus": {
+        "draft": 43
+      }
+    },
+    {
+      "pack": "tw-ast-civics",
+      "version": "1.0.0",
+      "year": 113,
+      "objective": 39,
+      "manual": 4,
+      "answerPdfSha256": "50886cda3c2c6fe8a0ba14093c0a62a6184f81ee073d5d7197fc4cd5f426b158",
+      "paperSha256": "d592947fb395a7c1332d543c0f26d8b3f7ac8e3f662d2be912dee3337d794ef4",
+      "registeredPaperHashes": 43,
+      "compiledPackSha256": "f4cf714f3de859e4951c29185918bd8c34f899286711ecc21a834848be95eb19",
+      "solutionStatus": {
+        "draft": 43
+      }
+    },
+    {
+      "pack": "tw-ast-civics",
+      "version": "1.0.0",
+      "year": 114,
+      "objective": 38,
+      "manual": 4,
+      "answerPdfSha256": "8d02f4aba968f20c2034dcdbe02ceb70b3852f08c7a71b6c46f28d33878399ee",
+      "paperSha256": "d4cdec6d3c8b248133010ae229984f5400b907f20bc64e4f27d34276a3cf1682",
+      "registeredPaperHashes": 42,
+      "compiledPackSha256": "f4cf714f3de859e4951c29185918bd8c34f899286711ecc21a834848be95eb19",
+      "solutionStatus": {
+        "draft": 42
+      }
+    },
+    {
+      "pack": "tw-ast-civics",
+      "version": "1.0.0",
+      "year": 115,
+      "objective": 38,
+      "manual": 4,
+      "answerPdfSha256": "ae938bc90705f5fc89b27366c0ff5a7fac3e84bda68187a499523b113323322b",
+      "paperSha256": "56ef9ed8c4d66d17c36dd2dd480c36cf35271b8723df7a20c2231057fd972548",
+      "registeredPaperHashes": 42,
+      "compiledPackSha256": "f4cf714f3de859e4951c29185918bd8c34f899286711ecc21a834848be95eb19",
+      "solutionStatus": {
+        "draft": 42
+      }
+    },
+    {
+      "pack": "tw-ast-geography",
+      "version": "1.0.0",
+      "year": 111,
+      "objective": 38,
+      "manual": 7,
+      "answerPdfSha256": "445dccca00a329d56573a8ce630e6208fb11c4616f24191240b4c31a9b4d05bd",
+      "paperSha256": "efabf713cd14e5007a0cbad913930e487d3870298c8cd0004dd0885243cdd923",
+      "registeredPaperHashes": 45,
+      "compiledPackSha256": "b7d5a47a4ba8fc8dc839b8ae9ef14f6bf2f6982fd8cdf6aeaaac6bb32e099665",
+      "solutionStatus": {
+        "draft": 45
+      }
+    },
+    {
+      "pack": "tw-ast-geography",
+      "version": "1.0.0",
+      "year": 112,
+      "objective": 38,
+      "manual": 9,
+      "answerPdfSha256": "e57f10b20fa5f1a6e5da0c772d1d899e25001cd7d599a86d009d73f2f150ff37",
+      "paperSha256": "ec42c3a748ad2ee306984593e0d9ba4d7584542b990935f37d94b7365491fda1",
+      "registeredPaperHashes": 47,
+      "compiledPackSha256": "b7d5a47a4ba8fc8dc839b8ae9ef14f6bf2f6982fd8cdf6aeaaac6bb32e099665",
+      "solutionStatus": {
+        "draft": 47
+      }
+    },
+    {
+      "pack": "tw-ast-geography",
+      "version": "1.0.0",
+      "year": 113,
+      "objective": 36,
+      "manual": 7,
+      "answerPdfSha256": "698acf62e291b24e49cf9a0c81a79bb04460cbe9fc65f6a701082bb35a0708b9",
+      "paperSha256": "5699d2ee139e890ba120a7b9bee585914494686fe426b78ff5be98a6a1e3a69f",
+      "registeredPaperHashes": 43,
+      "compiledPackSha256": "b7d5a47a4ba8fc8dc839b8ae9ef14f6bf2f6982fd8cdf6aeaaac6bb32e099665",
+      "solutionStatus": {
+        "draft": 43
+      }
+    },
+    {
+      "pack": "tw-ast-geography",
+      "version": "1.0.0",
+      "year": 114,
+      "objective": 36,
+      "manual": 7,
+      "answerPdfSha256": "8f0a4641a66722d23b8b4bac782aa0d53edaf186a3a55c6b0d3bcb0cfb198425",
+      "paperSha256": "a16e3050a7a0728d04353f4ad3db129886c588aa023de9d9f0709c287eb4ecaf",
+      "registeredPaperHashes": 43,
+      "compiledPackSha256": "b7d5a47a4ba8fc8dc839b8ae9ef14f6bf2f6982fd8cdf6aeaaac6bb32e099665",
+      "solutionStatus": {
+        "draft": 43
+      }
+    },
+    {
+      "pack": "tw-ast-geography",
+      "version": "1.0.0",
+      "year": 115,
+      "objective": 35,
+      "manual": 6,
+      "answerPdfSha256": "4605714c8c5b2aa3008e30bb2a22fce5a19e465cece4cd046a2572169635bee3",
+      "paperSha256": "6bc05c27ff204bf2e1edef565f1368c6d16dc2c89cdaa79628da3efa912506de",
+      "registeredPaperHashes": 41,
+      "compiledPackSha256": "b7d5a47a4ba8fc8dc839b8ae9ef14f6bf2f6982fd8cdf6aeaaac6bb32e099665",
+      "solutionStatus": {
+        "draft": 41
+      }
+    },
+    {
+      "pack": "tw-ast-history",
+      "version": "1.0.0",
+      "year": 111,
+      "objective": 38,
+      "manual": 8,
+      "answerPdfSha256": "edbfc4b0f842ede3308fcc12aae1083515474b0db7168639e0db4bac83e183c6",
+      "paperSha256": "baf5e92bb80ac12d5d241a6e60d68451d1a559b58acc134c95d691a5c9dc016f",
+      "registeredPaperHashes": 46,
+      "compiledPackSha256": "5d5f8edc5e76ca3645ac962f903f37c0873b82b041692f031a63f3d22fb8e579",
+      "solutionStatus": {
+        "draft": 46
+      }
+    },
+    {
+      "pack": "tw-ast-history",
+      "version": "1.0.0",
+      "year": 112,
+      "objective": 37,
+      "manual": 9,
+      "answerPdfSha256": "2bbea35ef2228fba09e85272dcfe04dd2c147305ec61bd73b1952cdc6402ddce",
+      "paperSha256": "ba7b5c8c8caeb67ff7a9087be8c90a200320bda1f1c4dbbcc69174885fe75874",
+      "registeredPaperHashes": 46,
+      "compiledPackSha256": "5d5f8edc5e76ca3645ac962f903f37c0873b82b041692f031a63f3d22fb8e579",
+      "solutionStatus": {
+        "draft": 46
+      }
+    },
+    {
+      "pack": "tw-ast-history",
+      "version": "1.0.0",
+      "year": 113,
+      "objective": 38,
+      "manual": 8,
+      "answerPdfSha256": "b9e5c63fe6f30237a15229825a4efab86c26390cf77495e51e1db4cd9f33b4f5",
+      "paperSha256": "7f7e94649ae7a84bbeb115515d59e1fbb997823fb368fc07eab1e79abf335cf4",
+      "registeredPaperHashes": 46,
+      "compiledPackSha256": "5d5f8edc5e76ca3645ac962f903f37c0873b82b041692f031a63f3d22fb8e579",
+      "solutionStatus": {
+        "draft": 46
+      }
+    },
+    {
+      "pack": "tw-ast-history",
+      "version": "1.0.0",
+      "year": 114,
+      "objective": 38,
+      "manual": 7,
+      "answerPdfSha256": "5420aba04d3171a2324463cc707d2dc1417191d6d7e86217e106a82fe73f3375",
+      "paperSha256": "e9cfd348fa06173099eb285bfb387be6664703eba7e8cd388fc42dd72f466e00",
+      "registeredPaperHashes": 45,
+      "compiledPackSha256": "5d5f8edc5e76ca3645ac962f903f37c0873b82b041692f031a63f3d22fb8e579",
+      "solutionStatus": {
+        "draft": 45
+      }
+    },
+    {
+      "pack": "tw-ast-history",
+      "version": "1.0.0",
+      "year": 115,
+      "objective": 38,
+      "manual": 8,
+      "answerPdfSha256": "3417fe1a4ea3f7e8adffb3c0aedd85615d5aafead179924bcfb7f617fb2f62b0",
+      "paperSha256": "18f86ce7ed33cd7b0a9d0af17bfec591d019e0e64b2900e94229d937b082d251",
+      "registeredPaperHashes": 46,
+      "compiledPackSha256": "5d5f8edc5e76ca3645ac962f903f37c0873b82b041692f031a63f3d22fb8e579",
+      "solutionStatus": {
+        "draft": 46
+      }
+    },
+    {
+      "pack": "tw-ast-math-a",
+      "version": "1.1.0",
+      "year": 111,
+      "objective": 12,
+      "manual": 5,
+      "answerPdfSha256": "f09bc977c813077eafeb082c7a917ee73ae588c907999129f040b7534578a133",
+      "paperSha256": "0d27358433debce382250e34dcfdb131631109815ac1ce57e9f4da7db6f72c3f",
+      "registeredPaperHashes": 17,
+      "compiledPackSha256": "6c2f3796dbd8a4f1172ab2b707ed3f251ce6e77a4838b271039022b54bd7d62f",
+      "solutionStatus": {
+        "draft": 17
+      }
+    },
+    {
+      "pack": "tw-ast-math-a",
+      "version": "1.1.0",
+      "year": 112,
+      "objective": 12,
+      "manual": 5,
+      "answerPdfSha256": "b3ecd39f4a7d93489245295d546775f0c1a7f67c2f7d944c68a6a50b77db3e5f",
+      "paperSha256": "b3e70efae1ebeabdc82e2cc1b8baaf145fdb4063ab8921988478c2f93e5e3f8b",
+      "registeredPaperHashes": 17,
+      "compiledPackSha256": "6c2f3796dbd8a4f1172ab2b707ed3f251ce6e77a4838b271039022b54bd7d62f",
+      "solutionStatus": {
+        "draft": 17
+      }
+    },
+    {
+      "pack": "tw-ast-math-a",
+      "version": "1.1.0",
+      "year": 113,
+      "objective": 12,
+      "manual": 5,
+      "answerPdfSha256": "f1a3fdadcfd6aee0a8b03910d29edda1d4d486fea81c7cc9a51af6d6165fd9ac",
+      "paperSha256": "b81235d1c8a382c3de8f3ec915f0f2da1c5de692075d4c40eaa3de470af6452e",
+      "registeredPaperHashes": 17,
+      "compiledPackSha256": "6c2f3796dbd8a4f1172ab2b707ed3f251ce6e77a4838b271039022b54bd7d62f",
+      "solutionStatus": {
+        "draft": 17
+      }
+    },
+    {
+      "pack": "tw-ast-math-a",
+      "version": "1.1.0",
+      "year": 114,
+      "objective": 12,
+      "manual": 5,
+      "answerPdfSha256": "a88a68bd44a67587b09775931fbe8bb7046f7881f4316a67e2c4d7e34797f524",
+      "paperSha256": "94c9f4debcc1911e75a1dc4dd91002daa8c09541bc26ffb053cee3f764554c06",
+      "registeredPaperHashes": 17,
+      "compiledPackSha256": "6c2f3796dbd8a4f1172ab2b707ed3f251ce6e77a4838b271039022b54bd7d62f",
+      "solutionStatus": {
+        "draft": 17
+      }
+    },
+    {
+      "pack": "tw-ast-math-a",
+      "version": "1.1.0",
+      "year": 115,
+      "objective": 12,
+      "manual": 5,
+      "answerPdfSha256": "8756bc6e9da8b154cc2bfd63d1554f73769c20ee3db04b13fa09431dd4f45215",
+      "paperSha256": "ee16667e9c052f3c72964d74316523f3cb779723131d31197c1185363d81862b",
+      "registeredPaperHashes": 17,
+      "compiledPackSha256": "6c2f3796dbd8a4f1172ab2b707ed3f251ce6e77a4838b271039022b54bd7d62f",
+      "solutionStatus": {
+        "draft": 17
+      }
+    },
+    {
+      "pack": "tw-ast-math-b",
+      "version": "1.0.0",
+      "year": 114,
+      "objective": 14,
+      "manual": 4,
+      "answerPdfSha256": "be3faf854ff19e1e4fca2e837d3aecc26a5da1ac01422f4edb8935af9bd3c842",
+      "paperSha256": "42edc8bf6cb1cf55e692aa9bd6351daed7f1bed9aeb53c1e4f1759b8bd2a3815",
+      "registeredPaperHashes": 18,
+      "compiledPackSha256": "691fbf2c264f8bf55ad91e0281607a10c6e5512b6e0c1819ba7f4aecda749c8c",
+      "solutionStatus": {
+        "draft": 18
+      }
+    },
+    {
+      "pack": "tw-ast-math-b",
+      "version": "1.0.0",
+      "year": 115,
+      "objective": 14,
+      "manual": 4,
+      "answerPdfSha256": "40edd9fa2089f7e4a4c3793317a74efe197b4e4be57812b5d3385b4a71e839f8",
+      "paperSha256": "6ebc5a06c664d1d1fa5c210235fa4592561f21ead0332b39795e48946c983486",
+      "registeredPaperHashes": 18,
+      "compiledPackSha256": "691fbf2c264f8bf55ad91e0281607a10c6e5512b6e0c1819ba7f4aecda749c8c",
+      "solutionStatus": {
+        "draft": 18
+      }
+    },
+    {
+      "pack": "tw-ast-physics",
+      "version": "1.0.0",
+      "year": 111,
+      "objective": 22,
+      "manual": 4,
+      "answerPdfSha256": "cafc2a40a73f6f99242512240262fe5138bbc2fd74c01405f2930328bd296cf3",
+      "paperSha256": "be0e4bb29a9a13b367f0d3ee71dfd92a979469c722a552fc0b7782c13dddcd82",
+      "registeredPaperHashes": 26,
+      "compiledPackSha256": "41538e67805b106b8f8dd98181a80412db490aba8a939d1e2a0385ab6ee6be99",
+      "solutionStatus": {
+        "draft": 26
+      }
+    },
+    {
+      "pack": "tw-ast-physics",
+      "version": "1.0.0",
+      "year": 112,
+      "objective": 22,
+      "manual": 4,
+      "answerPdfSha256": "fe0b59ffa6204acc2667f9ca2e16c2474310730b9d369d128dfc162e10fedeba",
+      "paperSha256": "f9e7322bef7dca8a3c44ce0b762f88ff31e050407b9d4e7fe8f9bcb7ab5a547f",
+      "registeredPaperHashes": 26,
+      "compiledPackSha256": "41538e67805b106b8f8dd98181a80412db490aba8a939d1e2a0385ab6ee6be99",
+      "solutionStatus": {
+        "draft": 26
+      }
+    },
+    {
+      "pack": "tw-ast-physics",
+      "version": "1.0.0",
+      "year": 113,
+      "objective": 21,
+      "manual": 5,
+      "answerPdfSha256": "b2b47a2b9e484dd2035d582229e0b204057fa10a1296093955deb649e76c2b05",
+      "paperSha256": "97b48e9ee04233b6cc249c2274442f33222e15bff78c7428977f5af26b402d01",
+      "registeredPaperHashes": 26,
+      "compiledPackSha256": "41538e67805b106b8f8dd98181a80412db490aba8a939d1e2a0385ab6ee6be99",
+      "solutionStatus": {
+        "draft": 26
+      }
+    },
+    {
+      "pack": "tw-ast-physics",
+      "version": "1.0.0",
+      "year": 114,
+      "objective": 21,
+      "manual": 5,
+      "answerPdfSha256": "f54a635a87bfffa5a2da0c0050666ab11f4beef6ff942746416f014a0ebd7fa6",
+      "paperSha256": "f44dec20fd15da08873bbfd5756b273f312e8b1305a33e7abd36589fc17a63b0",
+      "registeredPaperHashes": 26,
+      "compiledPackSha256": "41538e67805b106b8f8dd98181a80412db490aba8a939d1e2a0385ab6ee6be99",
+      "solutionStatus": {
+        "draft": 26
+      }
+    },
+    {
+      "pack": "tw-ast-physics",
+      "version": "1.0.0",
+      "year": 115,
+      "objective": 21,
+      "manual": 5,
+      "answerPdfSha256": "f4e445238c7ac0a6674db617dfa11c0dba68fcfef8e4945e5b4f7afcef2981f8",
+      "paperSha256": "21cc2f5419761c4feeb21ca35f04658523196123294c0e4cf97ed674c5b27b6a",
+      "registeredPaperHashes": 26,
+      "compiledPackSha256": "41538e67805b106b8f8dd98181a80412db490aba8a939d1e2a0385ab6ee6be99",
+      "solutionStatus": {
+        "draft": 26
+      }
+    },
+    {
       "pack": "tw-gsat-chinese",
       "version": "1.1.0",
       "year": 111,
@@ -283,76 +801,6 @@
       }
     },
     {
-      "pack": "tw-gsat-social",
-      "version": "1.1.0",
-      "year": 111,
-      "objective": 57,
-      "manual": 10,
-      "answerPdfSha256": "d99e85d32f48b1f5dfbcbd1a5b181864febc45e31b1c7849f4dfd11749debe85",
-      "paperSha256": "434fcf740bad86eb9da73f28b85c9a6f740401eb2074b64ff36c45e7ffbf8937",
-      "registeredPaperHashes": 67,
-      "compiledPackSha256": "8fae00d5f4bec89039094f1eabb87a1ce96e4c236b81200b5acd19b7733cdca5",
-      "solutionStatus": {
-        "draft": 67
-      }
-    },
-    {
-      "pack": "tw-gsat-social",
-      "version": "1.1.0",
-      "year": 112,
-      "objective": 56,
-      "manual": 10,
-      "answerPdfSha256": "175e0fe6dd12b665b583b150d0068b99d604828a2413f22302ced0771a655b02",
-      "paperSha256": "1f657289579fdd7ffbc1e792e6d94aeb7548049567dbd774e6256c28cfdb1fe6",
-      "registeredPaperHashes": 66,
-      "compiledPackSha256": "8fae00d5f4bec89039094f1eabb87a1ce96e4c236b81200b5acd19b7733cdca5",
-      "solutionStatus": {
-        "draft": 66
-      }
-    },
-    {
-      "pack": "tw-gsat-social",
-      "version": "1.1.0",
-      "year": 113,
-      "objective": 54,
-      "manual": 10,
-      "answerPdfSha256": "bb63cf9b1ece3980e22d9f136a22769a362d4e0750b6b62963d68f40a4b8a2c0",
-      "paperSha256": "74a0026042bb4ad13044dfebb468e909b4293ebffc5b0e7f0d49a2b5ae6aa06c",
-      "registeredPaperHashes": 64,
-      "compiledPackSha256": "8fae00d5f4bec89039094f1eabb87a1ce96e4c236b81200b5acd19b7733cdca5",
-      "solutionStatus": {
-        "draft": 64
-      }
-    },
-    {
-      "pack": "tw-gsat-social",
-      "version": "1.1.0",
-      "year": 114,
-      "objective": 54,
-      "manual": 10,
-      "answerPdfSha256": "ff04e289ede3b49329406f393427b3d78c57e76cda3dd31445fabf7d215f67f8",
-      "paperSha256": "1d1340c4aa079aa5afd9b37f7ac564d9b13b99c2e629238d6f6c17179d47a505",
-      "registeredPaperHashes": 64,
-      "compiledPackSha256": "8fae00d5f4bec89039094f1eabb87a1ce96e4c236b81200b5acd19b7733cdca5",
-      "solutionStatus": {
-        "draft": 64
-      }
-    },
-    {
-      "pack": "tw-gsat-social",
-      "version": "1.1.0",
-      "year": 115,
-      "objective": 54,
-      "manual": 11,
-      "answerPdfSha256": "e09b526002c315609663e423429ecf747dc7a83762f09f536c2ae3d9d63fb212",
-      "paperSha256": "e4af275a5fbea2493a37181f6b885cb9c10af2aa9f4bec3e13c6e9dff1771fe0",
-      "registeredPaperHashes": 65,
-      "compiledPackSha256": "8fae00d5f4bec89039094f1eabb87a1ce96e4c236b81200b5acd19b7733cdca5",
-      "solutionStatus": {
-        "draft": 65
-      }
-    },
-    {
       "pack": "tw-gsat-science",
       "version": "1.1.0",
       "year": 111,
@@ -420,6 +868,76 @@
       "compiledPackSha256": "99fed52f4b01ba3417f19c6106b7612ad683a133a626c6f931069b6a6152b3d3",
       "solutionStatus": {
         "draft": 56
+      }
+    },
+    {
+      "pack": "tw-gsat-social",
+      "version": "1.1.0",
+      "year": 111,
+      "objective": 57,
+      "manual": 10,
+      "answerPdfSha256": "d99e85d32f48b1f5dfbcbd1a5b181864febc45e31b1c7849f4dfd11749debe85",
+      "paperSha256": "434fcf740bad86eb9da73f28b85c9a6f740401eb2074b64ff36c45e7ffbf8937",
+      "registeredPaperHashes": 67,
+      "compiledPackSha256": "8fae00d5f4bec89039094f1eabb87a1ce96e4c236b81200b5acd19b7733cdca5",
+      "solutionStatus": {
+        "draft": 67
+      }
+    },
+    {
+      "pack": "tw-gsat-social",
+      "version": "1.1.0",
+      "year": 112,
+      "objective": 56,
+      "manual": 10,
+      "answerPdfSha256": "175e0fe6dd12b665b583b150d0068b99d604828a2413f22302ced0771a655b02",
+      "paperSha256": "1f657289579fdd7ffbc1e792e6d94aeb7548049567dbd774e6256c28cfdb1fe6",
+      "registeredPaperHashes": 66,
+      "compiledPackSha256": "8fae00d5f4bec89039094f1eabb87a1ce96e4c236b81200b5acd19b7733cdca5",
+      "solutionStatus": {
+        "draft": 66
+      }
+    },
+    {
+      "pack": "tw-gsat-social",
+      "version": "1.1.0",
+      "year": 113,
+      "objective": 54,
+      "manual": 10,
+      "answerPdfSha256": "bb63cf9b1ece3980e22d9f136a22769a362d4e0750b6b62963d68f40a4b8a2c0",
+      "paperSha256": "74a0026042bb4ad13044dfebb468e909b4293ebffc5b0e7f0d49a2b5ae6aa06c",
+      "registeredPaperHashes": 64,
+      "compiledPackSha256": "8fae00d5f4bec89039094f1eabb87a1ce96e4c236b81200b5acd19b7733cdca5",
+      "solutionStatus": {
+        "draft": 64
+      }
+    },
+    {
+      "pack": "tw-gsat-social",
+      "version": "1.1.0",
+      "year": 114,
+      "objective": 54,
+      "manual": 10,
+      "answerPdfSha256": "ff04e289ede3b49329406f393427b3d78c57e76cda3dd31445fabf7d215f67f8",
+      "paperSha256": "1d1340c4aa079aa5afd9b37f7ac564d9b13b99c2e629238d6f6c17179d47a505",
+      "registeredPaperHashes": 64,
+      "compiledPackSha256": "8fae00d5f4bec89039094f1eabb87a1ce96e4c236b81200b5acd19b7733cdca5",
+      "solutionStatus": {
+        "draft": 64
+      }
+    },
+    {
+      "pack": "tw-gsat-social",
+      "version": "1.1.0",
+      "year": 115,
+      "objective": 54,
+      "manual": 11,
+      "answerPdfSha256": "e09b526002c315609663e423429ecf747dc7a83762f09f536c2ae3d9d63fb212",
+      "paperSha256": "e4af275a5fbea2493a37181f6b885cb9c10af2aa9f4bec3e13c6e9dff1771fe0",
+      "registeredPaperHashes": 65,
+      "compiledPackSha256": "8fae00d5f4bec89039094f1eabb87a1ce96e4c236b81200b5acd19b7733cdca5",
+      "solutionStatus": {
+        "draft": 65
       }
     }
   ]

@@ -14,6 +14,25 @@ export function examFamily(source: Source): ExamFamily {
   if (/學測|^GSAT$/i.test(source.exam)) return 'gsat';
   return 'other';
 }
+function questionTitle(source: Source, name: string) {
+  return [source.year, name].filter(Boolean).join(' ') + '・第 ' + source.number + ' 題';
+}
+function gsatTitle(source: Source) {
+  return questionTitle(source, '學測');
+}
+function astTitle(source: Source) {
+  return questionTitle(source, '分科測驗');
+}
+export function relatedTitle(other: Pick<Question, 'source'>) {
+  switch (examFamily(other.source)) {
+    case 'gsat':
+      return gsatTitle(other.source);
+    case 'ast':
+      return astTitle(other.source);
+    default:
+      return questionTitle(other.source, other.source.exam);
+  }
+}
 export function examKey(s: Source): string {
   return JSON.stringify([
     examFamily(s),

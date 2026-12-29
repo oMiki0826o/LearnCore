@@ -2,7 +2,7 @@ import { describeIssue, issues } from './issues.js';
 import { pageHistory, swipeBack } from './page-history.js';
 import { announcements } from './announcements.js';
 import { chapterBrowser } from './chapter-browser.js';
-import { installGuide, information } from './extras.js';
+import { installGuide, information, shareFile } from './extras.js';
 import { offlineControls, bankBytes, checkedAnswers } from './collection.js';
 import { compareEvents, questionHistory, warning } from './learning.js';
 import {
@@ -1599,14 +1599,61 @@ export function createNavigation(p: Ports) {
       if (x) void inspect(() => fileImport(x));
       file.value = '';
     };
-    const sample = el('a', t('下載題庫格式範例'), 'source-link');
-    sample.href = './packs/import-example.json';
-    sample.download = 'learncore-example.json';
-    const zipSample = el('a', t('下載 Markdown 題庫 ZIP 範例'), 'source-link');
-    zipSample.href = './packs/import-example.zip';
-    zipSample.download = 'learncore-example.zip';
     const samples = el('div', '', 'sample-links');
-    samples.append(sample, zipSample);
+    const notice = el('span', '', 'muted');
+    notice.setAttribute('role', 'status');
+    for (const ext of ['json', 'zip']) {
+      const control = el(
+        'button',
+        ext === 'json' ? t('下載題庫格式範例') : t('下載 Markdown 題庫 ZIP 範例'),
+        'source-link',
+      );
+      control.type = 'button';
+      let example: File | undefined;
+      // Prepare the file before the tap so iOS retains the share gesture.
+      async function prepare() {
+        if (example || control.disabled) return;
+        control.disabled = true;
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 15000);
+        try {
+          const response = await fetch('./packs/import-example.' + ext, {
+            signal: controller.signal,
+          });
+          if (!response.ok) throw Error();
+          example = new File([await response.blob()], 'learncore-example.' + ext, {
+            type: ext === 'zip' ? 'application/zip' : 'application/json',
+          });
+        } catch {
+          notice.textContent = '範例載入失敗，請點選範例重試。';
+        } finally {
+          clearTimeout(timer);
+          control.disabled = false;
+        }
+      }
+      panel.addEventListener('toggle', () => {
+        if (panel.open) void prepare();
+      });
+      control.onclick = async () => {
+        notice.textContent = '';
+        if (!example) {
+          await prepare();
+          if (example) notice.textContent = '範例已準備好，請再點一次下載。';
+          return;
+        }
+        control.disabled = true;
+        try {
+          await shareFile(example);
+        } catch (error) {
+          if ((error as Error)?.name !== 'AbortError')
+            notice.textContent = '無法儲存範例，請重試。';
+        } finally {
+          control.disabled = false;
+        }
+      };
+      samples.append(control);
+    }
+    samples.append(notice);
     panel.append(
       samples,
       file,

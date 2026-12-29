@@ -1,0 +1,2855 @@
+{
+  "schemaVersion": 1,
+  "packId": "tw-ast-geography",
+  "subject": "geography",
+  "conceptCount": 12,
+  "questionCount": 219,
+  "concepts": [
+    {
+      "id": "skills-gis",
+      "title": "地圖判讀與 GIS 空間分析",
+      "category": "地理技能",
+      "topicIds": [
+        "skills-gis"
+      ],
+      "summary": "涵蓋比例尺、方位角、等值線與統計圖判讀，以及 GIS 環域、疊圖、路網與視域分析。",
+      "questionCount": 32,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-geography-111-q06",
+          "year": 111,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-geography-111-q14",
+          "year": 111,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-geography-111-q41",
+          "year": 111,
+          "number": "41"
+        },
+        {
+          "id": "tw-ast-geography-111-q45",
+          "year": 111,
+          "number": "45"
+        },
+        {
+          "id": "tw-ast-geography-112-q03",
+          "year": 112,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-geography-112-q15",
+          "year": 112,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-geography-112-q16",
+          "year": 112,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-geography-112-q17",
+          "year": 112,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-geography-112-q35",
+          "year": 112,
+          "number": "35"
+        },
+        {
+          "id": "tw-ast-geography-112-q39",
+          "year": 112,
+          "number": "39"
+        },
+        {
+          "id": "tw-ast-geography-112-q41",
+          "year": 112,
+          "number": "41"
+        },
+        {
+          "id": "tw-ast-geography-112-q44",
+          "year": 112,
+          "number": "44"
+        },
+        {
+          "id": "tw-ast-geography-112-q46",
+          "year": 112,
+          "number": "46"
+        },
+        {
+          "id": "tw-ast-geography-113-q11",
+          "year": 113,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-geography-113-q16",
+          "year": 113,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-geography-113-q17",
+          "year": 113,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-geography-113-q29",
+          "year": 113,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-geography-113-q36",
+          "year": 113,
+          "number": "36"
+        },
+        {
+          "id": "tw-ast-geography-113-q42",
+          "year": 113,
+          "number": "42"
+        },
+        {
+          "id": "tw-ast-geography-114-q07",
+          "year": 114,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-geography-114-q09",
+          "year": 114,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-geography-114-q10",
+          "year": 114,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-geography-114-q12",
+          "year": 114,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-geography-114-q34",
+          "year": 114,
+          "number": "34"
+        },
+        {
+          "id": "tw-ast-geography-114-q35",
+          "year": 114,
+          "number": "35"
+        },
+        {
+          "id": "tw-ast-geography-114-q40",
+          "year": 114,
+          "number": "40"
+        },
+        {
+          "id": "tw-ast-geography-115-q02",
+          "year": 115,
+          "number": "2"
+        },
+        {
+          "id": "tw-ast-geography-115-q15",
+          "year": 115,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-geography-115-q30",
+          "year": 115,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-geography-115-q31",
+          "year": 115,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-geography-115-q35",
+          "year": 115,
+          "number": "35"
+        },
+        {
+          "id": "tw-ast-geography-115-q36",
+          "year": 115,
+          "number": "36"
+        }
+      ],
+      "packId": "tw-ast-geography",
+      "subject": "geography"
+    },
+    {
+      "id": "skills-tech",
+      "title": "空間資訊科技、PPGIS 與空間隱私",
+      "category": "地理技能",
+      "topicIds": [
+        "skills-tech"
+      ],
+      "summary": "區辨 VGI、PPGIS、對抗性地圖、公民科學、地理媒體、適地性服務與空間隱私議題。",
+      "questionCount": 20,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-geography-111-q17",
+          "year": 111,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-geography-111-q38",
+          "year": 111,
+          "number": "38"
+        },
+        {
+          "id": "tw-ast-geography-111-q39",
+          "year": 111,
+          "number": "39"
+        },
+        {
+          "id": "tw-ast-geography-112-q03",
+          "year": 112,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-geography-112-q33",
+          "year": 112,
+          "number": "33"
+        },
+        {
+          "id": "tw-ast-geography-112-q34",
+          "year": 112,
+          "number": "34"
+        },
+        {
+          "id": "tw-ast-geography-112-q36",
+          "year": 112,
+          "number": "36"
+        },
+        {
+          "id": "tw-ast-geography-112-q37",
+          "year": 112,
+          "number": "37"
+        },
+        {
+          "id": "tw-ast-geography-112-q38",
+          "year": 112,
+          "number": "38"
+        },
+        {
+          "id": "tw-ast-geography-113-q03",
+          "year": 113,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-geography-113-q11",
+          "year": 113,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-geography-113-q22",
+          "year": 113,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-geography-113-q26",
+          "year": 113,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-geography-114-q15",
+          "year": 114,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-geography-114-q25",
+          "year": 114,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-geography-114-q27",
+          "year": 114,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-geography-114-q37",
+          "year": 114,
+          "number": "37"
+        },
+        {
+          "id": "tw-ast-geography-115-q03",
+          "year": 115,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-geography-115-q10",
+          "year": 115,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-geography-115-q11",
+          "year": 115,
+          "number": "11"
+        }
+      ],
+      "packId": "tw-ast-geography",
+      "subject": "geography"
+    },
+    {
+      "id": "systems-landform",
+      "title": "地形作用、海岸變遷與等高線判讀",
+      "category": "地理系統",
+      "topicIds": [
+        "systems-landform"
+      ],
+      "summary": "解析內外營力形塑的河流、冰河、岩溶、火山與海岸地形，以及等高線判讀技巧。",
+      "questionCount": 27,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-geography-111-q10",
+          "year": 111,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-geography-111-q15",
+          "year": 111,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-geography-111-q28",
+          "year": 111,
+          "number": "28"
+        },
+        {
+          "id": "tw-ast-geography-112-q04",
+          "year": 112,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-geography-112-q15",
+          "year": 112,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-geography-112-q18",
+          "year": 112,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-geography-112-q21",
+          "year": 112,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-geography-112-q46",
+          "year": 112,
+          "number": "46"
+        },
+        {
+          "id": "tw-ast-geography-112-q47",
+          "year": 112,
+          "number": "47"
+        },
+        {
+          "id": "tw-ast-geography-113-q01",
+          "year": 113,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-geography-113-q14",
+          "year": 113,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-geography-113-q29",
+          "year": 113,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-geography-113-q30",
+          "year": 113,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-geography-113-q33",
+          "year": 113,
+          "number": "33"
+        },
+        {
+          "id": "tw-ast-geography-113-q38",
+          "year": 113,
+          "number": "38"
+        },
+        {
+          "id": "tw-ast-geography-113-q39",
+          "year": 113,
+          "number": "39"
+        },
+        {
+          "id": "tw-ast-geography-114-q03",
+          "year": 114,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-geography-114-q10",
+          "year": 114,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-geography-114-q14",
+          "year": 114,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-geography-114-q30",
+          "year": 114,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-geography-114-q38",
+          "year": 114,
+          "number": "38"
+        },
+        {
+          "id": "tw-ast-geography-115-q17",
+          "year": 115,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-geography-115-q19",
+          "year": 115,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-geography-115-q25",
+          "year": 115,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-geography-115-q26",
+          "year": 115,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-geography-115-q40",
+          "year": 115,
+          "number": "40"
+        },
+        {
+          "id": "tw-ast-geography-115-q41",
+          "year": 115,
+          "number": "41"
+        }
+      ],
+      "packId": "tw-ast-geography",
+      "subject": "geography"
+    },
+    {
+      "id": "systems-climate",
+      "title": "氣候類型、行星風系、洋流與水文",
+      "category": "地理系統",
+      "topicIds": [
+        "systems-climate"
+      ],
+      "summary": "掌握行星風帶、季風、洋流寒暖性質、氣候圖判讀與河流補注來源分析。",
+      "questionCount": 38,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-geography-111-q01",
+          "year": 111,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-geography-111-q04",
+          "year": 111,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-geography-111-q19",
+          "year": 111,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-geography-111-q20",
+          "year": 111,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-geography-111-q22",
+          "year": 111,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-geography-111-q29",
+          "year": 111,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-geography-111-q31",
+          "year": 111,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-geography-111-q32",
+          "year": 111,
+          "number": "32"
+        },
+        {
+          "id": "tw-ast-geography-111-q43",
+          "year": 111,
+          "number": "43"
+        },
+        {
+          "id": "tw-ast-geography-111-q44",
+          "year": 111,
+          "number": "44"
+        },
+        {
+          "id": "tw-ast-geography-112-q02",
+          "year": 112,
+          "number": "2"
+        },
+        {
+          "id": "tw-ast-geography-112-q05",
+          "year": 112,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-geography-112-q07",
+          "year": 112,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-geography-112-q22",
+          "year": 112,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-geography-112-q24",
+          "year": 112,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-geography-112-q27",
+          "year": 112,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-geography-112-q30",
+          "year": 112,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-geography-112-q31",
+          "year": 112,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-geography-112-q32",
+          "year": 112,
+          "number": "32"
+        },
+        {
+          "id": "tw-ast-geography-113-q12",
+          "year": 113,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-geography-113-q19",
+          "year": 113,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-geography-113-q25",
+          "year": 113,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-geography-113-q34",
+          "year": 113,
+          "number": "34"
+        },
+        {
+          "id": "tw-ast-geography-113-q41",
+          "year": 113,
+          "number": "41"
+        },
+        {
+          "id": "tw-ast-geography-113-q42",
+          "year": 113,
+          "number": "42"
+        },
+        {
+          "id": "tw-ast-geography-113-q43",
+          "year": 113,
+          "number": "43"
+        },
+        {
+          "id": "tw-ast-geography-114-q03",
+          "year": 114,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-geography-114-q11",
+          "year": 114,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-geography-114-q13",
+          "year": 114,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-geography-114-q17",
+          "year": 114,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-geography-114-q18",
+          "year": 114,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-geography-114-q23",
+          "year": 114,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-geography-115-q01",
+          "year": 115,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-geography-115-q09",
+          "year": 115,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-geography-115-q20",
+          "year": 115,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-geography-115-q23",
+          "year": 115,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-geography-115-q27",
+          "year": 115,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-geography-115-q35",
+          "year": 115,
+          "number": "35"
+        }
+      ],
+      "packId": "tw-ast-geography",
+      "subject": "geography"
+    },
+    {
+      "id": "systems-population",
+      "title": "人口轉型、人口金字塔、遷移與聚落都市",
+      "category": "地理系統",
+      "topicIds": [
+        "systems-population"
+      ],
+      "summary": "解析人口轉型各階段、扶養比與人口紅利、推拉理論，以及都市擴張、競租與聚落地名。",
+      "questionCount": 27,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-geography-111-q05",
+          "year": 111,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-geography-111-q11",
+          "year": 111,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-geography-111-q16",
+          "year": 111,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-geography-111-q24",
+          "year": 111,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-geography-111-q25",
+          "year": 111,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-geography-111-q35",
+          "year": 111,
+          "number": "35"
+        },
+        {
+          "id": "tw-ast-geography-112-q08",
+          "year": 112,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-geography-112-q09",
+          "year": 112,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-geography-112-q10",
+          "year": 112,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-geography-113-q03",
+          "year": 113,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-geography-113-q04",
+          "year": 113,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-geography-113-q06",
+          "year": 113,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-geography-113-q08",
+          "year": 113,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-geography-113-q35",
+          "year": 113,
+          "number": "35"
+        },
+        {
+          "id": "tw-ast-geography-113-q37",
+          "year": 113,
+          "number": "37"
+        },
+        {
+          "id": "tw-ast-geography-114-q02",
+          "year": 114,
+          "number": "2"
+        },
+        {
+          "id": "tw-ast-geography-114-q06",
+          "year": 114,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-geography-114-q08",
+          "year": 114,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-geography-114-q32",
+          "year": 114,
+          "number": "32"
+        },
+        {
+          "id": "tw-ast-geography-114-q33",
+          "year": 114,
+          "number": "33"
+        },
+        {
+          "id": "tw-ast-geography-114-q34",
+          "year": 114,
+          "number": "34"
+        },
+        {
+          "id": "tw-ast-geography-114-q36",
+          "year": 114,
+          "number": "36"
+        },
+        {
+          "id": "tw-ast-geography-114-q39",
+          "year": 114,
+          "number": "39"
+        },
+        {
+          "id": "tw-ast-geography-115-q06",
+          "year": 115,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-geography-115-q08",
+          "year": 115,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-geography-115-q28",
+          "year": 115,
+          "number": "28"
+        },
+        {
+          "id": "tw-ast-geography-115-q29",
+          "year": 115,
+          "number": "29"
+        }
+      ],
+      "packId": "tw-ast-geography",
+      "subject": "geography"
+    },
+    {
+      "id": "systems-industry",
+      "title": "產業區位、中地理論與水平／垂直分工",
+      "category": "地理系統",
+      "topicIds": [
+        "systems-industry"
+      ],
+      "summary": "整合工業區位要素、聚集經濟、產業鏈分工模式與中地理論的商閾／商品圈概念。",
+      "questionCount": 22,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-geography-111-q08",
+          "year": 111,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-geography-111-q11",
+          "year": 111,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-geography-111-q23",
+          "year": 111,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-geography-111-q27",
+          "year": 111,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-geography-111-q33",
+          "year": 111,
+          "number": "33"
+        },
+        {
+          "id": "tw-ast-geography-111-q34",
+          "year": 111,
+          "number": "34"
+        },
+        {
+          "id": "tw-ast-geography-111-q40",
+          "year": 111,
+          "number": "40"
+        },
+        {
+          "id": "tw-ast-geography-111-q42",
+          "year": 111,
+          "number": "42"
+        },
+        {
+          "id": "tw-ast-geography-112-q20",
+          "year": 112,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-geography-112-q28",
+          "year": 112,
+          "number": "28"
+        },
+        {
+          "id": "tw-ast-geography-112-q43",
+          "year": 112,
+          "number": "43"
+        },
+        {
+          "id": "tw-ast-geography-112-q45",
+          "year": 112,
+          "number": "45"
+        },
+        {
+          "id": "tw-ast-geography-113-q18",
+          "year": 113,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-geography-113-q23",
+          "year": 113,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-geography-113-q31",
+          "year": 113,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-geography-113-q35",
+          "year": 113,
+          "number": "35"
+        },
+        {
+          "id": "tw-ast-geography-114-q20",
+          "year": 114,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-geography-114-q21",
+          "year": 114,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-geography-115-q05",
+          "year": 115,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-geography-115-q13",
+          "year": 115,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-geography-115-q14",
+          "year": 115,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-geography-115-q16",
+          "year": 115,
+          "number": "16"
+        }
+      ],
+      "packId": "tw-ast-geography",
+      "subject": "geography"
+    },
+    {
+      "id": "perspectives-global",
+      "title": "全球化、世界體系與國際組織",
+      "category": "地理視野",
+      "topicIds": [
+        "perspectives-global"
+      ],
+      "summary": "理解核心－半邊陲－邊陲體系、不平等交換、布蘭登線、全球在地化與重要國際組織。",
+      "questionCount": 32,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-geography-111-q01",
+          "year": 111,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-geography-111-q08",
+          "year": 111,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-geography-111-q09",
+          "year": 111,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-geography-111-q12",
+          "year": 111,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-geography-111-q16",
+          "year": 111,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-geography-111-q26",
+          "year": 111,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-geography-111-q33",
+          "year": 111,
+          "number": "33"
+        },
+        {
+          "id": "tw-ast-geography-111-q36",
+          "year": 111,
+          "number": "36"
+        },
+        {
+          "id": "tw-ast-geography-112-q13",
+          "year": 112,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-geography-112-q14",
+          "year": 112,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-geography-112-q23",
+          "year": 112,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-geography-112-q33",
+          "year": 112,
+          "number": "33"
+        },
+        {
+          "id": "tw-ast-geography-112-q34",
+          "year": 112,
+          "number": "34"
+        },
+        {
+          "id": "tw-ast-geography-113-q05",
+          "year": 113,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-geography-113-q07",
+          "year": 113,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-geography-113-q15",
+          "year": 113,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-geography-113-q20",
+          "year": 113,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-geography-113-q24",
+          "year": 113,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-geography-113-q31",
+          "year": 113,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-geography-114-q19",
+          "year": 114,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-geography-114-q20",
+          "year": 114,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-geography-114-q42",
+          "year": 114,
+          "number": "42"
+        },
+        {
+          "id": "tw-ast-geography-114-q43",
+          "year": 114,
+          "number": "43"
+        },
+        {
+          "id": "tw-ast-geography-115-q04",
+          "year": 115,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-geography-115-q05",
+          "year": 115,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-geography-115-q07",
+          "year": 115,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-geography-115-q14",
+          "year": 115,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-geography-115-q16",
+          "year": 115,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-geography-115-q18",
+          "year": 115,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-geography-115-q21",
+          "year": 115,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-geography-115-q24",
+          "year": 115,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-geography-115-q33",
+          "year": 115,
+          "number": "33"
+        }
+      ],
+      "packId": "tw-ast-geography",
+      "subject": "geography"
+    },
+    {
+      "id": "perspectives-culture",
+      "title": "文化圈、南島語族與傳統生態知識",
+      "category": "地理視野",
+      "topicIds": [
+        "perspectives-culture"
+      ],
+      "summary": "認識世界主要文化圈特徵、宗教景觀、南島語族擴散與原住民族傳統生態知識。",
+      "questionCount": 24,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-geography-111-q02",
+          "year": 111,
+          "number": "2"
+        },
+        {
+          "id": "tw-ast-geography-111-q03",
+          "year": 111,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-geography-111-q05",
+          "year": 111,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-geography-111-q30",
+          "year": 111,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-geography-112-q01",
+          "year": 112,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-geography-112-q08",
+          "year": 112,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-geography-112-q11",
+          "year": 112,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-geography-112-q12",
+          "year": 112,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-geography-112-q36",
+          "year": 112,
+          "number": "36"
+        },
+        {
+          "id": "tw-ast-geography-112-q40",
+          "year": 112,
+          "number": "40"
+        },
+        {
+          "id": "tw-ast-geography-112-q42",
+          "year": 112,
+          "number": "42"
+        },
+        {
+          "id": "tw-ast-geography-113-q21",
+          "year": 113,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-geography-113-q27",
+          "year": 113,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-geography-114-q01",
+          "year": 114,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-geography-114-q04",
+          "year": 114,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-geography-114-q05",
+          "year": 114,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-geography-114-q16",
+          "year": 114,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-geography-114-q25",
+          "year": 114,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-geography-114-q26",
+          "year": 114,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-geography-114-q29",
+          "year": 114,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-geography-114-q31",
+          "year": 114,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-geography-115-q32",
+          "year": 115,
+          "number": "32"
+        },
+        {
+          "id": "tw-ast-geography-115-q37",
+          "year": 115,
+          "number": "37"
+        },
+        {
+          "id": "tw-ast-geography-115-q39",
+          "year": 115,
+          "number": "39"
+        }
+      ],
+      "packId": "tw-ast-geography",
+      "subject": "geography"
+    },
+    {
+      "id": "perspectives-region",
+      "title": "世界區域特色與臺灣地理",
+      "category": "地理視野",
+      "topicIds": [
+        "perspectives-region"
+      ],
+      "summary": "統合臺灣各地區地名、族群與自然景觀，以及北美、歐洲、西亞、南亞、東南亞與紐澳特色。",
+      "questionCount": 68,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-geography-111-q03",
+          "year": 111,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-geography-111-q09",
+          "year": 111,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-geography-111-q18",
+          "year": 111,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-geography-111-q19",
+          "year": 111,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-geography-111-q20",
+          "year": 111,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-geography-111-q21",
+          "year": 111,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-geography-111-q29",
+          "year": 111,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-geography-111-q30",
+          "year": 111,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-geography-111-q35",
+          "year": 111,
+          "number": "35"
+        },
+        {
+          "id": "tw-ast-geography-111-q43",
+          "year": 111,
+          "number": "43"
+        },
+        {
+          "id": "tw-ast-geography-112-q02",
+          "year": 112,
+          "number": "2"
+        },
+        {
+          "id": "tw-ast-geography-112-q06",
+          "year": 112,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-geography-112-q07",
+          "year": 112,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-geography-112-q11",
+          "year": 112,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-geography-112-q13",
+          "year": 112,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-geography-112-q14",
+          "year": 112,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-geography-112-q18",
+          "year": 112,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-geography-112-q19",
+          "year": 112,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-geography-112-q22",
+          "year": 112,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-geography-112-q23",
+          "year": 112,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-geography-112-q24",
+          "year": 112,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-geography-112-q26",
+          "year": 112,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-geography-112-q27",
+          "year": 112,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-geography-112-q30",
+          "year": 112,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-geography-112-q31",
+          "year": 112,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-geography-112-q32",
+          "year": 112,
+          "number": "32"
+        },
+        {
+          "id": "tw-ast-geography-113-q01",
+          "year": 113,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-geography-113-q07",
+          "year": 113,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-geography-113-q09",
+          "year": 113,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-geography-113-q10",
+          "year": 113,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-geography-113-q15",
+          "year": 113,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-geography-113-q17",
+          "year": 113,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-geography-113-q25",
+          "year": 113,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-geography-113-q33",
+          "year": 113,
+          "number": "33"
+        },
+        {
+          "id": "tw-ast-geography-113-q34",
+          "year": 113,
+          "number": "34"
+        },
+        {
+          "id": "tw-ast-geography-113-q38",
+          "year": 113,
+          "number": "38"
+        },
+        {
+          "id": "tw-ast-geography-113-q39",
+          "year": 113,
+          "number": "39"
+        },
+        {
+          "id": "tw-ast-geography-113-q40",
+          "year": 113,
+          "number": "40"
+        },
+        {
+          "id": "tw-ast-geography-113-q41",
+          "year": 113,
+          "number": "41"
+        },
+        {
+          "id": "tw-ast-geography-114-q04",
+          "year": 114,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-geography-114-q07",
+          "year": 114,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-geography-114-q12",
+          "year": 114,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-geography-114-q14",
+          "year": 114,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-geography-114-q17",
+          "year": 114,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-geography-114-q22",
+          "year": 114,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-geography-114-q24",
+          "year": 114,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-geography-114-q26",
+          "year": 114,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-geography-114-q28",
+          "year": 114,
+          "number": "28"
+        },
+        {
+          "id": "tw-ast-geography-114-q29",
+          "year": 114,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-geography-114-q30",
+          "year": 114,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-geography-114-q31",
+          "year": 114,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-geography-114-q32",
+          "year": 114,
+          "number": "32"
+        },
+        {
+          "id": "tw-ast-geography-114-q41",
+          "year": 114,
+          "number": "41"
+        },
+        {
+          "id": "tw-ast-geography-115-q01",
+          "year": 115,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-geography-115-q06",
+          "year": 115,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-geography-115-q18",
+          "year": 115,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-geography-115-q19",
+          "year": 115,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-geography-115-q20",
+          "year": 115,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-geography-115-q22",
+          "year": 115,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-geography-115-q24",
+          "year": 115,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-geography-115-q25",
+          "year": 115,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-geography-115-q26",
+          "year": 115,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-geography-115-q27",
+          "year": 115,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-geography-115-q32",
+          "year": 115,
+          "number": "32"
+        },
+        {
+          "id": "tw-ast-geography-115-q33",
+          "year": 115,
+          "number": "33"
+        },
+        {
+          "id": "tw-ast-geography-115-q38",
+          "year": 115,
+          "number": "38"
+        },
+        {
+          "id": "tw-ast-geography-115-q39",
+          "year": 115,
+          "number": "39"
+        },
+        {
+          "id": "tw-ast-geography-115-q40",
+          "year": 115,
+          "number": "40"
+        }
+      ],
+      "packId": "tw-ast-geography",
+      "subject": "geography"
+    },
+    {
+      "id": "issues-hazard",
+      "title": "自然災害、氣候變遷與土地退化",
+      "category": "社會環境議題",
+      "topicIds": [
+        "issues-hazard"
+      ],
+      "summary": "探討極端氣候、海水暖化、海平面上升、火山噴發、堰塞湖潰壩與人為土地退化機制。",
+      "questionCount": 20,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-geography-111-q04",
+          "year": 111,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-geography-111-q06",
+          "year": 111,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-geography-111-q07",
+          "year": 111,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-geography-111-q10",
+          "year": 111,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-geography-111-q18",
+          "year": 111,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-geography-111-q31",
+          "year": 111,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-geography-112-q05",
+          "year": 112,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-geography-112-q25",
+          "year": 112,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-geography-112-q26",
+          "year": 112,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-geography-113-q02",
+          "year": 113,
+          "number": "2"
+        },
+        {
+          "id": "tw-ast-geography-113-q12",
+          "year": 113,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-geography-113-q13",
+          "year": 113,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-geography-113-q28",
+          "year": 113,
+          "number": "28"
+        },
+        {
+          "id": "tw-ast-geography-114-q13",
+          "year": 114,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-geography-114-q22",
+          "year": 114,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-geography-114-q24",
+          "year": 114,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-geography-115-q07",
+          "year": 115,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-geography-115-q09",
+          "year": 115,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-geography-115-q12",
+          "year": 115,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-geography-115-q41",
+          "year": 115,
+          "number": "41"
+        }
+      ],
+      "packId": "tw-ast-geography",
+      "subject": "geography"
+    },
+    {
+      "id": "issues-sustainability",
+      "title": "水資源、能源轉型與永續發展",
+      "category": "社會環境議題",
+      "topicIds": [
+        "issues-sustainability"
+      ],
+      "summary": "分析水資源開發與調適、綠能區位（風電、光電、地熱）、碳排放與糧食安全。",
+      "questionCount": 32,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-geography-111-q07",
+          "year": 111,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-geography-111-q21",
+          "year": 111,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-geography-111-q22",
+          "year": 111,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-geography-111-q26",
+          "year": 111,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-geography-111-q27",
+          "year": 111,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-geography-111-q37",
+          "year": 111,
+          "number": "37"
+        },
+        {
+          "id": "tw-ast-geography-112-q06",
+          "year": 112,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-geography-112-q19",
+          "year": 112,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-geography-112-q20",
+          "year": 112,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-geography-112-q25",
+          "year": 112,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-geography-112-q29",
+          "year": 112,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-geography-112-q42",
+          "year": 112,
+          "number": "42"
+        },
+        {
+          "id": "tw-ast-geography-113-q02",
+          "year": 113,
+          "number": "2"
+        },
+        {
+          "id": "tw-ast-geography-113-q09",
+          "year": 113,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-geography-113-q10",
+          "year": 113,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-geography-113-q20",
+          "year": 113,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-geography-113-q21",
+          "year": 113,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-geography-113-q23",
+          "year": 113,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-geography-113-q24",
+          "year": 113,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-geography-113-q26",
+          "year": 113,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-geography-113-q28",
+          "year": 113,
+          "number": "28"
+        },
+        {
+          "id": "tw-ast-geography-113-q32",
+          "year": 113,
+          "number": "32"
+        },
+        {
+          "id": "tw-ast-geography-114-q16",
+          "year": 114,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-geography-114-q19",
+          "year": 114,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-geography-114-q23",
+          "year": 114,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-geography-114-q42",
+          "year": 114,
+          "number": "42"
+        },
+        {
+          "id": "tw-ast-geography-115-q04",
+          "year": 115,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-geography-115-q21",
+          "year": 115,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-geography-115-q22",
+          "year": 115,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-geography-115-q23",
+          "year": 115,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-geography-115-q34",
+          "year": 115,
+          "number": "34"
+        },
+        {
+          "id": "tw-ast-geography-115-q36",
+          "year": 115,
+          "number": "36"
+        }
+      ],
+      "packId": "tw-ast-geography",
+      "subject": "geography"
+    },
+    {
+      "id": "issues-inquiry",
+      "title": "地理探究實作與資料判讀",
+      "category": "社會環境議題",
+      "topicIds": [
+        "issues-inquiry"
+      ],
+      "summary": "掌握發現問題、資料蒐集與處理、GIS 流程設計、圖表繪製及證據推論的完整實作架構。",
+      "questionCount": 31,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-geography-111-q13",
+          "year": 111,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-geography-111-q17",
+          "year": 111,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-geography-111-q32",
+          "year": 111,
+          "number": "32"
+        },
+        {
+          "id": "tw-ast-geography-111-q34",
+          "year": 111,
+          "number": "34"
+        },
+        {
+          "id": "tw-ast-geography-111-q38",
+          "year": 111,
+          "number": "38"
+        },
+        {
+          "id": "tw-ast-geography-111-q40",
+          "year": 111,
+          "number": "40"
+        },
+        {
+          "id": "tw-ast-geography-111-q41",
+          "year": 111,
+          "number": "41"
+        },
+        {
+          "id": "tw-ast-geography-111-q42",
+          "year": 111,
+          "number": "42"
+        },
+        {
+          "id": "tw-ast-geography-112-q37",
+          "year": 112,
+          "number": "37"
+        },
+        {
+          "id": "tw-ast-geography-112-q38",
+          "year": 112,
+          "number": "38"
+        },
+        {
+          "id": "tw-ast-geography-112-q40",
+          "year": 112,
+          "number": "40"
+        },
+        {
+          "id": "tw-ast-geography-112-q41",
+          "year": 112,
+          "number": "41"
+        },
+        {
+          "id": "tw-ast-geography-112-q47",
+          "year": 112,
+          "number": "47"
+        },
+        {
+          "id": "tw-ast-geography-113-q13",
+          "year": 113,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-geography-113-q36",
+          "year": 113,
+          "number": "36"
+        },
+        {
+          "id": "tw-ast-geography-113-q37",
+          "year": 113,
+          "number": "37"
+        },
+        {
+          "id": "tw-ast-geography-113-q40",
+          "year": 113,
+          "number": "40"
+        },
+        {
+          "id": "tw-ast-geography-113-q43",
+          "year": 113,
+          "number": "43"
+        },
+        {
+          "id": "tw-ast-geography-114-q36",
+          "year": 114,
+          "number": "36"
+        },
+        {
+          "id": "tw-ast-geography-114-q38",
+          "year": 114,
+          "number": "38"
+        },
+        {
+          "id": "tw-ast-geography-114-q39",
+          "year": 114,
+          "number": "39"
+        },
+        {
+          "id": "tw-ast-geography-114-q40",
+          "year": 114,
+          "number": "40"
+        },
+        {
+          "id": "tw-ast-geography-114-q41",
+          "year": 114,
+          "number": "41"
+        },
+        {
+          "id": "tw-ast-geography-114-q43",
+          "year": 114,
+          "number": "43"
+        },
+        {
+          "id": "tw-ast-geography-115-q12",
+          "year": 115,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-geography-115-q28",
+          "year": 115,
+          "number": "28"
+        },
+        {
+          "id": "tw-ast-geography-115-q29",
+          "year": 115,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-geography-115-q30",
+          "year": 115,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-geography-115-q31",
+          "year": 115,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-geography-115-q34",
+          "year": 115,
+          "number": "34"
+        },
+        {
+          "id": "tw-ast-geography-115-q38",
+          "year": 115,
+          "number": "38"
+        }
+      ],
+      "packId": "tw-ast-geography",
+      "subject": "geography"
+    }
+  ],
+  "questionToConcepts": {
+    "tw-ast-geography-111-q01": [
+      "systems-climate",
+      "perspectives-global"
+    ],
+    "tw-ast-geography-111-q02": [
+      "perspectives-culture"
+    ],
+    "tw-ast-geography-111-q03": [
+      "perspectives-region",
+      "perspectives-culture"
+    ],
+    "tw-ast-geography-111-q04": [
+      "issues-hazard",
+      "systems-climate"
+    ],
+    "tw-ast-geography-111-q05": [
+      "perspectives-culture",
+      "systems-population"
+    ],
+    "tw-ast-geography-111-q06": [
+      "skills-gis",
+      "issues-hazard"
+    ],
+    "tw-ast-geography-111-q07": [
+      "issues-sustainability",
+      "issues-hazard"
+    ],
+    "tw-ast-geography-111-q08": [
+      "perspectives-global",
+      "systems-industry"
+    ],
+    "tw-ast-geography-111-q09": [
+      "perspectives-global",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-111-q10": [
+      "issues-hazard",
+      "systems-landform"
+    ],
+    "tw-ast-geography-111-q11": [
+      "systems-population",
+      "systems-industry"
+    ],
+    "tw-ast-geography-111-q12": [
+      "perspectives-global"
+    ],
+    "tw-ast-geography-111-q13": [
+      "issues-inquiry"
+    ],
+    "tw-ast-geography-111-q14": [
+      "skills-gis"
+    ],
+    "tw-ast-geography-111-q15": [
+      "systems-landform"
+    ],
+    "tw-ast-geography-111-q16": [
+      "systems-population",
+      "perspectives-global"
+    ],
+    "tw-ast-geography-111-q17": [
+      "skills-tech",
+      "issues-inquiry"
+    ],
+    "tw-ast-geography-111-q18": [
+      "issues-hazard",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-111-q19": [
+      "systems-climate",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-111-q20": [
+      "systems-climate",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-111-q21": [
+      "issues-sustainability",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-111-q22": [
+      "systems-climate",
+      "issues-sustainability"
+    ],
+    "tw-ast-geography-111-q23": [
+      "systems-industry"
+    ],
+    "tw-ast-geography-111-q24": [
+      "systems-population"
+    ],
+    "tw-ast-geography-111-q25": [
+      "systems-population"
+    ],
+    "tw-ast-geography-111-q26": [
+      "issues-sustainability",
+      "perspectives-global"
+    ],
+    "tw-ast-geography-111-q27": [
+      "issues-sustainability",
+      "systems-industry"
+    ],
+    "tw-ast-geography-111-q28": [
+      "systems-landform"
+    ],
+    "tw-ast-geography-111-q29": [
+      "systems-climate",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-111-q30": [
+      "perspectives-culture",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-111-q31": [
+      "systems-climate",
+      "issues-hazard"
+    ],
+    "tw-ast-geography-111-q32": [
+      "systems-climate",
+      "issues-inquiry"
+    ],
+    "tw-ast-geography-111-q33": [
+      "systems-industry",
+      "perspectives-global"
+    ],
+    "tw-ast-geography-111-q34": [
+      "systems-industry",
+      "issues-inquiry"
+    ],
+    "tw-ast-geography-111-q35": [
+      "perspectives-region",
+      "systems-population"
+    ],
+    "tw-ast-geography-111-q36": [
+      "perspectives-global"
+    ],
+    "tw-ast-geography-111-q37": [
+      "issues-sustainability"
+    ],
+    "tw-ast-geography-111-q38": [
+      "skills-tech",
+      "issues-inquiry"
+    ],
+    "tw-ast-geography-111-q39": [
+      "skills-tech"
+    ],
+    "tw-ast-geography-111-q40": [
+      "systems-industry",
+      "issues-inquiry"
+    ],
+    "tw-ast-geography-111-q41": [
+      "skills-gis",
+      "issues-inquiry"
+    ],
+    "tw-ast-geography-111-q42": [
+      "systems-industry",
+      "issues-inquiry"
+    ],
+    "tw-ast-geography-111-q43": [
+      "systems-climate",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-111-q44": [
+      "systems-climate"
+    ],
+    "tw-ast-geography-111-q45": [
+      "skills-gis"
+    ],
+    "tw-ast-geography-112-q01": [
+      "perspectives-culture"
+    ],
+    "tw-ast-geography-112-q02": [
+      "systems-climate",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-112-q03": [
+      "skills-tech",
+      "skills-gis"
+    ],
+    "tw-ast-geography-112-q04": [
+      "systems-landform"
+    ],
+    "tw-ast-geography-112-q05": [
+      "systems-climate",
+      "issues-hazard"
+    ],
+    "tw-ast-geography-112-q06": [
+      "issues-sustainability",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-112-q07": [
+      "systems-climate",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-112-q08": [
+      "perspectives-culture",
+      "systems-population"
+    ],
+    "tw-ast-geography-112-q09": [
+      "systems-population"
+    ],
+    "tw-ast-geography-112-q10": [
+      "systems-population"
+    ],
+    "tw-ast-geography-112-q11": [
+      "perspectives-region",
+      "perspectives-culture"
+    ],
+    "tw-ast-geography-112-q12": [
+      "perspectives-culture"
+    ],
+    "tw-ast-geography-112-q13": [
+      "perspectives-global",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-112-q14": [
+      "perspectives-global",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-112-q15": [
+      "systems-landform",
+      "skills-gis"
+    ],
+    "tw-ast-geography-112-q16": [
+      "skills-gis"
+    ],
+    "tw-ast-geography-112-q17": [
+      "skills-gis"
+    ],
+    "tw-ast-geography-112-q18": [
+      "perspectives-region",
+      "systems-landform"
+    ],
+    "tw-ast-geography-112-q19": [
+      "issues-sustainability",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-112-q20": [
+      "issues-sustainability",
+      "systems-industry"
+    ],
+    "tw-ast-geography-112-q21": [
+      "systems-landform"
+    ],
+    "tw-ast-geography-112-q22": [
+      "systems-climate",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-112-q23": [
+      "perspectives-region",
+      "perspectives-global"
+    ],
+    "tw-ast-geography-112-q24": [
+      "systems-climate",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-112-q25": [
+      "issues-sustainability",
+      "issues-hazard"
+    ],
+    "tw-ast-geography-112-q26": [
+      "issues-hazard",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-112-q27": [
+      "systems-climate",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-112-q28": [
+      "systems-industry"
+    ],
+    "tw-ast-geography-112-q29": [
+      "issues-sustainability"
+    ],
+    "tw-ast-geography-112-q30": [
+      "systems-climate",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-112-q31": [
+      "systems-climate",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-112-q32": [
+      "perspectives-region",
+      "systems-climate"
+    ],
+    "tw-ast-geography-112-q33": [
+      "perspectives-global",
+      "skills-tech"
+    ],
+    "tw-ast-geography-112-q34": [
+      "perspectives-global",
+      "skills-tech"
+    ],
+    "tw-ast-geography-112-q35": [
+      "skills-gis"
+    ],
+    "tw-ast-geography-112-q36": [
+      "skills-tech",
+      "perspectives-culture"
+    ],
+    "tw-ast-geography-112-q37": [
+      "skills-tech",
+      "issues-inquiry"
+    ],
+    "tw-ast-geography-112-q38": [
+      "skills-tech",
+      "issues-inquiry"
+    ],
+    "tw-ast-geography-112-q39": [
+      "skills-gis"
+    ],
+    "tw-ast-geography-112-q40": [
+      "perspectives-culture",
+      "issues-inquiry"
+    ],
+    "tw-ast-geography-112-q41": [
+      "skills-gis",
+      "issues-inquiry"
+    ],
+    "tw-ast-geography-112-q42": [
+      "issues-sustainability",
+      "perspectives-culture"
+    ],
+    "tw-ast-geography-112-q43": [
+      "systems-industry"
+    ],
+    "tw-ast-geography-112-q44": [
+      "skills-gis"
+    ],
+    "tw-ast-geography-112-q45": [
+      "systems-industry"
+    ],
+    "tw-ast-geography-112-q46": [
+      "systems-landform",
+      "skills-gis"
+    ],
+    "tw-ast-geography-112-q47": [
+      "systems-landform",
+      "issues-inquiry"
+    ],
+    "tw-ast-geography-113-q01": [
+      "perspectives-region",
+      "systems-landform"
+    ],
+    "tw-ast-geography-113-q02": [
+      "issues-hazard",
+      "issues-sustainability"
+    ],
+    "tw-ast-geography-113-q03": [
+      "systems-population",
+      "skills-tech"
+    ],
+    "tw-ast-geography-113-q04": [
+      "systems-population"
+    ],
+    "tw-ast-geography-113-q05": [
+      "perspectives-global"
+    ],
+    "tw-ast-geography-113-q06": [
+      "systems-population"
+    ],
+    "tw-ast-geography-113-q07": [
+      "perspectives-global",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-113-q08": [
+      "systems-population"
+    ],
+    "tw-ast-geography-113-q09": [
+      "issues-sustainability",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-113-q10": [
+      "issues-sustainability",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-113-q11": [
+      "skills-gis",
+      "skills-tech"
+    ],
+    "tw-ast-geography-113-q12": [
+      "systems-climate",
+      "issues-hazard"
+    ],
+    "tw-ast-geography-113-q13": [
+      "issues-hazard",
+      "issues-inquiry"
+    ],
+    "tw-ast-geography-113-q14": [
+      "systems-landform"
+    ],
+    "tw-ast-geography-113-q15": [
+      "perspectives-global",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-113-q16": [
+      "skills-gis"
+    ],
+    "tw-ast-geography-113-q17": [
+      "skills-gis",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-113-q18": [
+      "systems-industry"
+    ],
+    "tw-ast-geography-113-q19": [
+      "systems-climate"
+    ],
+    "tw-ast-geography-113-q20": [
+      "perspectives-global",
+      "issues-sustainability"
+    ],
+    "tw-ast-geography-113-q21": [
+      "perspectives-culture",
+      "issues-sustainability"
+    ],
+    "tw-ast-geography-113-q22": [
+      "skills-tech"
+    ],
+    "tw-ast-geography-113-q23": [
+      "systems-industry",
+      "issues-sustainability"
+    ],
+    "tw-ast-geography-113-q24": [
+      "issues-sustainability",
+      "perspectives-global"
+    ],
+    "tw-ast-geography-113-q25": [
+      "systems-climate",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-113-q26": [
+      "skills-tech",
+      "issues-sustainability"
+    ],
+    "tw-ast-geography-113-q27": [
+      "perspectives-culture"
+    ],
+    "tw-ast-geography-113-q28": [
+      "issues-hazard",
+      "issues-sustainability"
+    ],
+    "tw-ast-geography-113-q29": [
+      "skills-gis",
+      "systems-landform"
+    ],
+    "tw-ast-geography-113-q30": [
+      "systems-landform"
+    ],
+    "tw-ast-geography-113-q31": [
+      "perspectives-global",
+      "systems-industry"
+    ],
+    "tw-ast-geography-113-q32": [
+      "issues-sustainability"
+    ],
+    "tw-ast-geography-113-q33": [
+      "systems-landform",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-113-q34": [
+      "systems-climate",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-113-q35": [
+      "systems-industry",
+      "systems-population"
+    ],
+    "tw-ast-geography-113-q36": [
+      "skills-gis",
+      "issues-inquiry"
+    ],
+    "tw-ast-geography-113-q37": [
+      "systems-population",
+      "issues-inquiry"
+    ],
+    "tw-ast-geography-113-q38": [
+      "systems-landform",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-113-q39": [
+      "systems-landform",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-113-q40": [
+      "perspectives-region",
+      "issues-inquiry"
+    ],
+    "tw-ast-geography-113-q41": [
+      "systems-climate",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-113-q42": [
+      "skills-gis",
+      "systems-climate"
+    ],
+    "tw-ast-geography-113-q43": [
+      "systems-climate",
+      "issues-inquiry"
+    ],
+    "tw-ast-geography-114-q01": [
+      "perspectives-culture"
+    ],
+    "tw-ast-geography-114-q02": [
+      "systems-population"
+    ],
+    "tw-ast-geography-114-q03": [
+      "systems-climate",
+      "systems-landform"
+    ],
+    "tw-ast-geography-114-q04": [
+      "perspectives-culture",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-114-q05": [
+      "perspectives-culture"
+    ],
+    "tw-ast-geography-114-q06": [
+      "systems-population"
+    ],
+    "tw-ast-geography-114-q07": [
+      "skills-gis",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-114-q08": [
+      "systems-population"
+    ],
+    "tw-ast-geography-114-q09": [
+      "skills-gis"
+    ],
+    "tw-ast-geography-114-q10": [
+      "systems-landform",
+      "skills-gis"
+    ],
+    "tw-ast-geography-114-q11": [
+      "systems-climate"
+    ],
+    "tw-ast-geography-114-q12": [
+      "skills-gis",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-114-q13": [
+      "issues-hazard",
+      "systems-climate"
+    ],
+    "tw-ast-geography-114-q14": [
+      "perspectives-region",
+      "systems-landform"
+    ],
+    "tw-ast-geography-114-q15": [
+      "skills-tech"
+    ],
+    "tw-ast-geography-114-q16": [
+      "issues-sustainability",
+      "perspectives-culture"
+    ],
+    "tw-ast-geography-114-q17": [
+      "systems-climate",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-114-q18": [
+      "systems-climate"
+    ],
+    "tw-ast-geography-114-q19": [
+      "issues-sustainability",
+      "perspectives-global"
+    ],
+    "tw-ast-geography-114-q20": [
+      "systems-industry",
+      "perspectives-global"
+    ],
+    "tw-ast-geography-114-q21": [
+      "systems-industry"
+    ],
+    "tw-ast-geography-114-q22": [
+      "perspectives-region",
+      "issues-hazard"
+    ],
+    "tw-ast-geography-114-q23": [
+      "issues-sustainability",
+      "systems-climate"
+    ],
+    "tw-ast-geography-114-q24": [
+      "issues-hazard",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-114-q25": [
+      "skills-tech",
+      "perspectives-culture"
+    ],
+    "tw-ast-geography-114-q26": [
+      "perspectives-culture",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-114-q27": [
+      "skills-tech"
+    ],
+    "tw-ast-geography-114-q28": [
+      "perspectives-region"
+    ],
+    "tw-ast-geography-114-q29": [
+      "perspectives-region",
+      "perspectives-culture"
+    ],
+    "tw-ast-geography-114-q30": [
+      "systems-landform",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-114-q31": [
+      "perspectives-culture",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-114-q32": [
+      "systems-population",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-114-q33": [
+      "systems-population"
+    ],
+    "tw-ast-geography-114-q34": [
+      "skills-gis",
+      "systems-population"
+    ],
+    "tw-ast-geography-114-q35": [
+      "skills-gis"
+    ],
+    "tw-ast-geography-114-q36": [
+      "systems-population",
+      "issues-inquiry"
+    ],
+    "tw-ast-geography-114-q37": [
+      "skills-tech"
+    ],
+    "tw-ast-geography-114-q38": [
+      "systems-landform",
+      "issues-inquiry"
+    ],
+    "tw-ast-geography-114-q39": [
+      "systems-population",
+      "issues-inquiry"
+    ],
+    "tw-ast-geography-114-q40": [
+      "skills-gis",
+      "issues-inquiry"
+    ],
+    "tw-ast-geography-114-q41": [
+      "perspectives-region",
+      "issues-inquiry"
+    ],
+    "tw-ast-geography-114-q42": [
+      "issues-sustainability",
+      "perspectives-global"
+    ],
+    "tw-ast-geography-114-q43": [
+      "perspectives-global",
+      "issues-inquiry"
+    ],
+    "tw-ast-geography-115-q01": [
+      "systems-climate",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-115-q02": [
+      "skills-gis"
+    ],
+    "tw-ast-geography-115-q03": [
+      "skills-tech"
+    ],
+    "tw-ast-geography-115-q04": [
+      "issues-sustainability",
+      "perspectives-global"
+    ],
+    "tw-ast-geography-115-q05": [
+      "perspectives-global",
+      "systems-industry"
+    ],
+    "tw-ast-geography-115-q06": [
+      "systems-population",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-115-q07": [
+      "issues-hazard",
+      "perspectives-global"
+    ],
+    "tw-ast-geography-115-q08": [
+      "systems-population"
+    ],
+    "tw-ast-geography-115-q09": [
+      "issues-hazard",
+      "systems-climate"
+    ],
+    "tw-ast-geography-115-q10": [
+      "skills-tech"
+    ],
+    "tw-ast-geography-115-q11": [
+      "skills-tech"
+    ],
+    "tw-ast-geography-115-q12": [
+      "issues-hazard",
+      "issues-inquiry"
+    ],
+    "tw-ast-geography-115-q13": [
+      "systems-industry"
+    ],
+    "tw-ast-geography-115-q14": [
+      "systems-industry",
+      "perspectives-global"
+    ],
+    "tw-ast-geography-115-q15": [
+      "skills-gis"
+    ],
+    "tw-ast-geography-115-q16": [
+      "systems-industry",
+      "perspectives-global"
+    ],
+    "tw-ast-geography-115-q17": [
+      "systems-landform"
+    ],
+    "tw-ast-geography-115-q18": [
+      "perspectives-global",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-115-q19": [
+      "systems-landform",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-115-q20": [
+      "systems-climate",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-115-q21": [
+      "perspectives-global",
+      "issues-sustainability"
+    ],
+    "tw-ast-geography-115-q22": [
+      "issues-sustainability",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-115-q23": [
+      "systems-climate",
+      "issues-sustainability"
+    ],
+    "tw-ast-geography-115-q24": [
+      "perspectives-region",
+      "perspectives-global"
+    ],
+    "tw-ast-geography-115-q25": [
+      "systems-landform",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-115-q26": [
+      "perspectives-region",
+      "systems-landform"
+    ],
+    "tw-ast-geography-115-q27": [
+      "systems-climate",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-115-q28": [
+      "systems-population",
+      "issues-inquiry"
+    ],
+    "tw-ast-geography-115-q29": [
+      "issues-inquiry",
+      "systems-population"
+    ],
+    "tw-ast-geography-115-q30": [
+      "skills-gis",
+      "issues-inquiry"
+    ],
+    "tw-ast-geography-115-q31": [
+      "issues-inquiry",
+      "skills-gis"
+    ],
+    "tw-ast-geography-115-q32": [
+      "perspectives-culture",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-115-q33": [
+      "perspectives-region",
+      "perspectives-global"
+    ],
+    "tw-ast-geography-115-q34": [
+      "issues-sustainability",
+      "issues-inquiry"
+    ],
+    "tw-ast-geography-115-q35": [
+      "systems-climate",
+      "skills-gis"
+    ],
+    "tw-ast-geography-115-q36": [
+      "issues-sustainability",
+      "skills-gis"
+    ],
+    "tw-ast-geography-115-q37": [
+      "perspectives-culture"
+    ],
+    "tw-ast-geography-115-q38": [
+      "perspectives-region",
+      "issues-inquiry"
+    ],
+    "tw-ast-geography-115-q39": [
+      "perspectives-region",
+      "perspectives-culture"
+    ],
+    "tw-ast-geography-115-q40": [
+      "systems-landform",
+      "perspectives-region"
+    ],
+    "tw-ast-geography-115-q41": [
+      "issues-hazard",
+      "systems-landform"
+    ]
+  }
+}

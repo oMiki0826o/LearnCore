@@ -133,8 +133,9 @@ def check_report_cancel(browser):
     with browser.new_context(has_touch=True,is_mobile=True,viewport={'width':390,'height':844}) as context:
         page=context.new_page()
         page.add_init_script('''Object.defineProperties(navigator,{
-          canShare:{value:data=>data.files[0].type==='text/plain'},
+          canShare:{value:data=>!!data.files[0].size},
           share:{value:async data=>{
+            window.downloadName=data.files[0].name;
             window.reportText=await data.files[0].text();
             throw new DOMException('cancel','AbortError');
           }}
@@ -152,6 +153,16 @@ def check_report_cancel(browser):
             assert button.is_enabled() and field.input_value()==description
             assert page.evaluate('[history.state,scrollY]')==before
         tab(page,'設定')
+        tap(page,'＋ 匯入題庫')
+        for ext in ['json','zip']:
+            sample=page.locator('.sample-links button').nth(int(ext=='zip'))
+            sample.evaluate("el=>el.scrollIntoView({block:'center',behavior:'instant'})")
+            sample.click(trial=True)
+            before=page.evaluate('[history.state,scrollY,location.href]')
+            sample.click()
+            wait_until(page,'name=>window.downloadName===name',arg='learncore-example.'+ext)
+            wait_until(page,'()=>[...document.querySelectorAll(".sample-links button")].every(b=>!b.disabled)')
+            assert page.evaluate('[history.state,scrollY,location.href]')==before,(before,page.evaluate('[history.state,scrollY,location.href]'))
         cancel('意見回饋','保留設定頁的文字')
         year(page,115)
         tap(page,'開始練習')
@@ -178,7 +189,7 @@ def check_reinstall(browser):
         def verify():
             page.reload()
             tab(page,'統計')
-            page.get_by_text('累計作答 1 次 · 已完成 1 / 1257 題',exact=True).wait_for()
+            page.get_by_text('累計作答 1 次 · 已完成 1 / 2561 題',exact=True).wait_for()
             assert page.locator('.stat-tile strong').nth(1).inner_text()=='1'
         install()
         page.locator('.bank-row .browse-card').first.click()
@@ -276,12 +287,12 @@ def check_return_paths(browser):
         tap(page,'分科物理')
         # Touch browsers can dispatch clicks without automatically focusing the button.
         page.evaluate("document.addEventListener('mousedown',event=>event.preventDefault(),{once:true})")
-        tap(page,'運動與力')
-        page.get_by_text('直線運動',exact=True).wait_for()
+        tap(page,'力學')
+        page.get_by_text('運動學與相對運動',exact=True).wait_for()
         assert page.get_by_role('navigation').count()==1
         page.go_back()
-        page.get_by_text('動量與能量',exact=True).wait_for()
-        wait_until(page,"document.activeElement.textContent.includes('運動與力') && document.activeElement.tagName==='BUTTON'")
+        page.get_by_text('物理量與測量',exact=True).wait_for()
+        wait_until(page,"document.activeElement.textContent.includes('力學') && document.activeElement.tagName==='BUTTON'")
         assert page.get_by_role('navigation').count()==1
         page.get_by_role('button',name='返回',exact=True).click()
         page.get_by_text('學測自然',exact=True).wait_for()
@@ -483,7 +494,7 @@ def check_partial_credit(browser):
     assert page.locator('.finish-panel .stat-tile strong').all_text_contents()==['1','1','0','18']
     tap(page,'返回題庫')
     tab(page,'統計')
-    page.get_by_text('累計作答 2 次 · 已完成 2 / 1256 題',exact=True).wait_for()
+    page.get_by_text('累計作答 2 次 · 已完成 2 / 2560 題',exact=True).wait_for()
     page.get_by_text('錯題含 1 題部分得分',exact=True).wait_for()
     tap(page,'錯題')
     page.get_by_text('第 7 題 · 部分得分 60%',exact=False).wait_for()
@@ -509,7 +520,7 @@ def check_migration(browser):
         page=context.new_page()
         page.goto(origin)
         tab(page,'統計')
-        page.get_by_text('累計作答 8 次 · 已完成 1 / 1256 題',exact=True).wait_for()
+        page.get_by_text('累計作答 8 次 · 已完成 1 / 2560 題',exact=True).wait_for()
         assert page.locator('.stat-tile strong').nth(2).inner_text()=='1'
         page.reload()
         tap(page,'數學')
@@ -723,7 +734,7 @@ with sync_playwright() as p:
     page.get_by_text('數學 B',exact=True).wait_for()
     tab(page,'統計')
     page.locator('#app > .tree-row').first.wait_for()
-    assert page.locator('#app > .tree-row').count()==6
+    assert page.locator('#app > .tree-row').count()==14
     tab(page,'練習')
     tap(page,'自然')
     page.get_by_text('分科物理',exact=True).wait_for()
@@ -957,7 +968,7 @@ with sync_playwright() as p:
     page.get_by_role('button',name='返回',exact=True).click()
     tab(page,'統計')
     page.locator('#app > .tree-row').first.wait_for()
-    assert page.locator('#app > .tree-row').count()==7
+    assert page.locator('#app > .tree-row').count()==15
     tap(page,'已作答')
     page.locator('section .tree-row summary').first.click()
     page.get_by_text('重新練習此題').wait_for()
@@ -1001,7 +1012,7 @@ with sync_playwright() as p:
     restored.reload()
     tab(restored,'統計')
     restored.locator('#app > .tree-row').first.wait_for()
-    assert restored.locator('#app > .tree-row').count()==7
+    assert restored.locator('#app > .tree-row').count()==15
     assert int(restored.locator('.stat-tile strong').first.inner_text())>0
     # Exercise destructive restore only in this temporary, isolated browser.
     tab(restored,'設定')
@@ -1119,14 +1130,14 @@ with sync_playwright() as p:
         tab(restored,'統計')
         restored.locator('#app > .tree-row').first.wait_for()
     overwrite(dict(name='empty.json',mimeType='application/json',buffer=json.dumps(envelope).encode()))
-    assert restored.locator('#app > .tree-row').count()==6
+    assert restored.locator('#app > .tree-row').count()==14
     assert restored.locator('.stat-tile strong').first.inner_text()=='0'
     tab(restored,'設定')
     tap(restored,'本機備份與還原')
     with restored.expect_download() as recovery:
         tap(restored,'下載上次還原前快照')
     overwrite(recovery.value.path())
-    assert restored.locator('#app > .tree-row').count()==7
+    assert restored.locator('#app > .tree-row').count()==15
     assert int(restored.locator('.stat-tile strong').first.inner_text())>0
     tab(restored,'設定')
     tap(restored,'本機備份與還原')
@@ -1156,7 +1167,7 @@ with sync_playwright() as p:
     recovered.goto('http://127.0.0.1:8765/')
     tab(recovered,'統計')
     recovered.locator('#app > .tree-row').first.wait_for()
-    assert recovered.locator('#app > .tree-row').count()==7
+    assert recovered.locator('#app > .tree-row').count()==15
     assert int(recovered.locator('.stat-tile strong').first.inner_text())>0
     tab(recovered,'設定')
     tap(recovered,'本機備份與還原')
@@ -1196,8 +1207,10 @@ with sync_playwright() as playwright:
         page.goto('http://127.0.0.1:8765/')
         wait_until(page, "navigator.serviceWorker.controller !== null", timeout=120000)
         tab(page,'設定')
-        for i in range(6):
-            page.locator('.bank-list .browse-card').filter(has_text='內建題庫').nth(i).click()
+        for i in range(14):
+            card=page.locator('.bank-list .browse-card').filter(has_text='內建題庫').nth(i)
+            card.evaluate('el=>el.closest("details").open=true')
+            card.click()
             tap(page,'下載此科供離線練習')
             page.get_by_text('已下載，可離線練習').wait_for(timeout=120000)
             tab(page,'設定')
@@ -1206,8 +1219,8 @@ with sync_playwright() as playwright:
         page.get_by_role('heading', name='選擇科目', exact=True).wait_for()
         script = Path('tests/offline-collection.js').read_text(encoding='utf-8')
         result = page.evaluate('(' + script.strip().strip(';') + ')()')
-        assert result == {'exams': 30, 'graded': 1105, 'skipped': 151}, result
+        assert result == {'exams': 67, 'graded': 2159, 'skipped': 401}, result
         assert not errors, errors
-        print('Offline GSAT browser coverage', result)
+        print('Offline GSAT and AST browser coverage', result)
     finally:
         browser.close()

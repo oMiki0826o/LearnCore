@@ -837,6 +837,38 @@ function practice(newSession = false, loaded?: Question) {
     });
     card.append(panel);
   }
+  const pages = q.source.pageAssets;
+  if (bundled(pack.id) && pages?.length) {
+    const panel = el('details', '', 'original-pages');
+    const image = el('img');
+    const full = link('', '');
+    full.append(image);
+    let page = (q.source.page ?? 1) - 1;
+    const prev = button(t('上一頁'), () => show(page - 1));
+    const next = button(t('下一頁'), () => show(page + 1));
+    const counter = el('span');
+    const error = el('p', '', 'muted');
+    function show(n: number) {
+      if (!pages?.[n]) return;
+      page = n;
+      prev.disabled = n === 0;
+      next.disabled = n === pages.length - 1;
+      counter.textContent = n + 1 + ' / ' + pages.length;
+      image.alt = t('查看原卷') + ' ' + (n + 1);
+      error.textContent = '';
+      image.onerror = () => {
+        error.textContent = '原卷載入失敗，請收合後再展開重試。';
+      };
+      full.href = image.src = './packs/assets/' + pack.id + '/' + pages[n];
+    }
+    panel.ontoggle = () => {
+      if (panel.open) show(page);
+    };
+    const bar = el('div');
+    bar.append(prev, counter, next);
+    panel.append(el('summary', t('查看原卷圖表')), bar, error, full);
+    card.append(panel);
+  }
   if (q.source.url) {
     const original = link(
       t('查看原卷'),
@@ -921,7 +953,7 @@ function practice(newSession = false, loaded?: Question) {
     }
     controls.append(choices);
   } else if (r.type === 'slots') {
-    controls.append(el('p', t('依題目格式逐格填寫數字或負號。'), 'answer-caption muted'));
+    controls.append(el('p', t('依題目格式逐格填寫數字、負號或正負號。'), 'answer-caption muted'));
     const grid = el('div', '', 'slots');
     const inputs = r.answer.map((_, i) => {
       const d = el('label', q.source.number + '-' + (i + 1));
@@ -931,7 +963,7 @@ function practice(newSession = false, loaded?: Question) {
       field.autocomplete = 'off';
       field.setAttribute('aria-label', t('答題格 {n}', { n: i + 1 }));
       field.oninput = () => {
-        field.value = field.value.replace(/[^0-9−-]/g, '').slice(0, 1);
+        field.value = field.value.replace(/[^0-9±−-]/g, '').slice(0, 1);
         if (field.value) inputs[i + 1]?.focus();
         update();
       };
@@ -947,7 +979,7 @@ function practice(newSession = false, loaded?: Question) {
           active = i;
         }),
     );
-    for (const k of ['7', '8', '9', '4', '5', '6', '1', '2', '3', '−', '0', '⌫']) {
+    for (const k of ['7', '8', '9', '4', '5', '6', '1', '2', '3', '−', '0', '⌫', '±']) {
       const b = button(k, () => {
         if (k === '⌫') {
           if (!inputs[active].value && active > 0) active--;
@@ -965,7 +997,7 @@ function practice(newSession = false, loaded?: Question) {
     }
     controls.append(grid, keyboard);
     getAnswer = () => inputs.map((x) => x.value);
-    ready = () => inputs.every((x) => /^[-−0-9]$/.test(x.value));
+    ready = () => inputs.every((x) => /^[-−±0-9]$/.test(x.value));
   } else if (r.type === 'manual') {
     controls.append(el('p', t('寫出解題過程，再自行評閱。'), 'muted'));
     const input = el('textarea');

@@ -1,0 +1,2760 @@
+{
+  "packId": "tw-ast-biology",
+  "subject": "biology",
+  "curriculum": "TW-108",
+  "version": "1.0.0",
+  "conceptCount": 24,
+  "questionCount": 242,
+  "concepts": [
+    {
+      "id": "cell-structure-membrane",
+      "title": "細胞構造、胞器功能與細胞膜運輸",
+      "category": "細胞與分子生物",
+      "topicIds": [
+        "cell-1"
+      ],
+      "summary": "整理真核細胞胞器分工、流體鑲嵌模型、脂筏與細胞膜骨架，以及被動與主動運輸機制。",
+      "questionCount": 12,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-biology-111-q05",
+          "year": 111,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-biology-112-q11",
+          "year": 112,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-biology-112-q29",
+          "year": 112,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-biology-113-q01",
+          "year": 113,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-biology-113-q07",
+          "year": 113,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-biology-113-q29",
+          "year": 113,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-biology-114-q08",
+          "year": 114,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-biology-114-q23",
+          "year": 114,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-biology-115-q11",
+          "year": 115,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-biology-115-q20",
+          "year": 115,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-biology-115-q21",
+          "year": 115,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-biology-115-q22",
+          "year": 115,
+          "number": "22"
+        }
+      ],
+      "packId": "tw-ast-biology",
+      "subject": "biology"
+    },
+    {
+      "id": "biomolecules-enzymes",
+      "title": "生物巨分子結構與酵素活性調控",
+      "category": "細胞與分子生物",
+      "topicIds": [
+        "cell-1",
+        "cell-2"
+      ],
+      "summary": "統整醣類、蛋白質、脂質、核酸的單體與脫水聚合反應，以及酵素活性受溫度、pH與受質濃度的影響。",
+      "questionCount": 7,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-biology-111-q02",
+          "year": 111,
+          "number": "2"
+        },
+        {
+          "id": "tw-ast-biology-111-q30",
+          "year": 111,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-biology-112-q06",
+          "year": 112,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-biology-113-q30",
+          "year": 113,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-biology-114-q01",
+          "year": 114,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-biology-114-q32",
+          "year": 114,
+          "number": "32"
+        },
+        {
+          "id": "tw-ast-biology-115-q30",
+          "year": 115,
+          "number": "30"
+        }
+      ],
+      "packId": "tw-ast-biology",
+      "subject": "biology"
+    },
+    {
+      "id": "photosynthesis-respiration",
+      "title": "光合作用與細胞呼吸能量代謝",
+      "category": "細胞與分子生物",
+      "topicIds": [
+        "cell-2"
+      ],
+      "summary": "比較光反應與固碳反應（卡爾文循環）的物質能量轉換，以及糖解作用、有氧呼吸與發酵作用的場所與產物。",
+      "questionCount": 15,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-biology-111-q12",
+          "year": 111,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-biology-111-q29",
+          "year": 111,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-biology-112-q15",
+          "year": 112,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-biology-112-q16",
+          "year": 112,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-biology-112-q33",
+          "year": 112,
+          "number": "33"
+        },
+        {
+          "id": "tw-ast-biology-112-q34",
+          "year": 112,
+          "number": "34"
+        },
+        {
+          "id": "tw-ast-biology-113-q19",
+          "year": 113,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-biology-113-q31",
+          "year": 113,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-biology-113-q32",
+          "year": 113,
+          "number": "32"
+        },
+        {
+          "id": "tw-ast-biology-114-q16",
+          "year": 114,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-biology-115-q01",
+          "year": 115,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-biology-115-q11",
+          "year": 115,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-biology-115-q27",
+          "year": 115,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-biology-115-q30",
+          "year": 115,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-biology-115-q34",
+          "year": 115,
+          "number": "34"
+        }
+      ],
+      "packId": "tw-ast-biology",
+      "subject": "biology"
+    },
+    {
+      "id": "cell-cycle-division",
+      "title": "細胞週期、有絲分裂與減數分裂",
+      "category": "細胞與分子生物",
+      "topicIds": [
+        "cell-3",
+        "genetics-1"
+      ],
+      "summary": "掌握間期S期DNA複製、紡錘絲在分裂期的作用，以及染色體核型與無分離導致的遺傳疾病。",
+      "questionCount": 8,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-biology-111-q09",
+          "year": 111,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-biology-111-q40",
+          "year": 111,
+          "number": "40"
+        },
+        {
+          "id": "tw-ast-biology-111-q41",
+          "year": 111,
+          "number": "41"
+        },
+        {
+          "id": "tw-ast-biology-112-q45",
+          "year": 112,
+          "number": "45"
+        },
+        {
+          "id": "tw-ast-biology-113-q07",
+          "year": 113,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-biology-113-q12",
+          "year": 113,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-biology-114-q13",
+          "year": 114,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-biology-115-q22",
+          "year": 115,
+          "number": "22"
+        }
+      ],
+      "packId": "tw-ast-biology",
+      "subject": "biology"
+    },
+    {
+      "id": "mendelian-chromosome-genetics",
+      "title": "孟德爾遺傳、連鎖互換與譜系分析",
+      "category": "遺傳與分子生物",
+      "topicIds": [
+        "genetics-1"
+      ],
+      "summary": "解析分離律、獨立分配律、基因連鎖與互換、性聯遺傳、基因上位作用及家族譜系圖判讀。",
+      "questionCount": 9,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-biology-112-q12",
+          "year": 112,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-biology-113-q12",
+          "year": 113,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-biology-113-q36",
+          "year": 113,
+          "number": "36"
+        },
+        {
+          "id": "tw-ast-biology-113-q37",
+          "year": 113,
+          "number": "37"
+        },
+        {
+          "id": "tw-ast-biology-115-q16",
+          "year": 115,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-biology-115-q29",
+          "year": 115,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-biology-115-q43",
+          "year": 115,
+          "number": "43"
+        },
+        {
+          "id": "tw-ast-biology-115-q44",
+          "year": 115,
+          "number": "44"
+        },
+        {
+          "id": "tw-ast-biology-115-q45",
+          "year": 115,
+          "number": "45"
+        }
+      ],
+      "packId": "tw-ast-biology",
+      "subject": "biology"
+    },
+    {
+      "id": "molecular-genetics-regulation",
+      "title": "DNA結構、轉錄轉譯與基因表現調控",
+      "category": "遺傳與分子生物",
+      "topicIds": [
+        "genetics-2"
+      ],
+      "summary": "涵蓋DNA雙螺旋結構、赫希-蔡斯實驗、密碼子破解、選擇性剪接、SNP及表觀遺傳學調控。",
+      "questionCount": 30,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-biology-111-q20",
+          "year": 111,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-biology-111-q21",
+          "year": 111,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-biology-111-q22",
+          "year": 111,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-biology-111-q23",
+          "year": 111,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-biology-111-q25",
+          "year": 111,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-biology-111-q42",
+          "year": 111,
+          "number": "42"
+        },
+        {
+          "id": "tw-ast-biology-111-q43",
+          "year": 111,
+          "number": "43"
+        },
+        {
+          "id": "tw-ast-biology-111-q44",
+          "year": 111,
+          "number": "44"
+        },
+        {
+          "id": "tw-ast-biology-112-q14",
+          "year": 112,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-biology-112-q44",
+          "year": 112,
+          "number": "44"
+        },
+        {
+          "id": "tw-ast-biology-112-q46",
+          "year": 112,
+          "number": "46"
+        },
+        {
+          "id": "tw-ast-biology-112-q47",
+          "year": 112,
+          "number": "47"
+        },
+        {
+          "id": "tw-ast-biology-112-q48",
+          "year": 112,
+          "number": "48"
+        },
+        {
+          "id": "tw-ast-biology-113-q20",
+          "year": 113,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-biology-113-q21",
+          "year": 113,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-biology-113-q22",
+          "year": 113,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-biology-113-q23",
+          "year": 113,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-biology-113-q24",
+          "year": 113,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-biology-113-q25",
+          "year": 113,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-biology-114-q11",
+          "year": 114,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-biology-114-q12",
+          "year": 114,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-biology-114-q20",
+          "year": 114,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-biology-114-q22",
+          "year": 114,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-biology-114-q26",
+          "year": 114,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-biology-114-q27",
+          "year": 114,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-biology-114-q28",
+          "year": 114,
+          "number": "28"
+        },
+        {
+          "id": "tw-ast-biology-114-q40",
+          "year": 114,
+          "number": "40"
+        },
+        {
+          "id": "tw-ast-biology-114-q41",
+          "year": 114,
+          "number": "41"
+        },
+        {
+          "id": "tw-ast-biology-114-q42",
+          "year": 114,
+          "number": "42"
+        },
+        {
+          "id": "tw-ast-biology-115-q25",
+          "year": 115,
+          "number": "25"
+        }
+      ],
+      "packId": "tw-ast-biology",
+      "subject": "biology"
+    },
+    {
+      "id": "biotech-applications",
+      "title": "PCR電泳、西方墨點法與重組DNA技術",
+      "category": "遺傳與分子生物",
+      "topicIds": [
+        "genetics-3",
+        "experiment-2"
+      ],
+      "summary": "說明聚合酶連鎖反應（PCR）、凝膠電泳、西方墨點法、RNA干擾（RNAi）與限制酶重組DNA的操作原理。",
+      "questionCount": 16,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-biology-111-q09",
+          "year": 111,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-biology-111-q24",
+          "year": 111,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-biology-112-q08",
+          "year": 112,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-biology-112-q09",
+          "year": 112,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-biology-112-q16",
+          "year": 112,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-biology-112-q19",
+          "year": 112,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-biology-112-q36",
+          "year": 112,
+          "number": "36"
+        },
+        {
+          "id": "tw-ast-biology-113-q09",
+          "year": 113,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-biology-113-q25",
+          "year": 113,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-biology-114-q07",
+          "year": 114,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-biology-114-q21",
+          "year": 114,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-biology-114-q40",
+          "year": 114,
+          "number": "40"
+        },
+        {
+          "id": "tw-ast-biology-115-q12",
+          "year": 115,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-biology-115-q26",
+          "year": 115,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-biology-115-q48",
+          "year": 115,
+          "number": "48"
+        },
+        {
+          "id": "tw-ast-biology-115-q49",
+          "year": 115,
+          "number": "49"
+        }
+      ],
+      "packId": "tw-ast-biology",
+      "subject": "biology"
+    },
+    {
+      "id": "plant-anatomy-tissues",
+      "title": "植物營養器官、組織構造與氣孔分布",
+      "category": "植物構造與生理",
+      "topicIds": [
+        "plant-1",
+        "experiment-1"
+      ],
+      "summary": "區分單雙子葉植物根莖葉構造差異、儲藏器官歸類、木質部導管與管胞特徵及水生陸生葉片氣孔適應。",
+      "questionCount": 11,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-biology-111-q19",
+          "year": 111,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-biology-112-q07",
+          "year": 112,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-biology-112-q18",
+          "year": 112,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-biology-112-q19",
+          "year": 112,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-biology-112-q30",
+          "year": 112,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-biology-113-q03",
+          "year": 113,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-biology-114-q29",
+          "year": 114,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-biology-114-q34",
+          "year": 114,
+          "number": "34"
+        },
+        {
+          "id": "tw-ast-biology-115-q31",
+          "year": 115,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-biology-115-q40",
+          "year": 115,
+          "number": "40"
+        },
+        {
+          "id": "tw-ast-biology-115-q41",
+          "year": 115,
+          "number": "41"
+        }
+      ],
+      "packId": "tw-ast-biology",
+      "subject": "biology"
+    },
+    {
+      "id": "plant-transport-symbiosis",
+      "title": "植物水分吸收、橫向運輸與菌根共生",
+      "category": "植物構造與生理",
+      "topicIds": [
+        "plant-2"
+      ],
+      "summary": "剖析植物根毛吸收機制、質外體與共質體橫向運輸路徑、卡氏帶作用以及共生性菌根的互利關係。",
+      "questionCount": 5,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-biology-111-q03",
+          "year": 111,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-biology-112-q04",
+          "year": 112,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-biology-113-q16",
+          "year": 113,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-biology-115-q26",
+          "year": 115,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-biology-115-q42",
+          "year": 115,
+          "number": "42"
+        }
+      ],
+      "packId": "tw-ast-biology",
+      "subject": "biology"
+    },
+    {
+      "id": "plant-hormones-tropism",
+      "title": "植物激素功能、組織培養與向性反應",
+      "category": "植物構造與生理",
+      "topicIds": [
+        "plant-3"
+      ],
+      "summary": "整理生長素（IAA）、細胞分裂素（CK）、吉貝素、離層酸（ABA）與乙烯的作用，以及向光性與向地性機制。",
+      "questionCount": 14,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-biology-111-q07",
+          "year": 111,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-biology-111-q38",
+          "year": 111,
+          "number": "38"
+        },
+        {
+          "id": "tw-ast-biology-111-q39",
+          "year": 111,
+          "number": "39"
+        },
+        {
+          "id": "tw-ast-biology-112-q36",
+          "year": 112,
+          "number": "36"
+        },
+        {
+          "id": "tw-ast-biology-112-q37",
+          "year": 112,
+          "number": "37"
+        },
+        {
+          "id": "tw-ast-biology-113-q13",
+          "year": 113,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-biology-113-q47",
+          "year": 113,
+          "number": "47"
+        },
+        {
+          "id": "tw-ast-biology-113-q48",
+          "year": 113,
+          "number": "48"
+        },
+        {
+          "id": "tw-ast-biology-113-q49",
+          "year": 113,
+          "number": "49"
+        },
+        {
+          "id": "tw-ast-biology-114-q02",
+          "year": 114,
+          "number": "2"
+        },
+        {
+          "id": "tw-ast-biology-114-q38",
+          "year": 114,
+          "number": "38"
+        },
+        {
+          "id": "tw-ast-biology-114-q39",
+          "year": 114,
+          "number": "39"
+        },
+        {
+          "id": "tw-ast-biology-115-q05",
+          "year": 115,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-biology-115-q06",
+          "year": 115,
+          "number": "6"
+        }
+      ],
+      "packId": "tw-ast-biology",
+      "subject": "biology"
+    },
+    {
+      "id": "plant-reproduction-photoperiod",
+      "title": "植物開花傳粉、雙重受精與光敏素",
+      "category": "植物構造與生理",
+      "topicIds": [
+        "plant-4"
+      ],
+      "summary": "統整花部結構與傳粉策略、被子植物雙重受精後各部位倍數與基因型，以及光敏素Pr與Pfr的轉換調控。",
+      "questionCount": 8,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-biology-111-q01",
+          "year": 111,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-biology-112-q35",
+          "year": 112,
+          "number": "35"
+        },
+        {
+          "id": "tw-ast-biology-114-q05",
+          "year": 114,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-biology-114-q47",
+          "year": 114,
+          "number": "47"
+        },
+        {
+          "id": "tw-ast-biology-114-q48",
+          "year": 114,
+          "number": "48"
+        },
+        {
+          "id": "tw-ast-biology-114-q49",
+          "year": 114,
+          "number": "49"
+        },
+        {
+          "id": "tw-ast-biology-115-q14",
+          "year": 115,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-biology-115-q28",
+          "year": 115,
+          "number": "28"
+        }
+      ],
+      "packId": "tw-ast-biology",
+      "subject": "biology"
+    },
+    {
+      "id": "circulation-respiration",
+      "title": "動物循環系統、心臟解剖與呼吸調節",
+      "category": "動物構造與生理",
+      "topicIds": [
+        "animal-1",
+        "experiment-1"
+      ],
+      "summary": "說明心臟四腔室與瓣膜構造、血壓概念、呼吸系統共通特徵、吸氣呼氣力學以及延腦橋腦的呼吸調控。",
+      "questionCount": 11,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-biology-111-q17",
+          "year": 111,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-biology-111-q31",
+          "year": 111,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-biology-112-q22",
+          "year": 112,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-biology-113-q02",
+          "year": 113,
+          "number": "2"
+        },
+        {
+          "id": "tw-ast-biology-113-q35",
+          "year": 113,
+          "number": "35"
+        },
+        {
+          "id": "tw-ast-biology-113-q43",
+          "year": 113,
+          "number": "43"
+        },
+        {
+          "id": "tw-ast-biology-113-q44",
+          "year": 113,
+          "number": "44"
+        },
+        {
+          "id": "tw-ast-biology-114-q15",
+          "year": 114,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-biology-114-q33",
+          "year": 114,
+          "number": "33"
+        },
+        {
+          "id": "tw-ast-biology-115-q33",
+          "year": 115,
+          "number": "33"
+        },
+        {
+          "id": "tw-ast-biology-115-q35",
+          "year": 115,
+          "number": "35"
+        }
+      ],
+      "packId": "tw-ast-biology",
+      "subject": "biology"
+    },
+    {
+      "id": "digestion-excretion-homeostasis",
+      "title": "消化吸收、腎臟泌尿與體液恆定",
+      "category": "動物構造與生理",
+      "topicIds": [
+        "animal-2"
+      ],
+      "summary": "涵蓋胃液分泌調控、小腸絨毛對水溶性與脂溶性養分的吸收差異、腎元過濾再吸收分泌作用及血漿滲透壓調節。",
+      "questionCount": 14,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-biology-111-q06",
+          "year": 111,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-biology-111-q34",
+          "year": 111,
+          "number": "34"
+        },
+        {
+          "id": "tw-ast-biology-111-q35",
+          "year": 111,
+          "number": "35"
+        },
+        {
+          "id": "tw-ast-biology-112-q20",
+          "year": 112,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-biology-112-q21",
+          "year": 112,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-biology-112-q22",
+          "year": 112,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-biology-113-q40",
+          "year": 113,
+          "number": "40"
+        },
+        {
+          "id": "tw-ast-biology-113-q41",
+          "year": 113,
+          "number": "41"
+        },
+        {
+          "id": "tw-ast-biology-113-q42",
+          "year": 113,
+          "number": "42"
+        },
+        {
+          "id": "tw-ast-biology-114-q04",
+          "year": 114,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-biology-114-q30",
+          "year": 114,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-biology-114-q31",
+          "year": 114,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-biology-115-q18",
+          "year": 115,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-biology-115-q19",
+          "year": 115,
+          "number": "19"
+        }
+      ],
+      "packId": "tw-ast-biology",
+      "subject": "biology"
+    },
+    {
+      "id": "nervous-sensory-system",
+      "title": "神經動作電位、突觸傳遞與感覺受器",
+      "category": "動物構造與生理",
+      "topicIds": [
+        "animal-3"
+      ],
+      "summary": "解析靜止膜電位與動作電位離子流動、突觸鈣離子與乙醯膽鹼作用、自律神經對比以及耳蝸與視網膜受器。",
+      "questionCount": 24,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-biology-111-q08",
+          "year": 111,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-biology-111-q13",
+          "year": 111,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-biology-111-q26",
+          "year": 111,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-biology-111-q27",
+          "year": 111,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-biology-111-q28",
+          "year": 111,
+          "number": "28"
+        },
+        {
+          "id": "tw-ast-biology-111-q37",
+          "year": 111,
+          "number": "37"
+        },
+        {
+          "id": "tw-ast-biology-112-q13",
+          "year": 112,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-biology-112-q23",
+          "year": 112,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-biology-112-q27",
+          "year": 112,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-biology-112-q28",
+          "year": 112,
+          "number": "28"
+        },
+        {
+          "id": "tw-ast-biology-112-q41",
+          "year": 112,
+          "number": "41"
+        },
+        {
+          "id": "tw-ast-biology-112-q42",
+          "year": 112,
+          "number": "42"
+        },
+        {
+          "id": "tw-ast-biology-112-q43",
+          "year": 112,
+          "number": "43"
+        },
+        {
+          "id": "tw-ast-biology-113-q05",
+          "year": 113,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-biology-113-q10",
+          "year": 113,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-biology-113-q43",
+          "year": 113,
+          "number": "43"
+        },
+        {
+          "id": "tw-ast-biology-113-q46",
+          "year": 113,
+          "number": "46"
+        },
+        {
+          "id": "tw-ast-biology-114-q17",
+          "year": 114,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-biology-114-q23",
+          "year": 114,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-biology-114-q24",
+          "year": 114,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-biology-114-q25",
+          "year": 114,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-biology-115-q15",
+          "year": 115,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-biology-115-q46",
+          "year": 115,
+          "number": "46"
+        },
+        {
+          "id": "tw-ast-biology-115-q47",
+          "year": 115,
+          "number": "47"
+        }
+      ],
+      "packId": "tw-ast-biology",
+      "subject": "biology"
+    },
+    {
+      "id": "endocrine-reproduction",
+      "title": "內分泌負回饋軸線、血糖調節與生殖發育",
+      "category": "動物構造與生理",
+      "topicIds": [
+        "animal-4"
+      ],
+      "summary": "整理下視丘－腦垂腺－目標腺體的負回饋調控（甲狀腺、性腺）、胰島素與升糖素平衡及人類胚胎發育激素。",
+      "questionCount": 15,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-biology-111-q06",
+          "year": 111,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-biology-111-q45",
+          "year": 111,
+          "number": "45"
+        },
+        {
+          "id": "tw-ast-biology-111-q46",
+          "year": 111,
+          "number": "46"
+        },
+        {
+          "id": "tw-ast-biology-111-q47",
+          "year": 111,
+          "number": "47"
+        },
+        {
+          "id": "tw-ast-biology-112-q01",
+          "year": 112,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-biology-112-q05",
+          "year": 112,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-biology-113-q02",
+          "year": 113,
+          "number": "2"
+        },
+        {
+          "id": "tw-ast-biology-113-q08",
+          "year": 113,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-biology-113-q45",
+          "year": 113,
+          "number": "45"
+        },
+        {
+          "id": "tw-ast-biology-113-q46",
+          "year": 113,
+          "number": "46"
+        },
+        {
+          "id": "tw-ast-biology-114-q45",
+          "year": 114,
+          "number": "45"
+        },
+        {
+          "id": "tw-ast-biology-114-q46",
+          "year": 114,
+          "number": "46"
+        },
+        {
+          "id": "tw-ast-biology-115-q08",
+          "year": 115,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-biology-115-q36",
+          "year": 115,
+          "number": "36"
+        },
+        {
+          "id": "tw-ast-biology-115-q37",
+          "year": 115,
+          "number": "37"
+        }
+      ],
+      "packId": "tw-ast-biology",
+      "subject": "biology"
+    },
+    {
+      "id": "immunity-defense",
+      "title": "先天與後天性免疫、疫苗原理與過敏反應",
+      "category": "動物構造與生理",
+      "topicIds": [
+        "animal-5"
+      ],
+      "summary": "區分先天與後天免疫細胞、主動與被動免疫（疫苗與血清）、抗體專一性以及IgE媒介的過敏性反應。",
+      "questionCount": 14,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-biology-111-q18",
+          "year": 111,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-biology-111-q23",
+          "year": 111,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-biology-111-q25",
+          "year": 111,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-biology-112-q17",
+          "year": 112,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-biology-112-q26",
+          "year": 112,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-biology-112-q28",
+          "year": 112,
+          "number": "28"
+        },
+        {
+          "id": "tw-ast-biology-112-q31",
+          "year": 112,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-biology-112-q32",
+          "year": 112,
+          "number": "32"
+        },
+        {
+          "id": "tw-ast-biology-113-q15",
+          "year": 113,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-biology-114-q01",
+          "year": 114,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-biology-114-q03",
+          "year": 114,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-biology-114-q36",
+          "year": 114,
+          "number": "36"
+        },
+        {
+          "id": "tw-ast-biology-114-q37",
+          "year": 114,
+          "number": "37"
+        },
+        {
+          "id": "tw-ast-biology-115-q02",
+          "year": 115,
+          "number": "2"
+        }
+      ],
+      "packId": "tw-ast-biology",
+      "subject": "biology"
+    },
+    {
+      "id": "muscle-skeleton-movement",
+      "title": "肌肉種類、運動調控與脊椎動物同源肢骨",
+      "category": "動物構造與生理",
+      "topicIds": [
+        "animal-6",
+        "evolution-1"
+      ],
+      "summary": "比較平滑肌、心肌與骨骼肌的構造與控制差異，以及拮抗肌運動與鳥類／人類前肢骨骼同源關係。",
+      "questionCount": 7,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-biology-111-q32",
+          "year": 111,
+          "number": "32"
+        },
+        {
+          "id": "tw-ast-biology-111-q33",
+          "year": 111,
+          "number": "33"
+        },
+        {
+          "id": "tw-ast-biology-112-q13",
+          "year": 112,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-biology-113-q04",
+          "year": 113,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-biology-114-q17",
+          "year": 114,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-biology-114-q31",
+          "year": 114,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-biology-115-q47",
+          "year": 115,
+          "number": "47"
+        }
+      ],
+      "packId": "tw-ast-biology",
+      "subject": "biology"
+    },
+    {
+      "id": "evolution-mechanisms-evidence",
+      "title": "演化理論、天擇機制與演化證據",
+      "category": "演化與生物多樣性",
+      "topicIds": [
+        "evolution-1"
+      ],
+      "summary": "比較達爾文天擇說、現代綜合論與中性理論，釐清平行演化、性擇、抗生素抗藥性與遺傳漂變。",
+      "questionCount": 15,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-biology-111-q16",
+          "year": 111,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-biology-111-q33",
+          "year": 111,
+          "number": "33"
+        },
+        {
+          "id": "tw-ast-biology-112-q02",
+          "year": 112,
+          "number": "2"
+        },
+        {
+          "id": "tw-ast-biology-112-q03",
+          "year": 112,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-biology-112-q38",
+          "year": 112,
+          "number": "38"
+        },
+        {
+          "id": "tw-ast-biology-112-q40",
+          "year": 112,
+          "number": "40"
+        },
+        {
+          "id": "tw-ast-biology-113-q06",
+          "year": 113,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-biology-113-q33",
+          "year": 113,
+          "number": "33"
+        },
+        {
+          "id": "tw-ast-biology-113-q34",
+          "year": 113,
+          "number": "34"
+        },
+        {
+          "id": "tw-ast-biology-114-q14",
+          "year": 114,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-biology-115-q09",
+          "year": 115,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-biology-115-q23",
+          "year": 115,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-biology-115-q25",
+          "year": 115,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-biology-115-q38",
+          "year": 115,
+          "number": "38"
+        },
+        {
+          "id": "tw-ast-biology-115-q39",
+          "year": 115,
+          "number": "39"
+        }
+      ],
+      "packId": "tw-ast-biology",
+      "subject": "biology"
+    },
+    {
+      "id": "origin-of-life-classification",
+      "title": "生命起源假說、內共生學說與生物分類",
+      "category": "演化與生物多樣性",
+      "topicIds": [
+        "evolution-2"
+      ],
+      "summary": "整理化學演化（歐帕林、米勒－尤里）、內共生假說證據以及從林奈二名法、五界說到三域系統的演變。",
+      "questionCount": 6,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-biology-111-q04",
+          "year": 111,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-biology-111-q18",
+          "year": 111,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-biology-112-q10",
+          "year": 112,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-biology-114-q14",
+          "year": 114,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-biology-114-q19",
+          "year": 114,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-biology-115-q17",
+          "year": 115,
+          "number": "17"
+        }
+      ],
+      "packId": "tw-ast-biology",
+      "subject": "biology"
+    },
+    {
+      "id": "speciation-phylogeny",
+      "title": "種化機制、同域與異域種化及親緣關係樹",
+      "category": "演化與生物多樣性",
+      "topicIds": [
+        "evolution-3"
+      ],
+      "summary": "剖析異域種化與植物多倍體同域種化、生殖隔離，並學習判讀親緣關係樹與島內／島外分化假說。",
+      "questionCount": 7,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-biology-111-q10",
+          "year": 111,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-biology-111-q11",
+          "year": 111,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-biology-112-q09",
+          "year": 112,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-biology-113-q20",
+          "year": 113,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-biology-114-q06",
+          "year": 114,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-biology-115-q23",
+          "year": 115,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-biology-115-q24",
+          "year": 115,
+          "number": "24"
+        }
+      ],
+      "packId": "tw-ast-biology",
+      "subject": "biology"
+    },
+    {
+      "id": "population-community-ecology",
+      "title": "族群特徵、存活曲線、生態區位與群集演替",
+      "category": "生態學與保育",
+      "topicIds": [
+        "ecology-1"
+      ],
+      "summary": "統整存活曲線I/II/III型、種間互動、生態區位分化、中度擾動假說以及初級與次級演替（消長）。",
+      "questionCount": 12,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-biology-111-q36",
+          "year": 111,
+          "number": "36"
+        },
+        {
+          "id": "tw-ast-biology-112-q23",
+          "year": 112,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-biology-113-q11",
+          "year": 113,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-biology-113-q14",
+          "year": 113,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-biology-113-q17",
+          "year": 113,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-biology-113-q26",
+          "year": 113,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-biology-113-q27",
+          "year": 113,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-biology-113-q28",
+          "year": 113,
+          "number": "28"
+        },
+        {
+          "id": "tw-ast-biology-114-q10",
+          "year": 114,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-biology-114-q18",
+          "year": 114,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-biology-115-q03",
+          "year": 115,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-biology-115-q39",
+          "year": 115,
+          "number": "39"
+        }
+      ],
+      "packId": "tw-ast-biology",
+      "subject": "biology"
+    },
+    {
+      "id": "ecosystem-cycles-energy",
+      "title": "生態系能量流轉、元素循環與生物放大",
+      "category": "生態學與保育",
+      "topicIds": [
+        "ecology-2"
+      ],
+      "summary": "解析太陽能單向流轉與營養階層傳遞效率、碳循環與氮循環、生態球平衡以及脂溶性毒素的生物放大作用。",
+      "questionCount": 11,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-biology-111-q03",
+          "year": 111,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-biology-111-q15",
+          "year": 111,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-biology-112-q15",
+          "year": 112,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-biology-113-q38",
+          "year": 113,
+          "number": "38"
+        },
+        {
+          "id": "tw-ast-biology-113-q39",
+          "year": 113,
+          "number": "39"
+        },
+        {
+          "id": "tw-ast-biology-114-q18",
+          "year": 114,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-biology-114-q35",
+          "year": 114,
+          "number": "35"
+        },
+        {
+          "id": "tw-ast-biology-115-q03",
+          "year": 115,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-biology-115-q04",
+          "year": 115,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-biology-115-q13",
+          "year": 115,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-biology-115-q32",
+          "year": 115,
+          "number": "32"
+        }
+      ],
+      "packId": "tw-ast-biology",
+      "subject": "biology"
+    },
+    {
+      "id": "biodiversity-conservation",
+      "title": "生物多樣性指標、棲地零碎化與保育策略",
+      "category": "生態學與保育",
+      "topicIds": [
+        "ecology-3"
+      ],
+      "summary": "整理遺傳、物種與生態系多樣性指標、邊緣效應與外來種入侵、緯度多樣性梯度及島嶼物種短缺機制。",
+      "questionCount": 10,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-biology-111-q14",
+          "year": 111,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-biology-113-q11",
+          "year": 113,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-biology-113-q18",
+          "year": 113,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-biology-113-q38",
+          "year": 113,
+          "number": "38"
+        },
+        {
+          "id": "tw-ast-biology-114-q08",
+          "year": 114,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-biology-114-q09",
+          "year": 114,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-biology-114-q10",
+          "year": 114,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-biology-115-q07",
+          "year": 115,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-biology-115-q10",
+          "year": 115,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-biology-115-q13",
+          "year": 115,
+          "number": "13"
+        }
+      ],
+      "packId": "tw-ast-biology",
+      "subject": "biology"
+    },
+    {
+      "id": "microscopy-experimental-design",
+      "title": "顯微鏡操作、組織切片與科學實驗設計",
+      "category": "科學探究與實驗",
+      "topicIds": [
+        "experiment-1",
+        "experiment-2"
+      ],
+      "summary": "彙整複式顯微鏡倒像與測微器換算、對照組與控制變因設計、資料圖表判讀與生物學探究流程。",
+      "questionCount": 39,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-biology-111-q19",
+          "year": 111,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-biology-111-q20",
+          "year": 111,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-biology-111-q21",
+          "year": 111,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-biology-111-q22",
+          "year": 111,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-biology-111-q24",
+          "year": 111,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-biology-111-q27",
+          "year": 111,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-biology-111-q29",
+          "year": 111,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-biology-111-q30",
+          "year": 111,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-biology-111-q31",
+          "year": 111,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-biology-111-q36",
+          "year": 111,
+          "number": "36"
+        },
+        {
+          "id": "tw-ast-biology-111-q37",
+          "year": 111,
+          "number": "37"
+        },
+        {
+          "id": "tw-ast-biology-111-q38",
+          "year": 111,
+          "number": "38"
+        },
+        {
+          "id": "tw-ast-biology-111-q39",
+          "year": 111,
+          "number": "39"
+        },
+        {
+          "id": "tw-ast-biology-111-q41",
+          "year": 111,
+          "number": "41"
+        },
+        {
+          "id": "tw-ast-biology-112-q08",
+          "year": 112,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-biology-112-q18",
+          "year": 112,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-biology-112-q24",
+          "year": 112,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-biology-112-q25",
+          "year": 112,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-biology-112-q26",
+          "year": 112,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-biology-112-q27",
+          "year": 112,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-biology-112-q29",
+          "year": 112,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-biology-112-q30",
+          "year": 112,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-biology-112-q33",
+          "year": 112,
+          "number": "33"
+        },
+        {
+          "id": "tw-ast-biology-112-q34",
+          "year": 112,
+          "number": "34"
+        },
+        {
+          "id": "tw-ast-biology-112-q35",
+          "year": 112,
+          "number": "35"
+        },
+        {
+          "id": "tw-ast-biology-112-q38",
+          "year": 112,
+          "number": "38"
+        },
+        {
+          "id": "tw-ast-biology-112-q39",
+          "year": 112,
+          "number": "39"
+        },
+        {
+          "id": "tw-ast-biology-112-q44",
+          "year": 112,
+          "number": "44"
+        },
+        {
+          "id": "tw-ast-biology-112-q47",
+          "year": 112,
+          "number": "47"
+        },
+        {
+          "id": "tw-ast-biology-113-q29",
+          "year": 113,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-biology-113-q35",
+          "year": 113,
+          "number": "35"
+        },
+        {
+          "id": "tw-ast-biology-114-q30",
+          "year": 114,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-biology-114-q33",
+          "year": 114,
+          "number": "33"
+        },
+        {
+          "id": "tw-ast-biology-114-q43",
+          "year": 114,
+          "number": "43"
+        },
+        {
+          "id": "tw-ast-biology-114-q44",
+          "year": 114,
+          "number": "44"
+        },
+        {
+          "id": "tw-ast-biology-115-q05",
+          "year": 115,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-biology-115-q29",
+          "year": 115,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-biology-115-q32",
+          "year": 115,
+          "number": "32"
+        },
+        {
+          "id": "tw-ast-biology-115-q34",
+          "year": 115,
+          "number": "34"
+        }
+      ],
+      "packId": "tw-ast-biology",
+      "subject": "biology"
+    }
+  ],
+  "questionToConcepts": {
+    "tw-ast-biology-111-q01": [
+      "plant-reproduction-photoperiod"
+    ],
+    "tw-ast-biology-111-q02": [
+      "biomolecules-enzymes"
+    ],
+    "tw-ast-biology-111-q03": [
+      "plant-transport-symbiosis",
+      "ecosystem-cycles-energy"
+    ],
+    "tw-ast-biology-111-q04": [
+      "origin-of-life-classification"
+    ],
+    "tw-ast-biology-111-q05": [
+      "cell-structure-membrane"
+    ],
+    "tw-ast-biology-111-q06": [
+      "digestion-excretion-homeostasis",
+      "endocrine-reproduction"
+    ],
+    "tw-ast-biology-111-q07": [
+      "plant-hormones-tropism"
+    ],
+    "tw-ast-biology-111-q08": [
+      "nervous-sensory-system"
+    ],
+    "tw-ast-biology-111-q09": [
+      "biotech-applications",
+      "cell-cycle-division"
+    ],
+    "tw-ast-biology-111-q10": [
+      "speciation-phylogeny"
+    ],
+    "tw-ast-biology-111-q11": [
+      "speciation-phylogeny"
+    ],
+    "tw-ast-biology-111-q12": [
+      "photosynthesis-respiration"
+    ],
+    "tw-ast-biology-111-q13": [
+      "nervous-sensory-system"
+    ],
+    "tw-ast-biology-111-q14": [
+      "biodiversity-conservation"
+    ],
+    "tw-ast-biology-111-q15": [
+      "ecosystem-cycles-energy"
+    ],
+    "tw-ast-biology-111-q16": [
+      "evolution-mechanisms-evidence"
+    ],
+    "tw-ast-biology-111-q17": [
+      "circulation-respiration"
+    ],
+    "tw-ast-biology-111-q18": [
+      "origin-of-life-classification",
+      "immunity-defense"
+    ],
+    "tw-ast-biology-111-q19": [
+      "plant-anatomy-tissues",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-111-q20": [
+      "molecular-genetics-regulation",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-111-q21": [
+      "molecular-genetics-regulation",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-111-q22": [
+      "molecular-genetics-regulation",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-111-q23": [
+      "immunity-defense",
+      "molecular-genetics-regulation"
+    ],
+    "tw-ast-biology-111-q24": [
+      "biotech-applications",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-111-q25": [
+      "immunity-defense",
+      "molecular-genetics-regulation"
+    ],
+    "tw-ast-biology-111-q26": [
+      "nervous-sensory-system"
+    ],
+    "tw-ast-biology-111-q27": [
+      "nervous-sensory-system",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-111-q28": [
+      "nervous-sensory-system"
+    ],
+    "tw-ast-biology-111-q29": [
+      "photosynthesis-respiration",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-111-q30": [
+      "biomolecules-enzymes",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-111-q31": [
+      "circulation-respiration",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-111-q32": [
+      "muscle-skeleton-movement"
+    ],
+    "tw-ast-biology-111-q33": [
+      "evolution-mechanisms-evidence",
+      "muscle-skeleton-movement"
+    ],
+    "tw-ast-biology-111-q34": [
+      "digestion-excretion-homeostasis"
+    ],
+    "tw-ast-biology-111-q35": [
+      "digestion-excretion-homeostasis"
+    ],
+    "tw-ast-biology-111-q36": [
+      "population-community-ecology",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-111-q37": [
+      "nervous-sensory-system",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-111-q38": [
+      "plant-hormones-tropism",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-111-q39": [
+      "plant-hormones-tropism",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-111-q40": [
+      "cell-cycle-division"
+    ],
+    "tw-ast-biology-111-q41": [
+      "cell-cycle-division",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-111-q42": [
+      "molecular-genetics-regulation"
+    ],
+    "tw-ast-biology-111-q43": [
+      "molecular-genetics-regulation"
+    ],
+    "tw-ast-biology-111-q44": [
+      "molecular-genetics-regulation"
+    ],
+    "tw-ast-biology-111-q45": [
+      "endocrine-reproduction"
+    ],
+    "tw-ast-biology-111-q46": [
+      "endocrine-reproduction"
+    ],
+    "tw-ast-biology-111-q47": [
+      "endocrine-reproduction"
+    ],
+    "tw-ast-biology-112-q01": [
+      "endocrine-reproduction"
+    ],
+    "tw-ast-biology-112-q02": [
+      "evolution-mechanisms-evidence"
+    ],
+    "tw-ast-biology-112-q03": [
+      "evolution-mechanisms-evidence"
+    ],
+    "tw-ast-biology-112-q04": [
+      "plant-transport-symbiosis"
+    ],
+    "tw-ast-biology-112-q05": [
+      "endocrine-reproduction"
+    ],
+    "tw-ast-biology-112-q06": [
+      "biomolecules-enzymes"
+    ],
+    "tw-ast-biology-112-q07": [
+      "plant-anatomy-tissues"
+    ],
+    "tw-ast-biology-112-q08": [
+      "biotech-applications",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-112-q09": [
+      "speciation-phylogeny",
+      "biotech-applications"
+    ],
+    "tw-ast-biology-112-q10": [
+      "origin-of-life-classification"
+    ],
+    "tw-ast-biology-112-q11": [
+      "cell-structure-membrane"
+    ],
+    "tw-ast-biology-112-q12": [
+      "mendelian-chromosome-genetics"
+    ],
+    "tw-ast-biology-112-q13": [
+      "nervous-sensory-system",
+      "muscle-skeleton-movement"
+    ],
+    "tw-ast-biology-112-q14": [
+      "molecular-genetics-regulation"
+    ],
+    "tw-ast-biology-112-q15": [
+      "photosynthesis-respiration",
+      "ecosystem-cycles-energy"
+    ],
+    "tw-ast-biology-112-q16": [
+      "photosynthesis-respiration",
+      "biotech-applications"
+    ],
+    "tw-ast-biology-112-q17": [
+      "immunity-defense"
+    ],
+    "tw-ast-biology-112-q18": [
+      "plant-anatomy-tissues",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-112-q19": [
+      "plant-anatomy-tissues",
+      "biotech-applications"
+    ],
+    "tw-ast-biology-112-q20": [
+      "digestion-excretion-homeostasis"
+    ],
+    "tw-ast-biology-112-q21": [
+      "digestion-excretion-homeostasis"
+    ],
+    "tw-ast-biology-112-q22": [
+      "circulation-respiration",
+      "digestion-excretion-homeostasis"
+    ],
+    "tw-ast-biology-112-q23": [
+      "population-community-ecology",
+      "nervous-sensory-system"
+    ],
+    "tw-ast-biology-112-q24": [
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-112-q25": [
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-112-q26": [
+      "immunity-defense",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-112-q27": [
+      "nervous-sensory-system",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-112-q28": [
+      "nervous-sensory-system",
+      "immunity-defense"
+    ],
+    "tw-ast-biology-112-q29": [
+      "microscopy-experimental-design",
+      "cell-structure-membrane"
+    ],
+    "tw-ast-biology-112-q30": [
+      "plant-anatomy-tissues",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-112-q31": [
+      "immunity-defense"
+    ],
+    "tw-ast-biology-112-q32": [
+      "immunity-defense"
+    ],
+    "tw-ast-biology-112-q33": [
+      "photosynthesis-respiration",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-112-q34": [
+      "photosynthesis-respiration",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-112-q35": [
+      "plant-reproduction-photoperiod",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-112-q36": [
+      "plant-hormones-tropism",
+      "biotech-applications"
+    ],
+    "tw-ast-biology-112-q37": [
+      "plant-hormones-tropism"
+    ],
+    "tw-ast-biology-112-q38": [
+      "evolution-mechanisms-evidence",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-112-q39": [
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-112-q40": [
+      "evolution-mechanisms-evidence"
+    ],
+    "tw-ast-biology-112-q41": [
+      "nervous-sensory-system"
+    ],
+    "tw-ast-biology-112-q42": [
+      "nervous-sensory-system"
+    ],
+    "tw-ast-biology-112-q43": [
+      "nervous-sensory-system"
+    ],
+    "tw-ast-biology-112-q44": [
+      "molecular-genetics-regulation",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-112-q45": [
+      "cell-cycle-division"
+    ],
+    "tw-ast-biology-112-q46": [
+      "molecular-genetics-regulation"
+    ],
+    "tw-ast-biology-112-q47": [
+      "molecular-genetics-regulation",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-112-q48": [
+      "molecular-genetics-regulation"
+    ],
+    "tw-ast-biology-113-q01": [
+      "cell-structure-membrane"
+    ],
+    "tw-ast-biology-113-q02": [
+      "endocrine-reproduction",
+      "circulation-respiration"
+    ],
+    "tw-ast-biology-113-q03": [
+      "plant-anatomy-tissues"
+    ],
+    "tw-ast-biology-113-q04": [
+      "muscle-skeleton-movement"
+    ],
+    "tw-ast-biology-113-q05": [
+      "nervous-sensory-system"
+    ],
+    "tw-ast-biology-113-q06": [
+      "evolution-mechanisms-evidence"
+    ],
+    "tw-ast-biology-113-q07": [
+      "cell-structure-membrane",
+      "cell-cycle-division"
+    ],
+    "tw-ast-biology-113-q08": [
+      "endocrine-reproduction"
+    ],
+    "tw-ast-biology-113-q09": [
+      "biotech-applications"
+    ],
+    "tw-ast-biology-113-q10": [
+      "nervous-sensory-system"
+    ],
+    "tw-ast-biology-113-q11": [
+      "population-community-ecology",
+      "biodiversity-conservation"
+    ],
+    "tw-ast-biology-113-q12": [
+      "cell-cycle-division",
+      "mendelian-chromosome-genetics"
+    ],
+    "tw-ast-biology-113-q13": [
+      "plant-hormones-tropism"
+    ],
+    "tw-ast-biology-113-q14": [
+      "population-community-ecology"
+    ],
+    "tw-ast-biology-113-q15": [
+      "immunity-defense"
+    ],
+    "tw-ast-biology-113-q16": [
+      "plant-transport-symbiosis"
+    ],
+    "tw-ast-biology-113-q17": [
+      "population-community-ecology"
+    ],
+    "tw-ast-biology-113-q18": [
+      "biodiversity-conservation"
+    ],
+    "tw-ast-biology-113-q19": [
+      "photosynthesis-respiration"
+    ],
+    "tw-ast-biology-113-q20": [
+      "speciation-phylogeny",
+      "molecular-genetics-regulation"
+    ],
+    "tw-ast-biology-113-q21": [
+      "molecular-genetics-regulation"
+    ],
+    "tw-ast-biology-113-q22": [
+      "molecular-genetics-regulation"
+    ],
+    "tw-ast-biology-113-q23": [
+      "molecular-genetics-regulation"
+    ],
+    "tw-ast-biology-113-q24": [
+      "molecular-genetics-regulation"
+    ],
+    "tw-ast-biology-113-q25": [
+      "molecular-genetics-regulation",
+      "biotech-applications"
+    ],
+    "tw-ast-biology-113-q26": [
+      "population-community-ecology"
+    ],
+    "tw-ast-biology-113-q27": [
+      "population-community-ecology"
+    ],
+    "tw-ast-biology-113-q28": [
+      "population-community-ecology"
+    ],
+    "tw-ast-biology-113-q29": [
+      "cell-structure-membrane",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-113-q30": [
+      "biomolecules-enzymes"
+    ],
+    "tw-ast-biology-113-q31": [
+      "photosynthesis-respiration"
+    ],
+    "tw-ast-biology-113-q32": [
+      "photosynthesis-respiration"
+    ],
+    "tw-ast-biology-113-q33": [
+      "evolution-mechanisms-evidence"
+    ],
+    "tw-ast-biology-113-q34": [
+      "evolution-mechanisms-evidence"
+    ],
+    "tw-ast-biology-113-q35": [
+      "circulation-respiration",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-113-q36": [
+      "mendelian-chromosome-genetics"
+    ],
+    "tw-ast-biology-113-q37": [
+      "mendelian-chromosome-genetics"
+    ],
+    "tw-ast-biology-113-q38": [
+      "ecosystem-cycles-energy",
+      "biodiversity-conservation"
+    ],
+    "tw-ast-biology-113-q39": [
+      "ecosystem-cycles-energy"
+    ],
+    "tw-ast-biology-113-q40": [
+      "digestion-excretion-homeostasis"
+    ],
+    "tw-ast-biology-113-q41": [
+      "digestion-excretion-homeostasis"
+    ],
+    "tw-ast-biology-113-q42": [
+      "digestion-excretion-homeostasis"
+    ],
+    "tw-ast-biology-113-q43": [
+      "circulation-respiration",
+      "nervous-sensory-system"
+    ],
+    "tw-ast-biology-113-q44": [
+      "circulation-respiration"
+    ],
+    "tw-ast-biology-113-q45": [
+      "endocrine-reproduction"
+    ],
+    "tw-ast-biology-113-q46": [
+      "nervous-sensory-system",
+      "endocrine-reproduction"
+    ],
+    "tw-ast-biology-113-q47": [
+      "plant-hormones-tropism"
+    ],
+    "tw-ast-biology-113-q48": [
+      "plant-hormones-tropism"
+    ],
+    "tw-ast-biology-113-q49": [
+      "plant-hormones-tropism"
+    ],
+    "tw-ast-biology-114-q01": [
+      "biomolecules-enzymes",
+      "immunity-defense"
+    ],
+    "tw-ast-biology-114-q02": [
+      "plant-hormones-tropism"
+    ],
+    "tw-ast-biology-114-q03": [
+      "immunity-defense"
+    ],
+    "tw-ast-biology-114-q04": [
+      "digestion-excretion-homeostasis"
+    ],
+    "tw-ast-biology-114-q05": [
+      "plant-reproduction-photoperiod"
+    ],
+    "tw-ast-biology-114-q06": [
+      "speciation-phylogeny"
+    ],
+    "tw-ast-biology-114-q07": [
+      "biotech-applications"
+    ],
+    "tw-ast-biology-114-q08": [
+      "biodiversity-conservation",
+      "cell-structure-membrane"
+    ],
+    "tw-ast-biology-114-q09": [
+      "biodiversity-conservation"
+    ],
+    "tw-ast-biology-114-q10": [
+      "population-community-ecology",
+      "biodiversity-conservation"
+    ],
+    "tw-ast-biology-114-q11": [
+      "molecular-genetics-regulation"
+    ],
+    "tw-ast-biology-114-q12": [
+      "molecular-genetics-regulation"
+    ],
+    "tw-ast-biology-114-q13": [
+      "cell-cycle-division"
+    ],
+    "tw-ast-biology-114-q14": [
+      "evolution-mechanisms-evidence",
+      "origin-of-life-classification"
+    ],
+    "tw-ast-biology-114-q15": [
+      "circulation-respiration"
+    ],
+    "tw-ast-biology-114-q16": [
+      "photosynthesis-respiration"
+    ],
+    "tw-ast-biology-114-q17": [
+      "nervous-sensory-system",
+      "muscle-skeleton-movement"
+    ],
+    "tw-ast-biology-114-q18": [
+      "population-community-ecology",
+      "ecosystem-cycles-energy"
+    ],
+    "tw-ast-biology-114-q19": [
+      "origin-of-life-classification"
+    ],
+    "tw-ast-biology-114-q20": [
+      "molecular-genetics-regulation"
+    ],
+    "tw-ast-biology-114-q21": [
+      "biotech-applications"
+    ],
+    "tw-ast-biology-114-q22": [
+      "molecular-genetics-regulation"
+    ],
+    "tw-ast-biology-114-q23": [
+      "cell-structure-membrane",
+      "nervous-sensory-system"
+    ],
+    "tw-ast-biology-114-q24": [
+      "nervous-sensory-system"
+    ],
+    "tw-ast-biology-114-q25": [
+      "nervous-sensory-system"
+    ],
+    "tw-ast-biology-114-q26": [
+      "molecular-genetics-regulation"
+    ],
+    "tw-ast-biology-114-q27": [
+      "molecular-genetics-regulation"
+    ],
+    "tw-ast-biology-114-q28": [
+      "molecular-genetics-regulation"
+    ],
+    "tw-ast-biology-114-q29": [
+      "plant-anatomy-tissues"
+    ],
+    "tw-ast-biology-114-q30": [
+      "digestion-excretion-homeostasis",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-114-q31": [
+      "digestion-excretion-homeostasis",
+      "muscle-skeleton-movement"
+    ],
+    "tw-ast-biology-114-q32": [
+      "biomolecules-enzymes"
+    ],
+    "tw-ast-biology-114-q33": [
+      "circulation-respiration",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-114-q34": [
+      "plant-anatomy-tissues"
+    ],
+    "tw-ast-biology-114-q35": [
+      "ecosystem-cycles-energy"
+    ],
+    "tw-ast-biology-114-q36": [
+      "immunity-defense"
+    ],
+    "tw-ast-biology-114-q37": [
+      "immunity-defense"
+    ],
+    "tw-ast-biology-114-q38": [
+      "plant-hormones-tropism"
+    ],
+    "tw-ast-biology-114-q39": [
+      "plant-hormones-tropism"
+    ],
+    "tw-ast-biology-114-q40": [
+      "molecular-genetics-regulation",
+      "biotech-applications"
+    ],
+    "tw-ast-biology-114-q41": [
+      "molecular-genetics-regulation"
+    ],
+    "tw-ast-biology-114-q42": [
+      "molecular-genetics-regulation"
+    ],
+    "tw-ast-biology-114-q43": [
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-114-q44": [
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-114-q45": [
+      "endocrine-reproduction"
+    ],
+    "tw-ast-biology-114-q46": [
+      "endocrine-reproduction"
+    ],
+    "tw-ast-biology-114-q47": [
+      "plant-reproduction-photoperiod"
+    ],
+    "tw-ast-biology-114-q48": [
+      "plant-reproduction-photoperiod"
+    ],
+    "tw-ast-biology-114-q49": [
+      "plant-reproduction-photoperiod"
+    ],
+    "tw-ast-biology-115-q01": [
+      "photosynthesis-respiration"
+    ],
+    "tw-ast-biology-115-q02": [
+      "immunity-defense"
+    ],
+    "tw-ast-biology-115-q03": [
+      "population-community-ecology",
+      "ecosystem-cycles-energy"
+    ],
+    "tw-ast-biology-115-q04": [
+      "ecosystem-cycles-energy"
+    ],
+    "tw-ast-biology-115-q05": [
+      "plant-hormones-tropism",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-115-q06": [
+      "plant-hormones-tropism"
+    ],
+    "tw-ast-biology-115-q07": [
+      "biodiversity-conservation"
+    ],
+    "tw-ast-biology-115-q08": [
+      "endocrine-reproduction"
+    ],
+    "tw-ast-biology-115-q09": [
+      "evolution-mechanisms-evidence"
+    ],
+    "tw-ast-biology-115-q10": [
+      "biodiversity-conservation"
+    ],
+    "tw-ast-biology-115-q11": [
+      "cell-structure-membrane",
+      "photosynthesis-respiration"
+    ],
+    "tw-ast-biology-115-q12": [
+      "biotech-applications"
+    ],
+    "tw-ast-biology-115-q13": [
+      "ecosystem-cycles-energy",
+      "biodiversity-conservation"
+    ],
+    "tw-ast-biology-115-q14": [
+      "plant-reproduction-photoperiod"
+    ],
+    "tw-ast-biology-115-q15": [
+      "nervous-sensory-system"
+    ],
+    "tw-ast-biology-115-q16": [
+      "mendelian-chromosome-genetics"
+    ],
+    "tw-ast-biology-115-q17": [
+      "origin-of-life-classification"
+    ],
+    "tw-ast-biology-115-q18": [
+      "digestion-excretion-homeostasis"
+    ],
+    "tw-ast-biology-115-q19": [
+      "digestion-excretion-homeostasis"
+    ],
+    "tw-ast-biology-115-q20": [
+      "cell-structure-membrane"
+    ],
+    "tw-ast-biology-115-q21": [
+      "cell-structure-membrane"
+    ],
+    "tw-ast-biology-115-q22": [
+      "cell-structure-membrane",
+      "cell-cycle-division"
+    ],
+    "tw-ast-biology-115-q23": [
+      "evolution-mechanisms-evidence",
+      "speciation-phylogeny"
+    ],
+    "tw-ast-biology-115-q24": [
+      "speciation-phylogeny"
+    ],
+    "tw-ast-biology-115-q25": [
+      "molecular-genetics-regulation",
+      "evolution-mechanisms-evidence"
+    ],
+    "tw-ast-biology-115-q26": [
+      "biotech-applications",
+      "plant-transport-symbiosis"
+    ],
+    "tw-ast-biology-115-q27": [
+      "photosynthesis-respiration"
+    ],
+    "tw-ast-biology-115-q28": [
+      "plant-reproduction-photoperiod"
+    ],
+    "tw-ast-biology-115-q29": [
+      "mendelian-chromosome-genetics",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-115-q30": [
+      "photosynthesis-respiration",
+      "biomolecules-enzymes"
+    ],
+    "tw-ast-biology-115-q31": [
+      "plant-anatomy-tissues"
+    ],
+    "tw-ast-biology-115-q32": [
+      "ecosystem-cycles-energy",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-115-q33": [
+      "circulation-respiration"
+    ],
+    "tw-ast-biology-115-q34": [
+      "photosynthesis-respiration",
+      "microscopy-experimental-design"
+    ],
+    "tw-ast-biology-115-q35": [
+      "circulation-respiration"
+    ],
+    "tw-ast-biology-115-q36": [
+      "endocrine-reproduction"
+    ],
+    "tw-ast-biology-115-q37": [
+      "endocrine-reproduction"
+    ],
+    "tw-ast-biology-115-q38": [
+      "evolution-mechanisms-evidence"
+    ],
+    "tw-ast-biology-115-q39": [
+      "evolution-mechanisms-evidence",
+      "population-community-ecology"
+    ],
+    "tw-ast-biology-115-q40": [
+      "plant-anatomy-tissues"
+    ],
+    "tw-ast-biology-115-q41": [
+      "plant-anatomy-tissues"
+    ],
+    "tw-ast-biology-115-q42": [
+      "plant-transport-symbiosis"
+    ],
+    "tw-ast-biology-115-q43": [
+      "mendelian-chromosome-genetics"
+    ],
+    "tw-ast-biology-115-q44": [
+      "mendelian-chromosome-genetics"
+    ],
+    "tw-ast-biology-115-q45": [
+      "mendelian-chromosome-genetics"
+    ],
+    "tw-ast-biology-115-q46": [
+      "nervous-sensory-system"
+    ],
+    "tw-ast-biology-115-q47": [
+      "nervous-sensory-system",
+      "muscle-skeleton-movement"
+    ],
+    "tw-ast-biology-115-q48": [
+      "biotech-applications"
+    ],
+    "tw-ast-biology-115-q49": [
+      "biotech-applications"
+    ]
+  },
+  "schemaVersion": 1
+}

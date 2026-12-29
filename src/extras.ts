@@ -221,19 +221,7 @@ export function reportPanel(context?: { bank: string; version: string; question:
     message.textContent = '';
     save.disabled = true;
     try {
-      // A native file sheet can be dismissed without navigating the installed app.
-      if (navigator.maxTouchPoints && navigator.share && navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file] });
-        return;
-      }
-      const url = URL.createObjectURL(file);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = file.name;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      await shareFile(file);
     } catch (error) {
       if (!(error instanceof DOMException && error.name === 'AbortError'))
         message.textContent = '無法儲存檔案，請改用複製。';
@@ -255,4 +243,20 @@ export function reportPanel(context?: { bank: string; version: string; question:
   update();
   panel.append(type, preview, copy, save, link, message);
   return panel;
+}
+
+export async function shareFile(file: File) {
+  // A native file sheet can be dismissed without navigating the installed app.
+  if (navigator.maxTouchPoints && navigator.share && navigator.canShare?.({ files: [file] })) {
+    await navigator.share({ files: [file] });
+    return;
+  }
+  const url = URL.createObjectURL(file);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = file.name;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
 }

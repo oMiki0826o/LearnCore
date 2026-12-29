@@ -31,7 +31,9 @@
 
 LearnCore 是以 Markdown 題庫驅動的靜態練習平台。題庫、章節與評分共用同一套核心，學習紀錄儲存在本機。
 
-收錄 111 至 115 學年度國綜、英文、數學 A、數學 B、社會及自然共 1,256 題，均附解析。1,105 題可自動核對答案，151 題供自評。作答不需匯入 PDF。新增題目的分類、轉錄與解答仍待複核，未收錄國寫。詳見[題數、來源及使用範圍](./database/README.md)。
+分科測驗收錄數學甲、數學乙、物理、化學、生物、歷史、地理、公民與社會，共 37 卷、1,304 題。數乙為 114–115 學年度，其他科目為 111–115。1,054 題已核對官方答案，250 題採自評。展開「查看原卷圖表」可逐頁查看大考中心原卷，下載該科後可離線使用。解析仍為草稿。
+
+學測收錄 111 至 115 學年度國綜、英文、數學 A、數學 B、社會及自然共 1,256 題，均附解析。1,105 題可自動核對答案，151 題供自評。作答不需匯入 PDF。新增題目的分類、轉錄與解答仍待複核，未收錄國寫。詳見[題數、來源及使用範圍](./database/README.md)。
 
 ### 功能
 
@@ -94,6 +96,8 @@ LearnCore 的程式碼及所有由專案作者擁有權利的原創內容，包�
 ### About
 
 LearnCore is a static, Markdown-driven practice app with local learning history and shared curriculum, practice and scoring logic.
+
+Eight AST subjects add 37 papers with 1,054 checked objective keys and 250 self-assessment questions. Worked solutions remain drafts.
 
 The six GSAT collections cover years 111–115 with 1,105 automatically checked responses and 151 self-review items. Original PDFs are optional. Transcriptions, topic assignments and draft answers still need editorial review. See the [collection inventory](./database/README.md).
 

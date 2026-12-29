@@ -30,7 +30,9 @@ export function solutionRecord(pack, q, proof, solutionVersion) {
           ? 'LearnCore 詳解（AI 複核）'
           : answerPdfSha256
             ? 'LearnCore 詳解（答案已核對，推導待複核）'
-            : 'LearnCore 自評參考解答（待複核）',
+            : manual
+              ? 'LearnCore 自評參考解答（待複核）'
+              : 'LearnCore 參考解答（待核對）',
       version: pack.version,
       author: null,
       license: null,

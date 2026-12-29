@@ -1,0 +1,494 @@
+{
+  "schemaVersion": 1,
+  "packId": "tw-ast-math-b",
+  "subject": "math-yi",
+  "conceptCount": 13,
+  "questionCount": 36,
+  "concepts": [
+    {
+      "id": "sequences-and-decimals",
+      "packId": "tw-ast-math-b",
+      "subject": "math-yi",
+      "title": "循環小數化分數與等差等比數列轉換",
+      "category": "數與代數",
+      "topicIds": [
+        "algebra-1"
+      ],
+      "summary": "掌握純循環小數的分數轉換，以及等差數列透過指數對應成等比數列的結構性質。",
+      "questionCount": 2,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-math-b-114-q01",
+          "year": 114,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-math-b-115-q08",
+          "year": 115,
+          "number": "8"
+        }
+      ]
+    },
+    {
+      "id": "logarithms-and-exponents",
+      "packId": "tw-ast-math-b",
+      "subject": "math-yi",
+      "title": "對數律、連乘對消與換底公式",
+      "category": "數與代數",
+      "topicIds": [
+        "algebra-2"
+      ],
+      "summary": "靈活運用同底對數加減化乘除、倒數變號與換底公式處理對數化簡與級數求和。",
+      "questionCount": 3,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-math-b-114-q06",
+          "year": 114,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-math-b-115-q01",
+          "year": 115,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-math-b-115-q08",
+          "year": 115,
+          "number": "8"
+        }
+      ]
+    },
+    {
+      "id": "complex-numbers",
+      "packId": "tw-ast-math-b",
+      "subject": "math-yi",
+      "title": "複數四則運算、共軛與絕對值",
+      "category": "數與代數",
+      "topicIds": [
+        "algebra-3"
+      ],
+      "summary": "熟練複數加減、除法分母實數化與模長公式 $|a+bi|=\\sqrt{a^2+b^2}$。",
+      "questionCount": 2,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-math-b-114-q10",
+          "year": 114,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-math-b-115-q02",
+          "year": 115,
+          "number": "2"
+        }
+      ]
+    },
+    {
+      "id": "trig-laws-and-triangles",
+      "packId": "tw-ast-math-b",
+      "subject": "math-yi",
+      "title": "三角形正弦定理、餘弦定理與大小比較",
+      "category": "函數與三角",
+      "topicIds": [
+        "calculus-1"
+      ],
+      "summary": "運用正弦定理、餘弦定理與外接圓半徑公式，配合特殊角進行邊角不等式判別。",
+      "questionCount": 1,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-math-b-114-q08",
+          "year": 114,
+          "number": "8"
+        }
+      ]
+    },
+    {
+      "id": "derivatives-and-extrema",
+      "packId": "tw-ast-math-b",
+      "subject": "math-yi",
+      "title": "導函數、二階導數判別法與極值應用",
+      "category": "微積分",
+      "topicIds": [
+        "calculus-2"
+      ],
+      "summary": "掌握一階導數求臨界點、二階導數判別凹凸與反曲點，以及經濟成本極值建模。",
+      "questionCount": 6,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-math-b-114-q13",
+          "year": 114,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-math-b-114-q14",
+          "year": 114,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-math-b-115-q06",
+          "year": 115,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-math-b-115-q13",
+          "year": 115,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-math-b-115-q14",
+          "year": 115,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-math-b-115-q15",
+          "year": 115,
+          "number": "15"
+        }
+      ]
+    },
+    {
+      "id": "definite-integrals-and-ftc",
+      "packId": "tw-ast-math-b",
+      "subject": "math-yi",
+      "title": "定積分計算與微積分基本定理",
+      "category": "微積分",
+      "topicIds": [
+        "calculus-3"
+      ],
+      "summary": "運用微積分基本定理將變上限積分函數轉為導函數分析圖形，並熟練多項式定積分運算。",
+      "questionCount": 2,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-math-b-114-q15",
+          "year": 114,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-math-b-115-q06",
+          "year": 115,
+          "number": "6"
+        }
+      ]
+    },
+    {
+      "id": "circle-and-line",
+      "packId": "tw-ast-math-b",
+      "subject": "math-yi",
+      "title": "圓標準式、對稱點與相切條件",
+      "category": "解析幾何",
+      "topicIds": [
+        "geometry-1"
+      ],
+      "summary": "掌握圓的標準式特徵、點關於直線 $y=x$ 的對稱坐標與圓心到切線距離等於半徑的條件。",
+      "questionCount": 2,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-math-b-114-q02",
+          "year": 114,
+          "number": "2"
+        },
+        {
+          "id": "tw-ast-math-b-115-q04",
+          "year": 115,
+          "number": "4"
+        }
+      ]
+    },
+    {
+      "id": "vectors-and-space-geometry",
+      "packId": "tw-ast-math-b",
+      "subject": "math-yi",
+      "title": "平面向量內積與空間坐標距離",
+      "category": "解析幾何",
+      "topicIds": [
+        "geometry-2"
+      ],
+      "summary": "運用向量加減分解、內積垂直與夾角公式，以及空間坐標點軸距與正立方體幾何結構。",
+      "questionCount": 6,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-math-b-114-q04",
+          "year": 114,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-math-b-114-q12",
+          "year": 114,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-math-b-115-q05",
+          "year": 115,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-math-b-115-q16",
+          "year": 115,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-math-b-115-q17",
+          "year": 115,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-math-b-115-q18",
+          "year": 115,
+          "number": "18"
+        }
+      ]
+    },
+    {
+      "id": "linear-programming",
+      "packId": "tw-ast-math-b",
+      "subject": "math-yi",
+      "title": "線性規劃、可行解區域作圖與極值求解",
+      "category": "解析幾何",
+      "topicIds": [
+        "geometry-3"
+      ],
+      "summary": "將文字限制條件轉為二元一次聯立不等式，繪製凸多邊形可行解區域並以頂點法或平行線法求最值。",
+      "questionCount": 4,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-math-b-114-q16",
+          "year": 114,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-math-b-114-q17",
+          "year": 114,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-math-b-114-q18",
+          "year": 114,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-math-b-115-q11",
+          "year": 115,
+          "number": "11"
+        }
+      ]
+    },
+    {
+      "id": "matrix-operations",
+      "packId": "tw-ast-math-b",
+      "subject": "math-yi",
+      "title": "二階方陣運算性質與矩陣方程式",
+      "category": "線性代數",
+      "topicIds": [
+        "geometry-4"
+      ],
+      "summary": "熟悉二階方陣乘法、乘法不可交換性以及透過元素比對求解矩陣多項式方程式。",
+      "questionCount": 2,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-math-b-114-q07",
+          "year": 114,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-math-b-115-q10",
+          "year": 115,
+          "number": "10"
+        }
+      ]
+    },
+    {
+      "id": "combinatorics-counting",
+      "packId": "tw-ast-math-b",
+      "subject": "math-yi",
+      "title": "排列組合、補集扣除與分類計數",
+      "category": "機率與統計",
+      "topicIds": [
+        "stats-1"
+      ],
+      "summary": "運用乘法原理、補集扣除法與互斥分類討論解決限制搭配與中位數組合計數問題。",
+      "questionCount": 2,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-math-b-114-q11",
+          "year": 114,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-math-b-115-q12",
+          "year": 115,
+          "number": "12"
+        }
+      ]
+    },
+    {
+      "id": "probability-expectation-binomial",
+      "packId": "tw-ast-math-b",
+      "subject": "math-yi",
+      "title": "條件機率、期望值線性性與二項分布",
+      "category": "機率與統計",
+      "topicIds": [
+        "stats-2",
+        "stats-3"
+      ],
+      "summary": "整合樣本空間條件機率、全機率與期望值線性性質，以及獨立白努利試驗的二項分布計算。",
+      "questionCount": 4,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-math-b-114-q03",
+          "year": 114,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-math-b-114-q09",
+          "year": 114,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-math-b-115-q03",
+          "year": 115,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-math-b-115-q07",
+          "year": 115,
+          "number": "7"
+        }
+      ]
+    },
+    {
+      "id": "regression-and-correlation",
+      "packId": "tw-ast-math-b",
+      "subject": "math-yi",
+      "title": "雙變量散布圖、相關係數與迴歸直線",
+      "category": "機率與統計",
+      "topicIds": [
+        "stats-4"
+      ],
+      "summary": "掌握迴歸直線必過平均數點、斜率與相關係數及標準差之關係，以及兩軸互換後的斜率變化。",
+      "questionCount": 2,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-math-b-114-q05",
+          "year": 114,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-math-b-115-q09",
+          "year": 115,
+          "number": "9"
+        }
+      ]
+    }
+  ],
+  "questionToConcepts": {
+    "tw-ast-math-b-114-q01": [
+      "sequences-and-decimals"
+    ],
+    "tw-ast-math-b-114-q02": [
+      "circle-and-line"
+    ],
+    "tw-ast-math-b-114-q03": [
+      "probability-expectation-binomial"
+    ],
+    "tw-ast-math-b-114-q04": [
+      "vectors-and-space-geometry"
+    ],
+    "tw-ast-math-b-114-q05": [
+      "regression-and-correlation"
+    ],
+    "tw-ast-math-b-114-q06": [
+      "logarithms-and-exponents"
+    ],
+    "tw-ast-math-b-114-q07": [
+      "matrix-operations"
+    ],
+    "tw-ast-math-b-114-q08": [
+      "trig-laws-and-triangles"
+    ],
+    "tw-ast-math-b-114-q09": [
+      "probability-expectation-binomial"
+    ],
+    "tw-ast-math-b-114-q10": [
+      "complex-numbers"
+    ],
+    "tw-ast-math-b-114-q11": [
+      "combinatorics-counting"
+    ],
+    "tw-ast-math-b-114-q12": [
+      "vectors-and-space-geometry"
+    ],
+    "tw-ast-math-b-114-q13": [
+      "derivatives-and-extrema"
+    ],
+    "tw-ast-math-b-114-q14": [
+      "derivatives-and-extrema"
+    ],
+    "tw-ast-math-b-114-q15": [
+      "definite-integrals-and-ftc"
+    ],
+    "tw-ast-math-b-114-q16": [
+      "linear-programming"
+    ],
+    "tw-ast-math-b-114-q17": [
+      "linear-programming"
+    ],
+    "tw-ast-math-b-114-q18": [
+      "linear-programming"
+    ],
+    "tw-ast-math-b-115-q01": [
+      "logarithms-and-exponents"
+    ],
+    "tw-ast-math-b-115-q02": [
+      "complex-numbers"
+    ],
+    "tw-ast-math-b-115-q03": [
+      "probability-expectation-binomial"
+    ],
+    "tw-ast-math-b-115-q04": [
+      "circle-and-line"
+    ],
+    "tw-ast-math-b-115-q05": [
+      "vectors-and-space-geometry"
+    ],
+    "tw-ast-math-b-115-q06": [
+      "definite-integrals-and-ftc",
+      "derivatives-and-extrema"
+    ],
+    "tw-ast-math-b-115-q07": [
+      "probability-expectation-binomial"
+    ],
+    "tw-ast-math-b-115-q08": [
+      "sequences-and-decimals",
+      "logarithms-and-exponents"
+    ],
+    "tw-ast-math-b-115-q09": [
+      "regression-and-correlation"
+    ],
+    "tw-ast-math-b-115-q10": [
+      "matrix-operations"
+    ],
+    "tw-ast-math-b-115-q11": [
+      "linear-programming"
+    ],
+    "tw-ast-math-b-115-q12": [
+      "combinatorics-counting"
+    ],
+    "tw-ast-math-b-115-q13": [
+      "derivatives-and-extrema"
+    ],
+    "tw-ast-math-b-115-q14": [
+      "derivatives-and-extrema"
+    ],
+    "tw-ast-math-b-115-q15": [
+      "derivatives-and-extrema"
+    ],
+    "tw-ast-math-b-115-q16": [
+      "vectors-and-space-geometry"
+    ],
+    "tw-ast-math-b-115-q17": [
+      "vectors-and-space-geometry"
+    ],
+    "tw-ast-math-b-115-q18": [
+      "vectors-and-space-geometry"
+    ]
+  }
+}

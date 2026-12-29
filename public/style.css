@@ -1896,3 +1896,16 @@ canvas:not(.paper-crop) {
 .practice-screen :is(summary, button, input, textarea, a) {
   scroll-margin-block: 110px calc(96px + env(safe-area-inset-bottom));
 }
+.original-pages img {
+  width: 100%;
+  height: auto;
+}
+.original-pages > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 0;
+}
+.original-pages {
+  margin: 16px 0;
+}

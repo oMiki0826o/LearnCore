@@ -1,4 +1,4 @@
-"""Check compiled GSAT answers against the PDF table columns, independent of Markdown."""
+"""Check compiled GSAT and AST answers against the PDF table columns, independent of Markdown."""
 from pathlib import Path
 import hashlib
 import json
@@ -19,13 +19,18 @@ def answer_columns(path):
             if cell["top"] <= header["bottom"] or abs((cell["x0"] + cell["x1"]) / 2 - x) > 12:
                 continue
             value = cell["text"]
-            if not re.fullmatch(r"[A-J0-9,－]+", value):
+            if not re.fullmatch(r"[A-J0-9,－±]+", value):
+                continue
+            if value.isdigit() and len(value) > 2:
                 continue
             numbers = [w for w in words if w["x1"] < cell["x0"]
                        and abs(w["top"] - cell["top"]) < 5 and re.fullmatch(r"\d+(-\d+)?", w["text"])]
             assert numbers, (path, cell)
             number = max(numbers, key=lambda w: w["x1"])["text"]
             key, _, slot = number.partition("-")
+            # Dates in the instructions below the grid can align with an answer column.
+            if len(key) > 2:
+                continue
             if slot:
                 row = answers.setdefault(key, [])
                 assert len(row) + 1 == int(slot), (path, number)
@@ -39,12 +44,17 @@ def answer_columns(path):
 def verify(root, report=None):
     total = 0
     audit = []
-    for subject, name in {"chinese":"國綜","english":"英文","math-a":"數學A","math-b":"數學B",
-                          "social":"社會","science":"自然"}.items():
-        pack = json.loads(Path(f"dist/packs/gsat-{subject}.json").read_text())
-        for year in range(111,116):
-            prefix = f"{year}-{name}"
-            expected = answer_columns(root / f"{prefix}-A.pdf")
+    names = {"chinese":"國綜","english":"英文","math-a":"數學A","math-b":"數學B",
+             "social":"社會","science":"自然"}
+    for entry in json.loads(Path("dist/packs/registry.json").read_text()):
+        file = Path("dist/packs") / entry["file"]
+        pack = json.loads(file.read_text())
+        family = pack.get("examType", "gsat")
+        paper_root = root if family == "gsat" else root.parent / "ast-pdf"
+        subject = file.stem.removeprefix("gsat-")
+        for year in sorted({q["source"]["year"] for q in pack["questions"]}):
+            prefix = f"{year}-{names[subject]}" if family == "gsat" else f"{file.stem}-{year}"
+            expected = answer_columns(paper_root / f"{prefix}-A.pdf")
             rows = [q for q in pack["questions"] if q["source"]["year"] == year]
             actual = {q["source"]["number"]: q["response"]["answer"] for q in rows
                       if q["response"]["type"] != "manual"}
@@ -53,17 +63,17 @@ def verify(root, report=None):
             if expected != actual:
                 raise ValueError((prefix, [(k,expected.get(k),actual.get(k)) for k in expected.keys()|actual.keys()
                                           if expected.get(k)!=actual.get(k)]))
-            digest = hashlib.sha256((root / f"{prefix}-Q.pdf").read_bytes()).hexdigest()
+            digest = hashlib.sha256((paper_root / f"{prefix}-Q.pdf").read_bytes()).hexdigest()
             for row in rows:
                 if "paperSha256" in row["source"]:
                     assert row["source"]["paperSha256"] == digest, prefix
             audit.append({
                 "pack": pack["id"], "version":pack["version"], "year": year,
                 "objective": len(expected), "manual": len(rows)-len(expected),
-                "answerPdfSha256": hashlib.sha256((root / f"{prefix}-A.pdf").read_bytes()).hexdigest(),
+                "answerPdfSha256": hashlib.sha256((paper_root / f"{prefix}-A.pdf").read_bytes()).hexdigest(),
                 "paperSha256": digest,
                 "registeredPaperHashes": sum("paperSha256" in row["source"] for row in rows),
-                "compiledPackSha256":hashlib.sha256(Path(f"dist/packs/gsat-{subject}.json").read_bytes()).hexdigest(),
+                "compiledPackSha256":hashlib.sha256(file.read_bytes()).hexdigest(),
                 "solutionStatus": {status:sum(q.get("solutionStatus","missing")==status for q in rows)
                                    for status in sorted({q.get("solutionStatus","missing") for q in rows})},
             })
@@ -71,7 +81,7 @@ def verify(root, report=None):
     if report:
         report.write_text(json.dumps({"schemaVersion":1, "papers":audit}, ensure_ascii=False,
                                      indent=2)+"\n",encoding="utf-8")
-    print(f"Verified {total} objective keys across 30 papers.")
+    print(f"Verified {total} objective keys across {len(audit)} papers.")
 
 
 if __name__ == "__main__":

@@ -1,3 +1,4 @@
+import { relatedTitle } from '../dist/src/catalog.js';
 import { compactIndex, expandIndex } from '../dist/src/pack-index.js';
 import { answerProof } from '../scripts/solution-record.mjs';
 import test from 'node:test';
@@ -73,7 +74,7 @@ test('deployment manifests reproduce all original questions and solutions', () =
     assert.equal(remaining.size, 0);
     assert.equal(entry.checked, checked);
   }
-  assert.equal(count, 1256);
+  assert.equal(count, 2560);
 });
 
 test('111–115 English vocabulary prompts retain blanks and matching draft explanations', () => {
@@ -321,17 +322,24 @@ test('published solutions have structured steps and consistent answer lines', ()
       const lead = solution.split('\n')[0].normalize('NFKC');
       if (q.response.type === 'manual') continue;
       const actual =
-        q.response.type === 'slots'
-          ? lead
-              .split('(')
-              .at(-1)
-              .match(/[0-9-]/g)
-          : lead.startsWith('第 ')
-            ? [lead.match(/選 ([A-J])/)[1]]
-            : lead
-                .replace(/^正確選項[為:] */, '')
-                .replace(/(?<=[A-J0-9])\(.*/, '')
-                .match(/[A-J0-9]/g);
+        q.response.type === 'slots' && q.source.family === 'ast'
+          ? lead.includes('依序為')
+            ? lead
+                .split('依序為')
+                .at(-1)
+                .match(/[0-9±-]/g)
+            : Array.from(lead.matchAll(/為 `?([0-9±-])/g), (m) => m[1])
+          : q.response.type === 'slots'
+            ? lead
+                .split('(')
+                .at(-1)
+                .match(/[0-9-]/g)
+            : lead.startsWith('第 ')
+              ? [lead.match(/選 ([A-J])/)[1]]
+              : lead
+                  .replace(/^正確選項[為:] */, '')
+                  .replace(/(?<=[A-J0-9])\(.*/, '')
+                  .match(/[A-J0-9]/g);
       assert.deepEqual(actual, q.response.answer, q.id);
     }
   }
@@ -379,6 +387,14 @@ test('all knowledge links resolve in both directions and are available offline',
   }
   assert.deepEqual(
     { articles, multi, objective, manual, reviewed, images: images.size },
-    { articles: 91, multi: 606, objective: 1105, manual: 151, reviewed: 21, images: 711 },
+    { articles: 217, multi: 1119, objective: 2159, manual: 401, reviewed: 21, images: 722 },
   );
+});
+
+test('related question titles follow the exam family and preserve other exam names', () => {
+  const title = (family, exam, year) =>
+    relatedTitle({ source: { family, exam, year, number: '2' } });
+  assert.equal(title('gsat', 'GSAT', 115), '115 學測・第 2 題');
+  assert.equal(title('ast', 'AST', 114), '114 分科測驗・第 2 題');
+  assert.equal(title('other', '自訂練習'), '自訂練習・第 2 題');
 });

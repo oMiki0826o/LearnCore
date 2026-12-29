@@ -1,0 +1,2383 @@
+{
+  "packId": "tw-ast-civics",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-29T14:15:57Z",
+  "concepts": [
+    {
+      "id": "media-public-opinion",
+      "title": "媒體識讀、議題設定與公共意見形塑",
+      "category": "公民身分與社會生活",
+      "topicIds": [
+        "society-2"
+      ],
+      "summary": "解析媒體在新聞產製中的守門人、議題設定與框架建構效果，以及社群演算法、同溫層效應與假訊息對公共意見及民主審議的影響。",
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-civics-111-q01",
+          "year": 111,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-civics-111-q24",
+          "year": 111,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-civics-112-q15",
+          "year": 112,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-civics-112-q32",
+          "year": 112,
+          "number": "32"
+        },
+        {
+          "id": "tw-ast-civics-114-q21",
+          "year": 114,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-civics-114-q27",
+          "year": 114,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-civics-115-q01",
+          "year": 115,
+          "number": "1"
+        }
+      ],
+      "questionCount": 7,
+      "packId": "tw-ast-civics",
+      "subject": "civics"
+    },
+    {
+      "id": "multiculturalism-identity",
+      "title": "多元文化主義、族群認同與文化代表權",
+      "category": "公民身分與社會生活",
+      "topicIds": [
+        "society-1"
+      ],
+      "summary": "探討族群認同的建構、我族中心主義與文化相對論的差異，以及多元文化主義如何透過積極平權與文化代表權弭平主流與弱勢群體的結構落差。",
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-civics-111-q05",
+          "year": 111,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-civics-111-q19",
+          "year": 111,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-civics-111-q37",
+          "year": 111,
+          "number": "37"
+        },
+        {
+          "id": "tw-ast-civics-111-q38",
+          "year": 111,
+          "number": "38"
+        },
+        {
+          "id": "tw-ast-civics-112-q09",
+          "year": 112,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-civics-112-q10",
+          "year": 112,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-civics-112-q14",
+          "year": 112,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-civics-112-q43",
+          "year": 112,
+          "number": "43"
+        },
+        {
+          "id": "tw-ast-civics-113-q01",
+          "year": 113,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-civics-113-q07",
+          "year": 113,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-civics-113-q20",
+          "year": 113,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-civics-113-q34",
+          "year": 113,
+          "number": "34"
+        },
+        {
+          "id": "tw-ast-civics-114-q13",
+          "year": 114,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-civics-114-q14",
+          "year": 114,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-civics-115-q02",
+          "year": 115,
+          "number": "2"
+        },
+        {
+          "id": "tw-ast-civics-115-q24",
+          "year": 115,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-civics-115-q36",
+          "year": 115,
+          "number": "36"
+        }
+      ],
+      "questionCount": 17,
+      "packId": "tw-ast-civics",
+      "subject": "civics"
+    },
+    {
+      "id": "social-stratification-mobility",
+      "title": "社會階層化、社會流動與結構性不平等",
+      "category": "公民身分與社會生活",
+      "topicIds": [
+        "society-4"
+      ],
+      "summary": "整理社會階層化的測量面向、社會流動類型、功能論與衝突論的視角差異，以及制度性排除（如金融審查、食物沙漠、教育資源落差）如何複製貧窮。",
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-civics-111-q02",
+          "year": 111,
+          "number": "2"
+        },
+        {
+          "id": "tw-ast-civics-111-q03",
+          "year": 111,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-civics-111-q05",
+          "year": 111,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-civics-111-q22",
+          "year": 111,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-civics-111-q29",
+          "year": 111,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-civics-112-q02",
+          "year": 112,
+          "number": "2"
+        },
+        {
+          "id": "tw-ast-civics-112-q03",
+          "year": 112,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-civics-112-q09",
+          "year": 112,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-civics-112-q27",
+          "year": 112,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-civics-113-q02",
+          "year": 113,
+          "number": "2"
+        },
+        {
+          "id": "tw-ast-civics-113-q03",
+          "year": 113,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-civics-113-q17",
+          "year": 113,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-civics-113-q30",
+          "year": 113,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-civics-114-q03",
+          "year": 114,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-civics-114-q16",
+          "year": 114,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-civics-114-q25",
+          "year": 114,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-civics-114-q29",
+          "year": 114,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-civics-114-q33",
+          "year": 114,
+          "number": "33"
+        },
+        {
+          "id": "tw-ast-civics-115-q03",
+          "year": 115,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-civics-115-q10",
+          "year": 115,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-civics-115-q26",
+          "year": 115,
+          "number": "26"
+        }
+      ],
+      "questionCount": 21,
+      "packId": "tw-ast-civics",
+      "subject": "civics"
+    },
+    {
+      "id": "gender-reproductive-labor",
+      "title": "性別平等、再生產勞動與交織性壓迫",
+      "category": "公民身分與社會生活",
+      "topicIds": [
+        "society-3"
+      ],
+      "summary": "解析性別角色社會化、無酬照顧勞動（再生產勞動）與母職懲罰對女性所得的衝擊，以及性別、身心障礙與階級交織下的多重不利處境。",
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-civics-111-q24",
+          "year": 111,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-civics-111-q25",
+          "year": 111,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-civics-111-q31",
+          "year": 111,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-civics-111-q41",
+          "year": 111,
+          "number": "41"
+        },
+        {
+          "id": "tw-ast-civics-111-q42",
+          "year": 111,
+          "number": "42"
+        },
+        {
+          "id": "tw-ast-civics-111-q44",
+          "year": 111,
+          "number": "44"
+        },
+        {
+          "id": "tw-ast-civics-112-q01",
+          "year": 112,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-civics-112-q34",
+          "year": 112,
+          "number": "34"
+        },
+        {
+          "id": "tw-ast-civics-113-q01",
+          "year": 113,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-civics-113-q30",
+          "year": 113,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-civics-114-q03",
+          "year": 114,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-civics-114-q19",
+          "year": 114,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-civics-114-q34",
+          "year": 114,
+          "number": "34"
+        },
+        {
+          "id": "tw-ast-civics-115-q02",
+          "year": 115,
+          "number": "2"
+        }
+      ],
+      "questionCount": 14,
+      "packId": "tw-ast-civics",
+      "subject": "civics"
+    },
+    {
+      "id": "social-security-welfare",
+      "title": "社會安全制度、福利國家模式與政策兩難",
+      "category": "公民身分與社會生活",
+      "topicIds": [
+        "society-5"
+      ],
+      "summary": "系統比較社會保險、社會救助與社會津貼的運作差異，剖析普及式與選擇式福利的取捨，以及高齡化長照政策面臨的財政永續與公平兩難。",
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-civics-111-q15",
+          "year": 111,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-civics-112-q26",
+          "year": 112,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-civics-113-q04",
+          "year": 113,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-civics-113-q39",
+          "year": 113,
+          "number": "39"
+        },
+        {
+          "id": "tw-ast-civics-114-q04",
+          "year": 114,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-civics-114-q26",
+          "year": 114,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-civics-114-q29",
+          "year": 114,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-civics-115-q24",
+          "year": 115,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-civics-115-q26",
+          "year": 115,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-civics-115-q35",
+          "year": 115,
+          "number": "35"
+        }
+      ],
+      "questionCount": 10,
+      "packId": "tw-ast-civics",
+      "subject": "civics"
+    },
+    {
+      "id": "social-movements-disobedience",
+      "title": "社會運動、新社會運動與公民不服從",
+      "category": "公民身分與社會生活",
+      "topicIds": [
+        "society-6"
+      ],
+      "summary": "區辨傳統與新社會運動的組織及訴求特徵，掌握公民不服從的構成要件與正當性界線，以及數位社群時代公民集體行動的影響力。",
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-civics-111-q01",
+          "year": 111,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-civics-111-q04",
+          "year": 111,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-civics-111-q06",
+          "year": 111,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-civics-111-q37",
+          "year": 111,
+          "number": "37"
+        },
+        {
+          "id": "tw-ast-civics-112-q30",
+          "year": 112,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-civics-112-q32",
+          "year": 112,
+          "number": "32"
+        },
+        {
+          "id": "tw-ast-civics-113-q12",
+          "year": 113,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-civics-113-q13",
+          "year": 113,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-civics-113-q18",
+          "year": 113,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-civics-114-q40",
+          "year": 114,
+          "number": "40"
+        },
+        {
+          "id": "tw-ast-civics-115-q05",
+          "year": 115,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-civics-115-q12",
+          "year": 115,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-civics-115-q28",
+          "year": 115,
+          "number": "28"
+        }
+      ],
+      "questionCount": 13,
+      "packId": "tw-ast-civics",
+      "subject": "civics"
+    },
+    {
+      "id": "deliberative-democracy-governance",
+      "title": "民主治理、公私協力與審議民主實踐",
+      "category": "民主政治與國家治理",
+      "topicIds": [
+        "politics-1"
+      ],
+      "summary": "釐清由上而下統治與現代民主治理的差異，掌握公聽會、公私協力與審議民主（公民會議、參與式預算）的程序原則與平等參與反思。",
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-civics-111-q03",
+          "year": 111,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-civics-111-q06",
+          "year": 111,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-civics-111-q20",
+          "year": 111,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-civics-111-q40",
+          "year": 111,
+          "number": "40"
+        },
+        {
+          "id": "tw-ast-civics-111-q44",
+          "year": 111,
+          "number": "44"
+        },
+        {
+          "id": "tw-ast-civics-112-q34",
+          "year": 112,
+          "number": "34"
+        },
+        {
+          "id": "tw-ast-civics-112-q35",
+          "year": 112,
+          "number": "35"
+        },
+        {
+          "id": "tw-ast-civics-112-q42",
+          "year": 112,
+          "number": "42"
+        },
+        {
+          "id": "tw-ast-civics-113-q03",
+          "year": 113,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-civics-113-q08",
+          "year": 113,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-civics-113-q29",
+          "year": 113,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-civics-113-q31",
+          "year": 113,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-civics-113-q35",
+          "year": 113,
+          "number": "35"
+        },
+        {
+          "id": "tw-ast-civics-114-q04",
+          "year": 114,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-civics-114-q15",
+          "year": 114,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-civics-114-q16",
+          "year": 114,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-civics-114-q26",
+          "year": 114,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-civics-114-q27",
+          "year": 114,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-civics-114-q41",
+          "year": 114,
+          "number": "41"
+        },
+        {
+          "id": "tw-ast-civics-115-q04",
+          "year": 115,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-civics-115-q11",
+          "year": 115,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-civics-115-q15",
+          "year": 115,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-civics-115-q18",
+          "year": 115,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-civics-115-q28",
+          "year": 115,
+          "number": "28"
+        }
+      ],
+      "questionCount": 24,
+      "packId": "tw-ast-civics",
+      "subject": "civics"
+    },
+    {
+      "id": "government-systems-elections",
+      "title": "中央政府體制、選舉制度與政黨政治",
+      "category": "民主政治與國家治理",
+      "topicIds": [
+        "politics-2",
+        "politics-3"
+      ],
+      "summary": "系統比較內閣制、總統制與半總統制的權力分立與制衡機制，解析單一選區制與比例代表制的席次分配效果、比例失真及聯合內閣運作。",
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-civics-111-q30",
+          "year": 111,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-civics-111-q33",
+          "year": 111,
+          "number": "33"
+        },
+        {
+          "id": "tw-ast-civics-111-q42",
+          "year": 111,
+          "number": "42"
+        },
+        {
+          "id": "tw-ast-civics-112-q13",
+          "year": 112,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-civics-112-q33",
+          "year": 112,
+          "number": "33"
+        },
+        {
+          "id": "tw-ast-civics-113-q09",
+          "year": 113,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-civics-113-q10",
+          "year": 113,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-civics-113-q13",
+          "year": 113,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-civics-113-q31",
+          "year": 113,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-civics-114-q22",
+          "year": 114,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-civics-115-q22",
+          "year": 115,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-civics-115-q37",
+          "year": 115,
+          "number": "37"
+        },
+        {
+          "id": "tw-ast-civics-115-q38",
+          "year": 115,
+          "number": "38"
+        }
+      ],
+      "questionCount": 13,
+      "packId": "tw-ast-civics",
+      "subject": "civics"
+    },
+    {
+      "id": "central-local-china-intl",
+      "title": "中央與地方分權、中國政治與國際秩序",
+      "category": "民主政治與國家治理",
+      "topicIds": [
+        "politics-4",
+        "politics-5",
+        "politics-6"
+      ],
+      "summary": "整合我國中央與地方自治事項區辨、法律優位原則、中國黨國體制特徵（以黨領政與權力集中），以及國際政治中的集體安全、經濟競爭與結盟變動。",
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-civics-111-q07",
+          "year": 111,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-civics-111-q08",
+          "year": 111,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-civics-111-q21",
+          "year": 111,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-civics-111-q22",
+          "year": 111,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-civics-111-q23",
+          "year": 111,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-civics-111-q32",
+          "year": 111,
+          "number": "32"
+        },
+        {
+          "id": "tw-ast-civics-112-q17",
+          "year": 112,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-civics-112-q18",
+          "year": 112,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-civics-112-q23",
+          "year": 112,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-civics-113-q24",
+          "year": 113,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-civics-113-q25",
+          "year": 113,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-civics-113-q42",
+          "year": 113,
+          "number": "42"
+        },
+        {
+          "id": "tw-ast-civics-113-q43",
+          "year": 113,
+          "number": "43"
+        },
+        {
+          "id": "tw-ast-civics-114-q01",
+          "year": 114,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-civics-114-q02",
+          "year": 114,
+          "number": "2"
+        },
+        {
+          "id": "tw-ast-civics-114-q37",
+          "year": 114,
+          "number": "37"
+        },
+        {
+          "id": "tw-ast-civics-114-q38",
+          "year": 114,
+          "number": "38"
+        },
+        {
+          "id": "tw-ast-civics-115-q22",
+          "year": 115,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-civics-115-q29",
+          "year": 115,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-civics-115-q39",
+          "year": 115,
+          "number": "39"
+        },
+        {
+          "id": "tw-ast-civics-115-q41",
+          "year": 115,
+          "number": "41"
+        }
+      ],
+      "questionCount": 21,
+      "packId": "tw-ast-civics",
+      "subject": "civics"
+    },
+    {
+      "id": "constitution-human-rights",
+      "title": "憲法基本權保障、限制界線與違憲審查",
+      "category": "法律規範與權利保障",
+      "topicIds": [
+        "law-1"
+      ],
+      "summary": "掌握憲法保障之各項基本權（結社自由、言論自由、資訊隱私權等）、憲法第23條基本權限制要件，以及我國憲法訴訟與違憲審查制度。",
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-civics-111-q09",
+          "year": 111,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-civics-111-q12",
+          "year": 111,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-civics-111-q19",
+          "year": 111,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-civics-111-q31",
+          "year": 111,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-civics-111-q41",
+          "year": 111,
+          "number": "41"
+        },
+        {
+          "id": "tw-ast-civics-112-q04",
+          "year": 112,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-civics-112-q14",
+          "year": 112,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-civics-112-q15",
+          "year": 112,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-civics-112-q16",
+          "year": 112,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-civics-112-q40",
+          "year": 112,
+          "number": "40"
+        },
+        {
+          "id": "tw-ast-civics-112-q43",
+          "year": 112,
+          "number": "43"
+        },
+        {
+          "id": "tw-ast-civics-113-q04",
+          "year": 113,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-civics-113-q20",
+          "year": 113,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-civics-113-q21",
+          "year": 113,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-civics-113-q29",
+          "year": 113,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-civics-114-q13",
+          "year": 114,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-civics-114-q14",
+          "year": 114,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-civics-114-q18",
+          "year": 114,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-civics-114-q23",
+          "year": 114,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-civics-115-q04",
+          "year": 115,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-civics-115-q06",
+          "year": 115,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-civics-115-q20",
+          "year": 115,
+          "number": "20"
+        }
+      ],
+      "questionCount": 22,
+      "packId": "tw-ast-civics",
+      "subject": "civics"
+    },
+    {
+      "id": "administrative-law-remedy",
+      "title": "行政法一般原則、行政救濟與國家賠償",
+      "category": "法律規範與權利保障",
+      "topicIds": [
+        "law-2"
+      ],
+      "summary": "精準區辨依法行政、比例原則、明確性原則、信賴保護與平等原則，並釐清訴願、行政訴訟、國家賠償與行政損失補償的適用情境。",
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-civics-111-q12",
+          "year": 111,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-civics-111-q38",
+          "year": 111,
+          "number": "38"
+        },
+        {
+          "id": "tw-ast-civics-112-q28",
+          "year": 112,
+          "number": "28"
+        },
+        {
+          "id": "tw-ast-civics-112-q40",
+          "year": 112,
+          "number": "40"
+        },
+        {
+          "id": "tw-ast-civics-113-q06",
+          "year": 113,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-civics-113-q19",
+          "year": 113,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-civics-113-q22",
+          "year": 113,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-civics-113-q27",
+          "year": 113,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-civics-114-q28",
+          "year": 114,
+          "number": "28"
+        },
+        {
+          "id": "tw-ast-civics-114-q42",
+          "year": 114,
+          "number": "42"
+        },
+        {
+          "id": "tw-ast-civics-115-q06",
+          "year": 115,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-civics-115-q14",
+          "year": 115,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-civics-115-q21",
+          "year": 115,
+          "number": "21"
+        }
+      ],
+      "questionCount": 13,
+      "packId": "tw-ast-civics",
+      "subject": "civics"
+    },
+    {
+      "id": "civil-labor-consumer-law",
+      "title": "民法法人與契約、家事財產、勞動與消保法制",
+      "category": "法律規範與權利保障",
+      "topicIds": [
+        "law-3",
+        "law-4"
+      ],
+      "summary": "統整民法法人制度、買賣瑕疵擔保與回復原狀原則、夫妻法定財產制剩餘財產分配，以及消保法七日猶豫期例外與平台外送員勞動權益保障。",
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-civics-111-q04",
+          "year": 111,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-civics-111-q10",
+          "year": 111,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-civics-111-q11",
+          "year": 111,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-civics-111-q14",
+          "year": 111,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-civics-111-q26",
+          "year": 111,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-civics-112-q06",
+          "year": 112,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-civics-112-q12",
+          "year": 112,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-civics-112-q20",
+          "year": 112,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-civics-112-q31",
+          "year": 112,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-civics-112-q36",
+          "year": 112,
+          "number": "36"
+        },
+        {
+          "id": "tw-ast-civics-112-q37",
+          "year": 112,
+          "number": "37"
+        },
+        {
+          "id": "tw-ast-civics-113-q05",
+          "year": 113,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-civics-113-q11",
+          "year": 113,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-civics-113-q12",
+          "year": 113,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-civics-113-q37",
+          "year": 113,
+          "number": "37"
+        },
+        {
+          "id": "tw-ast-civics-114-q05",
+          "year": 114,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-civics-114-q23",
+          "year": 114,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-civics-114-q31",
+          "year": 114,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-civics-114-q33",
+          "year": 114,
+          "number": "33"
+        },
+        {
+          "id": "tw-ast-civics-114-q35",
+          "year": 114,
+          "number": "35"
+        },
+        {
+          "id": "tw-ast-civics-115-q07",
+          "year": 115,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-civics-115-q17",
+          "year": 115,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-civics-115-q32",
+          "year": 115,
+          "number": "32"
+        }
+      ],
+      "questionCount": 23,
+      "packId": "tw-ast-civics",
+      "subject": "civics"
+    },
+    {
+      "id": "criminal-procedure-juvenile",
+      "title": "罪刑法定主義、刑事訴訟原則與少年事件保護",
+      "category": "法律規範與權利保障",
+      "topicIds": [
+        "law-5"
+      ],
+      "summary": "掌握刑法罪刑法定主義（禁止類推適用與溯及既往）、刑事訴訟之無罪推定、令狀主義、證據排除法則與自由心證界線，以及少年事件不公開審理原則。",
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-civics-111-q13",
+          "year": 111,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-civics-111-q33",
+          "year": 111,
+          "number": "33"
+        },
+        {
+          "id": "tw-ast-civics-111-q34",
+          "year": 111,
+          "number": "34"
+        },
+        {
+          "id": "tw-ast-civics-112-q05",
+          "year": 112,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-civics-112-q11",
+          "year": 112,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-civics-113-q16",
+          "year": 113,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-civics-113-q32",
+          "year": 113,
+          "number": "32"
+        },
+        {
+          "id": "tw-ast-civics-113-q34",
+          "year": 113,
+          "number": "34"
+        },
+        {
+          "id": "tw-ast-civics-114-q06",
+          "year": 114,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-civics-114-q09",
+          "year": 114,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-civics-114-q10",
+          "year": 114,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-civics-115-q10",
+          "year": 115,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-civics-115-q13",
+          "year": 115,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-civics-115-q30",
+          "year": 115,
+          "number": "30"
+        }
+      ],
+      "questionCount": 14,
+      "packId": "tw-ast-civics",
+      "subject": "civics"
+    },
+    {
+      "id": "privacy-ip-digital-law",
+      "title": "著作權合理使用、個資保護與數位資訊隱私",
+      "category": "法律規範與權利保障",
+      "topicIds": [
+        "law-6"
+      ],
+      "summary": "解析著作權保護與合理使用判斷基準、侵害著作權構成要件，以及大數據時代去識別化再識別風險、知情後同意侷限與個資退出權修法趨勢。",
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-civics-112-q11",
+          "year": 112,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-civics-113-q37",
+          "year": 113,
+          "number": "37"
+        },
+        {
+          "id": "tw-ast-civics-114-q09",
+          "year": 114,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-civics-115-q19",
+          "year": 115,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-civics-115-q20",
+          "year": 115,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-civics-115-q32",
+          "year": 115,
+          "number": "32"
+        },
+        {
+          "id": "tw-ast-civics-115-q33",
+          "year": 115,
+          "number": "33"
+        }
+      ],
+      "questionCount": 7,
+      "packId": "tw-ast-civics",
+      "subject": "civics"
+    },
+    {
+      "id": "micro-supply-demand-externality",
+      "title": "個體經濟：供需均衡、價格管制、剩餘與外部性",
+      "category": "經濟運作與市場機能",
+      "topicIds": [
+        "economics-1",
+        "economics-2",
+        "economics-3"
+      ],
+      "summary": "系統整理機會成本與生產可能曲線、供需同時移動之均衡判讀、消費者剩餘、有效價格上限與下限效果，以及外部成本內部化（汙染者付費）機制。",
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-civics-111-q15",
+          "year": 111,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-civics-111-q18",
+          "year": 111,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-civics-111-q26",
+          "year": 111,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-civics-111-q27",
+          "year": 111,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-civics-111-q28",
+          "year": 111,
+          "number": "28"
+        },
+        {
+          "id": "tw-ast-civics-111-q32",
+          "year": 111,
+          "number": "32"
+        },
+        {
+          "id": "tw-ast-civics-111-q36",
+          "year": 111,
+          "number": "36"
+        },
+        {
+          "id": "tw-ast-civics-111-q39",
+          "year": 111,
+          "number": "39"
+        },
+        {
+          "id": "tw-ast-civics-112-q07",
+          "year": 112,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-civics-112-q08",
+          "year": 112,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-civics-112-q19",
+          "year": 112,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-civics-112-q21",
+          "year": 112,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-civics-112-q22",
+          "year": 112,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-civics-112-q24",
+          "year": 112,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-civics-112-q29",
+          "year": 112,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-civics-112-q41",
+          "year": 112,
+          "number": "41"
+        },
+        {
+          "id": "tw-ast-civics-113-q11",
+          "year": 113,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-civics-113-q15",
+          "year": 113,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-civics-113-q23",
+          "year": 113,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-civics-113-q26",
+          "year": 113,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-civics-113-q33",
+          "year": 113,
+          "number": "33"
+        },
+        {
+          "id": "tw-ast-civics-113-q36",
+          "year": 113,
+          "number": "36"
+        },
+        {
+          "id": "tw-ast-civics-113-q38",
+          "year": 113,
+          "number": "38"
+        },
+        {
+          "id": "tw-ast-civics-114-q11",
+          "year": 114,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-civics-114-q17",
+          "year": 114,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-civics-114-q20",
+          "year": 114,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-civics-114-q24",
+          "year": 114,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-civics-114-q30",
+          "year": 114,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-civics-114-q32",
+          "year": 114,
+          "number": "32"
+        },
+        {
+          "id": "tw-ast-civics-114-q39",
+          "year": 114,
+          "number": "39"
+        },
+        {
+          "id": "tw-ast-civics-115-q08",
+          "year": 115,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-civics-115-q15",
+          "year": 115,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-civics-115-q16",
+          "year": 115,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-civics-115-q23",
+          "year": 115,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-civics-115-q34",
+          "year": 115,
+          "number": "34"
+        },
+        {
+          "id": "tw-ast-civics-115-q42",
+          "year": 115,
+          "number": "42"
+        }
+      ],
+      "questionCount": 36,
+      "packId": "tw-ast-civics",
+      "subject": "civics"
+    },
+    {
+      "id": "macro-labor-monetary-trade",
+      "title": "總體經濟：物價購買力、勞動市場、貨幣政策與貿易",
+      "category": "經濟運作與市場機能",
+      "topicIds": [
+        "economics-4",
+        "economics-5",
+        "economics-6"
+      ],
+      "summary": "整合名目與實質購買力、失業率與勞動衍生需求、可貸資金市場利率變動、中央銀行貨幣政策工具，以及關稅保護與國際貿易對本國就業的連動影響。",
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-civics-111-q16",
+          "year": 111,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-civics-111-q17",
+          "year": 111,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-civics-111-q25",
+          "year": 111,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-civics-111-q35",
+          "year": 111,
+          "number": "35"
+        },
+        {
+          "id": "tw-ast-civics-111-q36",
+          "year": 111,
+          "number": "36"
+        },
+        {
+          "id": "tw-ast-civics-111-q43",
+          "year": 111,
+          "number": "43"
+        },
+        {
+          "id": "tw-ast-civics-112-q07",
+          "year": 112,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-civics-112-q19",
+          "year": 112,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-civics-112-q24",
+          "year": 112,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-civics-112-q25",
+          "year": 112,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-civics-112-q38",
+          "year": 112,
+          "number": "38"
+        },
+        {
+          "id": "tw-ast-civics-112-q39",
+          "year": 112,
+          "number": "39"
+        },
+        {
+          "id": "tw-ast-civics-113-q14",
+          "year": 113,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-civics-113-q26",
+          "year": 113,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-civics-113-q28",
+          "year": 113,
+          "number": "28"
+        },
+        {
+          "id": "tw-ast-civics-113-q33",
+          "year": 113,
+          "number": "33"
+        },
+        {
+          "id": "tw-ast-civics-113-q40",
+          "year": 113,
+          "number": "40"
+        },
+        {
+          "id": "tw-ast-civics-113-q41",
+          "year": 113,
+          "number": "41"
+        },
+        {
+          "id": "tw-ast-civics-114-q07",
+          "year": 114,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-civics-114-q08",
+          "year": 114,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-civics-114-q12",
+          "year": 114,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-civics-114-q30",
+          "year": 114,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-civics-114-q32",
+          "year": 114,
+          "number": "32"
+        },
+        {
+          "id": "tw-ast-civics-114-q36",
+          "year": 114,
+          "number": "36"
+        },
+        {
+          "id": "tw-ast-civics-115-q09",
+          "year": 115,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-civics-115-q25",
+          "year": 115,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-civics-115-q27",
+          "year": 115,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-civics-115-q31",
+          "year": 115,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-civics-115-q40",
+          "year": 115,
+          "number": "40"
+        },
+        {
+          "id": "tw-ast-civics-115-q42",
+          "year": 115,
+          "number": "42"
+        }
+      ],
+      "questionCount": 30,
+      "packId": "tw-ast-civics",
+      "subject": "civics"
+    }
+  ],
+  "questionToConcepts": {
+    "tw-ast-civics-111-q01": [
+      "media-public-opinion",
+      "social-movements-disobedience"
+    ],
+    "tw-ast-civics-111-q02": [
+      "social-stratification-mobility"
+    ],
+    "tw-ast-civics-111-q03": [
+      "social-stratification-mobility",
+      "deliberative-democracy-governance"
+    ],
+    "tw-ast-civics-111-q04": [
+      "civil-labor-consumer-law",
+      "social-movements-disobedience"
+    ],
+    "tw-ast-civics-111-q05": [
+      "multiculturalism-identity",
+      "social-stratification-mobility"
+    ],
+    "tw-ast-civics-111-q06": [
+      "social-movements-disobedience",
+      "deliberative-democracy-governance"
+    ],
+    "tw-ast-civics-111-q07": [
+      "central-local-china-intl"
+    ],
+    "tw-ast-civics-111-q08": [
+      "central-local-china-intl"
+    ],
+    "tw-ast-civics-111-q09": [
+      "constitution-human-rights"
+    ],
+    "tw-ast-civics-111-q10": [
+      "civil-labor-consumer-law"
+    ],
+    "tw-ast-civics-111-q11": [
+      "civil-labor-consumer-law"
+    ],
+    "tw-ast-civics-111-q12": [
+      "administrative-law-remedy",
+      "constitution-human-rights"
+    ],
+    "tw-ast-civics-111-q13": [
+      "criminal-procedure-juvenile"
+    ],
+    "tw-ast-civics-111-q14": [
+      "civil-labor-consumer-law"
+    ],
+    "tw-ast-civics-111-q15": [
+      "micro-supply-demand-externality",
+      "social-security-welfare"
+    ],
+    "tw-ast-civics-111-q16": [
+      "macro-labor-monetary-trade"
+    ],
+    "tw-ast-civics-111-q17": [
+      "macro-labor-monetary-trade"
+    ],
+    "tw-ast-civics-111-q18": [
+      "micro-supply-demand-externality"
+    ],
+    "tw-ast-civics-111-q19": [
+      "multiculturalism-identity",
+      "constitution-human-rights"
+    ],
+    "tw-ast-civics-111-q20": [
+      "deliberative-democracy-governance"
+    ],
+    "tw-ast-civics-111-q21": [
+      "central-local-china-intl"
+    ],
+    "tw-ast-civics-111-q22": [
+      "social-stratification-mobility",
+      "central-local-china-intl"
+    ],
+    "tw-ast-civics-111-q23": [
+      "central-local-china-intl"
+    ],
+    "tw-ast-civics-111-q24": [
+      "media-public-opinion",
+      "gender-reproductive-labor"
+    ],
+    "tw-ast-civics-111-q25": [
+      "macro-labor-monetary-trade",
+      "gender-reproductive-labor"
+    ],
+    "tw-ast-civics-111-q26": [
+      "micro-supply-demand-externality",
+      "civil-labor-consumer-law"
+    ],
+    "tw-ast-civics-111-q27": [
+      "micro-supply-demand-externality"
+    ],
+    "tw-ast-civics-111-q28": [
+      "micro-supply-demand-externality"
+    ],
+    "tw-ast-civics-111-q29": [
+      "social-stratification-mobility"
+    ],
+    "tw-ast-civics-111-q30": [
+      "government-systems-elections"
+    ],
+    "tw-ast-civics-111-q31": [
+      "constitution-human-rights",
+      "gender-reproductive-labor"
+    ],
+    "tw-ast-civics-111-q32": [
+      "central-local-china-intl",
+      "micro-supply-demand-externality"
+    ],
+    "tw-ast-civics-111-q33": [
+      "government-systems-elections",
+      "criminal-procedure-juvenile"
+    ],
+    "tw-ast-civics-111-q34": [
+      "criminal-procedure-juvenile"
+    ],
+    "tw-ast-civics-111-q35": [
+      "macro-labor-monetary-trade"
+    ],
+    "tw-ast-civics-111-q36": [
+      "macro-labor-monetary-trade",
+      "micro-supply-demand-externality"
+    ],
+    "tw-ast-civics-111-q37": [
+      "social-movements-disobedience",
+      "multiculturalism-identity"
+    ],
+    "tw-ast-civics-111-q38": [
+      "administrative-law-remedy",
+      "multiculturalism-identity"
+    ],
+    "tw-ast-civics-111-q39": [
+      "micro-supply-demand-externality"
+    ],
+    "tw-ast-civics-111-q40": [
+      "deliberative-democracy-governance"
+    ],
+    "tw-ast-civics-111-q41": [
+      "constitution-human-rights",
+      "gender-reproductive-labor"
+    ],
+    "tw-ast-civics-111-q42": [
+      "government-systems-elections",
+      "gender-reproductive-labor"
+    ],
+    "tw-ast-civics-111-q43": [
+      "macro-labor-monetary-trade"
+    ],
+    "tw-ast-civics-111-q44": [
+      "gender-reproductive-labor",
+      "deliberative-democracy-governance"
+    ],
+    "tw-ast-civics-112-q01": [
+      "gender-reproductive-labor"
+    ],
+    "tw-ast-civics-112-q02": [
+      "social-stratification-mobility"
+    ],
+    "tw-ast-civics-112-q03": [
+      "social-stratification-mobility"
+    ],
+    "tw-ast-civics-112-q04": [
+      "constitution-human-rights"
+    ],
+    "tw-ast-civics-112-q05": [
+      "criminal-procedure-juvenile"
+    ],
+    "tw-ast-civics-112-q06": [
+      "civil-labor-consumer-law"
+    ],
+    "tw-ast-civics-112-q07": [
+      "micro-supply-demand-externality",
+      "macro-labor-monetary-trade"
+    ],
+    "tw-ast-civics-112-q08": [
+      "micro-supply-demand-externality"
+    ],
+    "tw-ast-civics-112-q09": [
+      "multiculturalism-identity",
+      "social-stratification-mobility"
+    ],
+    "tw-ast-civics-112-q10": [
+      "multiculturalism-identity"
+    ],
+    "tw-ast-civics-112-q11": [
+      "criminal-procedure-juvenile",
+      "privacy-ip-digital-law"
+    ],
+    "tw-ast-civics-112-q12": [
+      "civil-labor-consumer-law"
+    ],
+    "tw-ast-civics-112-q13": [
+      "government-systems-elections"
+    ],
+    "tw-ast-civics-112-q14": [
+      "multiculturalism-identity",
+      "constitution-human-rights"
+    ],
+    "tw-ast-civics-112-q15": [
+      "media-public-opinion",
+      "constitution-human-rights"
+    ],
+    "tw-ast-civics-112-q16": [
+      "constitution-human-rights"
+    ],
+    "tw-ast-civics-112-q17": [
+      "central-local-china-intl"
+    ],
+    "tw-ast-civics-112-q18": [
+      "central-local-china-intl"
+    ],
+    "tw-ast-civics-112-q19": [
+      "macro-labor-monetary-trade",
+      "micro-supply-demand-externality"
+    ],
+    "tw-ast-civics-112-q20": [
+      "civil-labor-consumer-law"
+    ],
+    "tw-ast-civics-112-q21": [
+      "micro-supply-demand-externality"
+    ],
+    "tw-ast-civics-112-q22": [
+      "micro-supply-demand-externality"
+    ],
+    "tw-ast-civics-112-q23": [
+      "central-local-china-intl"
+    ],
+    "tw-ast-civics-112-q24": [
+      "micro-supply-demand-externality",
+      "macro-labor-monetary-trade"
+    ],
+    "tw-ast-civics-112-q25": [
+      "macro-labor-monetary-trade"
+    ],
+    "tw-ast-civics-112-q26": [
+      "social-security-welfare"
+    ],
+    "tw-ast-civics-112-q27": [
+      "social-stratification-mobility"
+    ],
+    "tw-ast-civics-112-q28": [
+      "administrative-law-remedy"
+    ],
+    "tw-ast-civics-112-q29": [
+      "micro-supply-demand-externality"
+    ],
+    "tw-ast-civics-112-q30": [
+      "social-movements-disobedience"
+    ],
+    "tw-ast-civics-112-q31": [
+      "civil-labor-consumer-law"
+    ],
+    "tw-ast-civics-112-q32": [
+      "social-movements-disobedience",
+      "media-public-opinion"
+    ],
+    "tw-ast-civics-112-q33": [
+      "government-systems-elections"
+    ],
+    "tw-ast-civics-112-q34": [
+      "deliberative-democracy-governance",
+      "gender-reproductive-labor"
+    ],
+    "tw-ast-civics-112-q35": [
+      "deliberative-democracy-governance"
+    ],
+    "tw-ast-civics-112-q36": [
+      "civil-labor-consumer-law"
+    ],
+    "tw-ast-civics-112-q37": [
+      "civil-labor-consumer-law"
+    ],
+    "tw-ast-civics-112-q38": [
+      "macro-labor-monetary-trade"
+    ],
+    "tw-ast-civics-112-q39": [
+      "macro-labor-monetary-trade"
+    ],
+    "tw-ast-civics-112-q40": [
+      "constitution-human-rights",
+      "administrative-law-remedy"
+    ],
+    "tw-ast-civics-112-q41": [
+      "micro-supply-demand-externality"
+    ],
+    "tw-ast-civics-112-q42": [
+      "deliberative-democracy-governance"
+    ],
+    "tw-ast-civics-112-q43": [
+      "multiculturalism-identity",
+      "constitution-human-rights"
+    ],
+    "tw-ast-civics-113-q01": [
+      "gender-reproductive-labor",
+      "multiculturalism-identity"
+    ],
+    "tw-ast-civics-113-q02": [
+      "social-stratification-mobility"
+    ],
+    "tw-ast-civics-113-q03": [
+      "deliberative-democracy-governance",
+      "social-stratification-mobility"
+    ],
+    "tw-ast-civics-113-q04": [
+      "constitution-human-rights",
+      "social-security-welfare"
+    ],
+    "tw-ast-civics-113-q05": [
+      "civil-labor-consumer-law"
+    ],
+    "tw-ast-civics-113-q06": [
+      "administrative-law-remedy"
+    ],
+    "tw-ast-civics-113-q07": [
+      "multiculturalism-identity"
+    ],
+    "tw-ast-civics-113-q08": [
+      "deliberative-democracy-governance"
+    ],
+    "tw-ast-civics-113-q09": [
+      "government-systems-elections"
+    ],
+    "tw-ast-civics-113-q10": [
+      "government-systems-elections"
+    ],
+    "tw-ast-civics-113-q11": [
+      "micro-supply-demand-externality",
+      "civil-labor-consumer-law"
+    ],
+    "tw-ast-civics-113-q12": [
+      "civil-labor-consumer-law",
+      "social-movements-disobedience"
+    ],
+    "tw-ast-civics-113-q13": [
+      "government-systems-elections",
+      "social-movements-disobedience"
+    ],
+    "tw-ast-civics-113-q14": [
+      "macro-labor-monetary-trade"
+    ],
+    "tw-ast-civics-113-q15": [
+      "micro-supply-demand-externality"
+    ],
+    "tw-ast-civics-113-q16": [
+      "criminal-procedure-juvenile"
+    ],
+    "tw-ast-civics-113-q17": [
+      "social-stratification-mobility"
+    ],
+    "tw-ast-civics-113-q18": [
+      "social-movements-disobedience"
+    ],
+    "tw-ast-civics-113-q19": [
+      "administrative-law-remedy"
+    ],
+    "tw-ast-civics-113-q20": [
+      "constitution-human-rights",
+      "multiculturalism-identity"
+    ],
+    "tw-ast-civics-113-q21": [
+      "constitution-human-rights"
+    ],
+    "tw-ast-civics-113-q22": [
+      "administrative-law-remedy"
+    ],
+    "tw-ast-civics-113-q23": [
+      "micro-supply-demand-externality"
+    ],
+    "tw-ast-civics-113-q24": [
+      "central-local-china-intl"
+    ],
+    "tw-ast-civics-113-q25": [
+      "central-local-china-intl"
+    ],
+    "tw-ast-civics-113-q26": [
+      "macro-labor-monetary-trade",
+      "micro-supply-demand-externality"
+    ],
+    "tw-ast-civics-113-q27": [
+      "administrative-law-remedy"
+    ],
+    "tw-ast-civics-113-q28": [
+      "macro-labor-monetary-trade"
+    ],
+    "tw-ast-civics-113-q29": [
+      "deliberative-democracy-governance",
+      "constitution-human-rights"
+    ],
+    "tw-ast-civics-113-q30": [
+      "gender-reproductive-labor",
+      "social-stratification-mobility"
+    ],
+    "tw-ast-civics-113-q31": [
+      "deliberative-democracy-governance",
+      "government-systems-elections"
+    ],
+    "tw-ast-civics-113-q32": [
+      "criminal-procedure-juvenile"
+    ],
+    "tw-ast-civics-113-q33": [
+      "micro-supply-demand-externality",
+      "macro-labor-monetary-trade"
+    ],
+    "tw-ast-civics-113-q34": [
+      "multiculturalism-identity",
+      "criminal-procedure-juvenile"
+    ],
+    "tw-ast-civics-113-q35": [
+      "deliberative-democracy-governance"
+    ],
+    "tw-ast-civics-113-q36": [
+      "micro-supply-demand-externality"
+    ],
+    "tw-ast-civics-113-q37": [
+      "privacy-ip-digital-law",
+      "civil-labor-consumer-law"
+    ],
+    "tw-ast-civics-113-q38": [
+      "micro-supply-demand-externality"
+    ],
+    "tw-ast-civics-113-q39": [
+      "social-security-welfare"
+    ],
+    "tw-ast-civics-113-q40": [
+      "macro-labor-monetary-trade"
+    ],
+    "tw-ast-civics-113-q41": [
+      "macro-labor-monetary-trade"
+    ],
+    "tw-ast-civics-113-q42": [
+      "central-local-china-intl"
+    ],
+    "tw-ast-civics-113-q43": [
+      "central-local-china-intl"
+    ],
+    "tw-ast-civics-114-q01": [
+      "central-local-china-intl"
+    ],
+    "tw-ast-civics-114-q02": [
+      "central-local-china-intl"
+    ],
+    "tw-ast-civics-114-q03": [
+      "gender-reproductive-labor",
+      "social-stratification-mobility"
+    ],
+    "tw-ast-civics-114-q04": [
+      "social-security-welfare",
+      "deliberative-democracy-governance"
+    ],
+    "tw-ast-civics-114-q05": [
+      "civil-labor-consumer-law"
+    ],
+    "tw-ast-civics-114-q06": [
+      "criminal-procedure-juvenile"
+    ],
+    "tw-ast-civics-114-q07": [
+      "macro-labor-monetary-trade"
+    ],
+    "tw-ast-civics-114-q08": [
+      "macro-labor-monetary-trade"
+    ],
+    "tw-ast-civics-114-q09": [
+      "criminal-procedure-juvenile",
+      "privacy-ip-digital-law"
+    ],
+    "tw-ast-civics-114-q10": [
+      "criminal-procedure-juvenile"
+    ],
+    "tw-ast-civics-114-q11": [
+      "micro-supply-demand-externality"
+    ],
+    "tw-ast-civics-114-q12": [
+      "macro-labor-monetary-trade"
+    ],
+    "tw-ast-civics-114-q13": [
+      "multiculturalism-identity",
+      "constitution-human-rights"
+    ],
+    "tw-ast-civics-114-q14": [
+      "constitution-human-rights",
+      "multiculturalism-identity"
+    ],
+    "tw-ast-civics-114-q15": [
+      "deliberative-democracy-governance"
+    ],
+    "tw-ast-civics-114-q16": [
+      "deliberative-democracy-governance",
+      "social-stratification-mobility"
+    ],
+    "tw-ast-civics-114-q17": [
+      "micro-supply-demand-externality"
+    ],
+    "tw-ast-civics-114-q18": [
+      "constitution-human-rights"
+    ],
+    "tw-ast-civics-114-q19": [
+      "gender-reproductive-labor"
+    ],
+    "tw-ast-civics-114-q20": [
+      "micro-supply-demand-externality"
+    ],
+    "tw-ast-civics-114-q21": [
+      "media-public-opinion"
+    ],
+    "tw-ast-civics-114-q22": [
+      "government-systems-elections"
+    ],
+    "tw-ast-civics-114-q23": [
+      "civil-labor-consumer-law",
+      "constitution-human-rights"
+    ],
+    "tw-ast-civics-114-q24": [
+      "micro-supply-demand-externality"
+    ],
+    "tw-ast-civics-114-q25": [
+      "social-stratification-mobility"
+    ],
+    "tw-ast-civics-114-q26": [
+      "deliberative-democracy-governance",
+      "social-security-welfare"
+    ],
+    "tw-ast-civics-114-q27": [
+      "deliberative-democracy-governance",
+      "media-public-opinion"
+    ],
+    "tw-ast-civics-114-q28": [
+      "administrative-law-remedy"
+    ],
+    "tw-ast-civics-114-q29": [
+      "social-stratification-mobility",
+      "social-security-welfare"
+    ],
+    "tw-ast-civics-114-q30": [
+      "macro-labor-monetary-trade",
+      "micro-supply-demand-externality"
+    ],
+    "tw-ast-civics-114-q31": [
+      "civil-labor-consumer-law"
+    ],
+    "tw-ast-civics-114-q32": [
+      "micro-supply-demand-externality",
+      "macro-labor-monetary-trade"
+    ],
+    "tw-ast-civics-114-q33": [
+      "civil-labor-consumer-law",
+      "social-stratification-mobility"
+    ],
+    "tw-ast-civics-114-q34": [
+      "gender-reproductive-labor"
+    ],
+    "tw-ast-civics-114-q35": [
+      "civil-labor-consumer-law"
+    ],
+    "tw-ast-civics-114-q36": [
+      "macro-labor-monetary-trade"
+    ],
+    "tw-ast-civics-114-q37": [
+      "central-local-china-intl"
+    ],
+    "tw-ast-civics-114-q38": [
+      "central-local-china-intl"
+    ],
+    "tw-ast-civics-114-q39": [
+      "micro-supply-demand-externality"
+    ],
+    "tw-ast-civics-114-q40": [
+      "social-movements-disobedience"
+    ],
+    "tw-ast-civics-114-q41": [
+      "deliberative-democracy-governance"
+    ],
+    "tw-ast-civics-114-q42": [
+      "administrative-law-remedy"
+    ],
+    "tw-ast-civics-115-q01": [
+      "media-public-opinion"
+    ],
+    "tw-ast-civics-115-q02": [
+      "multiculturalism-identity",
+      "gender-reproductive-labor"
+    ],
+    "tw-ast-civics-115-q03": [
+      "social-stratification-mobility"
+    ],
+    "tw-ast-civics-115-q04": [
+      "constitution-human-rights",
+      "deliberative-democracy-governance"
+    ],
+    "tw-ast-civics-115-q05": [
+      "social-movements-disobedience"
+    ],
+    "tw-ast-civics-115-q06": [
+      "constitution-human-rights",
+      "administrative-law-remedy"
+    ],
+    "tw-ast-civics-115-q07": [
+      "civil-labor-consumer-law"
+    ],
+    "tw-ast-civics-115-q08": [
+      "micro-supply-demand-externality"
+    ],
+    "tw-ast-civics-115-q09": [
+      "macro-labor-monetary-trade"
+    ],
+    "tw-ast-civics-115-q10": [
+      "social-stratification-mobility",
+      "criminal-procedure-juvenile"
+    ],
+    "tw-ast-civics-115-q11": [
+      "deliberative-democracy-governance"
+    ],
+    "tw-ast-civics-115-q12": [
+      "social-movements-disobedience"
+    ],
+    "tw-ast-civics-115-q13": [
+      "criminal-procedure-juvenile"
+    ],
+    "tw-ast-civics-115-q14": [
+      "administrative-law-remedy"
+    ],
+    "tw-ast-civics-115-q15": [
+      "micro-supply-demand-externality",
+      "deliberative-democracy-governance"
+    ],
+    "tw-ast-civics-115-q16": [
+      "micro-supply-demand-externality"
+    ],
+    "tw-ast-civics-115-q17": [
+      "civil-labor-consumer-law"
+    ],
+    "tw-ast-civics-115-q18": [
+      "deliberative-democracy-governance"
+    ],
+    "tw-ast-civics-115-q19": [
+      "privacy-ip-digital-law"
+    ],
+    "tw-ast-civics-115-q20": [
+      "constitution-human-rights",
+      "privacy-ip-digital-law"
+    ],
+    "tw-ast-civics-115-q21": [
+      "administrative-law-remedy"
+    ],
+    "tw-ast-civics-115-q22": [
+      "government-systems-elections",
+      "central-local-china-intl"
+    ],
+    "tw-ast-civics-115-q23": [
+      "micro-supply-demand-externality"
+    ],
+    "tw-ast-civics-115-q24": [
+      "multiculturalism-identity",
+      "social-security-welfare"
+    ],
+    "tw-ast-civics-115-q25": [
+      "macro-labor-monetary-trade"
+    ],
+    "tw-ast-civics-115-q26": [
+      "social-stratification-mobility",
+      "social-security-welfare"
+    ],
+    "tw-ast-civics-115-q27": [
+      "macro-labor-monetary-trade"
+    ],
+    "tw-ast-civics-115-q28": [
+      "social-movements-disobedience",
+      "deliberative-democracy-governance"
+    ],
+    "tw-ast-civics-115-q29": [
+      "central-local-china-intl"
+    ],
+    "tw-ast-civics-115-q30": [
+      "criminal-procedure-juvenile"
+    ],
+    "tw-ast-civics-115-q31": [
+      "macro-labor-monetary-trade"
+    ],
+    "tw-ast-civics-115-q32": [
+      "privacy-ip-digital-law",
+      "civil-labor-consumer-law"
+    ],
+    "tw-ast-civics-115-q33": [
+      "privacy-ip-digital-law"
+    ],
+    "tw-ast-civics-115-q34": [
+      "micro-supply-demand-externality"
+    ],
+    "tw-ast-civics-115-q35": [
+      "social-security-welfare"
+    ],
+    "tw-ast-civics-115-q36": [
+      "multiculturalism-identity"
+    ],
+    "tw-ast-civics-115-q37": [
+      "government-systems-elections"
+    ],
+    "tw-ast-civics-115-q38": [
+      "government-systems-elections"
+    ],
+    "tw-ast-civics-115-q39": [
+      "central-local-china-intl"
+    ],
+    "tw-ast-civics-115-q40": [
+      "macro-labor-monetary-trade"
+    ],
+    "tw-ast-civics-115-q41": [
+      "central-local-china-intl"
+    ],
+    "tw-ast-civics-115-q42": [
+      "macro-labor-monetary-trade",
+      "micro-supply-demand-externality"
+    ]
+  },
+  "schemaVersion": 1,
+  "questionCount": 214,
+  "conceptCount": 16,
+  "subject": "civics"
+}

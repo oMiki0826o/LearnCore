@@ -1,0 +1,2588 @@
+{
+  "schemaVersion": 1,
+  "packId": "tw-ast-history",
+  "subject": "history",
+  "conceptCount": 18,
+  "questionCount": 229,
+  "concepts": [
+    {
+      "id": "tw-maritime-trade",
+      "title": "荷西鄭氏時期與早期東亞海上貿易",
+      "category": "臺灣史",
+      "topicIds": [
+        "tw-early"
+      ],
+      "summary": "十七世紀臺灣納入大航海時代東亞貿易網絡，荷蘭東印度公司與鄭氏集團競逐轉口貿易與拓墾開發。",
+      "questionCount": 8,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-history-111-q10",
+          "year": 111,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-history-111-q18",
+          "year": 111,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-history-111-q31",
+          "year": 111,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-history-111-q36",
+          "year": 111,
+          "number": "36"
+        },
+        {
+          "id": "tw-ast-history-112-q25",
+          "year": 112,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-history-112-q26",
+          "year": 112,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-history-114-q01",
+          "year": 114,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-history-115-q13",
+          "year": 115,
+          "number": "13"
+        }
+      ],
+      "packId": "tw-ast-history",
+      "subject": "history"
+    },
+    {
+      "id": "tw-qing-governance",
+      "title": "清領臺灣的治理政策、開港通商與社會整合",
+      "category": "臺灣史",
+      "topicIds": [
+        "tw-qing"
+      ],
+      "summary": "清領臺灣由消極防臺轉向積極建省，歷經渡臺禁令、水利開墾、開港通商與劉銘傳清賦改革。",
+      "questionCount": 19,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-history-111-q01",
+          "year": 111,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-history-111-q37",
+          "year": 111,
+          "number": "37"
+        },
+        {
+          "id": "tw-ast-history-112-q05",
+          "year": 112,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-history-112-q12",
+          "year": 112,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-history-112-q31",
+          "year": 112,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-history-113-q07",
+          "year": 113,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-history-113-q09",
+          "year": 113,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-history-113-q26",
+          "year": 113,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-history-113-q35",
+          "year": 113,
+          "number": "35"
+        },
+        {
+          "id": "tw-ast-history-113-q36",
+          "year": 113,
+          "number": "36"
+        },
+        {
+          "id": "tw-ast-history-113-q37",
+          "year": 113,
+          "number": "37"
+        },
+        {
+          "id": "tw-ast-history-114-q35",
+          "year": 114,
+          "number": "35"
+        },
+        {
+          "id": "tw-ast-history-114-q36",
+          "year": 114,
+          "number": "36"
+        },
+        {
+          "id": "tw-ast-history-114-q37",
+          "year": 114,
+          "number": "37"
+        },
+        {
+          "id": "tw-ast-history-115-q03",
+          "year": 115,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-history-115-q31",
+          "year": 115,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-history-115-q35",
+          "year": 115,
+          "number": "35"
+        },
+        {
+          "id": "tw-ast-history-115-q36",
+          "year": 115,
+          "number": "36"
+        },
+        {
+          "id": "tw-ast-history-115-q37",
+          "year": 115,
+          "number": "37"
+        }
+      ],
+      "packId": "tw-ast-history",
+      "subject": "history"
+    },
+    {
+      "id": "tw-jp-colonial",
+      "title": "日治時期的殖民統治、理蕃政策與戰時體制",
+      "category": "臺灣史",
+      "topicIds": [
+        "tw-jp"
+      ],
+      "summary": "日本統治臺灣五十年，從初期鎮壓調查、內地延長與社會運動，演進至戰爭動員與南進物資管制。",
+      "questionCount": 19,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-history-111-q05",
+          "year": 111,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-history-111-q25",
+          "year": 111,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-history-111-q35",
+          "year": 111,
+          "number": "35"
+        },
+        {
+          "id": "tw-ast-history-111-q37",
+          "year": 111,
+          "number": "37"
+        },
+        {
+          "id": "tw-ast-history-112-q01",
+          "year": 112,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-history-112-q09",
+          "year": 112,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-history-112-q23",
+          "year": 112,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-history-113-q01",
+          "year": 113,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-history-113-q04",
+          "year": 113,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-history-113-q25",
+          "year": 113,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-history-114-q05",
+          "year": 114,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-history-114-q07",
+          "year": 114,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-history-114-q12",
+          "year": 114,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-history-114-q21",
+          "year": 114,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-history-114-q25",
+          "year": 114,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-history-114-q26",
+          "year": 114,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-history-115-q07",
+          "year": 115,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-history-115-q29",
+          "year": 115,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-history-115-q31",
+          "year": 115,
+          "number": "31"
+        }
+      ],
+      "packId": "tw-ast-history",
+      "subject": "history"
+    },
+    {
+      "id": "tw-postwar-transition",
+      "title": "戰後臺灣威權統治、經濟政策與轉型正義",
+      "category": "臺灣史",
+      "topicIds": [
+        "tw-postwar"
+      ],
+      "summary": "戰後臺灣歷經冷戰威權體制、肥料換穀與重大建設，最終走向解嚴、開放探親與轉型正義平反。",
+      "questionCount": 9,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-history-112-q35",
+          "year": 112,
+          "number": "35"
+        },
+        {
+          "id": "tw-ast-history-112-q36",
+          "year": 112,
+          "number": "36"
+        },
+        {
+          "id": "tw-ast-history-112-q37",
+          "year": 112,
+          "number": "37"
+        },
+        {
+          "id": "tw-ast-history-113-q08",
+          "year": 113,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-history-114-q20",
+          "year": 114,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-history-114-q31",
+          "year": 114,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-history-115-q02",
+          "year": 115,
+          "number": "2"
+        },
+        {
+          "id": "tw-ast-history-115-q19",
+          "year": 115,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-history-115-q30",
+          "year": 115,
+          "number": "30"
+        }
+      ],
+      "packId": "tw-ast-history",
+      "subject": "history"
+    },
+    {
+      "id": "tw-indigenous-ethnic",
+      "title": "臺灣原住民族遷移、認同復振與族群互動",
+      "category": "臺灣史",
+      "topicIds": [
+        "tw-indigenous"
+      ],
+      "summary": "臺灣原住民族與平埔族群歷經漢化、遷徙、殖民理蕃，至戰後興起自治訴求與權利復振運動。",
+      "questionCount": 12,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-history-111-q13",
+          "year": 111,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-history-112-q23",
+          "year": 112,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-history-113-q25",
+          "year": 113,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-history-113-q26",
+          "year": 113,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-history-113-q31",
+          "year": 113,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-history-114-q01",
+          "year": 114,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-history-114-q20",
+          "year": 114,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-history-114-q25",
+          "year": 114,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-history-114-q26",
+          "year": 114,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-history-115-q17",
+          "year": 115,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-history-115-q29",
+          "year": 115,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-history-115-q37",
+          "year": 115,
+          "number": "37"
+        }
+      ],
+      "packId": "tw-ast-history",
+      "subject": "history"
+    },
+    {
+      "id": "ea-state-bureaucracy",
+      "title": "古代至明清國家治理、戶籍賦役與選才制度",
+      "category": "東亞與中國史",
+      "topicIds": [
+        "ea-state"
+      ],
+      "summary": "從成文法公開、編戶齊民、科舉取士到多民族帝國治理，展現傳統中國國家權力的運作與演變。",
+      "questionCount": 20,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-history-111-q08",
+          "year": 111,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-history-111-q16",
+          "year": 111,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-history-111-q23",
+          "year": 111,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-history-111-q32",
+          "year": 111,
+          "number": "32"
+        },
+        {
+          "id": "tw-ast-history-112-q02",
+          "year": 112,
+          "number": "2"
+        },
+        {
+          "id": "tw-ast-history-112-q20",
+          "year": 112,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-history-112-q32",
+          "year": 112,
+          "number": "32"
+        },
+        {
+          "id": "tw-ast-history-113-q02",
+          "year": 113,
+          "number": "2"
+        },
+        {
+          "id": "tw-ast-history-113-q18",
+          "year": 113,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-history-113-q27",
+          "year": 113,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-history-113-q28",
+          "year": 113,
+          "number": "28"
+        },
+        {
+          "id": "tw-ast-history-113-q32",
+          "year": 113,
+          "number": "32"
+        },
+        {
+          "id": "tw-ast-history-114-q02",
+          "year": 114,
+          "number": "2"
+        },
+        {
+          "id": "tw-ast-history-114-q04",
+          "year": 114,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-history-114-q16",
+          "year": 114,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-history-115-q08",
+          "year": 115,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-history-115-q09",
+          "year": 115,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-history-115-q27",
+          "year": 115,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-history-115-q39",
+          "year": 115,
+          "number": "39"
+        },
+        {
+          "id": "tw-ast-history-115-q40",
+          "year": 115,
+          "number": "40"
+        }
+      ],
+      "packId": "tw-ast-history",
+      "subject": "history"
+    },
+    {
+      "id": "ea-ethnic-cultural-exchange",
+      "title": "東亞族群認同、絲路海路交流與宗教傳播",
+      "category": "東亞與中國史",
+      "topicIds": [
+        "ea-culture"
+      ],
+      "summary": "華夷文化認同、族群政治分類與佛道儒文化在東亞陸海通道間的傳播、互動與在地轉化。",
+      "questionCount": 26,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-history-111-q14",
+          "year": 111,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-history-111-q19",
+          "year": 111,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-history-111-q21",
+          "year": 111,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-history-111-q38",
+          "year": 111,
+          "number": "38"
+        },
+        {
+          "id": "tw-ast-history-111-q39",
+          "year": 111,
+          "number": "39"
+        },
+        {
+          "id": "tw-ast-history-111-q40",
+          "year": 111,
+          "number": "40"
+        },
+        {
+          "id": "tw-ast-history-112-q10",
+          "year": 112,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-history-112-q15",
+          "year": 112,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-history-112-q38",
+          "year": 112,
+          "number": "38"
+        },
+        {
+          "id": "tw-ast-history-112-q39",
+          "year": 112,
+          "number": "39"
+        },
+        {
+          "id": "tw-ast-history-112-q40",
+          "year": 112,
+          "number": "40"
+        },
+        {
+          "id": "tw-ast-history-113-q05",
+          "year": 113,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-history-113-q10",
+          "year": 113,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-history-113-q38",
+          "year": 113,
+          "number": "38"
+        },
+        {
+          "id": "tw-ast-history-113-q39",
+          "year": 113,
+          "number": "39"
+        },
+        {
+          "id": "tw-ast-history-113-q40",
+          "year": 113,
+          "number": "40"
+        },
+        {
+          "id": "tw-ast-history-114-q02",
+          "year": 114,
+          "number": "2"
+        },
+        {
+          "id": "tw-ast-history-114-q04",
+          "year": 114,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-history-114-q11",
+          "year": 114,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-history-114-q13",
+          "year": 114,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-history-114-q30",
+          "year": 114,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-history-114-q32",
+          "year": 114,
+          "number": "32"
+        },
+        {
+          "id": "tw-ast-history-115-q16",
+          "year": 115,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-history-115-q27",
+          "year": 115,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-history-115-q28",
+          "year": 115,
+          "number": "28"
+        },
+        {
+          "id": "tw-ast-history-115-q38",
+          "year": 115,
+          "number": "38"
+        }
+      ],
+      "packId": "tw-ast-history",
+      "subject": "history"
+    },
+    {
+      "id": "ea-trade-economic-shift",
+      "title": "中國經濟重心南移、商品經濟與東亞貿易網絡",
+      "category": "東亞與中國史",
+      "topicIds": [
+        "ea-economy"
+      ],
+      "summary": "唐宋以降經濟重心南移、宋錢外流、明清市鎮專業分工，以及東亞朝貢與海禁下的瓷器商貿網路。",
+      "questionCount": 18,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-history-111-q29",
+          "year": 111,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-history-111-q30",
+          "year": 111,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-history-112-q02",
+          "year": 112,
+          "number": "2"
+        },
+        {
+          "id": "tw-ast-history-112-q06",
+          "year": 112,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-history-112-q16",
+          "year": 112,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-history-112-q27",
+          "year": 112,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-history-112-q28",
+          "year": 112,
+          "number": "28"
+        },
+        {
+          "id": "tw-ast-history-113-q09",
+          "year": 113,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-history-113-q24",
+          "year": 113,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-history-114-q08",
+          "year": 114,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-history-114-q10",
+          "year": 114,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-history-114-q11",
+          "year": 114,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-history-114-q17",
+          "year": 114,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-history-114-q27",
+          "year": 114,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-history-114-q28",
+          "year": 114,
+          "number": "28"
+        },
+        {
+          "id": "tw-ast-history-114-q32",
+          "year": 114,
+          "number": "32"
+        },
+        {
+          "id": "tw-ast-history-115-q16",
+          "year": 115,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-history-115-q38",
+          "year": 115,
+          "number": "38"
+        }
+      ],
+      "packId": "tw-ast-history",
+      "subject": "history"
+    },
+    {
+      "id": "ea-modern-transformation",
+      "title": "晚清自強變法、民國政治與國共關係演變",
+      "category": "東亞與中國史",
+      "topicIds": [
+        "ea-modern"
+      ],
+      "summary": "從晚清洋務反思、辛亥革命、北伐編遣、五四新文化，到抗戰前後「安內攘外」與重慶會談的歷史轉折。",
+      "questionCount": 15,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-history-112-q04",
+          "year": 112,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-history-113-q14",
+          "year": 113,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-history-113-q15",
+          "year": 113,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-history-113-q16",
+          "year": 113,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-history-113-q20",
+          "year": 113,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-history-113-q27",
+          "year": 113,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-history-114-q07",
+          "year": 114,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-history-114-q08",
+          "year": 114,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-history-114-q38",
+          "year": 114,
+          "number": "38"
+        },
+        {
+          "id": "tw-ast-history-114-q39",
+          "year": 114,
+          "number": "39"
+        },
+        {
+          "id": "tw-ast-history-114-q40",
+          "year": 114,
+          "number": "40"
+        },
+        {
+          "id": "tw-ast-history-115-q11",
+          "year": 115,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-history-115-q15",
+          "year": 115,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-history-115-q23",
+          "year": 115,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-history-115-q32",
+          "year": 115,
+          "number": "32"
+        }
+      ],
+      "packId": "tw-ast-history",
+      "subject": "history"
+    },
+    {
+      "id": "ea-prc-coldwar-asia",
+      "title": "中共建政、計畫經濟與冷戰時期東亞變局",
+      "category": "東亞與中國史",
+      "topicIds": [
+        "ea-modern"
+      ],
+      "summary": "1949 年後中共接管高教、實行票證計畫經濟、大躍進饑荒、中蘇交惡，以及冷戰下日本復興與香港金融崛起。",
+      "questionCount": 9,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-history-111-q03",
+          "year": 111,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-history-111-q14",
+          "year": 111,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-history-111-q22",
+          "year": 111,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-history-112-q11",
+          "year": 112,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-history-112-q18",
+          "year": 112,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-history-113-q16",
+          "year": 113,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-history-114-q06",
+          "year": 114,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-history-114-q38",
+          "year": 114,
+          "number": "38"
+        },
+        {
+          "id": "tw-ast-history-115-q12",
+          "year": 115,
+          "number": "12"
+        }
+      ],
+      "packId": "tw-ast-history",
+      "subject": "history"
+    },
+    {
+      "id": "world-classical-medieval",
+      "title": "古希臘羅馬、中世紀封建城市與拜占庭文化",
+      "category": "世界史",
+      "topicIds": [
+        "world-ancient"
+      ],
+      "summary": "古希臘自然哲學與城邦宗教、羅馬法治與基督教衝突、中世紀封建契約自治城市、騎士戰術衰落與拜占庭聖像之爭。",
+      "questionCount": 14,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-history-111-q06",
+          "year": 111,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-history-111-q17",
+          "year": 111,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-history-111-q20",
+          "year": 111,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-history-111-q32",
+          "year": 111,
+          "number": "32"
+        },
+        {
+          "id": "tw-ast-history-112-q07",
+          "year": 112,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-history-112-q19",
+          "year": 112,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-history-112-q33",
+          "year": 112,
+          "number": "33"
+        },
+        {
+          "id": "tw-ast-history-113-q03",
+          "year": 113,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-history-114-q09",
+          "year": 114,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-history-114-q13",
+          "year": 114,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-history-114-q23",
+          "year": 114,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-history-114-q34",
+          "year": 114,
+          "number": "34"
+        },
+        {
+          "id": "tw-ast-history-115-q21",
+          "year": 115,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-history-115-q33",
+          "year": 115,
+          "number": "33"
+        }
+      ],
+      "packId": "tw-ast-history",
+      "subject": "history"
+    },
+    {
+      "id": "world-islam-interaction",
+      "title": "伊斯蘭文明發展、知識翻譯與跨區域互動",
+      "category": "世界史",
+      "topicIds": [
+        "world-ancient"
+      ],
+      "summary": "伊斯蘭教初期繼承危機、阿拔斯與鄂圖曼實用導向翻譯運動、鄂圖曼帝國見聞與近代中東文化演變。",
+      "questionCount": 7,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-history-111-q12",
+          "year": 111,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-history-112-q17",
+          "year": 112,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-history-112-q34",
+          "year": 112,
+          "number": "34"
+        },
+        {
+          "id": "tw-ast-history-113-q05",
+          "year": 113,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-history-113-q23",
+          "year": 113,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-history-114-q14",
+          "year": 114,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-history-115-q18",
+          "year": 115,
+          "number": "18"
+        }
+      ],
+      "packId": "tw-ast-history",
+      "subject": "history"
+    },
+    {
+      "id": "world-maritime-empires",
+      "title": "大航海時代、哥倫布大交換與早期殖民帝國",
+      "category": "世界史",
+      "topicIds": [
+        "world-early-modern"
+      ],
+      "summary": "葡西荷英海外擴張、全球作物與金銀流動、奴隸貿易抵制，以及歐亞政權互動與拉丁美洲獨立訴求。",
+      "questionCount": 13,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-history-111-q02",
+          "year": 111,
+          "number": "2"
+        },
+        {
+          "id": "tw-ast-history-111-q33",
+          "year": 111,
+          "number": "33"
+        },
+        {
+          "id": "tw-ast-history-112-q03",
+          "year": 112,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-history-112-q08",
+          "year": 112,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-history-112-q13",
+          "year": 112,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-history-113-q06",
+          "year": 113,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-history-114-q03",
+          "year": 114,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-history-114-q29",
+          "year": 114,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-history-114-q41",
+          "year": 114,
+          "number": "41"
+        },
+        {
+          "id": "tw-ast-history-114-q42",
+          "year": 114,
+          "number": "42"
+        },
+        {
+          "id": "tw-ast-history-115-q20",
+          "year": 115,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-history-115-q25",
+          "year": 115,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-history-115-q26",
+          "year": 115,
+          "number": "26"
+        }
+      ],
+      "packId": "tw-ast-history",
+      "subject": "history"
+    },
+    {
+      "id": "world-renaissance-reformation",
+      "title": "文藝復興、宗教改革與科學革命",
+      "category": "世界史",
+      "topicIds": [
+        "world-early-modern"
+      ],
+      "summary": "人文主義興起與拉丁文命運、宗教改革歷史延續性與信仰監控、耶穌會反改革及十七世紀知識觀轉變。",
+      "questionCount": 16,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-history-111-q15",
+          "year": 111,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-history-111-q34",
+          "year": 111,
+          "number": "34"
+        },
+        {
+          "id": "tw-ast-history-112-q03",
+          "year": 112,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-history-112-q41",
+          "year": 112,
+          "number": "41"
+        },
+        {
+          "id": "tw-ast-history-112-q42",
+          "year": 112,
+          "number": "42"
+        },
+        {
+          "id": "tw-ast-history-112-q43",
+          "year": 112,
+          "number": "43"
+        },
+        {
+          "id": "tw-ast-history-113-q11",
+          "year": 113,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-history-113-q41",
+          "year": 113,
+          "number": "41"
+        },
+        {
+          "id": "tw-ast-history-113-q42",
+          "year": 113,
+          "number": "42"
+        },
+        {
+          "id": "tw-ast-history-113-q43",
+          "year": 113,
+          "number": "43"
+        },
+        {
+          "id": "tw-ast-history-114-q24",
+          "year": 114,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-history-114-q29",
+          "year": 114,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-history-114-q30",
+          "year": 114,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-history-115-q10",
+          "year": 115,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-history-115-q14",
+          "year": 115,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-history-115-q21",
+          "year": 115,
+          "number": "21"
+        }
+      ],
+      "packId": "tw-ast-history",
+      "subject": "history"
+    },
+    {
+      "id": "world-enlightenment-revolutions",
+      "title": "啟蒙運動、法國大革命與民族主義興起",
+      "category": "世界史",
+      "topicIds": [
+        "world-modern"
+      ],
+      "summary": "市民社會公共領域、法國大革命憲政與女權演進、歷史詮釋分歧、浪漫主義與十九世紀民族主義衝擊。",
+      "questionCount": 17,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-history-111-q24",
+          "year": 111,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-history-111-q41",
+          "year": 111,
+          "number": "41"
+        },
+        {
+          "id": "tw-ast-history-111-q42",
+          "year": 111,
+          "number": "42"
+        },
+        {
+          "id": "tw-ast-history-111-q43",
+          "year": 111,
+          "number": "43"
+        },
+        {
+          "id": "tw-ast-history-112-q24",
+          "year": 112,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-history-113-q29",
+          "year": 113,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-history-113-q30",
+          "year": 113,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-history-113-q44",
+          "year": 113,
+          "number": "44"
+        },
+        {
+          "id": "tw-ast-history-113-q45",
+          "year": 113,
+          "number": "45"
+        },
+        {
+          "id": "tw-ast-history-113-q46",
+          "year": 113,
+          "number": "46"
+        },
+        {
+          "id": "tw-ast-history-114-q15",
+          "year": 114,
+          "number": "15"
+        },
+        {
+          "id": "tw-ast-history-114-q33",
+          "year": 114,
+          "number": "33"
+        },
+        {
+          "id": "tw-ast-history-115-q06",
+          "year": 115,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-history-115-q22",
+          "year": 115,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-history-115-q25",
+          "year": 115,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-history-115-q26",
+          "year": 115,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-history-115-q34",
+          "year": 115,
+          "number": "34"
+        }
+      ],
+      "packId": "tw-ast-history",
+      "subject": "history"
+    },
+    {
+      "id": "world-industrial-society",
+      "title": "工業革命、運輸革新與近代社會生活變遷",
+      "category": "世界史",
+      "topicIds": [
+        "world-modern"
+      ],
+      "summary": "工業革命引發產業結構重組、鐵路運輸與能源轉型，並深刻改變女性勞動、飲食禮儀、藝術與消費社會。",
+      "questionCount": 16,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-history-111-q07",
+          "year": 111,
+          "number": "7"
+        },
+        {
+          "id": "tw-ast-history-111-q09",
+          "year": 111,
+          "number": "9"
+        },
+        {
+          "id": "tw-ast-history-111-q11",
+          "year": 111,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-history-112-q14",
+          "year": 112,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-history-112-q22",
+          "year": 112,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-history-113-q13",
+          "year": 113,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-history-113-q17",
+          "year": 113,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-history-113-q19",
+          "year": 113,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-history-113-q34",
+          "year": 113,
+          "number": "34"
+        },
+        {
+          "id": "tw-ast-history-115-q04",
+          "year": 115,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-history-115-q11",
+          "year": 115,
+          "number": "11"
+        },
+        {
+          "id": "tw-ast-history-115-q22",
+          "year": 115,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-history-115-q24",
+          "year": 115,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-history-115-q41",
+          "year": 115,
+          "number": "41"
+        },
+        {
+          "id": "tw-ast-history-115-q42",
+          "year": 115,
+          "number": "42"
+        },
+        {
+          "id": "tw-ast-history-115-q43",
+          "year": 115,
+          "number": "43"
+        }
+      ],
+      "packId": "tw-ast-history",
+      "subject": "history"
+    },
+    {
+      "id": "world-wars-coldwar",
+      "title": "兩次世界大戰、戰後秩序與美蘇冷戰危機",
+      "category": "世界史",
+      "topicIds": [
+        "world-contemporary"
+      ],
+      "summary": "一戰新武器與凡爾賽和約怨恨、二戰同盟動員與種族歧視、冷戰北約與古巴危機，以及非殖民化與種族抗爭。",
+      "questionCount": 35,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-history-111-q22",
+          "year": 111,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-history-111-q26",
+          "year": 111,
+          "number": "26"
+        },
+        {
+          "id": "tw-ast-history-111-q27",
+          "year": 111,
+          "number": "27"
+        },
+        {
+          "id": "tw-ast-history-111-q28",
+          "year": 111,
+          "number": "28"
+        },
+        {
+          "id": "tw-ast-history-111-q44",
+          "year": 111,
+          "number": "44"
+        },
+        {
+          "id": "tw-ast-history-111-q45",
+          "year": 111,
+          "number": "45"
+        },
+        {
+          "id": "tw-ast-history-111-q46",
+          "year": 111,
+          "number": "46"
+        },
+        {
+          "id": "tw-ast-history-112-q01",
+          "year": 112,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-history-112-q14",
+          "year": 112,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-history-112-q21",
+          "year": 112,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-history-112-q29",
+          "year": 112,
+          "number": "29"
+        },
+        {
+          "id": "tw-ast-history-112-q30",
+          "year": 112,
+          "number": "30"
+        },
+        {
+          "id": "tw-ast-history-112-q44",
+          "year": 112,
+          "number": "44"
+        },
+        {
+          "id": "tw-ast-history-112-q45",
+          "year": 112,
+          "number": "45"
+        },
+        {
+          "id": "tw-ast-history-112-q46",
+          "year": 112,
+          "number": "46"
+        },
+        {
+          "id": "tw-ast-history-113-q13",
+          "year": 113,
+          "number": "13"
+        },
+        {
+          "id": "tw-ast-history-113-q17",
+          "year": 113,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-history-113-q20",
+          "year": 113,
+          "number": "20"
+        },
+        {
+          "id": "tw-ast-history-113-q22",
+          "year": 113,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-history-113-q33",
+          "year": 113,
+          "number": "33"
+        },
+        {
+          "id": "tw-ast-history-114-q19",
+          "year": 114,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-history-114-q22",
+          "year": 114,
+          "number": "22"
+        },
+        {
+          "id": "tw-ast-history-114-q23",
+          "year": 114,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-history-114-q43",
+          "year": 114,
+          "number": "43"
+        },
+        {
+          "id": "tw-ast-history-114-q44",
+          "year": 114,
+          "number": "44"
+        },
+        {
+          "id": "tw-ast-history-114-q45",
+          "year": 114,
+          "number": "45"
+        },
+        {
+          "id": "tw-ast-history-115-q04",
+          "year": 115,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-history-115-q05",
+          "year": 115,
+          "number": "5"
+        },
+        {
+          "id": "tw-ast-history-115-q12",
+          "year": 115,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-history-115-q18",
+          "year": 115,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-history-115-q19",
+          "year": 115,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-history-115-q24",
+          "year": 115,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-history-115-q44",
+          "year": 115,
+          "number": "44"
+        },
+        {
+          "id": "tw-ast-history-115-q45",
+          "year": 115,
+          "number": "45"
+        },
+        {
+          "id": "tw-ast-history-115-q46",
+          "year": 115,
+          "number": "46"
+        }
+      ],
+      "packId": "tw-ast-history",
+      "subject": "history"
+    },
+    {
+      "id": "historiography-and-themes",
+      "title": "史料證據判讀、史學轉向與性別環境科技專題",
+      "category": "歷史探究與專題",
+      "topicIds": [
+        "inquiry-method",
+        "inquiry-themes"
+      ],
+      "summary": "史學研究重視註腳查證、史料考辨與由上而下至底層的史學轉向，並涵蓋性別、生態與醫療專題。",
+      "questionCount": 38,
+      "relatedQuestions": [
+        {
+          "id": "tw-ast-history-111-q04",
+          "year": 111,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-history-111-q06",
+          "year": 111,
+          "number": "6"
+        },
+        {
+          "id": "tw-ast-history-111-q08",
+          "year": 111,
+          "number": "8"
+        },
+        {
+          "id": "tw-ast-history-111-q19",
+          "year": 111,
+          "number": "19"
+        },
+        {
+          "id": "tw-ast-history-111-q21",
+          "year": 111,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-history-111-q25",
+          "year": 111,
+          "number": "25"
+        },
+        {
+          "id": "tw-ast-history-111-q31",
+          "year": 111,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-history-111-q34",
+          "year": 111,
+          "number": "34"
+        },
+        {
+          "id": "tw-ast-history-111-q35",
+          "year": 111,
+          "number": "35"
+        },
+        {
+          "id": "tw-ast-history-112-q16",
+          "year": 112,
+          "number": "16"
+        },
+        {
+          "id": "tw-ast-history-113-q04",
+          "year": 113,
+          "number": "4"
+        },
+        {
+          "id": "tw-ast-history-113-q10",
+          "year": 113,
+          "number": "10"
+        },
+        {
+          "id": "tw-ast-history-113-q12",
+          "year": 113,
+          "number": "12"
+        },
+        {
+          "id": "tw-ast-history-113-q14",
+          "year": 113,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-history-113-q21",
+          "year": 113,
+          "number": "21"
+        },
+        {
+          "id": "tw-ast-history-113-q23",
+          "year": 113,
+          "number": "23"
+        },
+        {
+          "id": "tw-ast-history-113-q31",
+          "year": 113,
+          "number": "31"
+        },
+        {
+          "id": "tw-ast-history-113-q32",
+          "year": 113,
+          "number": "32"
+        },
+        {
+          "id": "tw-ast-history-113-q34",
+          "year": 113,
+          "number": "34"
+        },
+        {
+          "id": "tw-ast-history-113-q38",
+          "year": 113,
+          "number": "38"
+        },
+        {
+          "id": "tw-ast-history-113-q40",
+          "year": 113,
+          "number": "40"
+        },
+        {
+          "id": "tw-ast-history-113-q41",
+          "year": 113,
+          "number": "41"
+        },
+        {
+          "id": "tw-ast-history-113-q42",
+          "year": 113,
+          "number": "42"
+        },
+        {
+          "id": "tw-ast-history-113-q43",
+          "year": 113,
+          "number": "43"
+        },
+        {
+          "id": "tw-ast-history-113-q46",
+          "year": 113,
+          "number": "46"
+        },
+        {
+          "id": "tw-ast-history-114-q03",
+          "year": 114,
+          "number": "3"
+        },
+        {
+          "id": "tw-ast-history-114-q14",
+          "year": 114,
+          "number": "14"
+        },
+        {
+          "id": "tw-ast-history-114-q17",
+          "year": 114,
+          "number": "17"
+        },
+        {
+          "id": "tw-ast-history-114-q18",
+          "year": 114,
+          "number": "18"
+        },
+        {
+          "id": "tw-ast-history-114-q24",
+          "year": 114,
+          "number": "24"
+        },
+        {
+          "id": "tw-ast-history-114-q33",
+          "year": 114,
+          "number": "33"
+        },
+        {
+          "id": "tw-ast-history-115-q01",
+          "year": 115,
+          "number": "1"
+        },
+        {
+          "id": "tw-ast-history-115-q28",
+          "year": 115,
+          "number": "28"
+        },
+        {
+          "id": "tw-ast-history-115-q32",
+          "year": 115,
+          "number": "32"
+        },
+        {
+          "id": "tw-ast-history-115-q34",
+          "year": 115,
+          "number": "34"
+        },
+        {
+          "id": "tw-ast-history-115-q41",
+          "year": 115,
+          "number": "41"
+        },
+        {
+          "id": "tw-ast-history-115-q42",
+          "year": 115,
+          "number": "42"
+        },
+        {
+          "id": "tw-ast-history-115-q43",
+          "year": 115,
+          "number": "43"
+        }
+      ],
+      "packId": "tw-ast-history",
+      "subject": "history"
+    }
+  ],
+  "questionToConcepts": {
+    "tw-ast-history-111-q01": [
+      "tw-qing-governance"
+    ],
+    "tw-ast-history-111-q02": [
+      "world-maritime-empires"
+    ],
+    "tw-ast-history-111-q03": [
+      "ea-prc-coldwar-asia"
+    ],
+    "tw-ast-history-111-q04": [
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-111-q05": [
+      "tw-jp-colonial"
+    ],
+    "tw-ast-history-111-q06": [
+      "world-classical-medieval",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-111-q07": [
+      "world-industrial-society"
+    ],
+    "tw-ast-history-111-q08": [
+      "ea-state-bureaucracy",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-111-q09": [
+      "world-industrial-society"
+    ],
+    "tw-ast-history-111-q10": [
+      "tw-maritime-trade"
+    ],
+    "tw-ast-history-111-q11": [
+      "world-industrial-society"
+    ],
+    "tw-ast-history-111-q12": [
+      "world-islam-interaction"
+    ],
+    "tw-ast-history-111-q13": [
+      "tw-indigenous-ethnic"
+    ],
+    "tw-ast-history-111-q14": [
+      "ea-prc-coldwar-asia",
+      "ea-ethnic-cultural-exchange"
+    ],
+    "tw-ast-history-111-q15": [
+      "world-renaissance-reformation"
+    ],
+    "tw-ast-history-111-q16": [
+      "ea-state-bureaucracy"
+    ],
+    "tw-ast-history-111-q17": [
+      "world-classical-medieval"
+    ],
+    "tw-ast-history-111-q18": [
+      "tw-maritime-trade"
+    ],
+    "tw-ast-history-111-q19": [
+      "historiography-and-themes",
+      "ea-ethnic-cultural-exchange"
+    ],
+    "tw-ast-history-111-q20": [
+      "world-classical-medieval"
+    ],
+    "tw-ast-history-111-q21": [
+      "ea-ethnic-cultural-exchange",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-111-q22": [
+      "ea-prc-coldwar-asia",
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-111-q23": [
+      "ea-state-bureaucracy"
+    ],
+    "tw-ast-history-111-q24": [
+      "world-enlightenment-revolutions"
+    ],
+    "tw-ast-history-111-q25": [
+      "tw-jp-colonial",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-111-q26": [
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-111-q27": [
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-111-q28": [
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-111-q29": [
+      "ea-trade-economic-shift"
+    ],
+    "tw-ast-history-111-q30": [
+      "ea-trade-economic-shift"
+    ],
+    "tw-ast-history-111-q31": [
+      "tw-maritime-trade",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-111-q32": [
+      "ea-state-bureaucracy",
+      "world-classical-medieval"
+    ],
+    "tw-ast-history-111-q33": [
+      "world-maritime-empires"
+    ],
+    "tw-ast-history-111-q34": [
+      "world-renaissance-reformation",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-111-q35": [
+      "tw-jp-colonial",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-111-q36": [
+      "tw-maritime-trade"
+    ],
+    "tw-ast-history-111-q37": [
+      "tw-qing-governance",
+      "tw-jp-colonial"
+    ],
+    "tw-ast-history-111-q38": [
+      "ea-ethnic-cultural-exchange"
+    ],
+    "tw-ast-history-111-q39": [
+      "ea-ethnic-cultural-exchange"
+    ],
+    "tw-ast-history-111-q40": [
+      "ea-ethnic-cultural-exchange"
+    ],
+    "tw-ast-history-111-q41": [
+      "world-enlightenment-revolutions"
+    ],
+    "tw-ast-history-111-q42": [
+      "world-enlightenment-revolutions"
+    ],
+    "tw-ast-history-111-q43": [
+      "world-enlightenment-revolutions"
+    ],
+    "tw-ast-history-111-q44": [
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-111-q45": [
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-111-q46": [
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-112-q01": [
+      "world-wars-coldwar",
+      "tw-jp-colonial"
+    ],
+    "tw-ast-history-112-q02": [
+      "ea-state-bureaucracy",
+      "ea-trade-economic-shift"
+    ],
+    "tw-ast-history-112-q03": [
+      "world-maritime-empires",
+      "world-renaissance-reformation"
+    ],
+    "tw-ast-history-112-q04": [
+      "ea-modern-transformation"
+    ],
+    "tw-ast-history-112-q05": [
+      "tw-qing-governance"
+    ],
+    "tw-ast-history-112-q06": [
+      "ea-trade-economic-shift"
+    ],
+    "tw-ast-history-112-q07": [
+      "world-classical-medieval"
+    ],
+    "tw-ast-history-112-q08": [
+      "world-maritime-empires"
+    ],
+    "tw-ast-history-112-q09": [
+      "tw-jp-colonial"
+    ],
+    "tw-ast-history-112-q10": [
+      "ea-ethnic-cultural-exchange"
+    ],
+    "tw-ast-history-112-q11": [
+      "ea-prc-coldwar-asia"
+    ],
+    "tw-ast-history-112-q12": [
+      "tw-qing-governance"
+    ],
+    "tw-ast-history-112-q13": [
+      "world-maritime-empires"
+    ],
+    "tw-ast-history-112-q14": [
+      "world-industrial-society",
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-112-q15": [
+      "ea-ethnic-cultural-exchange"
+    ],
+    "tw-ast-history-112-q16": [
+      "ea-trade-economic-shift",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-112-q17": [
+      "world-islam-interaction"
+    ],
+    "tw-ast-history-112-q18": [
+      "ea-prc-coldwar-asia"
+    ],
+    "tw-ast-history-112-q19": [
+      "world-classical-medieval"
+    ],
+    "tw-ast-history-112-q20": [
+      "ea-state-bureaucracy"
+    ],
+    "tw-ast-history-112-q21": [
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-112-q22": [
+      "world-industrial-society"
+    ],
+    "tw-ast-history-112-q23": [
+      "tw-jp-colonial",
+      "tw-indigenous-ethnic"
+    ],
+    "tw-ast-history-112-q24": [
+      "world-enlightenment-revolutions"
+    ],
+    "tw-ast-history-112-q25": [
+      "tw-maritime-trade"
+    ],
+    "tw-ast-history-112-q26": [
+      "tw-maritime-trade"
+    ],
+    "tw-ast-history-112-q27": [
+      "ea-trade-economic-shift"
+    ],
+    "tw-ast-history-112-q28": [
+      "ea-trade-economic-shift"
+    ],
+    "tw-ast-history-112-q29": [
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-112-q30": [
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-112-q31": [
+      "tw-qing-governance"
+    ],
+    "tw-ast-history-112-q32": [
+      "ea-state-bureaucracy"
+    ],
+    "tw-ast-history-112-q33": [
+      "world-classical-medieval"
+    ],
+    "tw-ast-history-112-q34": [
+      "world-islam-interaction"
+    ],
+    "tw-ast-history-112-q35": [
+      "tw-postwar-transition"
+    ],
+    "tw-ast-history-112-q36": [
+      "tw-postwar-transition"
+    ],
+    "tw-ast-history-112-q37": [
+      "tw-postwar-transition"
+    ],
+    "tw-ast-history-112-q38": [
+      "ea-ethnic-cultural-exchange"
+    ],
+    "tw-ast-history-112-q39": [
+      "ea-ethnic-cultural-exchange"
+    ],
+    "tw-ast-history-112-q40": [
+      "ea-ethnic-cultural-exchange"
+    ],
+    "tw-ast-history-112-q41": [
+      "world-renaissance-reformation"
+    ],
+    "tw-ast-history-112-q42": [
+      "world-renaissance-reformation"
+    ],
+    "tw-ast-history-112-q43": [
+      "world-renaissance-reformation"
+    ],
+    "tw-ast-history-112-q44": [
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-112-q45": [
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-112-q46": [
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-113-q01": [
+      "tw-jp-colonial"
+    ],
+    "tw-ast-history-113-q02": [
+      "ea-state-bureaucracy"
+    ],
+    "tw-ast-history-113-q03": [
+      "world-classical-medieval"
+    ],
+    "tw-ast-history-113-q04": [
+      "tw-jp-colonial",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-113-q05": [
+      "ea-ethnic-cultural-exchange",
+      "world-islam-interaction"
+    ],
+    "tw-ast-history-113-q06": [
+      "world-maritime-empires"
+    ],
+    "tw-ast-history-113-q07": [
+      "tw-qing-governance"
+    ],
+    "tw-ast-history-113-q08": [
+      "tw-postwar-transition"
+    ],
+    "tw-ast-history-113-q09": [
+      "tw-qing-governance",
+      "ea-trade-economic-shift"
+    ],
+    "tw-ast-history-113-q10": [
+      "ea-ethnic-cultural-exchange",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-113-q11": [
+      "world-renaissance-reformation"
+    ],
+    "tw-ast-history-113-q12": [
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-113-q13": [
+      "world-industrial-society",
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-113-q14": [
+      "ea-modern-transformation",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-113-q15": [
+      "ea-modern-transformation"
+    ],
+    "tw-ast-history-113-q16": [
+      "ea-modern-transformation",
+      "ea-prc-coldwar-asia"
+    ],
+    "tw-ast-history-113-q17": [
+      "world-industrial-society",
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-113-q18": [
+      "ea-state-bureaucracy"
+    ],
+    "tw-ast-history-113-q19": [
+      "world-industrial-society"
+    ],
+    "tw-ast-history-113-q20": [
+      "ea-modern-transformation",
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-113-q21": [
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-113-q22": [
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-113-q23": [
+      "world-islam-interaction",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-113-q24": [
+      "ea-trade-economic-shift"
+    ],
+    "tw-ast-history-113-q25": [
+      "tw-jp-colonial",
+      "tw-indigenous-ethnic"
+    ],
+    "tw-ast-history-113-q26": [
+      "tw-indigenous-ethnic",
+      "tw-qing-governance"
+    ],
+    "tw-ast-history-113-q27": [
+      "ea-state-bureaucracy",
+      "ea-modern-transformation"
+    ],
+    "tw-ast-history-113-q28": [
+      "ea-state-bureaucracy"
+    ],
+    "tw-ast-history-113-q29": [
+      "world-enlightenment-revolutions"
+    ],
+    "tw-ast-history-113-q30": [
+      "world-enlightenment-revolutions"
+    ],
+    "tw-ast-history-113-q31": [
+      "tw-indigenous-ethnic",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-113-q32": [
+      "ea-state-bureaucracy",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-113-q33": [
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-113-q34": [
+      "world-industrial-society",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-113-q35": [
+      "tw-qing-governance"
+    ],
+    "tw-ast-history-113-q36": [
+      "tw-qing-governance"
+    ],
+    "tw-ast-history-113-q37": [
+      "tw-qing-governance"
+    ],
+    "tw-ast-history-113-q38": [
+      "ea-ethnic-cultural-exchange",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-113-q39": [
+      "ea-ethnic-cultural-exchange"
+    ],
+    "tw-ast-history-113-q40": [
+      "ea-ethnic-cultural-exchange",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-113-q41": [
+      "world-renaissance-reformation",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-113-q42": [
+      "world-renaissance-reformation",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-113-q43": [
+      "world-renaissance-reformation",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-113-q44": [
+      "world-enlightenment-revolutions"
+    ],
+    "tw-ast-history-113-q45": [
+      "world-enlightenment-revolutions"
+    ],
+    "tw-ast-history-113-q46": [
+      "world-enlightenment-revolutions",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-114-q01": [
+      "tw-maritime-trade",
+      "tw-indigenous-ethnic"
+    ],
+    "tw-ast-history-114-q02": [
+      "ea-ethnic-cultural-exchange",
+      "ea-state-bureaucracy"
+    ],
+    "tw-ast-history-114-q03": [
+      "world-maritime-empires",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-114-q04": [
+      "ea-state-bureaucracy",
+      "ea-ethnic-cultural-exchange"
+    ],
+    "tw-ast-history-114-q05": [
+      "tw-jp-colonial"
+    ],
+    "tw-ast-history-114-q06": [
+      "ea-prc-coldwar-asia"
+    ],
+    "tw-ast-history-114-q07": [
+      "ea-modern-transformation",
+      "tw-jp-colonial"
+    ],
+    "tw-ast-history-114-q08": [
+      "ea-modern-transformation",
+      "ea-trade-economic-shift"
+    ],
+    "tw-ast-history-114-q09": [
+      "world-classical-medieval"
+    ],
+    "tw-ast-history-114-q10": [
+      "ea-trade-economic-shift"
+    ],
+    "tw-ast-history-114-q11": [
+      "ea-ethnic-cultural-exchange",
+      "ea-trade-economic-shift"
+    ],
+    "tw-ast-history-114-q12": [
+      "tw-jp-colonial"
+    ],
+    "tw-ast-history-114-q13": [
+      "world-classical-medieval",
+      "ea-ethnic-cultural-exchange"
+    ],
+    "tw-ast-history-114-q14": [
+      "world-islam-interaction",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-114-q15": [
+      "world-enlightenment-revolutions"
+    ],
+    "tw-ast-history-114-q16": [
+      "ea-state-bureaucracy"
+    ],
+    "tw-ast-history-114-q17": [
+      "ea-trade-economic-shift",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-114-q18": [
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-114-q19": [
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-114-q20": [
+      "tw-indigenous-ethnic",
+      "tw-postwar-transition"
+    ],
+    "tw-ast-history-114-q21": [
+      "tw-jp-colonial"
+    ],
+    "tw-ast-history-114-q22": [
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-114-q23": [
+      "world-classical-medieval",
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-114-q24": [
+      "world-renaissance-reformation",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-114-q25": [
+      "tw-jp-colonial",
+      "tw-indigenous-ethnic"
+    ],
+    "tw-ast-history-114-q26": [
+      "tw-jp-colonial",
+      "tw-indigenous-ethnic"
+    ],
+    "tw-ast-history-114-q27": [
+      "ea-trade-economic-shift"
+    ],
+    "tw-ast-history-114-q28": [
+      "ea-trade-economic-shift"
+    ],
+    "tw-ast-history-114-q29": [
+      "world-renaissance-reformation",
+      "world-maritime-empires"
+    ],
+    "tw-ast-history-114-q30": [
+      "world-renaissance-reformation",
+      "ea-ethnic-cultural-exchange"
+    ],
+    "tw-ast-history-114-q31": [
+      "tw-postwar-transition"
+    ],
+    "tw-ast-history-114-q32": [
+      "ea-ethnic-cultural-exchange",
+      "ea-trade-economic-shift"
+    ],
+    "tw-ast-history-114-q33": [
+      "world-enlightenment-revolutions",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-114-q34": [
+      "world-classical-medieval"
+    ],
+    "tw-ast-history-114-q35": [
+      "tw-qing-governance"
+    ],
+    "tw-ast-history-114-q36": [
+      "tw-qing-governance"
+    ],
+    "tw-ast-history-114-q37": [
+      "tw-qing-governance"
+    ],
+    "tw-ast-history-114-q38": [
+      "ea-modern-transformation",
+      "ea-prc-coldwar-asia"
+    ],
+    "tw-ast-history-114-q39": [
+      "ea-modern-transformation"
+    ],
+    "tw-ast-history-114-q40": [
+      "ea-modern-transformation"
+    ],
+    "tw-ast-history-114-q41": [
+      "world-maritime-empires"
+    ],
+    "tw-ast-history-114-q42": [
+      "world-maritime-empires"
+    ],
+    "tw-ast-history-114-q43": [
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-114-q44": [
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-114-q45": [
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-115-q01": [
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-115-q02": [
+      "tw-postwar-transition"
+    ],
+    "tw-ast-history-115-q03": [
+      "tw-qing-governance"
+    ],
+    "tw-ast-history-115-q04": [
+      "world-industrial-society",
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-115-q05": [
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-115-q06": [
+      "world-enlightenment-revolutions"
+    ],
+    "tw-ast-history-115-q07": [
+      "tw-jp-colonial"
+    ],
+    "tw-ast-history-115-q08": [
+      "ea-state-bureaucracy"
+    ],
+    "tw-ast-history-115-q09": [
+      "ea-state-bureaucracy"
+    ],
+    "tw-ast-history-115-q10": [
+      "world-renaissance-reformation"
+    ],
+    "tw-ast-history-115-q11": [
+      "ea-modern-transformation",
+      "world-industrial-society"
+    ],
+    "tw-ast-history-115-q12": [
+      "ea-prc-coldwar-asia",
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-115-q13": [
+      "tw-maritime-trade"
+    ],
+    "tw-ast-history-115-q14": [
+      "world-renaissance-reformation"
+    ],
+    "tw-ast-history-115-q15": [
+      "ea-modern-transformation"
+    ],
+    "tw-ast-history-115-q16": [
+      "ea-trade-economic-shift",
+      "ea-ethnic-cultural-exchange"
+    ],
+    "tw-ast-history-115-q17": [
+      "tw-indigenous-ethnic"
+    ],
+    "tw-ast-history-115-q18": [
+      "world-wars-coldwar",
+      "world-islam-interaction"
+    ],
+    "tw-ast-history-115-q19": [
+      "tw-postwar-transition",
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-115-q20": [
+      "world-maritime-empires"
+    ],
+    "tw-ast-history-115-q21": [
+      "world-classical-medieval",
+      "world-renaissance-reformation"
+    ],
+    "tw-ast-history-115-q22": [
+      "world-enlightenment-revolutions",
+      "world-industrial-society"
+    ],
+    "tw-ast-history-115-q23": [
+      "ea-modern-transformation"
+    ],
+    "tw-ast-history-115-q24": [
+      "world-industrial-society",
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-115-q25": [
+      "world-maritime-empires",
+      "world-enlightenment-revolutions"
+    ],
+    "tw-ast-history-115-q26": [
+      "world-maritime-empires",
+      "world-enlightenment-revolutions"
+    ],
+    "tw-ast-history-115-q27": [
+      "ea-ethnic-cultural-exchange",
+      "ea-state-bureaucracy"
+    ],
+    "tw-ast-history-115-q28": [
+      "ea-ethnic-cultural-exchange",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-115-q29": [
+      "tw-jp-colonial",
+      "tw-indigenous-ethnic"
+    ],
+    "tw-ast-history-115-q30": [
+      "tw-postwar-transition"
+    ],
+    "tw-ast-history-115-q31": [
+      "tw-qing-governance",
+      "tw-jp-colonial"
+    ],
+    "tw-ast-history-115-q32": [
+      "ea-modern-transformation",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-115-q33": [
+      "world-classical-medieval"
+    ],
+    "tw-ast-history-115-q34": [
+      "historiography-and-themes",
+      "world-enlightenment-revolutions"
+    ],
+    "tw-ast-history-115-q35": [
+      "tw-qing-governance"
+    ],
+    "tw-ast-history-115-q36": [
+      "tw-qing-governance"
+    ],
+    "tw-ast-history-115-q37": [
+      "tw-indigenous-ethnic",
+      "tw-qing-governance"
+    ],
+    "tw-ast-history-115-q38": [
+      "ea-ethnic-cultural-exchange",
+      "ea-trade-economic-shift"
+    ],
+    "tw-ast-history-115-q39": [
+      "ea-state-bureaucracy"
+    ],
+    "tw-ast-history-115-q40": [
+      "ea-state-bureaucracy"
+    ],
+    "tw-ast-history-115-q41": [
+      "world-industrial-society",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-115-q42": [
+      "world-industrial-society",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-115-q43": [
+      "world-industrial-society",
+      "historiography-and-themes"
+    ],
+    "tw-ast-history-115-q44": [
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-115-q45": [
+      "world-wars-coldwar"
+    ],
+    "tw-ast-history-115-q46": [
+      "world-wars-coldwar"
+    ]
+  }
+}
