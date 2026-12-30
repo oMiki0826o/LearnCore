@@ -450,9 +450,24 @@ export function backupPanel(panel: HTMLElement) {
     const replacing = replace;
     open.disabled = overwriteButton.disabled = save.disabled = true;
     let started = false;
-    let recoveryRequired = false;
+    let keepDisabled = false;
     const main = document.querySelector('main');
     main?.setAttribute('inert', '');
+    // reload() starts navigation asynchronously. Never re-enable the old state.
+    const requireReload = (message: string) => {
+      keepDisabled = true;
+      const result = document.createElement('aside');
+      result.className = 'notice';
+      result.setAttribute('role', 'alert');
+      result.textContent = message;
+      const reload = document.createElement('button');
+      reload.textContent = '重新整理';
+      reload.onclick = () => location.reload();
+      result.append(reload);
+      document.body.append(result);
+      if (main) main.hidden = true;
+      reload.focus();
+    };
     const restore = async () => {
       try {
         await requireSingleTab();
@@ -479,6 +494,7 @@ export function backupPanel(panel: HTMLElement) {
           started = true;
           await overwrite(data);
           started = false;
+          requireReload('已覆蓋還原。若畫面未自動更新，請按重新整理。');
           location.reload();
           return;
         }
@@ -519,18 +535,7 @@ export function backupPanel(panel: HTMLElement) {
         const baseline = JSON.parse(localStorage.getItem('learncore:review:v1') ?? '{}');
         const count = await mergeEvents(events, baseline);
         started = false;
-        recoveryRequired = true;
-        const result = document.createElement('aside');
-        result.className = 'notice';
-        result.setAttribute('role', 'alert');
-        result.textContent = '已新增 ' + count + ' 筆作答，請重新整理以讀取最新資料。';
-        const reload = document.createElement('button');
-        reload.textContent = '重新整理';
-        reload.onclick = () => location.reload();
-        result.append(reload);
-        document.body.append(result);
-        if (main) main.hidden = true;
-        reload.focus();
+        requireReload('已新增 ' + count + ' 筆作答，請重新整理以讀取最新資料。');
       } catch (error) {
         const message =
           error instanceof DOMException && error.name === 'QuotaExceededError'
@@ -542,7 +547,7 @@ export function backupPanel(panel: HTMLElement) {
             await rollback();
             status.textContent += ' 已恢復還原前狀態。';
           } catch (recoveryError) {
-            recoveryRequired = true;
+            keepDisabled = true;
             showRecovery(recoveryError);
           }
         }
@@ -553,7 +558,7 @@ export function backupPanel(panel: HTMLElement) {
     } catch (error) {
       status.textContent = '無法取得還原鎖。' + String(error);
     } finally {
-      if (!recoveryRequired) {
+      if (!keepDisabled) {
         main?.removeAttribute('inert');
         open.disabled = overwriteButton.disabled = save.disabled = false;
       }

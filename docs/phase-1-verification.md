@@ -1,5 +1,14 @@
 # LearnCore 第一階段驗證紀錄
 
+## 2026-12-31 改答後的進度復原（基於 44142e8）
+
+- 本機建置與型別檢查通過，79 項 Node 測試通過。Chromium 的 check_interrupted_correction 先阻止場次寫入，再重開並續練，確認第 1 題改答的成績寫回場次、第 2 題仍為續練位置。另一分頁改答成功後，舊分頁重試未覆寫新成績。
+- Chromium 通過：check_concurrent_grades 先用 IndexedDB 交易擋住寫入，確認兩頁都已暫存作答後放行，檢查事件數、作答次數、場次與成績是否一致。check_partial_credit 另模擬只有部分得分題數過期的情況。
+- Chromium 通過：check_migration 與 check_interrupted_correction 模擬第一次續練仍無法寫入場次。保留舊進度並顯示警告，恢復儲存後再次續練回到第 2 題。
+- Chromium 通過：覆蓋還原後自動重載前，原頁面維持隱藏及停用。測試在 pagehide 檢查空白備份和安全快照兩次覆蓋。
+- tests/browser.py 離線完成 67 卷，評分 2,159 題、略過 401 題。tests/update-browser.py 通過缺檔與同大小損壞修復、容量不足保留舊版、手動更新、延後更新與重開離線驗證。
+- 以上未證明所有 localStorage 同步寫入都互斥。
+
 ## 2026-12-30 跨分頁場次與更新後資料（基於 2b823cf）
 
 - tests/browser.py 的 check_same_slot 讓兩個分頁續用同一場。第二頁連跳兩題後，第一頁在第 2 題按跳過會提示重載，儲存位置仍為第 4 題。另測同題雙提交、儲存失敗重試及還原中斷。

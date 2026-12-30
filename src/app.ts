@@ -5,6 +5,7 @@ import { reading } from './reading.js';
 import { recoverInterrupted, showRecovery, startBackupReminder } from './backup.js';
 import { reportPanel } from './extras.js';
 import {
+  compareEvents,
   revisionKeys,
   identity,
   progress,
@@ -447,11 +448,20 @@ function finish() {
   box.append(button(t('返回題庫'), home, 'primary big-action'));
   root.append(box);
 }
+function enterResumedPractice(needsSave: boolean) {
+  // Do not start from an unpersisted session ID or an obsolete checkpoint.
+  // Re-read storage so the next resume reconciles against the committed events.
+  if (needsSave && !sessionSave(pos, false)) {
+    selectBank(pack);
+    home();
+    return;
+  }
+  practice();
+}
 async function resumeSaved() {
   if (!sessionId) {
     sessionId = newSessionId();
-    sessionSave();
-    practice();
+    enterResumedPractice(true);
     return;
   }
   const pending = queue;
@@ -475,16 +485,20 @@ async function resumeSaved() {
       )
         throw Error('場次不符');
       const previous = byPosition.get(index);
-      if (!previous || row.at >= previous.at) byPosition.set(index, row);
+      if (!previous || compareEvents(previous, row) < 0) byPosition.set(index, row);
       last = Math.max(last, index);
     }
     // A corrected grade can reach IndexedDB before the session checkpoint.
+    let checkpointChanged = last >= pos;
+    let recoveredPartial = 0;
     for (const [i, event] of byPosition) {
-      if (i < pos) results[i] = event.ok;
+      if (i >= pos) continue;
+      if (results[i] !== event.ok) checkpointChanged = true;
+      results[i] = event.ok;
+      if (isPartial(event.credit)) recoveredPartial++;
     }
-    partialCount = [...byPosition].filter(
-      ([i, event]) => i < pos && isPartial(event.credit),
-    ).length;
+    if (partialCount !== recoveredPartial) checkpointChanged = true;
+    partialCount = recoveredPartial;
     attemptIds.set(results, new Map([...byPosition].map(([i, event]) => [i, event.id])));
     partialPositions.set(
       results,
@@ -501,9 +515,8 @@ async function resumeSaved() {
         pos++;
         if (sessionMode === 'streak' && outcome === false) return finish();
       }
-      sessionSave();
     }
-    practice();
+    enterResumedPractice(checkpointChanged);
   } catch {
     if (!status.isConnected) return;
     status.textContent = '無法核對練習紀錄，請重試或返回題庫。';

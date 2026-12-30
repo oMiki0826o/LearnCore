@@ -519,6 +519,138 @@ def check_same_slot(browser):
         assert first.evaluate("JSON.parse(localStorage.getItem('learncore:session:v3:tw-gsat-math-a')).pos")==3
     print('Two tabs retained one grade and stale skips did not rewind progress')
 
+def check_concurrent_grades(browser):
+    with browser.new_context(service_workers='block') as ctx:
+        first,second=ctx.new_page(),ctx.new_page()
+        first.goto('http://127.0.0.1:8765/')
+        year(first,115)
+        tap(first,'開始練習')
+        first.locator('.choice[data-id="2"]').click()
+        second.goto(first.url)
+        for name in ['數學','數學 A','繼續練習']:
+            tap(second,name)
+        second.locator('.choice[data-id="1"]').click()
+        # Hold the event store until both pages have journaled the same slot.
+        first.evaluate('''()=>new Promise((resolve,reject)=>{
+          const req=indexedDB.open('learncore-learning');
+          req.onerror=()=>reject(req.error);
+          req.onsuccess=()=>{
+            const db=req.result;
+            const tx=db.transaction('events','readwrite');
+            tx.oncomplete=tx.onabort=()=>db.close();
+            const deadline=performance.now()+10000;
+            function hold(){
+              tx.objectStore('events').get('gate').onsuccess=()=>{
+                resolve();
+                if(!window.releaseGrades && performance.now()<deadline) hold();
+              };
+            }
+            hold();
+          };
+        })''')
+        pending="Object.keys(localStorage).filter(k=>k.startsWith('learncore:pending:')).length"
+        try:
+            for page in [first,second]:
+                tap(page,'確認答案')
+            assert first.evaluate(pending)==2
+        finally:
+            first.evaluate('window.releaseGrades=true')
+        wait_until(first,pending+'===0')
+        assert sum(p.get_by_text('重新載入進度',exact=True).count() for p in (first,second))==1
+        assert first.evaluate('''async()=>{
+          const {historyRows,refreshProgress,progress}=await import('./src/learning.js');
+          await refreshProgress();
+          const rows=await historyRows();
+          const summary=[...progress.values()][0];
+          const session=JSON.parse(localStorage.getItem('learncore:session:v3:tw-gsat-math-a'));
+          return rows.length===1 && summary.review.attempts===1 && summary.ok===rows[0].ok &&
+            session.pos===1 && session.results[0]===rows[0].ok;
+        }''')
+    print('Overlapping same-slot writes produced one event, grade and checkpoint')
+
+def fail_next_session_write(page):
+    page.evaluate('''()=>{
+      const write=Storage.prototype.setItem;
+      Storage.prototype.setItem=function(key,value){
+        if(key.startsWith('learncore:session:v3:')){
+          Storage.prototype.setItem=write;
+          throw new DOMException('quota','QuotaExceededError');
+        }
+        return write.call(this,key,value)
+      }
+    }''')
+
+def check_interrupted_correction(browser):
+    with browser.new_context(service_workers='block') as ctx:
+        page=ctx.new_page()
+        page.goto('http://127.0.0.1:8765/')
+        year(page,115)
+        tap(page,'開始練習')
+        page.locator('.choice[data-id="1"]').click()
+        tap(page,'確認答案')
+        tap(page,'下一題 →')
+        page.get_by_text('115 學測・第 2 題').wait_for()
+        tap(page,'上一題')
+        page.locator('.choice[data-id="2"]').click()
+        # Fail only the checkpoint after the corrected event is committed.
+        page.evaluate('''()=>{
+          const write=Storage.prototype.setItem;
+          Storage.prototype.setItem=function(key,value){
+            if(key.startsWith('learncore:session:v3:')) throw new DOMException('quota','QuotaExceededError');
+            return write.call(this,key,value)
+          };
+        }''')
+        tap(page,'確認答案')
+        page.locator('#storage-warning').wait_for()
+        state="JSON.parse(localStorage.getItem('learncore:session:v3:tw-gsat-math-a'))"
+        assert page.evaluate(state)['results']==[False]
+        page.reload()
+        tap(page,'數學')
+        tap(page,'數學 A')
+        # Storage may still be full during the first recovery attempt.
+        fail_next_session_write(page)
+        tap(page,'繼續練習')
+        page.locator('#storage-warning').wait_for()
+        assert page.evaluate(state)['results']==[False]
+        assert not page.locator('.practice-screen').count()
+        tap(page,'知道了')
+        tap(page,'繼續練習')
+        page.get_by_text('115 學測・第 2 題').wait_for()
+        repaired=page.evaluate(state)
+        assert repaired['results']==[True] and repaired['pos']==1
+        # Fail the first edit, commit the peer's edit and then retry the first.
+        peer=ctx.new_page()
+        peer.goto(page.url)
+        for label in ['數學','數學 A','繼續練習','上一題']:
+            tap(peer,label)
+        tap(page,'上一題')
+        page.locator('.choice[data-id="1"]').click()
+        peer.locator('.choice[data-id="3"]').click()
+        page.evaluate('''()=>{
+          const tx=IDBDatabase.prototype.transaction;
+          IDBDatabase.prototype.transaction=function(stores,mode,...args){
+            if(this.name==='learncore-learning' && mode==='readwrite'){
+              IDBDatabase.prototype.transaction=tx;
+              throw new DOMException('quota','QuotaExceededError')
+            }
+            return tx.call(this,stores,mode,...args)
+          }
+        }''')
+        tap(page,'確認答案')
+        page.get_by_text('重試儲存',exact=True).wait_for()
+        tap(peer,'確認答案')
+        tap(peer,'下一題 →')
+        peer.get_by_text('115 學測・第 2 題').wait_for()
+        rows="async()=>await (await import('./src/learning.js')).historyRows()"
+        winner=peer.evaluate(rows)
+        assert len(winner)==1 and winner[0]['ok'] is False
+        tap(page,'重試儲存')
+        page.get_by_text('重新載入進度',exact=True).wait_for()
+        assert page.evaluate(rows)==winner
+        assert page.evaluate(state)['results']==[False]
+        assert not page.evaluate("Object.keys(localStorage).some(k=>k.startsWith('learncore:pending:'))")
+    print('Interrupted correction repaired its checkpoint and a stale retry preserved the peer grade')
+
 def check_large_bank(browser):
     with browser.new_context(service_workers='block') as context:
         page=context.new_page()
@@ -799,11 +931,20 @@ def check_partial_credit(browser):
     tap(page,'確認答案')
     page.get_by_role('heading',name='部分得分',exact=True).wait_for()
     page.get_by_text('60%',exact=True).wait_for()
+    # Partial and zero credit both store false. Only the partial count is stale.
+    key='learncore:session:v3:tw-gsat-math-a'
+    wait_until(page, 'k=>JSON.parse(localStorage.getItem(k)).partialCount===1',arg=key)
+    page.evaluate('''k=>{
+      const state=JSON.parse(localStorage.getItem(k));
+      state.partialCount=0;
+      localStorage.setItem(k,JSON.stringify(state));
+    }''',key)
     page.reload()
     tap(page,'數學')
     tap(page,'數學 A')
     tap(page,'繼續練習')
     page.get_by_text('115 學測・第 8 題').wait_for()
+    assert page.evaluate('k=>JSON.parse(localStorage.getItem(k)).partialCount',key)==1
     tap(page,'上一題')
     page.get_by_text('上次結果 · 部分得分',exact=True).wait_for()
     tap(page,'不修改，下一題')
@@ -853,6 +994,12 @@ def check_migration(browser):
         if finished:
             assert page.get_by_text('繼續練習',exact=True).count()==0
         else:
+            fail_next_session_write(page)
+            tap(page,'繼續練習')
+            page.locator('#storage-warning').wait_for()
+            assert not page.locator('.practice-screen').count()
+            assert page.evaluate("JSON.parse(localStorage.getItem('learncore:session:v3:tw-gsat-math-a'))")==legacy['learncore:session:v2']
+            tap(page,'知道了')
             tap(page,'繼續練習')
             page.get_by_text('111 學測・第 2 題').wait_for()
             back(page)
@@ -1029,6 +1176,8 @@ with sync_playwright() as p:
     check_reinstall(b)
     check_return_paths(b)
     check_same_slot(b)
+    check_concurrent_grades(b)
+    check_interrupted_correction(b)
     check_partial_credit(b)
     check_index_isolation(b)
     check_lazy_math(b)
@@ -1455,10 +1604,19 @@ with sync_playwright() as p:
         assert backup_payload(again)==payload
     print('ZIP round trip, quota rollback and recovery after repeated failure passed')
     def overwrite(backup):
+        # The old UI must remain disabled until the new document takes over.
+        restored.evaluate('''()=>{
+          sessionStorage.removeItem('restoreGuard');
+          addEventListener('pagehide',()=>{
+            const main=document.querySelector('main');
+            sessionStorage.setItem('restoreGuard',String(main.inert && main.hidden));
+          },{once:true});
+        }''')
         with restored.expect_file_chooser() as chooser:
             tap(restored,'覆蓋目前資料')
         with restored.expect_navigation():
             chooser.value.set_files(backup)
+        assert restored.evaluate("sessionStorage.getItem('restoreGuard')")=='true'
         tab(restored,'統計')
         restored.locator('#app > .tree-row').first.wait_for()
     overwrite(dict(name='empty.json',mimeType='application/json',buffer=json.dumps(envelope).encode()))
