@@ -162,11 +162,16 @@ export function information(root: HTMLElement, viewAll: () => void, expanded: bo
   return { data: group('資料管理'), backup, storage, other: group('其他'), feedback, about };
 }
 
-export function reportPanel(context?: { bank: string; version: string; question: string }) {
+export function reportPanel(context?: {
+  bank: string;
+  version: string;
+  question: string;
+  revision: number;
+}) {
   const panel = section(
     context ? '回報題目或詳解問題' : '意見回饋',
     '複製、下載或前往 GitHub 時，會自動附上網站和瀏覽器版本。' +
-      (context ? '也會附上題庫版本和題號。' : '') +
+      (context ? '也會附上題庫版本、題目識別碼和修訂版。' : '') +
       '前往 GitHub 後，由你確認是否公開送出。',
   );
   const type = document.createElement('select');
@@ -191,7 +196,10 @@ export function reportPanel(context?: { bank: string; version: string; question:
   const browser = ua.match(/Edg(?:iOS|A)?\/(\d+)/)?.[1];
   const diagnostic = [
     ...(context
-      ? ['題庫 ' + context.bank + ' · ' + context.version, '題目 ' + context.question]
+      ? [
+          '題庫 ' + context.bank + ' · ' + context.version,
+          '題目 ' + context.question + ' · 修訂版 ' + context.revision,
+        ]
       : []),
     'LearnCore ' +
       (

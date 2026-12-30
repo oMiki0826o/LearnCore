@@ -1,3 +1,4 @@
+import { examKey } from '../dist/src/catalog.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildSession, summary, topicGroups } from '../dist/src/session.js';
@@ -117,4 +118,34 @@ test('whole passages maximize the requested count without splitting oversized gr
   assert.equal(actual, 6);
   assert.deepEqual(select(4), []);
   assert.equal(actual, 0);
+});
+
+test('review keeps each selected question’s shared material while timed and full papers keep groups', () => {
+  const material = { content: '共同閱讀資料', assets: ['chart.png'] };
+  const group = [a, b].map((item) => ({
+    ...item,
+    material,
+    source: {
+      ...item.source,
+      exam: '試卷',
+      family: 'gsat',
+      examQuestionCount: 2,
+      groupId: 'reading',
+    },
+  }));
+  for (const mode of ['wrong', 'adaptive']) {
+    const selected = buildSession(
+      group,
+      { '1:1': false, '2:1': false },
+      {},
+      { ...options, mode, count: 1 },
+    );
+    assert.equal(selected.length, 1);
+    assert.deepEqual(selected[0].material, material);
+  }
+  assert.deepEqual(buildSession(group, {}, {}, { ...options, mode: 'timed', count: 1 }), []);
+  assert.deepEqual(buildSession(group, {}, {}, { ...options, mode: 'timed', count: 2 }), group);
+  const scope = { ...options.scope, complete: true, examKey: examKey(group[0].source) };
+  assert.deepEqual(buildSession(group, {}, {}, { ...options, scope, count: 1 }), []);
+  assert.deepEqual(buildSession(group, {}, {}, { ...options, scope, count: 2 }), group);
 });

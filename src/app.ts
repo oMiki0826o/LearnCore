@@ -1336,7 +1336,9 @@ function practice(newSession = false, loaded?: Question) {
     void showSolution();
     if (bundled(pack.id) && q.concepts?.length && readingController)
       result.append(knowledgePanel(pack, q, typeset, readingController.signal));
-    result.append(reportPanel({ bank: pack.id, version: pack.version, question: q.id }));
+    result.append(
+      reportPanel({ bank: pack.id, version: pack.version, question: q.id, revision: q.revision }),
+    );
     if (!keyOnly && q.solutionStatus === 'draft')
       result.append(el('p', t('解題過程尚待複核'), 'muted'));
     typeset(result);

@@ -49,6 +49,8 @@ def verify(root, report=None):
     for entry in json.loads(Path("dist/packs/registry.json").read_text()):
         file = Path("dist/packs") / entry["file"]
         pack = json.loads(file.read_text())
+        if entry["families"] == ["training"]:
+            continue
         family = pack.get("examType", "gsat")
         paper_root = root if family == "gsat" else root.parent / "ast-pdf"
         subject = file.stem.removeprefix("gsat-")

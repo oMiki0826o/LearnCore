@@ -48,11 +48,14 @@ test('deployment manifests reproduce all original questions and solutions', () =
           solution.source.kind,
           q.solutionStatus === 'reviewed'
             ? 'local-reviewed'
-            : q.response.type === 'manual'
+            : q.response.type === 'manual' || q.source.family === 'training'
               ? 'local-draft'
               : 'answer-checked',
         );
-        assert.equal(solution.answerVerified, q.response.type !== 'manual');
+        assert.equal(
+          solution.answerVerified,
+          q.response.type !== 'manual' && q.source.family !== 'training',
+        );
         if (q.response.type === 'manual') {
           assert.match(solution.solution, /^參考答案[：:]\s*\S/u, q.id);
           assert.match(q.source.rubricUrl, /^https:\/\/www\.ceec\.edu\.tw\/.+\.pdf$/i, q.id);
@@ -74,7 +77,7 @@ test('deployment manifests reproduce all original questions and solutions', () =
     assert.equal(remaining.size, 0);
     assert.equal(entry.checked, checked);
   }
-  assert.equal(count, 2560);
+  assert.equal(count, 3869);
 });
 
 test('111–115 English vocabulary prompts retain blanks and matching draft explanations', () => {
@@ -315,6 +318,20 @@ test('published solutions have structured steps and consistent answer lines', ()
     for (const q of read('packs/' + entry.file).questions) {
       const solution = q.solution;
       assert.doesNotMatch(solution, /\uFFFD|[\ue000-\uf8ff]/u, q.id);
+      if (q.source.family === 'training') {
+        assert.ok(solution.trim().length > 5, q.id);
+        assert.equal(q.solutionStatus, 'draft');
+        assert.equal(q.source.kind, 'demo');
+        const options = q.response.options;
+        assert.equal(new Set(options.map((o) => o.text.trim())).size, options.length, q.id);
+        for (const answer of q.response.answer) {
+          const option = options.find((o) => o.id === answer);
+          assert.ok(option, q.id);
+          if (q.topics[0].startsWith('essay-'))
+            assert.ok(solution.split('\n')[0].includes(option.text.replace(/。$/, '')), q.id);
+        }
+        continue;
+      }
       for (const title of ['核心觀念', '詳細解析', '常見錯誤'])
         assert.ok(solution.includes('## ' + title), q.id);
       for (const line of solution.split('\n'))
@@ -355,6 +372,12 @@ test('all knowledge links resolve in both directions and are available offline',
   for (const entry of read('packs/index.json')) {
     const { questions } = read('packs/' + entry.file);
     const path = 'packs/content/' + entry.id + '/';
+    if (entry.families.includes('training')) {
+      assert.equal(questions.length, 1309);
+      assert.equal(questions.filter((q) => q.topics[0].startsWith('essay-')).length, 1084);
+      assert.equal(entry.subjects[0].topics.filter((t) => t.parentId === 'classic').length, 15);
+      continue;
+    }
     const files = new Set(read(path + 'manifest.json').files.map((f) => f.path));
     const topics = new Map();
     for (const q of questions) {

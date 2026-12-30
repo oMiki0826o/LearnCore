@@ -99,9 +99,11 @@ export function buildSession(
   // Group records remain adjacent when randomizing; never reorder within a shared passage.
   const groups = new Map<string, Question[]>();
   for (const q of qs) {
-    const k = q.source.groupId
-      ? 'group:' + examKey(q.source) + ':' + q.source.groupId
-      : 'q:' + questionKey(q);
+    // Review individual mistakes even when the requested count is smaller than the passage.
+    const k =
+      opts.mode !== 'wrong' && q.source.groupId
+        ? 'group:' + examKey(q.source) + ':' + q.source.groupId
+        : 'q:' + questionKey(q);
     const a = groups.get(k) ?? [];
     a.push(q);
     groups.set(k, a);

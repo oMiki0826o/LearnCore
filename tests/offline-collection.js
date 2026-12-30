@@ -28,6 +28,18 @@
   const entries = await (await fetch('./packs/index.json')).json()
   for (const entry of entries) {
     const questions = expandIndex(entry)
+    if (entry.families.includes('training')) {
+      await click('練習')
+      await click('國文')
+      await click('國綜加強')
+      await click('古文十五篇')
+      await click('虯髯客傳')
+      await click('字音')
+      await click('開始練習')
+      await waitFor(() => document.querySelector('.choice'), 'offline training')
+      await click('返回題庫')
+      continue
+    }
     for (const year of new Set(questions.map((q) => q.source.year))) {
       await click('歷屆')
       await click(entry.families.includes('ast') ? '分科測驗歷屆' : '學測歷屆')

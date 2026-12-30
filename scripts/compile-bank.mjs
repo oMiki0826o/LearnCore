@@ -46,6 +46,20 @@ const directories = (root) =>
     .map((d) => d.name)
     .sort();
 export function compileBank(root) {
+  const standalone = join(root, 'pack.json');
+  if (existsSync(standalone)) {
+    const pack = parseImport(text(standalone), true);
+    if (
+      pack.questions.some(
+        (q) =>
+          q.source.kind !== 'demo' ||
+          q.source.family !== 'training' ||
+          q.solutionStatus !== 'draft',
+      )
+    )
+      throw Error('專項題庫必須標明練習來源與草稿狀態');
+    return pack;
+  }
   const manifest = metadata(root, 'pack', 'manifest');
   if (!manifest.subjects)
     manifest.subjects = [

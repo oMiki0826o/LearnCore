@@ -334,6 +334,8 @@ export function createNavigation(p: Ports) {
     });
     return t('{total} 題收錄 · {available} 題可練習', { total, available });
   };
+  const bankSuffix = (bank: Pack) => (bundled(bank.id) ? '' : ' · ' + bank.id);
+  const bankLabel = (scope: Scope, bank: Pack) => countLabel(scope, bank) + bankSuffix(bank);
   const counts = (qs: Question[]) => ({
     total: qs.length,
     seen: qs.filter((q) => typeof p.known(q) === 'boolean').length,
@@ -616,6 +618,15 @@ export function createNavigation(p: Ports) {
     }
     p.root.append(btn(t('前往題庫管理'), () => go({ tab: 'settings' }), 'setting-row'));
   }
+  function duplicateNames(names: string[]) {
+    const seen = new Set<string>(),
+      repeated = new Set<string>();
+    for (const name of names) {
+      if (seen.has(name)) repeated.add(name);
+      seen.add(name);
+    }
+    return repeated;
+  }
   function bankList(category: Category | undefined, family?: ExamFamily) {
     const list = el('div');
     p.root.append(list);
@@ -657,7 +668,7 @@ export function createNavigation(p: Ports) {
                 list.append(
                   card(
                     subject.name,
-                    countLabel({ subject: subject.id }, bank),
+                    bankLabel({ subject: subject.id }, bank),
                     () => launchSubject(bank, subject),
                     s.id,
                   ),
@@ -669,7 +680,7 @@ export function createNavigation(p: Ports) {
             list.append(
               card(
                 subject.name,
-                countLabel({ subject: subject.id }, bank),
+                bankLabel({ subject: subject.id }, bank),
                 () => launchSubject(bank, subject),
                 category ?? 'exam',
               ),
@@ -681,7 +692,7 @@ export function createNavigation(p: Ports) {
             list.append(
               card(
                 subject.name,
-                countLabel({ subject: subject.id, family }, bank),
+                bankLabel({ subject: subject.id, family }, bank),
                 () => launchSubject(bank, subject),
                 category ?? 'exam',
               ),
@@ -701,7 +712,7 @@ export function createNavigation(p: Ports) {
                     bank.subjects
                       .filter((s) => subjects.includes(s.id))
                       .map((s) => s.name)
-                      .join(' · '),
+                      .join(' · ') + bankSuffix(bank),
                     () => {
                       if (p.pack().id !== bank.id)
                         p.activate(bank.id === p.builtin().id ? null : bank);
@@ -735,7 +746,7 @@ export function createNavigation(p: Ports) {
                     bank.subjects
                       .filter((s) => exam.questions.some((q) => q.subject === s.id))
                       .map((s) => s.name)
-                      .join(' · '),
+                      .join(' · ') + bankSuffix(bank),
                     () => {
                       if (p.pack().id !== bank.id)
                         p.activate(bank.id === p.builtin().id ? null : bank);
@@ -807,7 +818,7 @@ export function createNavigation(p: Ports) {
           )) {
             const scope: Scope = { subject: subject.id, family: course.family };
             list.append(
-              card(t('全部練習'), countLabel(scope, bank), () => open(bank, subject), category),
+              card(t('全部練習'), bankLabel(scope, bank), () => open(bank, subject), category),
             );
           }
           for (const bank of banks) {
@@ -819,7 +830,7 @@ export function createNavigation(p: Ports) {
               list.append(
                 card(
                   t('跨科混合練習'),
-                  countLabel(scope, bank),
+                  bankLabel(scope, bank),
                   () => {
                     if (p.pack().id !== bank.id)
                       p.activate(bank.id === p.builtin().id ? null : bank);
@@ -850,7 +861,7 @@ export function createNavigation(p: Ports) {
               list.append(
                 card(
                   t(label),
-                  countLabel(scope, bank),
+                  bankLabel(scope, bank),
                   () => open(bank, subject, discipline),
                   discipline,
                 ),
@@ -861,7 +872,7 @@ export function createNavigation(p: Ports) {
             list.append(
               card(
                 course.integrated ? t(label) : subject.name,
-                countLabel({ subject: subject.id, family: course.family }, bank),
+                bankLabel({ subject: subject.id, family: course.family }, bank),
                 () => open(bank, subject),
                 discipline,
               ),
@@ -1148,7 +1159,7 @@ export function createNavigation(p: Ports) {
         );
       }
       for (const f of families) append(f.id, t(f.label));
-      for (const key of bundledFamilies()) append(key, key);
+      for (const key of bundledFamilies()) if (key !== 'training') append(key, key);
       void listBanks()
         .then((banks) => {
           for (const bank of banks)
@@ -1233,7 +1244,9 @@ export function createNavigation(p: Ports) {
           ((100 * reviewed) / qs.length).toFixed(1) +
           '% · ' +
           (bundled(bank.id)
-            ? '試題來源：大考中心。素材依原來源條件使用。'
+            ? qs.every((q) => q.source.family === 'training')
+              ? '專項練習，由講義改編，非歷屆試題。'
+              : '試題來源：大考中心。素材依原來源條件使用。'
             : '本機匯入，授權依原作者說明。'),
         'muted',
       ),
@@ -1309,6 +1322,9 @@ export function createNavigation(p: Ports) {
     if (id !== renderId) return;
     pending.remove();
     const rows = banks.flatMap((bank) => bank.questions.map((q) => ({ bank, q })));
+    const repeated = duplicateNames(
+      banks.flatMap((bank) => bank.subjects.map((subject) => subject.name)),
+    );
     const seen = rows.filter(({ bank, q }) => typeof p.known(q, bank.id) === 'boolean');
     const grid = el('div', '', 'stat-grid');
     const detail = el('section');
@@ -1323,6 +1339,7 @@ export function createNavigation(p: Ports) {
           const subject = bank.subjects.find((s) => s.id === q.subject);
           const name =
             (subject?.name ?? q.subject) +
+            (subject && repeated.has(subject.name) ? ' · ' + bank.id : '') +
             ' · ' +
             (q.source.year ?? '') +
             ' 第 ' +
@@ -1710,7 +1727,14 @@ export function createNavigation(p: Ports) {
         if (!node) {
           node = el('details');
           node.open = family === 'gsat';
-          node.append(el('summary', t(families.find((f) => f.id === family)?.label ?? family)));
+          node.append(
+            el(
+              'summary',
+              family === 'training'
+                ? '專項練習'
+                : t(families.find((f) => f.id === family)?.label ?? family),
+            ),
+          );
           groups.set(family, node);
           builtins.append(node);
         }
@@ -1815,12 +1839,17 @@ export function createNavigation(p: Ports) {
         }
         if (!banks.length && !invalid.length && !oldInvalid.length && !restorable.length)
           custom.append(el('p', '尚無自訂題庫，請使用「＋ 匯入題庫」。', 'muted'));
+        const bankTitle = (bank: Pack) => bank.subjects.map((s) => s.name).join('、');
+        const repeated = duplicateNames(banks.map(bankTitle));
         for (const bank of banks) {
           const row = el('div', '', 'bank-row');
           row.append(
             card(
-              bank.subjects.map((s) => s.name).join('、'),
-              t('{n} 題', { n: bank.questions.length }) + ' · ' + bank.version,
+              bankTitle(bank),
+              t('{n} 題', { n: bank.questions.length }) +
+                ' · ' +
+                bank.version +
+                (repeated.has(bankTitle(bank)) ? ' · ' + bank.id : ''),
               () => go({ tab: 'settings', details: bank }),
               '▤',
             ),

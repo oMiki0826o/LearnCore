@@ -12,6 +12,10 @@
         {
           "id": "chinese-writing",
           "label": "國寫"
+        },
+        {
+          "id": "chinese-training",
+          "label": "國綜加強"
         }
       ]
     },

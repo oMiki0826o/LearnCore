@@ -170,8 +170,67 @@ def check_report_cancel(browser):
         page.locator('.solution-body h3').wait_for()
         cancel('回報題目或詳解問題','保留題目頁的文字')
         assert 'tw-gsat-math-a' in page.evaluate('window.reportText')
+        assert '修訂版 ' in page.evaluate('window.reportText')
         assert page.locator('.session-count').inner_text()=='1 / 20'
     print('Cancelling native TXT export preserved both feedback forms and page position')
+
+def check_bank_isolation(browser):
+    with browser.new_context(service_workers='block') as context:
+        page=context.new_page()
+        page.set_default_timeout(8000)
+        page.goto('http://127.0.0.1:8765/')
+        page.evaluate('''async()=>{
+          const {putBank}=await import('./src/bank-store.js');
+          const pack=await (await fetch('./packs/import-example.json')).json();
+          for(const id of ['bank-left','bank-right']) {
+            pack.questions[0].content=id+' 的測試題';
+            await putBank({...pack,id});
+          }
+        }''')
+        page.reload()
+        tab(page,'設定')
+        for bank in ['bank-left','bank-right']:
+            page.locator('.bank-row').filter(has_text=bank).wait_for()
+        for bank,choice in [('bank-left','b'),('bank-right','a')]:
+            tab(page,'練習')
+            tap(page,'自訂題組')
+            page.locator('.browse-card').filter(has_text=bank).click()
+            for name in ['所有章節','基本運算','開始練習']:
+                tap(page,name)
+            page.get_by_text(bank+' 的測試題',exact=True).first.wait_for()
+            page.locator('.choice[data-id="'+choice+'"]').click()
+            tap(page,'確認答案')
+            tap(page,'下一題 →')
+            back(page)
+            page.reload()
+        tab(page,'統計')
+        page.get_by_text('累計作答 2 次 · 已完成 2 / 3871 題',exact=True).wait_for()
+        assert page.locator('.stat-tile strong').all_text_contents()[:3]==['2','1','1']
+        page.locator('.stat-tile').nth(2).click()
+        page.locator('summary').filter(has_text='bank-right').filter(has_text='答錯').click()
+        tap(page,'重新練習此題')
+        page.get_by_text('bank-right 的測試題',exact=True).first.wait_for()
+        assert page.evaluate('''async()=>{
+          const {questionHistory}=await import('./src/learning.js');
+          return Promise.all(['bank-left','bank-right'].map(async id=>
+            (await questionHistory(id,'example-01')).map(e=>e.ok)));
+        }''')==[[True],[False]]
+        page.goto('http://127.0.0.1:8765/')
+        page.evaluate("""async()=>{
+          const {putBank}=await import('./src/bank-store.js');
+          const pack=await (await fetch('./packs/import-example.json')).json();
+          Object.assign(pack.subjects[0],{id:'math-a',name:'數學 A'});
+          pack.questions[0].subject='math-a';
+          pack.questions[0].source.family='gsat';
+          await putBank({...pack,id:'local-math-a'});
+        }""")
+        page.reload()
+        tab(page,'練習')
+        tap(page,'數學')
+        page.locator('.browse-card').filter(has_text='local-math-a').click()
+        tap(page,'所有章節')
+        page.get_by_text('基本運算',exact=True).first.wait_for()
+        print('Identical question IDs remained independent across two same-name banks')
 
 def check_reinstall(browser):
     with browser.new_context(service_workers='block') as context:
@@ -189,7 +248,7 @@ def check_reinstall(browser):
         def verify():
             page.reload()
             tab(page,'統計')
-            page.get_by_text('累計作答 1 次 · 已完成 1 / 2561 題',exact=True).wait_for()
+            page.get_by_text('累計作答 1 次 · 已完成 1 / 3870 題',exact=True).wait_for()
             assert page.locator('.stat-tile strong').nth(1).inner_text()=='1'
         install()
         page.locator('.bank-row .browse-card').first.click()
@@ -645,7 +704,7 @@ def check_partial_credit(browser):
     assert page.locator('.finish-panel .stat-tile strong').all_text_contents()==['1','1','0','18']
     tap(page,'返回題庫')
     tab(page,'統計')
-    page.get_by_text('累計作答 2 次 · 已完成 2 / 2560 題',exact=True).wait_for()
+    page.get_by_text('累計作答 2 次 · 已完成 2 / 3869 題',exact=True).wait_for()
     page.get_by_text('錯題含 1 題部分得分',exact=True).wait_for()
     tap(page,'錯題')
     page.get_by_text('第 7 題 · 部分得分 60%',exact=False).wait_for()
@@ -671,7 +730,7 @@ def check_migration(browser):
         page=context.new_page()
         page.goto(origin)
         tab(page,'統計')
-        page.get_by_text('累計作答 8 次 · 已完成 1 / 2560 題',exact=True).wait_for()
+        page.get_by_text('累計作答 8 次 · 已完成 1 / 3869 題',exact=True).wait_for()
         assert page.locator('.stat-tile strong').nth(2).inner_text()=='1'
         page.reload()
         tap(page,'數學')
@@ -851,6 +910,7 @@ with sync_playwright() as p:
     check_report_cancel(b)
     check_import_race(b)
     check_fallbacks(b)
+    check_bank_isolation(b)
     check_reinstall(b)
     check_return_paths(b)
     check_same_slot(b)
@@ -888,7 +948,7 @@ with sync_playwright() as p:
     page.get_by_text('數學 B',exact=True).wait_for()
     tab(page,'統計')
     page.locator('#app > .tree-row').first.wait_for()
-    assert page.locator('#app > .tree-row').count()==14
+    assert page.locator('#app > .tree-row').count()==15
     tab(page,'練習')
     tap(page,'自然')
     page.get_by_text('分科物理',exact=True).wait_for()
@@ -1122,7 +1182,7 @@ with sync_playwright() as p:
     page.get_by_role('button',name='返回',exact=True).click()
     tab(page,'統計')
     page.locator('#app > .tree-row').first.wait_for()
-    assert page.locator('#app > .tree-row').count()==15
+    assert page.locator('#app > .tree-row').count()==16
     tap(page,'已作答')
     page.locator('section .tree-row summary').first.click()
     page.get_by_text('重新練習此題').wait_for()
@@ -1166,7 +1226,7 @@ with sync_playwright() as p:
     restored.reload()
     tab(restored,'統計')
     restored.locator('#app > .tree-row').first.wait_for()
-    assert restored.locator('#app > .tree-row').count()==15
+    assert restored.locator('#app > .tree-row').count()==16
     assert int(restored.locator('.stat-tile strong').first.inner_text())>0
     # Exercise destructive restore only in this temporary, isolated browser.
     tab(restored,'設定')
@@ -1284,14 +1344,14 @@ with sync_playwright() as p:
         tab(restored,'統計')
         restored.locator('#app > .tree-row').first.wait_for()
     overwrite(dict(name='empty.json',mimeType='application/json',buffer=json.dumps(envelope).encode()))
-    assert restored.locator('#app > .tree-row').count()==14
+    assert restored.locator('#app > .tree-row').count()==15
     assert restored.locator('.stat-tile strong').first.inner_text()=='0'
     tab(restored,'設定')
     tap(restored,'本機備份與還原')
     with restored.expect_download() as recovery:
         tap(restored,'下載上次還原前快照')
     overwrite(recovery.value.path())
-    assert restored.locator('#app > .tree-row').count()==15
+    assert restored.locator('#app > .tree-row').count()==16
     assert int(restored.locator('.stat-tile strong').first.inner_text())>0
     tab(restored,'設定')
     tap(restored,'本機備份與還原')
@@ -1321,7 +1381,7 @@ with sync_playwright() as p:
     recovered.goto('http://127.0.0.1:8765/')
     tab(recovered,'統計')
     recovered.locator('#app > .tree-row').first.wait_for()
-    assert recovered.locator('#app > .tree-row').count()==15
+    assert recovered.locator('#app > .tree-row').count()==16
     assert int(recovered.locator('.stat-tile strong').first.inner_text())>0
     tab(recovered,'設定')
     tap(recovered,'本機備份與還原')
@@ -1361,7 +1421,7 @@ with sync_playwright() as playwright:
         page.goto('http://127.0.0.1:8765/')
         wait_until(page, "navigator.serviceWorker.controller !== null", timeout=120000)
         tab(page,'設定')
-        for i in range(14):
+        for i in range(15):
             card=page.locator('.bank-list .browse-card').filter(has_text='內建題庫').nth(i)
             card.evaluate('el=>el.closest("details").open=true')
             card.click()
