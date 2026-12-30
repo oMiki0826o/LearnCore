@@ -3,12 +3,12 @@ const NAME = PREFIX + CACHE;
 const contentName = 'learncore-content:' + self.registration.scope;
 const absolute = (path) => new URL(path, self.registration.scope).href;
 const paths = new Map(ASSETS.map((path) => [absolute(path), path]));
-const mathAssets = ASSETS.filter(
-  (path) => path === './vendor/tex-svg.js' || path.startsWith('./vendor/mathlive/'),
-);
+const isMathAsset = (path) =>
+  path === './vendor/tex-svg.js' || path.startsWith('./vendor/mathlive/');
+const mathAssets = ASSETS.filter(isMathAsset);
 const shell = ASSETS.filter(
   (path) =>
-    !mathAssets.includes(path) &&
+    !isMathAsset(path) &&
     (path === './packs/index.json' ||
       (!path.startsWith('./packs/') &&
         !path.startsWith('./vendor/pdfjs/') &&
@@ -16,6 +16,10 @@ const shell = ASSETS.filter(
 );
 const request = (path) =>
   new Request(absolute(path), { cache: 'reload', integrity: INTEGRITY[path] });
+async function matchesIntegrity(path, bytes) {
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return 'sha256-' + btoa(String.fromCharCode(...new Uint8Array(digest))) === INTEGRITY[path];
+}
 const key = (path) => absolute(path) + '?hash=' + encodeURIComponent(INTEGRITY[path]);
 
 // A failed legacy copy must reject installation before the old worker is retired.
@@ -26,17 +30,12 @@ async function migrateDownloads(content) {
     // Preserve matching downloads during migration from the all-in-one cache.
     for (const req of await old.keys()) {
       const path = paths.get(req.url);
-      if (
-        !path ||
-        shell.includes(path) ||
-        (!path.startsWith('./packs/') && !mathAssets.includes(path))
-      )
+      if (!path || shell.includes(path) || (!path.startsWith('./packs/') && !isMathAsset(path)))
         continue;
       if (await content.match(key(path))) continue;
       const response = await old.match(req);
       if (!response) continue;
-      const digest = await crypto.subtle.digest('SHA-256', await response.clone().arrayBuffer());
-      if ('sha256-' + btoa(String.fromCharCode(...new Uint8Array(digest))) === INTEGRITY[path])
+      if (await matchesIntegrity(path, await response.clone().arrayBuffer()))
         await content.put(key(path), response);
     }
   }
@@ -139,8 +138,7 @@ async function legacyResource(content, path) {
     body = { id: pack.id, version: pack.version, question };
   }
   const bytes = new TextEncoder().encode(JSON.stringify(body));
-  const digest = await crypto.subtle.digest('SHA-256', bytes);
-  if ('sha256-' + btoa(String.fromCharCode(...new Uint8Array(digest))) === INTEGRITY[path])
+  if (await matchesIntegrity(path, bytes))
     return new Response(bytes, { headers: { 'Content-Type': 'application/json' } });
 }
 const pending = new Map();
@@ -149,23 +147,23 @@ async function serve(path, persist = false, size) {
   const cached = await (await caches.open(NAME)).match(absolute(path));
   if (cached) return cached;
   const content = await caches.open(contentName);
-  const hit = await content.match(key(path));
-  if (hit) {
-    // Explicit offline downloads also repair existing corrupt entries.
-    if (!persist) return hit;
-    const digest = await crypto.subtle.digest('SHA-256', await hit.clone().arrayBuffer());
-    if (
-      hit.ok &&
-      'sha256-' + btoa(String.fromCharCode(...new Uint8Array(digest))) === INTEGRITY[path]
-    )
-      return hit;
-    await content.delete(key(path));
-  }
   if ([...removing].some((matches) => matches(path))) return fetch(request(path));
   if (!pending.has(path)) {
     pending.set(
       path,
       (async () => {
+        // Verify just the requested resource. Share verification and repair across readers.
+        const hit = await content.match(key(path));
+        if (hit) {
+          const bytes = hit.ok
+            ? await hit
+                .clone()
+                .arrayBuffer()
+                .catch(() => null)
+            : null;
+          if (bytes && (await matchesIntegrity(path, bytes))) return { response: hit };
+          await content.delete(key(path));
+        }
         const response = (await legacyResource(content, path)) ?? (await fetch(request(path)));
         if (!response.ok) throw Error(path);
         if (size !== undefined && (await response.clone().arrayBuffer()).byteLength !== size)
@@ -252,11 +250,18 @@ async function manageBank(id, type, port) {
   }
   const keys = new Set((await content.keys()).map((req) => req.url));
   const hasStored = [...keys].some(owns);
+  let mathBytes = 0,
+    mathStored = 0;
   let bytes = 0,
     total = 0,
     ready = 0;
   const missing = { papers: 0, solutions: 0, images: 0, knowledge: 0 };
   ASSETS.forEach((path, i) => {
+    if (isMathAsset(path)) {
+      mathBytes += SIZES[i];
+      if (keys.has(key(path))) mathStored += SIZES[i];
+      return;
+    }
     if (path === manifest || !(path.startsWith(base) || path.startsWith(images))) return;
     total++;
     if (keys.has(key(path))) {
@@ -269,6 +274,8 @@ async function manageBank(id, type, port) {
   });
   port.postMessage({
     state: true,
+    mathBytes,
+    mathStored,
     mathReady: mathAssets.every((path) => keys.has(key(path))),
     ready,
     total,

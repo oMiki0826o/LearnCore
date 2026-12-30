@@ -254,7 +254,12 @@ export function offlineControls(id: string) {
         : data.total
           ? Math.min(99, Math.floor((data.ready * 100) / data.total))
           : 0;
-      const size = (data.bytes / 1048576).toFixed(1) + ' MiB';
+      const size = (bytes: number) =>
+        bytes < 1024
+          ? bytes + ' B'
+          : bytes < 1048576
+            ? (bytes / 1024).toFixed(1) + ' KiB'
+            : (bytes / 1048576).toFixed(1) + ' MiB';
       const missing = data.missing;
       const label = complete
         ? '已下載，可離線練習'
@@ -270,8 +275,8 @@ export function offlineControls(id: string) {
         title,
         ' · ' +
           meter.value +
-          '% · 已儲存 ' +
-          size +
+          '% · 已儲存約 ' +
+          size(data.bytes) +
           ' · ' +
           data.ready +
           ' / ' +
@@ -289,7 +294,17 @@ export function offlineControls(id: string) {
             ' 張圖片' +
             (missing.knowledge ? '、' + missing.knowledge + ' 篇考點' : ''),
         );
-      if (!data.mathReady && data.ready) status.append('，尚缺共用公式工具');
+      if (data.mathBytes > 0) {
+        const shared = document.createElement('div');
+        shared.className = 'muted';
+        shared.textContent =
+          '各科共用公式工具 · 約 ' +
+          size(data.mathBytes) +
+          (data.mathReady
+            ? '（已下載，清除單科時保留）'
+            : '（尚需下載 ' + size(data.mathBytes - data.mathStored) + '）');
+        status.append(shared);
+      } else if (!data.mathReady && data.ready) status.append('，尚缺共用公式工具');
       download.textContent = complete ? '檢查並補齊下載' : '下載此科供離線練習';
     };
     worker.postMessage({ type, id }, [channel.port2]);

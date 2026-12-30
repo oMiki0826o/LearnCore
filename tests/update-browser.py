@@ -92,6 +92,8 @@ try:
         page.get_by_text('下載此科供離線練習').click()
         page.get_by_text('已下載，可離線練習').wait_for(timeout=60000)
         assert not set(partial).intersection(changed)
+        shared_bytes=sum(file.stat().st_size for file in (root/'vendor/mathlive').rglob('*') if file.is_file())+(root/'vendor/tex-svg.js').stat().st_size
+        page.get_by_text(f'各科共用公式工具 · 約 {shared_bytes / 1048576:.1f} MiB（已下載，清除單科時保留）',exact=True).wait_for()
         def solution_keys():
             return page.evaluate("""async file=>{
               const cache=await caches.open('learncore-content:'+location.origin+'/');
@@ -103,17 +105,36 @@ try:
         page.evaluate('''async url=>{
           const cache=await caches.open('learncore-content:'+location.origin+'/');
           if(!await cache.delete(url))throw Error('missing fixture');
+          const shared=(await cache.keys()).find(req=>req.url.includes('/vendor/mathlive/LICENSE.txt?hash='));
+          if(!shared || !await cache.delete(shared))throw Error('missing shared fixture');
         }''',first_keys[0])
         page.reload()
         page.get_by_role('navigation').get_by_text('設定').click()
         page.locator('.bank-list .browse-card').filter(has_text='數學 A').first.click()
         page.get_by_text('部分可用',exact=True).wait_for()
+        missing_kib=(root/'vendor/mathlive/LICENSE.txt').stat().st_size / 1024
+        page.get_by_text(f'尚需下載 {missing_kib:.1f} KiB',exact=False).wait_for()
+        math_requests.clear()
         changed.clear()
         page.get_by_text('下載此科供離線練習').click()
         page.get_by_text('已下載，可離線練習').wait_for(timeout=60000)
+        assert math_requests==['/vendor/mathlive/LICENSE.txt'], math_requests
         assert solution_keys()==first_keys
         assert [path for path in changed if '/tw-gsat-math-a/' in path]==['/packs/content/tw-gsat-math-a/'+paths[4].name],changed
         print('Evicted solution repaired without fetching intact content')
+        # Corruption with the same key and byte count must not reach the ordinary reader.
+        changed.clear()
+        result=page.evaluate('''async url=>{
+          const cache=await caches.open('learncore-content:'+location.origin+'/');
+          const bytes=new Uint8Array(await (await cache.match(url)).arrayBuffer());
+          bytes[0]^=1;
+          await cache.put(url,new Response(bytes));
+          const read=async()=> (await fetch(url.split('?')[0])).text();
+          return [...await Promise.all([read(),read()]),await (await cache.match(url)).text()];
+        }''',first_keys[0])
+        assert result==[original[paths[4]].decode()]*3
+        assert changed==['/packs/content/tw-gsat-math-a/'+paths[4].name], changed
+        print('Same-size cache corruption repaired on read with one transfer')
         other=page.context.new_page()
         other.goto(page.url)
         for name in ['歷屆','學測歷屆','數學 A','115 學年度','開始練習']:
