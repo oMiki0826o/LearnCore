@@ -454,6 +454,14 @@ async function resumeSaved() {
       if (!previous || row.at >= previous.at) byPosition.set(index, row);
       last = Math.max(last, index);
     }
+    // A corrected grade can reach IndexedDB before the session checkpoint.
+    for (const [i, event] of byPosition) {
+      if (i < pos) results[i] = event.ok;
+    }
+    partialCount = [...byPosition].filter(
+      ([i, event]) => i < pos && isPartial(event.credit),
+    ).length;
+    attemptIds.set(results, new Map([...byPosition].map(([i, event]) => [i, event.id])));
     partialPositions.set(
       results,
       new Set([...byPosition].filter(([, event]) => isPartial(event.credit)).map(([i]) => i)),
@@ -529,7 +537,7 @@ const keys: [string, string][] = [
   ['排列', 'P_{#?}^{#?}'],
   ['組合', '\\binom{#?}{#?}'],
 ];
-function mathInput(label: string) {
+function mathInput(label: string, initial = '') {
   const wrap = el('div', '', 'math-input');
   const input = document.createElement('math-field') as MathField;
   input.setAttribute('aria-label', label);
@@ -592,6 +600,8 @@ function mathInput(label: string) {
   let field: MathField | HTMLInputElement = input;
   function mount(...children: HTMLElement[]) {
     wrap.replaceChildren(...children);
+    field.value = initial;
+    wrap.dispatchEvent(new Event('input'));
     if (wrap.dataset.locked) {
       field.readOnly = true;
       wrap.querySelectorAll('button').forEach((k) => (k.disabled = true));
@@ -613,7 +623,7 @@ function mathInput(label: string) {
     });
   return {
     wrap,
-    value: () => field.value ?? '',
+    value: () => field.value ?? initial,
     reset: () => {
       field.value = '';
       field.dispatchEvent(new Event('input'));
@@ -784,6 +794,8 @@ function appendOriginal(card: HTMLElement, pack: Pack, q: Question) {
 
 // Keep answers only for this in-memory queue. Looking back must never enter the scoring path.
 const partialPositions = new WeakMap<typeof results, Set<number>>();
+const attemptIds = new WeakMap<typeof results, Map<number, string>>();
+const drafts = new WeakMap<typeof results, Map<number, string | string[]>>();
 const submittedAnswers = new WeakMap<Question[], Map<number, string | string[]>>();
 function reviewButton(
   items: Question[],
@@ -989,9 +1001,64 @@ function practice(newSession = false, loaded?: Question) {
     subject?.topics.find((t) => t.id === q.topics[0])?.name ?? subject?.name ?? q.subject;
   const title = el('div', '', 'practice-title');
   title.append(el('strong', topic), el('span', subject?.name ?? q.subject, 'muted'));
-  const count = el('span', pos + 1 + ' / ' + queue.length, 'session-count');
   nav.append(back, title);
-  if (pos > 0) nav.append(reviewButton(queue, pos - 1, results));
+  const revisiting = pos < results.length;
+  function moveTo(target: number) {
+    if (target === pos || !nav.isConnected || awaitingWrite) return;
+    if (committed && !checkpointSaved && !checkpoint()) return;
+    if (!submitted) {
+      const entries = drafts.get(results) ?? new Map();
+      entries.set(pos, getAnswer());
+      drafts.set(results, entries);
+    }
+    pos = target;
+    practice();
+  }
+  const previous = button(t('上一題'), () => moveTo(pos - 1), 'review-previous');
+  const count = button(
+    pos + 1 + ' / ' + queue.length,
+    () => {
+      const picker = el('dialog', '', 'review-dialog question-picker');
+      const bar = el('div', '', 'review-toolbar');
+      const grid = el('div', '', 'question-grid');
+      const dismiss = () => {
+        if (picker.close) picker.close();
+        picker.remove();
+        count.focus();
+      };
+      picker.oncancel = dismiss;
+      picker.setAttribute('aria-label', t('選擇題目'));
+      bar.append(el('strong', t('選擇題目')), button(t('關閉'), dismiss));
+      // Do not create gaps in the saved sequence of answers.
+      const last = Math.min(results.length, queue.length - 1);
+      for (let i = 0; i <= last; i++) {
+        const item = button(String(i + 1), () => {
+          dismiss();
+          moveTo(i);
+        });
+        const state =
+          i === pos
+            ? '目前題目'
+            : i === results.length
+              ? '繼續作答'
+              : results[i] === null
+                ? '已跳過'
+                : '已作答';
+        item.append(el('small', t(state)));
+        if (i === pos) item.setAttribute('aria-current', 'step');
+        grid.append(item);
+      }
+      picker.append(bar, grid);
+      root.append(picker);
+      if (picker.showModal) picker.showModal();
+      else picker.open = true;
+      grid.querySelector<HTMLButtonElement>('[aria-current]')?.focus();
+    },
+    'session-count',
+  );
+  count.setAttribute('aria-haspopup', 'dialog');
+  count.setAttribute('aria-label', t('選擇題目') + ' ' + count.textContent);
+  if (pos > 0) nav.append(previous);
   nav.append(count);
   h.append(nav);
   if (sessionMode === 'timed') {
@@ -1078,7 +1145,19 @@ function practice(newSession = false, loaded?: Question) {
   card.append(toolbar);
   const controls = el('div', '', 'answer-controls');
   controls.hidden = !available;
-  let chosen: string[] = [];
+  const initial = drafts.get(results)?.get(pos) ?? submittedAnswers.get(queue)?.get(pos);
+  let chosen: string[] = Array.isArray(initial) ? initial : [];
+  if (revisiting) {
+    const last =
+      results[pos] === null
+        ? '已跳過'
+        : results[pos]
+          ? '答對了'
+          : partialPositions.get(results)?.has(pos)
+            ? '部分得分'
+            : '答錯了';
+    card.append(el('p', t('上次結果') + ' · ' + t(last), 'muted'));
+  }
   let getAnswer: () => string | string[] = () => chosen;
   let ready = () => chosen.length > 0;
   const result = el('section', '', 'result');
@@ -1123,7 +1202,7 @@ function practice(newSession = false, loaded?: Question) {
         visual ? t('原卷選項 {n}', { n: o.id }) : '(' + o.id + ') ' + o.text,
       );
       b.dataset.id = o.id;
-      b.setAttribute('aria-pressed', 'false');
+      b.setAttribute('aria-pressed', String(chosen.includes(o.id)));
       choices.append(b);
       choiceButtons.push(b);
     }
@@ -1135,6 +1214,7 @@ function practice(newSession = false, loaded?: Question) {
       const d = el('label', q.source.number + '-' + (i + 1));
       const field = el('input');
       field.maxLength = 1;
+      field.value = chosen[i] ?? '';
       field.inputMode = 'text';
       field.autocomplete = 'off';
       field.setAttribute('aria-label', t('答題格 {n}', { n: i + 1 }));
@@ -1186,7 +1266,7 @@ function practice(newSession = false, loaded?: Question) {
     getAnswer = () => input.value;
     ready = () => true;
   } else {
-    const { wrap, value } = mathInput(t('答案'));
+    const { wrap, value } = mathInput(t('答案'), typeof initial === 'string' ? initial : '');
     controls.append(wrap);
     getAnswer = value;
     ready = () => !!value().trim();
@@ -1210,7 +1290,7 @@ function practice(newSession = false, loaded?: Question) {
       checkpointSaved =
         sessionMode === 'streak' && outcome === false
           ? save(key, null, false)
-          : sessionSave(pos + 1, false);
+          : sessionSave(results.length, false);
       if (checkpointSaved) return true;
     } catch {
       warning(describeIssue('LC-201'));
@@ -1227,11 +1307,12 @@ function practice(newSession = false, loaded?: Question) {
   const commitOutcome = () => {
     if (committed) return;
     committed = true;
-    results.push(outcome);
+    results[pos] = outcome;
+    if (partialPositions.get(results)?.delete(pos)) partialCount--;
     if (partial) {
       partialCount++;
       const positions = partialPositions.get(results) ?? new Set<number>();
-      partialPositions.set(results, positions.add(results.length - 1));
+      partialPositions.set(results, positions.add(pos));
     }
     checkpointSaved = checkpoint();
   };
@@ -1248,6 +1329,10 @@ function practice(newSession = false, loaded?: Question) {
   };
   const setResult = (ok: boolean, credit?: number | null) => {
     if (committed || awaitingWrite) return;
+    if (r.type === 'manual') {
+      const answers = submittedAnswers.get(queue) ?? new Map();
+      submittedAnswers.set(queue, answers.set(pos, getAnswer()));
+    }
     outcome = ok;
     const bank = pack.id;
     const prior = reviews[oldKey(bank, q)];
@@ -1261,6 +1346,7 @@ function practice(newSession = false, loaded?: Question) {
       at,
       credit: credit ?? Number(ok),
     };
+    const replaceId = attemptIds.get(results)?.get(pos);
     const pending = 'learncore:pending:' + row.id;
     const protect = (event: BeforeUnloadEvent) => {
       event.preventDefault();
@@ -1269,6 +1355,8 @@ function practice(newSession = false, loaded?: Question) {
     const lockControls = (locked: boolean) => {
       awaitingWrite = locked;
       back.disabled = locked;
+      count.disabled = previous.disabled =
+        locked || (sessionMode === 'streak' && outcome === false);
       actions.querySelectorAll('button').forEach((control) => (control.disabled = locked));
       result
         .querySelectorAll<HTMLButtonElement>('.row button')
@@ -1279,7 +1367,7 @@ function practice(newSession = false, loaded?: Question) {
     lockControls(true);
     let journaled = false;
     try {
-      localStorage.setItem(pending, JSON.stringify({ row, prior }));
+      localStorage.setItem(pending, JSON.stringify({ row, prior, replaceId }));
       journaled = true;
     } catch {
       window.addEventListener('beforeunload', protect);
@@ -1287,7 +1375,7 @@ function practice(newSession = false, loaded?: Question) {
       result.prepend(status);
     }
     const persist = () =>
-      void record(row, prior)
+      void record(row, prior, replaceId)
         .then((conflict) => {
           if (journaled) clearJournal(pending);
           window.removeEventListener('beforeunload', protect);
@@ -1300,6 +1388,8 @@ function practice(newSession = false, loaded?: Question) {
             return;
           }
           status.remove();
+          const ids = attemptIds.get(results) ?? new Map();
+          attemptIds.set(results, ids.set(pos, row.id));
           lockControls(false);
           commitOutcome();
           if (q.response.type === 'manual') next();
@@ -1335,7 +1425,17 @@ function practice(newSession = false, loaded?: Question) {
     },
     'primary',
   );
-  actions.append(skip, confirm);
+  const keep = button(
+    t('不修改，下一題'),
+    () => {
+      drafts.get(results)?.delete(pos);
+      pos++;
+      practice();
+    },
+    'skip-button',
+  );
+  const alternate = revisiting && results[pos] !== null ? keep : skip;
+  actions.append(alternate, confirm);
   root.append(actions);
   function update() {
     confirm.disabled = submitted || !available || !ready();
@@ -1358,7 +1458,8 @@ function practice(newSession = false, loaded?: Question) {
         (x) => ((x as HTMLButtonElement | HTMLInputElement | HTMLTextAreaElement).disabled = true),
       );
     const answer = getAnswer();
-    if (!skipped) {
+    drafts.get(results)?.delete(pos);
+    if (!skipped && r.type !== 'manual') {
       const answers = submittedAnswers.get(queue) ?? new Map();
       answers.set(pos, answer);
       submittedAnswers.set(queue, answers);
@@ -1381,7 +1482,9 @@ function practice(newSession = false, loaded?: Question) {
         }),
       );
       result.append(row);
-      actions.replaceChildren(button(t('略過自評並前往下一題'), next, 'primary'));
+      actions.replaceChildren(
+        alternate === keep ? keep : button(t('略過自評並前往下一題'), next, 'primary'),
+      );
     } else {
       if (skipped) commitOutcome();
       result.append(
@@ -1531,14 +1634,14 @@ loadDefault()
         k.startsWith('learncore:pending:'),
       )) {
         try {
-          const { row, prior } = JSON.parse(localStorage.getItem(key)!);
+          const { row, prior, replaceId } = JSON.parse(localStorage.getItem(key)!);
           if (
             !validEvent(row) ||
             key !== 'learncore:pending:' + row.id ||
             (prior !== undefined && !validReview(prior))
           )
             throw Error();
-          if (await record(row, prior)) warning('本題已有作答，已保留先送出的答案。');
+          if (await record(row, prior, replaceId)) warning('本題已有作答，已保留先送出的答案。');
           clearJournal(key);
         } catch {
           warning('有未能恢復的作答，已保留暫存。');

@@ -592,6 +592,42 @@ mjx-container {
   font-size: 11px;
   margin-top: 2px;
 }
+.practice-nav .session-count {
+  padding: 6px 9px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.session-count::after {
+  content: ' ▾';
+}
+.question-picker .review-toolbar {
+  padding-inline: 16px;
+}
+.question-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  gap: 8px;
+  padding: 16px;
+  overflow: auto;
+}
+.question-grid button {
+  padding: 8px 2px;
+  border-radius: 12px;
+  font-weight: 650;
+}
+.question-grid small {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+.question-grid [aria-current] {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
 .session-count {
   font-size: 13px;
   font-variant-numeric: tabular-nums;
@@ -1135,25 +1171,25 @@ progress::-webkit-progress-value {
   gap: 8px;
   margin-top: 10px;
 }
-.bank-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 10px;
-  justify-content: flex-end;
-  align-items: center;
-  margin-bottom: 16px;
+.bank-row,
+.bank-recovery {
+  margin-bottom: 12px;
 }
 .bank-row > .browse-card {
-  flex: 0 0 100%;
-  min-width: 0;
+  width: 100%;
   margin: 0;
 }
-.bank-row > button:not(.browse-card) {
-  background: transparent;
-  border: none;
+.bank-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.bank-actions button {
   min-height: 44px;
-  padding: 6px 10px;
-  color: var(--accent);
+}
+.bank-actions .bank-remove {
+  color: var(--danger);
 }
 .bank-export {
   margin-bottom: 16px;

@@ -64,6 +64,7 @@ type Tab = 'study' | 'years' | 'stats' | 'settings';
 type Route = {
   tab: Tab;
   details?: Pack;
+  restorable?: boolean;
   news?: boolean;
   outline?: { subject: string; title: string; parent?: string };
   expandedNews?: boolean;
@@ -1339,6 +1340,37 @@ export function createNavigation(p: Ports) {
         ),
       );
     }
+    if (!bundled(bank.id)) {
+      const actions = el('div', '', 'bank-actions');
+      const status = el('p', '', 'muted');
+      status.setAttribute('role', 'alert');
+      async function change(restore: boolean) {
+        const prompt = restore
+          ? t('還原上一版？目前版本會被取代，學習紀錄仍會保留。')
+          : t('移除此題庫？學習紀錄仍會保留。');
+        if (!confirm(prompt)) return;
+        const buttons = actions.querySelectorAll('button');
+        buttons.forEach((b) => (b.disabled = true));
+        status.textContent = '';
+        try {
+          let replacement: Pack | null = null;
+          if (restore) replacement = await rollbackBank(bank.id);
+          else await deleteBank(bank.id);
+          pages.invalidate();
+          if (p.pack().id === bank.id) p.activate(replacement);
+          if (actions.isConnected) {
+            route = { tab: 'settings' };
+            render();
+          }
+        } catch (error) {
+          status.textContent = String(error);
+          buttons.forEach((b) => (b.disabled = false));
+        }
+      }
+      if (route.restorable) actions.append(btn(t('還原上一版'), () => void change(true)));
+      actions.append(btn(t('移除'), () => void change(false), 'bank-remove'));
+      p.root.append(actions, status);
+    }
     nav();
   }
   async function stats() {
@@ -1850,9 +1882,9 @@ export function createNavigation(p: Ports) {
           }
         for (const key of restorable) {
           if (invalid.includes(key) || banks.some((bank) => bank.id === key)) continue;
-          const row = el('div', '', 'bank-row');
+          const row = el('details', '', 'bank-recovery');
           row.append(
-            el('p', key + ' 僅剩上一版。請先還原，再備份。'),
+            el('summary', key + ' 僅剩上一版。請先還原，再備份。'),
             btn('還原上一版', async () => {
               try {
                 await rollbackBank(key, true);
@@ -1878,38 +1910,11 @@ export function createNavigation(p: Ports) {
                 ' · ' +
                 bank.version +
                 (repeated.has(bankTitle(bank)) ? ' · ' + bank.id : ''),
-              () => go({ tab: 'settings', details: bank }),
+              () =>
+                go({ tab: 'settings', details: bank, restorable: restorable.includes(bank.id) }),
               '▤',
             ),
-            btn(t('移除'), () => {
-              if (confirm(t('移除此題庫？學習紀錄仍會保留。')))
-                void deleteBank(bank.id)
-                  .then(() => {
-                    pages.invalidate();
-                    if (p.pack().id === bank.id) p.activate(null);
-                    if (id === renderId) render();
-                  })
-                  .catch((e) => {
-                    trouble.textContent = String(e);
-                  });
-            }),
           );
-          if (restorable.includes(bank.id))
-            row.append(
-              btn(
-                t('還原上一版'),
-                () =>
-                  void rollbackBank(bank.id)
-                    .then((restored) => {
-                      pages.invalidate();
-                      if (p.pack().id === bank.id) p.activate(restored);
-                      if (id === renderId) go({ tab: 'settings' });
-                    })
-                    .catch((e) => {
-                      trouble.textContent = String(e);
-                    }),
-              ),
-            );
           custom.append(row);
         }
       })

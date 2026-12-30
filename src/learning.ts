@@ -100,7 +100,7 @@ function mergeKey(row: EventRow) {
   const slot = sessionSlot(row);
   return slot ? JSON.stringify([row.bank, row.question, slot]) : null;
 }
-export async function record(row: EventRow, legacy?: Review) {
+export async function record(row: EventRow, legacy?: Review, replaceId?: string) {
   const id = identity(row.bank, row.question);
   const result = await transaction('readwrite', (tx) => {
     const events = tx.objectStore('events'),
@@ -122,13 +122,20 @@ export async function record(row: EventRow, legacy?: Review) {
         [legacySlot?.result, ...(siblings?.result ?? [])].find(
           (e) => e && mergeKey(e) === mergeKey(row),
         );
-      if (saved) {
+      // Only replace the exact attempt the user saw. A competing edit wins over a stale tab.
+      if (replaceId !== undefined && !exact.result) {
+        if (!slot || !saved || saved.id !== replaceId || saved.revision !== row.revision) {
+          conflict = true;
+          return;
+        }
+        events.delete(saved.id);
+      } else if (saved) {
         conflict =
           saved.id !== row.id || saved.bank !== row.bank || saved.question !== row.question;
         return;
       }
       const baseline = next?.baseline ?? legacy;
-      if (next && next.review.lastAt >= row.at) {
+      if (replaceId !== undefined || (next && next.review.lastAt >= row.at)) {
         // Issue the read before add(), so the new row participates exactly once.
         const request = events.index('byQuestion').getAll([row.bank, row.question]);
         request.onsuccess = () => {

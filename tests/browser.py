@@ -274,7 +274,14 @@ def check_reinstall(browser):
         install()
         verify()
         tab(page,'設定')
-        page.locator('.bank-row').get_by_role('button',name='移除',exact=True).click()
+        row=page.locator('.bank-row').filter(has_text='1.1.0')
+        row.wait_for()
+        assert row.get_by_role('button').count()==1
+        row.locator('.browse-card').click()
+        tap(page,'還原上一版')
+        page.locator('.bank-row').filter(has_text='1.0.0').locator('.browse-card').click()
+        assert not page.get_by_role('button',name='還原上一版').count()
+        tap(page,'移除')
         page.get_by_text('尚無自訂題庫',exact=False).wait_for()
         page.reload()
         install()
@@ -353,10 +360,37 @@ def check_mock_review(browser):
         tap(page,'下一題 →')
         page.locator('.choice[data-id="1"]').click()
         tap(page,'上一題')
-        page.locator('.review-dialog .solution-body h3').wait_for()
-        tap(page,'關閉')
+        page.get_by_text('115 學測・第 1 題',exact=True).wait_for()
+        assert page.locator('.choice[data-id="2"]').get_attribute('aria-pressed')=='true'
+        page.locator('.choice[data-id="3"]').click()
+        tap(page,'確認答案')
+        tap(page,'下一題 →')
+        page.get_by_text('115 學測・第 2 題',exact=True).wait_for()
         assert page.locator('.choice[data-id="1"]').get_attribute('aria-pressed')=='true'
-        assert page.evaluate("async()=> (await (await import('./src/learning.js')).historyRows()).length")==1
+        assert page.evaluate("async()=> (await (await import('./src/learning.js')).historyRows()).map(e=>e.ok)")==[False]
+        tap(page,'上一題')
+        page.get_by_text('115 學測・第 1 題',exact=True).wait_for()
+        assert page.locator('.choice[data-id="3"]').get_attribute('aria-pressed')=='true'
+        page.locator('.choice[data-id="2"]').click()
+        tap(page,'確認答案')
+        tap(page,'下一題 →')
+        page.get_by_text('115 學測・第 2 題',exact=True).wait_for()
+        assert page.evaluate("async()=> (await (await import('./src/learning.js')).historyRows()).map(e=>e.ok)")==[True]
+        tap(page,'跳過')
+        tap(page,'下一題 →')
+        page.get_by_text('115 學測・第 3 題',exact=True).wait_for()
+        page.locator('.session-count').click()
+        items=page.locator('.question-grid button')
+        assert items.count()==3
+        items.first.click()
+        page.get_by_text('115 學測・第 1 題',exact=True).wait_for()
+        page.locator('.session-count').click()
+        items.last.click()
+        page.get_by_text('115 學測・第 3 題',exact=True).wait_for()
+        tap(page,'上一題')
+        page.get_by_text('115 學測・第 2 題',exact=True).wait_for()
+        tap(page,'上一題')
+        page.get_by_text('115 學測・第 1 題',exact=True).wait_for()
 
 def check_fallbacks(browser):
     with browser.new_context(service_workers='block',viewport={'width':320,'height':640},
@@ -761,8 +795,9 @@ def check_partial_credit(browser):
     tap(page,'繼續練習')
     page.get_by_text('115 學測・第 8 題').wait_for()
     tap(page,'上一題')
-    page.locator('.review-dialog').get_by_text('部分得分',exact=True).wait_for()
-    tap(page,'關閉')
+    page.get_by_text('上次結果 · 部分得分',exact=True).wait_for()
+    tap(page,'不修改，下一題')
+    page.get_by_text('115 學測・第 8 題').wait_for()
     for _ in range(11):
         skip()
     tap(page,'查看參考答案與評分原則')
@@ -928,7 +963,7 @@ with sync_playwright() as p:
         }""")
         page.reload()
         tab(page,'設定')
-        page.get_by_text('僅剩上一版',exact=False).wait_for()
+        page.get_by_text('僅剩上一版',exact=False).click()
         tap(page,'還原上一版')
         page.get_by_text('僅剩上一版',exact=False).wait_for(state='detached')
         tap(page,'本機備份與還原')

@@ -13,11 +13,13 @@
 
 [第一階段與長期 Backlog](docs/master-backlog.md) · [驗證紀錄](docs/phase-1-verification.md) · [更新日誌](CHANGELOG.md)
 
-按了「下一題」後，點「上一題」可回看題目、答案和解析。關閉後會回到目前這題，已選的答案會保留。練習結束時也能點「回看最後一題」。回看不會重複計分，重新載入後可能看不到當時輸入的答案。
+練習中可連按「上一題」，也可點右上角題號跳到已作答、跳過或正在寫的題目。改選後按「確認答案」，系統會以最新結果計分，不增加作答次數。只想往前看時，點「不修改，下一題」即可。練習結束後只能回看。重新載入後保留分數，但原先填寫的選項可能不會顯示。
 
 匯入模考題庫後，可從「練習」的對應科目進入，或到「歷屆 → 模擬考歷屆」依年份選卷。學測與分科模考共用這個入口，與正式考卷分開。
 
 在「設定」展開「＋ 匯入題庫」可選用 JSON、Markdown ZIP 或題庫網址。支援「選擇資料夾」的瀏覽器也能直接匯入解壓後的資料夾。請選擇直接包含 `pack.json` 或 `manifest.json` 的那一層，結構與 ZIP 相同。ZIP 本身、解壓內容及資料夾各限 64 MiB，單一 JSON 上限 88 MiB。每包最多 20,000 題。預覽後再確認儲存。點內建科目進入詳情，下載後可離線讀取試卷、題圖與解答。展開科目下的章節樹可直接選擇練習範圍。
+
+在「設定 → 自訂題庫」點選卡片，進入詳情頁底部即可移除題庫。有保留舊版本時，也可以選「還原上一版」。兩項操作都會先請你確認，並保留學習紀錄。
 
 製作自訂題庫時請固定題庫和題目的 ID。若出版識別碼必須更名，新版可填入 `"previousId": "old-bank"`（v1 放根層，v2 放 manifest），並提高版本號。已安裝 old-bank 的裝置會在預覽時顯示沿用提示，確認後保留原本的本機 ID，同題號的舊紀錄可繼續查閱。後續各版請持續提供原始 previousId。若新舊兩份已同時安裝，請先備份再整理，不會自動合併。題號也變更時不推測對應關係。
 
@@ -92,7 +94,7 @@ LearnCore 的程式碼及所有由專案作者擁有權利的原創內容，包�
 
 ## English
 
-Use **Previous** during practice or review the last question on the results screen. Closing review preserves the current selection. Reviewing never adds an attempt. Your original input may be unavailable after reloading.
+Use **Previous** repeatedly or tap the question counter to jump between visited questions. Submit to replace the grade without adding an attempt, or choose **Keep answer**. Review is read-only on the results screen. Your original input may be unavailable after reloading.
 
 Imported GSAT and AST mock papers appear under the corresponding practice subject and in the mock exam history.
 
