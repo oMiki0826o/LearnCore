@@ -201,6 +201,9 @@ def check_bank_isolation(browser):
             page.locator('.choice[data-id="'+choice+'"]').click()
             tap(page,'確認答案')
             tap(page,'下一題 →')
+            tap(page,'回看最後一題')
+            page.locator('.review-dialog .solution-body h3').wait_for()
+            tap(page,'關閉')
             back(page)
             page.reload()
         tab(page,'統計')
@@ -317,6 +320,44 @@ def check_import_race(browser):
         assert [row['id'] for row in saved['banks']]==[pack['id']]
     print('Cross-tab rename conflict left the original bank intact')
 
+def check_mock_review(browser):
+    with browser.new_context(service_workers='block',viewport={'width':390,'height':844},is_mobile=True,has_touch=True) as ctx:
+        page=ctx.new_page()
+        page.set_default_timeout(8000)
+        page.goto('http://127.0.0.1:8765/')
+        page.evaluate('''async()=>{
+          const {putBank}=await import('./src/bank-store.js');
+          const pack=await (await fetch('./packs/import-example.json')).json();
+          for(const [subject,name] of [['science','自然'],['social','社會']]){
+            pack.subjects[0].id=subject;
+            pack.subjects[0].name='模考・'+name;
+            pack.questions[0].subject=subject;
+            Object.assign(pack.questions[0].source,{kind:'mock',exam:'模考',family:'gsat-mock',year:115});
+            await putBank({...pack,id:'local-'+subject});
+          }
+        }''')
+        page.reload()
+        for name in ['自然','社會']:
+            tab(page,'練習')
+            tap(page,name)
+            page.get_by_text('模考・'+name,exact=True).wait_for()
+            assert 'local-' not in page.locator('main').inner_text()
+        tab(page,'歷屆')
+        tap(page,'模擬考歷屆')
+        for name in ['自然','社會']:
+            page.get_by_text('模考・'+name,exact=True).wait_for()
+        year(page,115)
+        tap(page,'開始練習')
+        page.locator('.choice[data-id="2"]').click()
+        tap(page,'確認答案')
+        tap(page,'下一題 →')
+        page.locator('.choice[data-id="1"]').click()
+        tap(page,'上一題')
+        page.locator('.review-dialog .solution-body h3').wait_for()
+        tap(page,'關閉')
+        assert page.locator('.choice[data-id="1"]').get_attribute('aria-pressed')=='true'
+        assert page.evaluate("async()=> (await (await import('./src/learning.js')).historyRows()).length")==1
+
 def check_fallbacks(browser):
     with browser.new_context(service_workers='block',viewport={'width':320,'height':640},
                              has_touch=True,reduced_motion='reduce',color_scheme='dark') as ctx:
@@ -335,7 +376,32 @@ def check_fallbacks(browser):
         page.locator('.info-row input[type=file]').set_input_files(saved.value.path())
         page.get_by_text('已停用合併與覆蓋還原',exact=False).wait_for()
         assert not page.evaluate("async()=>await (await import('./src/learning.js')).recoveryPending()")
-    print('Without Web Locks export works and unsafe cross-store restore is blocked')
+        # Simulate a crash after local changes but before the learning transaction commits.
+        page.evaluate("""async()=> {
+          const {safetyCopy}=await import('./src/learning.js');
+          const body=JSON.stringify({events:[],banks:[],previous:[],local:{}});
+          const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(body));
+          const sha256=Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('');
+          await safetyCopy(new Blob([JSON.stringify({version:1,body,sha256})]));
+          localStorage.setItem('learncore:theme','"dark"');
+        }""")
+        page.reload()
+        page.get_by_role('heading',name='回復尚未完成').wait_for()
+        with page.expect_download() as rescue:
+            tap(page,'下載上次還原前快照')
+        assert json.loads(json.loads(rescue.value.path().read_text())['body'])['local']=={}
+        assert page.evaluate("localStorage.getItem('learncore:theme')")=='"dark"'
+        assert page.evaluate("async()=>await (await import('./src/learning.js')).recoveryPending()")
+        page.close()
+        # Two simultaneous launches must share a single rollback.
+        first,second=ctx.new_page(),ctx.new_page()
+        for current in (first,second):
+            current.goto('http://127.0.0.1:8765/',wait_until='commit')
+        for current in (first,second):
+            current.get_by_role('heading',name='選擇科目',exact=True).wait_for()
+            assert current.evaluate("localStorage.getItem('learncore:theme')") is None
+            assert not current.evaluate("async()=>await (await import('./src/learning.js')).recoveryPending()")
+    print('No-lock recovery retained the snapshot and two protected tabs resumed safely')
 
 def check_return_paths(browser):
     with browser.new_context(service_workers='block') as context:
@@ -694,6 +760,9 @@ def check_partial_credit(browser):
     tap(page,'數學 A')
     tap(page,'繼續練習')
     page.get_by_text('115 學測・第 8 題').wait_for()
+    tap(page,'上一題')
+    page.locator('.review-dialog').get_by_text('部分得分',exact=True).wait_for()
+    tap(page,'關閉')
     for _ in range(11):
         skip()
     tap(page,'查看參考答案與評分原則')
@@ -909,6 +978,7 @@ with sync_playwright() as p:
     check_backup_share(b)
     check_report_cancel(b)
     check_import_race(b)
+    check_mock_review(b)
     check_fallbacks(b)
     check_bank_isolation(b)
     check_reinstall(b)

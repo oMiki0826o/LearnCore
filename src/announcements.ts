@@ -11,7 +11,7 @@ type Announcement = {
 };
 export function announcements(viewAll?: () => void, expanded = false) {
   const news = document.createElement(viewAll ? 'details' : 'section');
-  news.className = 'info-row';
+  news.className = 'info-row announcements';
   if (news instanceof HTMLDetailsElement) news.open = expanded;
   const label = document.createElement('summary');
   label.textContent = '公告';
@@ -49,7 +49,12 @@ export function announcements(viewAll?: () => void, expanded = false) {
         item.className = 'tree-row';
         const title = document.createElement('summary');
         title.classList.toggle('unread', unread.has(entry.id));
-        title.textContent = entry.date + ' · ' + entry.title;
+        const date = document.createElement('time');
+        date.dateTime = entry.date;
+        date.textContent = entry.date;
+        const heading = document.createElement('span');
+        heading.textContent = entry.title;
+        title.append(date, heading);
         const body = document.createElement('div');
         item.append(title, body);
         if (entry.commit) {

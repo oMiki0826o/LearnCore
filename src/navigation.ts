@@ -647,11 +647,36 @@ export function createNavigation(p: Ports) {
             )
             .map((subject) => ({ bank, subject })),
         );
+        const repeated = duplicateNames(candidates.map(({ subject }) => subject.name));
+        const subjectLabel = (bank: Pack, subject: Subject) =>
+          countLabel({ subject: subject.id, family }, bank) +
+          (repeated.has(subject.name) ? bankSuffix(bank) : '');
         const cfg = categories.find((c) => c.id === category);
         const launchSubject = (bank: Pack, s: Subject) => {
           if (p.pack().id !== bank.id) p.activate(bank.id === p.builtin().id ? null : bank);
           go({ tab, category, subject: s.id, family });
         };
+        const presets = category && !family ? courses(category) : [];
+        if (category && presets.length) {
+          for (const { bank, subject } of candidates) {
+            if (
+              !bank.questions.some(
+                (q) =>
+                  q.subject === subject.id && !presets.some((course) => courseMatches(course, q)),
+              )
+            )
+              continue;
+            list.append(
+              card(
+                subject.name,
+                subjectLabel(bank, subject),
+                () => launchSubject(bank, subject),
+                category,
+              ),
+            );
+          }
+          return;
+        }
         if (cfg && category !== 'custom' && !family) {
           for (const s of cfg.subjects) {
             const matches = candidates.filter((x) => x.subject.id === s.id);
@@ -668,7 +693,7 @@ export function createNavigation(p: Ports) {
                 list.append(
                   card(
                     subject.name,
-                    bankLabel({ subject: subject.id }, bank),
+                    subjectLabel(bank, subject),
                     () => launchSubject(bank, subject),
                     s.id,
                   ),
@@ -680,7 +705,7 @@ export function createNavigation(p: Ports) {
             list.append(
               card(
                 subject.name,
-                bankLabel({ subject: subject.id }, bank),
+                subjectLabel(bank, subject),
                 () => launchSubject(bank, subject),
                 category ?? 'exam',
               ),
@@ -692,7 +717,7 @@ export function createNavigation(p: Ports) {
             list.append(
               card(
                 subject.name,
-                bankLabel({ subject: subject.id, family }, bank),
+                subjectLabel(bank, subject),
                 () => launchSubject(bank, subject),
                 category ?? 'exam',
               ),
@@ -916,7 +941,6 @@ export function createNavigation(p: Ports) {
               c.integrated ?? c.disciplines[0],
             ),
           );
-        return;
       }
       bankList(route.category);
       return;
@@ -1272,19 +1296,23 @@ export function createNavigation(p: Ports) {
     }
     if (!bundled(bank.id)) {
       p.root.append(
-        btn(t('匯出題庫'), async () => {
-          const full = await getBank(bank.id).catch(() => undefined);
-          if (!full || full.version !== bank.version) {
-            window.alert('無法讀取這個版本的題庫，請重新開啟題庫管理後再試。');
-            return;
-          }
-          const blob = new Blob([JSON.stringify(full)], { type: 'application/json' });
-          const link = document.createElement('a');
-          link.href = URL.createObjectURL(blob);
-          link.download = bank.id + '.json';
-          link.click();
-          setTimeout(() => URL.revokeObjectURL(link.href), 10000);
-        }),
+        btn(
+          t('匯出題庫'),
+          async () => {
+            const full = await getBank(bank.id).catch(() => undefined);
+            if (!full || full.version !== bank.version) {
+              window.alert('無法讀取這個版本的題庫，請重新開啟題庫管理後再試。');
+              return;
+            }
+            const blob = new Blob([JSON.stringify(full)], { type: 'application/json' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = bank.id + '.json';
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+          },
+          'bank-export',
+        ),
       );
     }
     paperManager(qs);

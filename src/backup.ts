@@ -205,14 +205,15 @@ async function rollback() {
 }
 
 async function exclusive<T>(work: () => Promise<T>) {
-  if (navigator.locks) return navigator.locks.request('learncore-restore', work);
+  if (typeof navigator.locks?.request === 'function')
+    return navigator.locks.request('learncore-restore', work);
   return work();
 }
 
 // Keep a shared lease while a tab can mutate local state. Startup and restore
 // both take the short exclusive lock, so no new tab can enter during replacement.
 async function registerTab() {
-  if (!navigator.locks?.query) return;
+  if (typeof navigator.locks?.request !== 'function') return;
   await new Promise<void>((ready, reject) => {
     void navigator.locks
       .request(
@@ -230,18 +231,21 @@ async function registerTab() {
       .catch(reject);
   });
 }
-async function otherTabs() {
-  if (!navigator.locks?.query) return false;
-  const snapshot = await navigator.locks.query();
-  return (snapshot.held ?? []).filter((lock) => lock.name === 'learncore-active-tab').length > 1;
+async function requireSingleTab() {
+  if (typeof navigator.locks?.request !== 'function' || typeof navigator.locks.query !== 'function')
+    throw Error(
+      '瀏覽器無法確認其他分頁是否仍在使用，已停用合併與覆蓋還原。請下載安全快照並在支援 Web Locks 的瀏覽器還原。',
+    );
+  const { held } = await navigator.locks.query();
+  const tabs = held?.filter((lock) => lock.name === 'learncore-active-tab');
+  if (!tabs?.length) throw Error('無法確認目前分頁狀態，請重新開啟 LearnCore。');
+  if (tabs.length > 1) throw Error('請先關閉其他 LearnCore 分頁，再還原備份。');
 }
 export async function recoverInterrupted() {
   return exclusive(async () => {
     await registerTab();
     if (!(await recoveryPending())) return false;
-    if (await otherTabs()) throw Error('有未完成的還原，請關閉其他 LearnCore 分頁後重試。');
-    if (!navigator.locks && !confirm('偵測到未完成的還原。請關閉其他分頁後，確認恢復還原前狀態。'))
-      throw Error('請先完成本機資料回復');
+    await requireSingleTab();
     await rollback();
     return true;
   });
@@ -394,7 +398,10 @@ export function backupPanel(panel: HTMLElement) {
     confirmed.hidden = true;
     status.textContent = '正在建立備份…';
     try {
-      const file = await snapshot();
+      const file = await exclusive(async () => {
+        if (await recoveryPending()) throw Error('上次還原未完成，請重新開啟 LearnCore。');
+        return snapshot();
+      });
       const result = await exportBackup(await compressBackup(file).catch(() => file));
       if (result === 'cancelled') {
         status.textContent = '已取消分享。';
@@ -448,11 +455,7 @@ export function backupPanel(panel: HTMLElement) {
     main?.setAttribute('inert', '');
     const restore = async () => {
       try {
-        if (!navigator.locks?.query)
-          throw Error(
-            '瀏覽器無法確認其他分頁是否仍在使用，已停用合併與覆蓋還原。請在支援 Web Locks 的瀏覽器開啟備份。',
-          );
-        if (await otherTabs()) throw Error('請先關閉其他 LearnCore 分頁，再還原備份。');
+        await requireSingleTab();
         if (await recoveryPending()) throw Error('上次還原未完成，請重新開啟 LearnCore。');
         const data = await preview(file);
         const { events, packs, entries } = data;

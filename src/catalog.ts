@@ -7,6 +7,7 @@ export const { categories, families, outlines } = data;
 export const subjectIds = (category: Category) =>
   categories.find((c) => c.id === category)?.subjects.map((s) => s.id) ?? [];
 export function examFamily(source: Source): ExamFamily {
+  if (source.family === 'gsat-mock' || source.family === 'ast-mock') return 'mock';
   if (source.family) return source.family;
   if (source.kind === 'mock') return 'mock';
   if (source.kind === 'demo') return 'custom';
@@ -35,7 +36,7 @@ export function relatedTitle(other: Pick<Question, 'source'>) {
 }
 export function examKey(s: Source): string {
   return JSON.stringify([
-    examFamily(s),
+    s.family ?? examFamily(s),
     s.year ?? null,
     s.examId ?? s.exam,
     s.examId ? null : (s.url ?? null),

@@ -394,6 +394,7 @@ function finish() {
   stopTimer();
   const s = summary(results, partialCount),
     total = queue.length;
+  const review = results.length ? reviewButton(queue, results.length - 1, results, true) : null;
   sessionClear();
   clear();
   root.classList.remove('practice-screen');
@@ -417,7 +418,9 @@ function finish() {
     grid.append(d);
   }
   if (total > s.total) box.append(el('p', t('尚未進入 {n} 題', { n: total - s.total }), 'muted'));
-  box.append(grid, button(t('返回題庫'), home, 'primary big-action'));
+  box.append(grid);
+  if (review) box.append(review);
+  box.append(button(t('返回題庫'), home, 'primary big-action'));
   root.append(box);
 }
 async function resumeSaved() {
@@ -451,6 +454,10 @@ async function resumeSaved() {
       if (!previous || row.at >= previous.at) byPosition.set(index, row);
       last = Math.max(last, index);
     }
+    partialPositions.set(
+      results,
+      new Set([...byPosition].filter(([, event]) => isPartial(event.credit)).map(([i]) => i)),
+    );
     // A later saved answer proves the intervening positions were passed.
     // Unrecorded positions carry no grade and must not count as incorrect.
     if (last >= pos) {
@@ -732,6 +739,160 @@ function scratch(q: Question) {
   );
   return box;
 }
+function appendOriginal(card: HTMLElement, pack: Pack, q: Question) {
+  const pages = q.source.pageAssets;
+  if (bundled(pack.id) && pages?.length) {
+    const panel = el('details', '', 'original-pages');
+    const image = el('img');
+    const full = link('', '');
+    full.append(image);
+    let page = (q.source.page ?? 1) - 1;
+    const prev = button(t('上一頁'), () => show(page - 1));
+    const next = button(t('下一頁'), () => show(page + 1));
+    const counter = el('span');
+    const error = el('p', '', 'muted');
+    function show(n: number) {
+      if (!pages?.[n]) return;
+      page = n;
+      prev.disabled = n === 0;
+      next.disabled = n === pages.length - 1;
+      counter.textContent = n + 1 + ' / ' + pages.length;
+      image.alt = t('查看原卷') + ' ' + (n + 1);
+      error.textContent = '';
+      image.onerror = () => {
+        error.textContent = '原卷載入失敗，請收合後再展開重試。';
+      };
+      full.href = image.src = './packs/assets/' + pack.id + '/' + pages[n];
+    }
+    panel.ontoggle = () => {
+      if (panel.open) show(page);
+    };
+    const bar = el('div');
+    bar.append(prev, counter, next);
+    panel.append(el('summary', t('查看原卷圖表')), bar, error, full);
+    card.append(panel);
+  }
+  if (q.source.url) {
+    const original = link(
+      t('查看原卷'),
+      q.source.url + (q.source.page ? '#page=' + String(q.source.page + 1) : ''),
+    );
+    original.className = 'source-link original-link';
+    card.append(original);
+  }
+}
+
+// Keep answers only for this in-memory queue. Looking back must never enter the scoring path.
+const partialPositions = new WeakMap<typeof results, Set<number>>();
+const submittedAnswers = new WeakMap<Question[], Map<number, string | string[]>>();
+function reviewButton(
+  items: Question[],
+  last: number,
+  outcomes: (boolean | null)[],
+  finished = false,
+) {
+  const bank = pack;
+  return button(
+    t(finished ? '回看最後一題' : '上一題'),
+    () => {
+      const modal = el('dialog', '', 'review-dialog');
+      const bar = el('div', '', 'review-toolbar');
+      const body = el('section', '', 'review-content');
+      const counter = el('strong');
+      const close = button(t('關閉'), () => {
+        if (modal.close) modal.close();
+        else modal.remove();
+      });
+      let index = last;
+      let task: AbortController | undefined;
+      const prev = button(t('上一題'), () => void show(index - 1));
+      const next = button(t('下一題'), () => void show(index + 1));
+      bar.append(prev, counter, next, close);
+      modal.setAttribute('aria-label', t('回看題目'));
+      modal.append(bar, body);
+      root.append(modal);
+      modal.onclose = () => {
+        task?.abort();
+        mathJax()?.typesetClear?.([modal]);
+        modal.remove();
+      };
+      if (modal.showModal) modal.showModal();
+      else modal.open = true;
+      close.focus();
+      async function show(i: number) {
+        if (i < 0 || i > last) return;
+        index = i;
+        task?.abort();
+        task = new AbortController();
+        const { signal } = task;
+        prev.disabled = i === 0;
+        next.disabled = i === last;
+        counter.textContent = i + 1 + ' / ' + items.length;
+        mathJax()?.typesetClear?.([body]);
+        body.replaceChildren(el('p', '載入中…'));
+        body.scrollTop = 0;
+        try {
+          const item = items[i];
+          const q = item.response ? item : await loadQuestion(bank, item, signal);
+          if (signal.aborted || !modal.isConnected) return;
+          const outcome = outcomes[i];
+          const answer = submittedAnswers.get(items)?.get(i);
+          const partial = partialPositions.get(outcomes)?.has(i);
+          body.replaceChildren(
+            el('p', sourceLabel(q), 'muted'),
+            el(
+              'strong',
+              t(outcome === null ? '已跳過' : outcome ? '答對了' : partial ? '部分得分' : '答錯了'),
+            ),
+          );
+          if (q.contentMode === 'pdf') body.append(paperPanel(q));
+          else appendContent(body, bank, q);
+          if (q.figure) body.append(scatterFigure(q.figure));
+          appendOriginal(body, bank, q);
+          const r = q.response;
+
+          const format = (value: string | string[] | number) =>
+            Array.isArray(value)
+              ? value
+                  .map((id) =>
+                    r.type === 'single' || r.type === 'multiple'
+                      ? String.fromCharCode(65 + r.options.findIndex((o) => o.id === id))
+                      : id,
+                  )
+                  .join(' / ')
+              : String(value);
+          if (r.type === 'single' || r.type === 'multiple')
+            r.options.forEach((o, j) =>
+              body.append(el('p', String.fromCharCode(65 + j) + ' · ' + o.text)),
+            );
+          if (answer !== undefined && format(answer))
+            body.append(el('p', t('你的答案') + ' · ' + format(answer), 'answer-value'));
+          if (r.type !== 'manual')
+            body.append(el('p', t('正確答案') + ' · ' + format(r.answer), 'answer-value'));
+          typeset(body);
+          const solution = el('div', '載入解答中…', 'solution-body');
+          body.append(solution);
+          const { body: text } = await loadSolution(bank, q, signal);
+          if (signal.aborted || !modal.isConnected) return;
+          solution.replaceChildren(
+            el('h3', t('解析')),
+            reading(text, (name) => bank.images?.[name]),
+          );
+          if (q.solutionStatus === 'draft') solution.append(el('p', '解題過程尚待複核', 'muted'));
+          typeset(solution);
+        } catch {
+          if (!signal.aborted && modal.isConnected)
+            body.append(
+              el('p', '回看載入失敗，請確認連線。'),
+              button(t('重試'), () => void show(i)),
+            );
+        }
+      }
+      void show(last);
+    },
+    'review-previous',
+  );
+}
 function practice(newSession = false, loaded?: Question) {
   stopTimer();
   const current = pack;
@@ -829,7 +990,9 @@ function practice(newSession = false, loaded?: Question) {
   const title = el('div', '', 'practice-title');
   title.append(el('strong', topic), el('span', subject?.name ?? q.subject, 'muted'));
   const count = el('span', pos + 1 + ' / ' + queue.length, 'session-count');
-  nav.append(back, title, count);
+  nav.append(back, title);
+  if (pos > 0) nav.append(reviewButton(queue, pos - 1, results));
+  nav.append(count);
   h.append(nav);
   if (sessionMode === 'timed') {
     const tick = () => {
@@ -889,46 +1052,7 @@ function practice(newSession = false, loaded?: Question) {
     });
     card.append(panel);
   }
-  const pages = q.source.pageAssets;
-  if (bundled(pack.id) && pages?.length) {
-    const panel = el('details', '', 'original-pages');
-    const image = el('img');
-    const full = link('', '');
-    full.append(image);
-    let page = (q.source.page ?? 1) - 1;
-    const prev = button(t('上一頁'), () => show(page - 1));
-    const next = button(t('下一頁'), () => show(page + 1));
-    const counter = el('span');
-    const error = el('p', '', 'muted');
-    function show(n: number) {
-      if (!pages?.[n]) return;
-      page = n;
-      prev.disabled = n === 0;
-      next.disabled = n === pages.length - 1;
-      counter.textContent = n + 1 + ' / ' + pages.length;
-      image.alt = t('查看原卷') + ' ' + (n + 1);
-      error.textContent = '';
-      image.onerror = () => {
-        error.textContent = '原卷載入失敗，請收合後再展開重試。';
-      };
-      full.href = image.src = './packs/assets/' + pack.id + '/' + pages[n];
-    }
-    panel.ontoggle = () => {
-      if (panel.open) show(page);
-    };
-    const bar = el('div');
-    bar.append(prev, counter, next);
-    panel.append(el('summary', t('查看原卷圖表')), bar, error, full);
-    card.append(panel);
-  }
-  if (q.source.url) {
-    const original = link(
-      t('查看原卷'),
-      q.source.url + (q.source.page ? '#page=' + String(q.source.page + 1) : ''),
-    );
-    original.className = 'source-link original-link';
-    card.append(original);
-  }
+  appendOriginal(card, pack, q);
   let board: HTMLElement | undefined;
   const scratchToggle = button(
     t('草稿'),
@@ -1059,6 +1183,7 @@ function practice(newSession = false, loaded?: Question) {
     input.value = stored<string>(sk, '');
     input.oninput = () => save(sk, input.value);
     controls.append(input);
+    getAnswer = () => input.value;
     ready = () => true;
   } else {
     const { wrap, value } = mathInput(t('答案'));
@@ -1103,7 +1228,11 @@ function practice(newSession = false, loaded?: Question) {
     if (committed) return;
     committed = true;
     results.push(outcome);
-    if (partial) partialCount++;
+    if (partial) {
+      partialCount++;
+      const positions = partialPositions.get(results) ?? new Set<number>();
+      partialPositions.set(results, positions.add(results.length - 1));
+    }
     checkpointSaved = checkpoint();
   };
   const next = () => {
@@ -1228,7 +1357,13 @@ function practice(newSession = false, loaded?: Question) {
       .forEach(
         (x) => ((x as HTMLButtonElement | HTMLInputElement | HTMLTextAreaElement).disabled = true),
       );
-    const credit = skipped ? null : score(q, getAnswer());
+    const answer = getAnswer();
+    if (!skipped) {
+      const answers = submittedAnswers.get(queue) ?? new Map();
+      answers.set(pos, answer);
+      submittedAnswers.set(queue, answers);
+    }
+    const credit = skipped ? null : score(q, answer);
     const ok = credit === 1;
     partial = isPartial(credit);
     if (r.type === 'manual' && !skipped) {

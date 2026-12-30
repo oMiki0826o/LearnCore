@@ -1,5 +1,12 @@
 # LearnCore 第一階段驗證紀錄
 
+## 2026-12-30 本機驗證（基於 eadda58，發布前測試）
+
+- 建置、TypeScript 型別檢查及 79 項 Node 測試通過。
+- Chromium 的 tests/browser.py 通過，包括合成自然與社會模考、回看後保留本題選項、作答次數不變、還原中斷保護及離線 67 卷（評分 2,159 題、跳過 401 題）。tests/update-browser.py 的更新與離線回歸通過。
+- 獨立審查發現續練後部分得分可能顯示為答錯。修正後重跑建置、型別、79 項測試及 Chromium 的 check_mock_review、check_partial_credit。完整瀏覽器流程在這項修正前執行。
+- 未做 iPhone 實機驗收。未收錄私人模考檔。
+
 ## 2026-12-29 發布驗證
 
 [aa5ad87](https://github.com/oMiki0826o/LearnCore/commit/aa5ad87) 已部署，[驗證與部署流程](https://github.com/oMiki0826o/LearnCore/actions/runs/52517063662) 通過。正式首頁的 learncore-commit 為 aa5ad87。以下以六科建置結果為準，五份國寫另計。
