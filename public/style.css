@@ -913,7 +913,8 @@ main {
   margin: 6px 0 0;
 }
 .overview-number {
-  font-size: 25px;
+  font-size: clamp(1.125rem, 5.5vw, 1.5625rem);
+  text-wrap: balance;
   font-weight: 650;
 }
 .progress-row {
