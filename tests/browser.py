@@ -1195,7 +1195,10 @@ with sync_playwright() as p:
     tap(page,'公告')
     assert not any('/announcements/2026-12-27.md' in u for u in requests)
     page.locator('.info-row .tree-row summary').first.click()
-    page.get_by_text('本次更新',exact=True).wait_for()
+    opened=page.locator('.info-row .tree-row[open]').first
+    opened.get_by_role('heading').first.wait_for()
+    assert opened.locator('li, p').first.inner_text().strip()
+    assert not opened.locator('summary.unread').count()
     assert page.locator('.info-row .tree-row').count()==3
     tap(page,'查看所有公告')
     page.get_by_role('heading',name='所有公告').wait_for()
