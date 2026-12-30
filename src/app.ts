@@ -145,7 +145,10 @@ function invalidateRetry(key: string | null) {
 window.addEventListener('storage', (event) => {
   if (event.storageArea === localStorage) invalidateRetry(event.key);
 });
-function save(k: string, v: unknown, allowRetry = true) {
+type SessionSnapshot = { raw: string | null };
+let sessionSnapshot: SessionSnapshot | undefined;
+const sessionChanged = '練習進度已由其他分頁更新，請返回題庫後繼續練習。';
+function save(k: string, v: unknown, allowRetry = true, expected?: SessionSnapshot) {
   invalidateRetry(k);
   let snapshot: string;
   try {
@@ -157,7 +160,13 @@ function save(k: string, v: unknown, allowRetry = true) {
   // A failed checkpoint must not retain mutable results or overwrite a newer save.
   function write(): boolean {
     try {
+      // Check the exact snapshot that was read, including on a delayed retry.
+      if (expected && localStorage.getItem(k) !== expected.raw) {
+        warning(sessionChanged);
+        return false;
+      }
       localStorage.setItem(k, snapshot);
+      if (expected) expected.raw = snapshot;
       return true;
     } catch {
       if (!allowRetry) {
@@ -272,9 +281,15 @@ function stopTimer() {
     timer = undefined;
   }
 }
+function writeSession(value: unknown, allowRetry = true) {
+  if (!sessionSnapshot) {
+    warning(describeIssue('LC-201'));
+    return false;
+  }
+  return save(sessionKey(), value, allowRetry, sessionSnapshot);
+}
 function sessionSave(nextPos = pos, allowRetry = true) {
-  return save(
-    sessionKey(),
+  return writeSession(
     {
       sessionId,
       pack: pack.id,
@@ -296,10 +311,11 @@ function sessionClear() {
   partialCount = 0;
   deadline = 0;
   stopTimer();
-  save(sessionKey(), null);
+  writeSession(null);
 }
 function restoreSession() {
-  const s = stored<{
+  sessionSnapshot = undefined;
+  let s: {
     sessionId?: string;
     pack: string;
     version: string;
@@ -309,7 +325,15 @@ function restoreSession() {
     partialCount?: number;
     mode: Mode;
     deadline: number;
-  } | null>(sessionKey(), null);
+  } | null;
+  try {
+    const raw = localStorage.getItem(sessionKey());
+    s = JSON.parse(raw ?? 'null');
+    sessionSnapshot = { raw };
+  } catch {
+    warning('無法讀取本機資料，原始紀錄已保留。');
+    return;
+  }
   if (
     !s ||
     s.pack !== pack.id ||
@@ -1276,20 +1300,18 @@ function practice(newSession = false, loaded?: Question) {
   card.append(controls, result);
   root.append(card);
   let checkpointSaved = false;
-  let failedAt: string | null | undefined;
   const checkpoint = (): boolean => {
     const key = sessionKey();
     try {
       const current = localStorage.getItem(key);
-      if (failedAt !== undefined && current !== failedAt) {
+      if (current !== sessionSnapshot?.raw) {
         invalidateRetry(key);
-        warning('練習進度已由其他分頁更新，請返回題庫後繼續練習。');
+        warning(sessionChanged);
         return false;
       }
-      failedAt = current;
       checkpointSaved =
         sessionMode === 'streak' && outcome === false
-          ? save(key, null, false)
+          ? writeSession(null, false)
           : sessionSave(results.length, false);
       if (checkpointSaved) return true;
     } catch {
@@ -1442,6 +1464,18 @@ function practice(newSession = false, loaded?: Question) {
   }
   function reveal(skipped: boolean) {
     if (submitted) return;
+    try {
+      if (localStorage.getItem(sessionKey()) !== sessionSnapshot?.raw) {
+        result.replaceChildren(
+          el('p', sessionChanged, 'notice'),
+          button('重新載入進度', () => location.reload()),
+        );
+        result.scrollIntoView({ block: 'nearest' });
+        return;
+      }
+    } catch {
+      // IndexedDB can still preserve the answer if localStorage is unavailable.
+    }
     if (!skipped && r.type === 'number' && arithmetic(String(getAnswer())) === null) {
       window.alert(t('無法判讀數值，請檢查括號、乘除符號與數值範圍。這次未計分。'));
       return;

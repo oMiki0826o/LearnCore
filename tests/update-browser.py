@@ -222,7 +222,19 @@ try:
             assert result=={'updating':True}, result
         assert other.locator('meta[name=learncore-version]').get_attribute('content')==old
         assert len(solution_keys())==2 and first_keys[0] in solution_keys()
-        other.get_by_role('button',name='跳過').click()
+        other.locator('.choice[data-id="2"]').click()
+        other.get_by_text('確認答案',exact=True).click()
+        wait_until(other, "!document.querySelector('.practice-footer button').disabled")
+        learning_state='''async()=>{
+          const {historyRows,refreshProgress,progress}=await import('./src/learning.js');
+          await refreshProgress();
+          return {events:await historyRows(),progress:[...progress.entries()],
+            session:JSON.parse(localStorage.getItem('learncore:session:v3:tw-gsat-math-a'))};
+        }'''
+        before_update=other.evaluate(learning_state)
+        assert before_update['session']['results']==[True]
+        assert len(before_update['events'])==len(before_update['progress'])==1
+        assert before_update['events'][0]['ok'] is True
         other.locator('.solution-body h3').wait_for()
         assert '[更新驗證]' not in other.locator('.solution-body').inner_text()
         other.close()
@@ -230,6 +242,7 @@ try:
         page.locator(f'meta[name="learncore-version"][content="{new}"]').wait_for(state="attached",timeout=120000)
         page.get_by_role('heading',name='選擇科目',exact=True).wait_for()
         assert page.evaluate("localStorage.getItem('learncore:update-test')")=='preserved'
+        assert page.evaluate(learning_state)==before_update
         wait_until(page, """async file=>{
           const cache=await caches.open('learncore-content:'+location.origin+'/');
           return (await cache.keys()).filter(req=>req.url.includes('/'+file+'?hash=')).length===1;
@@ -239,6 +252,7 @@ try:
         page.reload()
         page.get_by_role('heading',name='選擇科目',exact=True).wait_for()
         assert page.locator('meta[name=learncore-version]').get_attribute('content')==new
+        assert page.evaluate(learning_state)==before_update
         dialogs=[]
         def replace_attempt(dialog):
             dialogs.append(dialog.message)

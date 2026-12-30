@@ -507,7 +507,17 @@ def check_same_slot(browser):
           return [rows.length,rows[0].ok,[...progress.values()][0].review.attempts,
             JSON.parse(localStorage.getItem('learncore:session:v3:tw-gsat-math-a')).results];
         }''')==[1,True,1,[True]]
-    print('Two tabs retained one grade and resumed at question two')
+        # A normal first write from an older tab must not rewind a peer's skips.
+        tap(first,'下一題 →')
+        first.get_by_text('115 學測・第 2 題').wait_for()
+        for _ in range(2):
+            tap(second,'跳過')
+            tap(second,'下一題 →')
+        second.get_by_text('115 學測・第 4 題').wait_for()
+        tap(first,'跳過')
+        first.get_by_text('重新載入進度',exact=True).wait_for()
+        assert first.evaluate("JSON.parse(localStorage.getItem('learncore:session:v3:tw-gsat-math-a')).pos")==3
+    print('Two tabs retained one grade and stale skips did not rewind progress')
 
 def check_large_bank(browser):
     with browser.new_context(service_workers='block') as context:

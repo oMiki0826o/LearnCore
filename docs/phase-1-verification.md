@@ -1,5 +1,12 @@
 # LearnCore 第一階段驗證紀錄
 
+## 2026-12-30 跨分頁場次與更新後資料（基於 2b823cf）
+
+- tests/browser.py 的 check_same_slot 讓兩個分頁續用同一場。第二頁連跳兩題後，第一頁在第 2 題按跳過會提示重載，儲存位置仍為第 4 題。另測同題雙提交、儲存失敗重試及還原中斷。
+- tests/update-browser.py 在測試用舊版 Service Worker 啟用期間提交數學 A 第 1 題，核對升版前、升版後和離線重開時的 IndexedDB 事件、進度摘要及 localStorage 場次完全相同。這是模擬版本切換，未涵蓋所有歷史資料庫格式。
+- 本機建置、TypeScript、79 項 Node 測試和 Chromium 全流程通過。67 卷離線評分 2,159 題、跳過 401 題。
+- 寫入前核對已讀快照，可擋下已經變更的場次。localStorage 的讀取及寫入仍為兩個操作，未證明兩頁在同一瞬間寫入時可互斥。iOS 實機待驗。
+
 ## 2026-12-30 改答、跳題與自訂題庫管理（基於 6312adb）
 
 - 建置、TypeScript 型別檢查、79 項 Node 測試及 git diff --check 通過。
