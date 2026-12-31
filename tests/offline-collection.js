@@ -112,7 +112,7 @@
         }
         const images = [...document.querySelectorAll('.exam-illustration')]
         if (images.length)
-          await waitFor(() => images.every((img) => img.naturalWidth > 0), q.id + ' open crop')
+          await waitFor(() => images.every((img) => img.complete && img.naturalWidth > 0), q.id + ' open crop')
         const refs = [...(q.material?.assets ?? []), ...(q.assets ?? [])]
         expect(
           images.length === refs.length &&
