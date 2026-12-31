@@ -17,7 +17,7 @@ import {
   warning,
 } from './learning.js';
 import { setupUpdates } from './update.js';
-import { appendContent } from './materials.js';
+import { appendContent, pictureOptions, optionText } from './materials.js';
 import { scatterFigure } from './figure.js';
 import { t, restoreLanguage } from './i18n.js';
 import {
@@ -1040,14 +1040,15 @@ function practice(newSession = false, loaded?: Question) {
   title.append(el('strong', topic), el('span', subject?.name ?? q.subject, 'muted'));
   nav.append(back, title);
   const revisiting = pos < results.length;
+  function rememberDraft(answer: string | string[]) {
+    const entries = drafts.get(results) ?? new Map();
+    entries.set(pos, answer);
+    drafts.set(results, entries);
+  }
   function moveTo(target: number) {
     if (target === pos || !nav.isConnected || awaitingWrite) return;
     if (committed && !checkpointSaved && !checkpoint()) return;
-    if (!submitted) {
-      const entries = drafts.get(results) ?? new Map();
-      entries.set(pos, getAnswer());
-      drafts.set(results, entries);
-    }
+    if (!submitted) rememberDraft(getAnswer());
     pos = target;
     practice();
   }
@@ -1139,7 +1140,7 @@ function practice(newSession = false, loaded?: Question) {
     ),
   );
   card.append(source);
-  const visual = q.contentMode === 'pdf' || q.visualOptions;
+  const visual = pictureOptions(q);
   const images = q.contentMode === 'pdf' ? [] : appendContent(card, pack, q);
   if (q.figure) card.append(scatterFigure(q.figure));
   let available = q.contentMode !== 'pdf' && !images.length,
@@ -1203,6 +1204,8 @@ function practice(newSession = false, loaded?: Question) {
       ? String.fromCharCode(65 + r.options.findIndex((o) => o.id === id))
       : id;
   const choiceButtons: HTMLButtonElement[] = [];
+  const choiceText = (o: { id: string; text: string }) =>
+    q.visualOptions ? optionText(o.text, o.id) : o.text;
   if (r.type === 'single' || r.type === 'multiple') {
     controls.append(
       el(
@@ -1229,14 +1232,15 @@ function practice(newSession = false, loaded?: Question) {
         },
         'choice',
       );
+      const label = choiceText(o);
       const mark = el('span', letters(o.id), 'choice-mark');
       mark.setAttribute('aria-hidden', 'true');
       b.append(mark);
-      if (!visual) b.append(el('span', o.text, 'choice-content'));
+      if (!visual) b.append(el('span', label, 'choice-content'));
       else b.append(el('span', '(' + o.id + ')', 'choice-content'));
       b.setAttribute(
         'aria-label',
-        visual ? t('原卷選項 {n}', { n: o.id }) : '(' + o.id + ') ' + o.text,
+        visual ? t('原卷選項 {n}', { n: o.id }) : '(' + o.id + ') ' + label,
       );
       b.dataset.id = o.id;
       b.setAttribute('aria-pressed', String(chosen.includes(o.id)));
@@ -1297,7 +1301,7 @@ function practice(newSession = false, loaded?: Question) {
     input.setAttribute('aria-label', t('解題過程'));
     input.rows = 5;
     const sk = 'learncore:written:' + qkey(q);
-    input.value = stored<string>(sk, '');
+    input.value = typeof initial === 'string' ? initial : stored<string>(sk, '');
     input.oninput = () => save(sk, input.value);
     controls.append(input);
     getAnswer = () => input.value;
@@ -1365,6 +1369,7 @@ function practice(newSession = false, loaded?: Question) {
   const setResult = (ok: boolean, credit?: number | null) => {
     if (committed || awaitingWrite) return;
     if (r.type === 'manual') {
+      drafts.get(results)?.delete(pos);
       const answers = submittedAnswers.get(queue) ?? new Map();
       submittedAnswers.set(queue, answers.set(pos, getAnswer()));
     }
@@ -1505,7 +1510,9 @@ function practice(newSession = false, loaded?: Question) {
         (x) => ((x as HTMLButtonElement | HTMLInputElement | HTMLTextAreaElement).disabled = true),
       );
     const answer = getAnswer();
-    drafts.get(results)?.delete(pos);
+    // Viewing the reference or skipping self-assessment does not submit the written answer.
+    if (r.type === 'manual') rememberDraft(answer);
+    else drafts.get(results)?.delete(pos);
     if (!skipped && r.type !== 'manual') {
       const answers = submittedAnswers.get(queue) ?? new Map();
       answers.set(pos, answer);
@@ -1557,7 +1564,7 @@ function practice(newSession = false, loaded?: Question) {
                 ' · ' +
                 (visual
                   ? t('原卷') + ' (' + id + ')'
-                  : (r.options.find((o) => o.id === id)?.text ?? id)),
+                  : choiceText(r.options.find((o) => o.id === id) ?? { id, text: id })),
             )
             .join('\n');
         if (!skipped)

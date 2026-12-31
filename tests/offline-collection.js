@@ -83,7 +83,36 @@
           )
           panel.open = false
         }
+        if (q.id === 'tw-gsat-science-115-q01') {
+          const crop = document.querySelector('.question .source-crop')
+          expect(
+            crop && !crop.open && document.querySelector('.question .transcript').offsetHeight > 0,
+            q.id + ' text first',
+          )
+          expect(
+            document.querySelector('.choice-content').textContent === '0.001',
+            q.id + ' numeric option',
+          )
+        }
+        if (q.id === 'tw-gsat-english-111-q35') {
+          expect(document.querySelector('.question .source-crop').open, q.id + ' picture options')
+        }
+        if (q.id === 'tw-gsat-math-b-111-q01') {
+          await waitFor(
+            () => document.querySelector('.question mjx-container'),
+            q.id + ' inline formula',
+          )
+        }
+        const originals = [...document.querySelectorAll('.source-crop')]
+        for (const original of originals) {
+          if (!original.open) {
+            expect(!original.querySelector('img').hasAttribute('src'), q.id + ' deferred crop')
+            original.querySelector('summary').click()
+          }
+        }
         const images = [...document.querySelectorAll('.exam-illustration')]
+        if (images.length)
+          await waitFor(() => images.every((img) => img.naturalWidth > 0), q.id + ' open crop')
         const refs = [...(q.material?.assets ?? []), ...(q.assets ?? [])]
         expect(
           images.length === refs.length &&
@@ -92,6 +121,31 @@
             ),
           q.id + ' images',
         )
+        if (/^tw-gsat-science-114-q5[567]$/.test(q.id)) {
+          const transcript = document.querySelector('.reading-material .transcript')
+          expect(transcript?.offsetHeight > 0, q.id + ' shared transcript')
+          const values = [...transcript.querySelectorAll('tbody tr')].map((row) =>
+            [...row.cells].map((cell) => cell.textContent).join('/'),
+          )
+          expect(
+            values.join(',') ===
+              '甲烷/CH₄/16/890,乙烷/C₂H₆/30/1560,丁烷/C₄H₁₀/58/2874,戊烷/C₅H₁₂/72/3509,辛烷/C₈H₁₈/114/5460',
+            q.id + ' table',
+          )
+          const zoom = document.querySelector('.reading-material .illustration-window button')
+          const width = zoom.offsetWidth
+          zoom.click()
+          expect(
+            zoom.offsetWidth > 2 * width && document.documentElement.scrollWidth <= innerWidth,
+            q.id + ' zoom',
+          )
+          zoom.click()
+          expect(zoom.offsetWidth === width, q.id + ' reset zoom')
+          if (q.source.number === '55') {
+            const text = document.querySelector('.choice[data-id="B"] .choice-content')
+            expect(text.textContent.includes('每克烷類'), q.id + ' option transcript')
+          }
+        }
         const r = q.response
         if (r.type === 'manual') {
           skipped++

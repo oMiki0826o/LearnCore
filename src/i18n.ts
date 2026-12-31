@@ -8,6 +8,11 @@ const en: Record<string, string> = {
   查看提示: 'Show hint',
   答案核對: 'Answer key',
 
+  查看原圖: 'View original image',
+  '轉錄符號不完整，請看原圖': 'Some symbols are missing. Read the original image.',
+  放大原圖: 'Enlarge image',
+  縮回原圖: 'Restore image size',
+  請見原圖: 'See image',
   題目圖文: 'Question illustration',
   共用題幹: 'Shared passage',
   '文字轉錄（以圖為準）': 'Transcript (refer to image for layout)',

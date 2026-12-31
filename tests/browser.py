@@ -408,6 +408,33 @@ def check_mock_review(browser):
         page.locator('.session-count').click()
         items=page.locator('.question-grid button')
         assert items.count()==3
+        # Stress the real picker with 56 tiles without creating fake answer events.
+        for width in (320,390):
+            page.set_viewport_size({'width':width,'height':760})
+            assert page.locator('.question-grid').evaluate("""grid=>{
+              const current=grid.lastElementChild;
+              const extras=[];
+              for(let n=3;n<56;n++){
+                const tile=grid.children[n%2].cloneNode(true);
+                tile.firstChild.textContent=String(n);
+                extras.push(tile);
+                grid.insertBefore(tile,current);
+              }
+              grid.scrollTop=grid.scrollHeight;
+              const bounds=grid.getBoundingClientRect();
+              const last=current.getBoundingClientRect();
+              const ok=grid.scrollTop>0 && grid.scrollWidth<=grid.clientWidth &&
+                last.bottom<=bounds.bottom-5 && last.top>=bounds.top &&
+                grid.previousElementSibling.getBoundingClientRect().bottom<=bounds.top+1 &&
+                [...grid.children].every(tile=>{
+                  const box=tile.getBoundingClientRect();
+                  const label=tile.querySelector('small').getBoundingClientRect();
+                  return label.bottom<=box.bottom-3 && label.top>=box.top &&
+                    tile.scrollHeight<=tile.clientHeight+1;
+                });
+              extras.forEach(tile=>tile.remove());
+              return ok;
+            }""")
         items.first.click()
         page.get_by_text('115 學測・第 1 題',exact=True).wait_for()
         page.locator('.session-count').click()
@@ -942,6 +969,35 @@ def check_lazy_math(browser):
     context.close()
     print('Index retry, formula retry and plain LaTeX fallback passed')
 
+def check_mixed_resume(browser):
+    page=browser.new_page()
+    page.goto('http://127.0.0.1:8765/')
+    year(page,115)
+    # Deterministic shuffle for this click only. The first block moves to the end.
+    page.get_by_text('混合',exact=True).evaluate('''button=>{
+        const random=Math.random;
+        try { Math.random=()=>0; button.click() } finally { Math.random=random }
+    }''')
+    key='learncore:session:v3:tw-gsat-math-a'
+    page.locator('.session-count').wait_for()
+    state=page.evaluate('k=>JSON.parse(localStorage.getItem(k))',key)
+    ids=state['ids']
+    assert state['mode']=='mixed' and len(set(ids))==len(ids)==20
+    numbers=[int(q.split(':')[0].split('-q')[-1]) for q in ids]
+    assert sorted(numbers)==list(range(1,21)) and numbers!=sorted(numbers)
+    assert numbers[numbers.index(18):numbers.index(18)+3]==[18,19,20]
+    page.get_by_text(f'115 學測・第 {numbers[0]} 題',exact=True).wait_for()
+    tap(page,'跳過')
+    page.get_by_role('button',name='下一題',exact=True).click()
+    page.reload()
+    tap(page,'數學')
+    tap(page,'數學 A')
+    tap(page,'繼續練習')
+    page.get_by_text(f'115 學測・第 {numbers[1]} 題',exact=True).wait_for()
+    assert page.evaluate('k=>JSON.parse(localStorage.getItem(k)).ids',key)==ids
+    page.close()
+    print('Mixed shuffle retained groups and resumed the same question order')
+
 def check_partial_credit(browser):
     page=browser.new_page()
     page.goto('http://127.0.0.1:8765/')
@@ -977,8 +1033,42 @@ def check_partial_credit(browser):
     page.get_by_text('115 學測・第 8 題').wait_for()
     for _ in range(11):
         skip()
+    # A failed local write must not replace an in-session draft with the old text.
+    written=page.get_by_role('textbox',name='解題過程',exact=True)
+    question_id=page.evaluate('k=>JSON.parse(localStorage.getItem(k)).ids[18]',key)
+    assert question_id.startswith('tw-gsat-math-a-115-q19:')
+    written_key='learncore:written:tw-gsat-math-a:'+question_id
+    def saved_text():
+        return page.evaluate('k=>JSON.parse(localStorage.getItem(k))',written_key)
+    written.fill('舊草稿')
+    assert saved_text()=='舊草稿'
+    page.evaluate('''()=>{
+      const original=Storage.prototype.setItem;
+      window.restoreWrittenStorage=()=>{Storage.prototype.setItem=original};
+      Storage.prototype.setItem=function(key,value){
+        if(key.startsWith('learncore:written:'))throw new DOMException('full','QuotaExceededError');
+        return original.call(this,key,value);
+      };
+    }''')
+    written.fill('新草稿')
+    warning=page.locator('#storage-warning')
+    warning.wait_for()
+    tap(page,'上一題')
+    page.locator('.session-count').click()
+    page.locator('.question-grid button').nth(18).click()
+    assert written.input_value()=='新草稿'
+    written.fill('看解答前的修改')
     tap(page,'查看參考答案與評分原則')
     tap(page,'略過自評並前往下一題')
+    page.get_by_text('115 學測・第 20 題',exact=True).wait_for()
+    tap(page,'上一題')
+    assert written.input_value()=='看解答前的修改'
+    assert saved_text()=='舊草稿'
+    page.evaluate('window.restoreWrittenStorage()')
+    warning.get_by_role('button',name='重試').click()
+    assert saved_text()=='看解答前的修改'
+    page.locator('.session-count').click()
+    page.locator('.question-grid button').nth(19).click()
     tap(page,'查看參考答案與評分原則')
     tap(page,'已掌握')
     page.get_by_text('2 / 20 題已完成',exact=True).wait_for()
@@ -1205,6 +1295,7 @@ with sync_playwright() as p:
     check_same_slot(b)
     check_concurrent_grades(b)
     check_interrupted_correction(b)
+    check_mixed_resume(b)
     check_partial_credit(b)
     check_index_isolation(b)
     check_lazy_math(b)

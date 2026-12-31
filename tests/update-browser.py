@@ -271,7 +271,7 @@ try:
         # Keep image decoding pending to cover immediate skip on a slow device.
         page.add_init_script("HTMLImageElement.prototype.decode = () => new Promise(() => {})")
         page.reload()
-        for name in ['歷屆','學測歷屆','數學 B','115 學年度','開始練習']:
+        for name in ['歷屆','學測歷屆','數學 B','112 學年度','開始練習']:
             page.get_by_text(name,exact=True).click()
         page.locator('.question img').first.wait_for(state='attached')
         page.locator('.answer-controls[hidden]').wait_for(state='attached')
