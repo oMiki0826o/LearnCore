@@ -145,3 +145,12 @@
 | P0-010、SEC-002 | 寫入與還原失敗、部分下載、重試和索引損壞已分別檢查 | 未完成全部例外分支、第三方依賴及跨平台驗收 |
 
 題解內容補齊與 Google Drive 依使用者指示暫緩。尚未涵蓋實體手機測試、不同瀏覽器之間的還原、使用者匯入的原卷 PDF 備份及低記憶體裝置的效能量測。
+
+## 2026-12-31 補查（eac95a9）
+
+- P0-001、P0-009、CACHE-003 的本機驗證與限制見[改答後的進度復原](phase-1-verification.md)。[發布工作流程](https://github.com/oMiki0826o/LearnCore/actions/runs/52866034945)已通過。兩頁同題只記一次的案例不涵蓋所有同步寫入時序。
+- PERF-003 的歷史描述已過時。src/bank-store.ts 列表按鍵讀取衍生索引，舊版或損壞索引逐包重建。完整備份仍需讀取現版及前版題庫。
+- ARCH-005 靜態核對涵蓋 src/core.ts、src/pack-index.ts、src/catalog.ts、src/navigation.ts、src/session.ts 與 src/responses.ts。新增題庫可以沿用單選評分。無年份須使用 demo，official 與 mock 必須填正整數年份。沒有 family 時，分科測驗物理依名稱歸入 ast，會考歸入 other，無年份自訂題庫歸入 custom。英文單字、日本共通測驗及證照可指定獨立 family。
+- 自訂 family 在歷屆入口預設顯示識別碼。若要求固定的中文標題、專屬科目入口或新的評分方式，仍須補目錄設定或評分處理器。tests/import.test.mjs 的六個合成案例只檢查資料流程，未涵蓋畫面。
+- ARCH-005 本機實測通過。六組合成題庫皆通過 JSON 匯入、壓縮索引往返、可練題數、考試分類與單選正誤判定。共 86 項 Node 測試通過，包含同年同名與無年份試卷標題。此處未驗證新題型。
+- Chromium 的 check_yearless_papers 在 390 px 寬的視窗載入三份無年份試卷。從歷屆的自訂題組選取「單字 (2)」，確認標題保留序號，開始練習後讀到第二份試卷的指定內容。序號依列表順序產生，選卷仍以 examKey 識別。

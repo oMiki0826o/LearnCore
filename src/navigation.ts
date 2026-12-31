@@ -14,6 +14,7 @@ import {
   categoryMatches,
   examFamily,
   examCollections,
+  examLabels,
   courses,
   courseMatches,
   disciplineTopics,
@@ -1216,13 +1217,15 @@ export function createNavigation(p: Ports) {
       selected = route.examKey;
     const scope = scopeOf(subject, { family });
     const exams = examCollections(all(scope));
+    const labels = examLabels(exams, (year) => t('{n} 學年度', { n: year }));
     if (selected) {
-      const exam = exams.find((e) => e.key === selected);
+      const position = exams.findIndex((e) => e.key === selected);
+      const exam = exams[position];
       if (exam) {
         scopePage(
           subject,
           { ...scope, examKey: selected, year: exam.year },
-          [exam.year, exam.label].filter((x) => x !== undefined).join(' '),
+          labels[position].detail,
           () => go({ tab: 'years', family, subject: subject.id }),
         );
         return;
@@ -1233,14 +1236,12 @@ export function createNavigation(p: Ports) {
       () => go({ tab: 'years', family }),
       t(families.find((f) => f.id === family)?.label ?? '歷屆試題'),
     );
-    for (const exam of exams) {
+    for (const [index, exam] of exams.entries()) {
       const year = exam.year;
-      const label = year !== undefined ? t('{n} 學年度', { n: year }) : exam.label;
-      const suffix = exams.filter((e) => e.year === year).length > 1 ? ' · ' + exam.label : '';
       const sub = { ...scope, examKey: exam.key };
       p.root.append(
         card(
-          label + suffix,
+          labels[index].card,
           countLabel(sub),
           () => go({ tab: 'years', family, subject: subject.id, examKey: exam.key }),
           year !== undefined ? String(year).slice(-2) : 'exam',

@@ -1,6 +1,10 @@
 import { zipSync, strToU8 } from 'fflate';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { compactIndex, expandIndex } from '../dist/src/pack-index.js';
+import { examCollections } from '../dist/src/catalog.js';
+import { grade } from '../dist/src/responses.js';
+import { scopeCounts } from '../dist/src/session.js';
 import {
   parseImport,
   MAX_BYTES,
@@ -231,3 +235,36 @@ test('large banks above 12 MiB work with JSON, stored ZIP and folder inputs', as
   await assert.rejects(parseArchive(zip), /64 MiB/);
   await assert.rejects(fileImport({ size: MAX_PACK_BYTES + 1 }), /88 MiB/);
 });
+
+for (const [subject, exam, year, family, expected] of [
+  ['physics', '分科測驗物理', 115, undefined, 'ast'],
+  ['cap', '國中教育會考', 115, undefined, 'other'],
+  ['vocab', '英文單字', undefined, 'vocabulary', 'vocabulary'],
+  ['japanese', '大学入学共通テスト', 2026, 'jp-test', 'jp-test'],
+  ['certificate', '證照', 2026, 'cert', 'cert'],
+  ['personal', '無年份自訂題庫', undefined, undefined, 'custom'],
+]) {
+  test('ARCH-005 import, index and grade: ' + exam, () => {
+    const data = structuredClone(pack);
+    data.subjects[0].id = subject;
+    data.questions[0].subject = subject;
+    data.questions[0].source = {
+      kind: year ? 'official' : 'demo',
+      exam,
+      number: '1',
+      year,
+      family,
+    };
+    const { subjects, questions } = parseImport(JSON.stringify(data));
+    const index = JSON.parse(JSON.stringify({ ...compactIndex(questions), subjects, count: 1 }));
+    const rows = expandIndex(index);
+    assert.deepEqual(scopeCounts(rows, { subject }), { total: 1, available: 1 });
+    const exams = examCollections(rows);
+    assert.equal(exams.length, 1);
+    assert.equal(exams[0].family, expected);
+    assert.equal(exams[0].label, exam);
+    assert.equal(exams[0].year, year);
+    assert.equal(grade(questions[0], ['b']), true);
+    assert.equal(grade(questions[0], ['a']), false);
+  });
+}

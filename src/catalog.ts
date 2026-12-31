@@ -62,6 +62,30 @@ export function examCollections(qs: Question[]) {
       (b.year ?? 0) - (a.year ?? 0) || a.label.localeCompare(b.label) || a.key.localeCompare(b.key),
   );
 }
+export function examLabels(
+  exams: { year?: number; label: string }[],
+  formatYear: (year: number) => string,
+) {
+  const years = new Map<number, number>();
+  for (const { year } of exams) if (year !== undefined) years.set(year, (years.get(year) ?? 0) + 1);
+  const totals = new Map<string, number>();
+  const labels = exams.map(({ year, label }) => {
+    const title =
+      year === undefined ? label : formatYear(year) + (years.get(year) === 1 ? '' : ' · ' + label);
+    totals.set(title, (totals.get(title) ?? 0) + 1);
+    return title;
+  });
+  const seen = new Map<string, number>();
+  return labels.map((title, position) => {
+    const { year, label } = exams[position];
+    const detail = year === undefined ? label : year + ' ' + label;
+    if (totals.get(title) === 1) return { card: title, detail };
+    const index = (seen.get(title) ?? 0) + 1;
+    seen.set(title, index);
+    const suffix = ' (' + index + ')';
+    return { card: title + suffix, detail: detail + suffix };
+  });
+}
 export function categoryMatches(category: Category, id: string) {
   return (
     category === 'custom' || subjectIds(category).some((x) => id === x || id.startsWith(x + '-'))

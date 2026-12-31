@@ -327,6 +327,32 @@ def check_import_race(browser):
         assert [row['id'] for row in saved['banks']]==[pack['id']]
     print('Cross-tab rename conflict left the original bank intact')
 
+def check_yearless_papers(browser):
+    with browser.new_context(service_workers='block',viewport={'width':390,'height':844}) as ctx:
+        page=ctx.new_page()
+        page.goto('http://127.0.0.1:8765/')
+        page.evaluate('''async()=>{
+          const {putBank}=await import('./src/bank-store.js');
+          const pack=await (await fetch('./packs/import-example.json')).json();
+          pack.subjects[0].name='無年份練習';
+          pack.questions=['a','b','c'].map(id=>({
+            ...pack.questions[0],id,content:'確認卷別 '+id,
+            source:{kind:'demo',exam:id==='c'?'片語':'單字',number:'1',examId:id}
+          }));
+          await putBank(pack);
+        }''')
+        page.reload()
+        tab(page,'歷屆')
+        tap(page,'自訂題組')
+        tap(page,'無年份練習')
+        for label in ['單字 (1)','片語']:
+            page.get_by_text(label,exact=True).wait_for()
+        tap(page,'單字 (2)')
+        page.get_by_role('heading',name='單字 (2)',exact=True).wait_for()
+        tap(page,'開始練習')
+        page.get_by_text('確認卷別 b',exact=True).wait_for()
+    print('Yearless papers kept unique labels and opened the selected second paper')
+
 def check_mock_review(browser):
     with browser.new_context(service_workers='block',viewport={'width':390,'height':844},is_mobile=True,has_touch=True) as ctx:
         page=ctx.new_page()
@@ -1170,6 +1196,7 @@ with sync_playwright() as p:
     check_backup_share(b)
     check_report_cancel(b)
     check_import_race(b)
+    check_yearless_papers(b)
     check_mock_review(b)
     check_fallbacks(b)
     check_bank_isolation(b)

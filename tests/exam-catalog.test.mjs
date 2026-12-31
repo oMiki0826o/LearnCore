@@ -6,6 +6,7 @@ import {
   examFamily,
   examKey,
   examCollections,
+  examLabels,
 } from '../dist/src/catalog.js';
 import { buildSession, scoped, completePaper } from '../dist/src/session.js';
 const q = (id, subject, exam, kind = 'official', examId = undefined) => ({
@@ -73,4 +74,30 @@ test('complete-paper guard requires consistent declared count and unique questio
   assert.equal(completePaper([a, b], scope), true);
   assert.equal(completePaper([a], scope), false);
   assert.equal(completePaper([a, { ...b, source: { ...b.source, number: '1' } }], scope), false);
+});
+
+test('yearless titles appear once and same-name papers remain distinguishable', () => {
+  const papers = [
+    { label: '英文單字' },
+    { label: '英文片語' },
+    { year: 115, label: '北模' },
+    { year: 115, label: '北模' },
+    { year: 115, label: '南模' },
+    { year: 114, label: '學測' },
+  ];
+  const labels = examLabels(papers, (year) => year + ' 學年度');
+  assert.deepEqual(
+    labels.map((entry) => entry.card),
+    [
+      '英文單字',
+      '英文片語',
+      '115 學年度 · 北模 (1)',
+      '115 學年度 · 北模 (2)',
+      '115 學年度 · 南模',
+      '114 學年度',
+    ],
+  );
+  assert.equal(labels[0].detail, '英文單字');
+  assert.equal(labels[3].detail, '115 北模 (2)');
+  assert.equal(labels[5].detail, '114 學測');
 });
