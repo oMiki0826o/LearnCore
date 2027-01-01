@@ -847,13 +847,14 @@ def check_session_retry(browser):
     context.close()
 
 def check_answer_storage(browser):
-    for journal_fails,skip_first in ((False,False),(True,False),(True,True)):
-        page=browser.new_page()
+    for journal_fails,skip_first,late_abort in ((False,False,False),(True,False,False),(True,True,False),(False,False,True)):
+        context=browser.new_context()
+        page=context.new_page()
         page.goto('http://127.0.0.1:8765/')
         year(page,115)
         tap(page,'開始練習')
         page.get_by_role('button',name='(2) 30 元').wait_for()
-        page.evaluate("""failJournal=>{
+        page.evaluate("""([failJournal,lateAbort])=>{
           const write=Storage.prototype.setItem, transaction=IDBDatabase.prototype.transaction;
           const quota=()=>{throw new DOMException('test quota','QuotaExceededError')};
           Storage.prototype.setItem=function(key,value){
@@ -865,14 +866,23 @@ def check_answer_storage(browser):
             return write.call(this,key,value);
           };
           IDBDatabase.prototype.transaction=function(stores,mode,...rest){
-            if(this.name==='learncore-learning' && mode==='readwrite') quota();
+            if(!lateAbort && this.name==='learncore-learning' && mode==='readwrite') quota();
             return transaction.call(this,stores,mode,...rest);
           };
+          if(lateAbort){
+            const add=IDBObjectStore.prototype.add;
+            IDBObjectStore.prototype.add=function(...args){
+              const request=add.apply(this,args);
+              if(this.name==='events' && this.transaction.db.name==='learncore-learning')
+                request.addEventListener('success',()=>this.transaction.abort());
+              return request;
+            };
+          }
           window.restoreStorage=()=>{
             // Session storage remains full until reload. Only IndexedDB recovers.
             IDBDatabase.prototype.transaction=transaction;
           };
-        }""",journal_fails)
+        }""",[journal_fails,late_abort])
         if skip_first:
             tap(page,'跳過')
             advance=page.get_by_role('button',name='下一題',exact=True)
@@ -886,7 +896,14 @@ def check_answer_storage(browser):
         else:
             page.get_by_role('button',name='(2) 30 元').click()
         tap(page,'確認答案')
-        page.get_by_text('儲存空間不足',exact=False).wait_for()
+        page.get_by_text('作答資料庫寫入失敗' if late_abort else '儲存空間不足',exact=False).wait_for()
+        if late_abort:
+            assert page.get_by_role('button',name='下一題',exact=True).is_disabled()
+            assert page.evaluate("""async()=>{
+              const {historyRows,progress,refreshProgress}=await import('./src/learning.js');
+              await refreshProgress();
+              return [(await historyRows()).length,progress.size];
+            }""")==[0,0]
         pending="Object.keys(localStorage).filter(k=>k.startsWith('learncore:pending:')).length"
         assert page.evaluate(pending)==int(not journal_fails)
         if not journal_fails:
@@ -907,7 +924,12 @@ def check_answer_storage(browser):
             wait_until(page, "!document.querySelector('.practice-footer button').disabled")
             assert advance.is_enabled()
             assert page.evaluate("JSON.parse(localStorage.getItem('learncore:session:v3:tw-gsat-math-a')).pos")==int(skip_first)
-        page.reload()
+        if late_abort:
+            page.close()
+            page=context.new_page()
+            page.goto('http://127.0.0.1:8765/')
+        else:
+            page.reload()
         page.get_by_role('heading',name='選擇科目',exact=True).wait_for()
         assert page.evaluate(pending)==0
         assert page.evaluate("""async()=>{
@@ -922,8 +944,8 @@ def check_answer_storage(browser):
         checkpoint=page.evaluate("JSON.parse(localStorage.getItem('learncore:session:v3:tw-gsat-math-a'))")
         assert checkpoint['results']==([None,True] if skip_first else [True])
         assert checkpoint['pos']==len(checkpoint['results'])
-        page.close()
-    print('Answer quota recovery and repeated retry preserved one event and one attempt')
+        context.close()
+    print('Answer quota recovery, late abort and repeated retry preserved one event and one attempt')
 
 def check_index_isolation(browser):
     context=browser.new_context(service_workers='block')
