@@ -48,3 +48,27 @@ test('streamed backup preserves UTF-8 across multiple compressed chunks', async 
   assert.ok(zip.length > 8192);
   assert.equal(await backupText(new Blob([zip])), text);
 });
+
+test('backup text handles split UTF-8 and rejects unfinished characters in both formats', async () => {
+  const prefix = ' '.repeat(4096 - 30 - 'LearnCore.json'.length - 1);
+  const text = prefix + '學測';
+  const bytes = strToU8(text);
+  const truncated = bytes.subarray(0, bytes.length - 1);
+  for (const wrap of [
+    (data) => data,
+    (data) => zipSync({ 'LearnCore.json': data }, { level: 0 }),
+  ]) {
+    assert.equal(await backupText(new Blob([wrap(bytes)])), text);
+    await assert.rejects(backupText(new Blob([wrap(truncated)])), /編碼錯誤/);
+  }
+});
+
+test('adaptive decompression preserves boundaries when ZIP entries switch ratios', async () => {
+  const { readArchive } = await import('../dist/src/archive.js');
+  const first = strToU8('測試'.repeat(1000000));
+  const last = strToU8('second file'.repeat(1000));
+  const zip = zipSync({ first, last: [last, { level: 0 }] });
+  const files = await readArchive(zip, () => {});
+  assert.deepEqual(files.first, first);
+  assert.deepEqual(files.last, last);
+});
