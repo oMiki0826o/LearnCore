@@ -241,6 +241,7 @@ def check_reinstall(browser):
         page.on('dialog',lambda dialog: dialog.accept())
         page.goto('http://127.0.0.1:8765/')
         pack=page.request.get('http://127.0.0.1:8765/packs/import-example.json').json()
+        pack['questions'][0]['solutionStatus']='reviewed'
         def install():
             tab(page,'設定')
             tap(page,'＋ 匯入題庫')
@@ -255,17 +256,28 @@ def check_reinstall(browser):
             assert page.locator('.stat-tile strong').nth(1).inner_text()=='1'
         install()
         page.locator('.bank-row .browse-card').first.click()
+        assert '作者標示已複核 1 題' in page.locator('main').inner_text()
+        assert 'LearnCore 未獨立複核' in page.locator('main').inner_text()
+        assert 'AI 複核' not in page.locator('main').inner_text()
         with page.expect_download() as exported:
             tap(page,'匯出題庫')
         with open(exported.value.path(), encoding='utf-8') as stream:
             question=json.load(stream)['questions'][0]
+            assert question['solutionStatus']=='reviewed'
             assert question['content'] and question['response']==pack['questions'][0]['response']
         tab(page,'練習')
         for name in ['自訂題組','自訂科目','所有章節','基本運算','開始練習']:
             tap(page,name)
         page.locator('.choice[data-id="b"]').click()
         tap(page,'確認答案')
+        page.locator('.solution-body h3').wait_for()
+        assert 'LearnCore 未獨立複核' in page.locator('.solution-body').inner_text()
+        assert '答案已比對大考中心' not in page.locator('.solution-body').inner_text()
         tap(page,'下一題 →')
+        tap(page,'回看最後一題')
+        page.locator('.review-dialog .solution-body h3').wait_for()
+        assert '題庫作者標示已複核，LearnCore 未獨立複核。' in page.locator('.review-dialog').inner_text()
+        tap(page,'關閉')
         back(page)
         verify()
         pack['version']='1.1.0'

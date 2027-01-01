@@ -1260,24 +1260,31 @@ export function createNavigation(p: Ports) {
     const qs = bank.questions;
     const reviewed = qs.filter((q) => q.solutionStatus === 'reviewed').length;
     const draft = qs.filter((q) => q.solutionStatus === 'draft').length;
-    p.root.append(
-      el('p', qs.length + ' 題 · 已複核詳解 ' + reviewed + ' 題 · 推導待複核 ' + draft + ' 題'),
-    );
-    p.root.append(
-      el(
-        'p',
-        '已複核覆蓋率 ' +
-          ((100 * reviewed) / qs.length).toFixed(1) +
-          '% · ' +
-          (bundled(bank.id)
-            ? qs.every((q) => q.source.family === 'training')
+    if (!bundled(bank.id)) {
+      p.root.append(
+        el('p', t('{total} 題 · 作者標示已複核 {reviewed} 題', { total: qs.length, reviewed })),
+        el('p', t('本機匯入，LearnCore 未獨立複核。授權依原作者說明。'), 'muted'),
+      );
+    } else {
+      p.root.append(
+        el(
+          'p',
+          t('{total} 題 · AI 複核 {reviewed} 題 · 推導待複核 {draft} 題', {
+            total: qs.length,
+            reviewed,
+            draft,
+          }),
+        ),
+        el(
+          'p',
+          t('AI 複核覆蓋率 {rate}%', { rate: ((100 * reviewed) / qs.length).toFixed(1) }) +
+            ' · ' +
+            (qs.every((q) => q.source.family === 'training')
               ? '專項練習，由講義改編，非歷屆試題。'
-              : '試題來源：大考中心。素材依原來源條件使用。'
-            : '本機匯入，授權依原作者說明。'),
-        'muted',
-      ),
-    );
-    if (bundled(bank.id)) {
+              : '試題來源：大考中心。素材依原來源條件使用。'),
+          'muted',
+        ),
+      );
       p.root.append(
         el(
           'p',

@@ -1,5 +1,17 @@
 export type Locale = 'zh-Hant' | 'en';
 const en: Record<string, string> = {
+  '{total} 題 · 作者標示已複核 {reviewed} 題':
+    '{total} questions · {reviewed} marked as reviewed by the author',
+  '本機匯入，LearnCore 未獨立複核。授權依原作者說明。':
+    'Imported locally. LearnCore has not independently reviewed this bank. See the author’s license.',
+  '{total} 題 · AI 複核 {reviewed} 題 · 推導待複核 {draft} 題':
+    '{total} questions · {reviewed} reviewed by AI · {draft} pending review',
+  'AI 複核覆蓋率 {rate}%': '{rate}% reviewed by AI',
+  '題庫作者標示已複核，LearnCore 未獨立複核。':
+    'Marked as reviewed by the author. LearnCore has not independently reviewed this explanation.',
+  '自訂題庫解析，LearnCore 未獨立複核。':
+    'Custom explanation. LearnCore has not independently reviewed it.',
+  解題過程尚待複核: 'Solution steps pending review',
   匯出題庫: 'Export bank',
   '可瀏覽章節，安裝題庫後即可練習。': 'Browse topics here. Install a bank to start practicing.',
   '{n}% 完成率': '{n}% complete',

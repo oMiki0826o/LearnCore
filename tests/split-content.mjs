@@ -485,3 +485,21 @@ test('science transcripts contain no broken glyphs in stems, shared passages or 
     }
   }
 });
+
+import { reviewFingerprint } from '../scripts/review-fingerprint.mjs';
+
+test('reviewed explanations remain bound to the assessed question, answer and images', () => {
+  const hashes = JSON.parse(readFileSync('docs/review-baseline.json', 'utf8'));
+  const seen = new Set();
+  for (const entry of read('packs/index.json')) {
+    for (const q of read('packs/' + entry.file).questions) {
+      if (q.solutionStatus !== 'reviewed') continue;
+      const key = entry.id + '/' + q.id;
+      const expected = hashes[key];
+      assert.ok(expected, key + ' lacks a review record');
+      assert.equal(reviewFingerprint(entry.id, q), expected, key + ' changed since review');
+      seen.add(key);
+    }
+  }
+  assert.deepEqual(seen, new Set(Object.keys(hashes)));
+});

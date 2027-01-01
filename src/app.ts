@@ -111,6 +111,18 @@ function typeset(node: HTMLElement) {
     });
 }
 let readingController: AbortController | undefined;
+function appendReviewNote(target: HTMLElement, bank: Pack, q: Question) {
+  if (q.solutionStatus === 'answer-key') return;
+  if (!bundled(bank.id)) {
+    const message =
+      q.solutionStatus === 'reviewed'
+        ? '題庫作者標示已複核，LearnCore 未獨立複核。'
+        : '自訂題庫解析，LearnCore 未獨立複核。';
+    target.append(el('p', t(message), 'muted'));
+  } else if (q.solutionStatus === 'draft') {
+    target.append(el('p', t('解題過程尚待複核'), 'muted'));
+  }
+}
 function readingSignal() {
   readingController?.abort();
   readingController = new AbortController();
@@ -927,7 +939,7 @@ function reviewButton(
             el('h3', t('解析')),
             reading(text, (name) => bank.images?.[name]),
           );
-          if (q.solutionStatus === 'draft') solution.append(el('p', '解題過程尚待複核', 'muted'));
+          appendReviewNote(solution, bank, q);
           typeset(solution);
         } catch {
           if (!signal.aborted && modal.isConnected)
@@ -1616,6 +1628,7 @@ function practice(newSession = false, loaded?: Question) {
           explanation.append(el('p', check, 'muted'), details);
         } else if (bundled(bank.id))
           explanation.append(el('p', '此瀏覽器無法驗證解答檔案的完整性。', 'muted'));
+        appendReviewNote(explanation, bank, q);
         typeset(explanation);
       } catch {
         explanation.replaceChildren(
@@ -1631,8 +1644,6 @@ function practice(newSession = false, loaded?: Question) {
     result.append(
       reportPanel({ bank: pack.id, version: pack.version, question: q.id, revision: q.revision }),
     );
-    if (!keyOnly && q.solutionStatus === 'draft')
-      result.append(el('p', t('解題過程尚待複核'), 'muted'));
     typeset(result);
     result.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
