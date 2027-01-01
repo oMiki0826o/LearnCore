@@ -410,7 +410,7 @@ test('all knowledge links resolve in both directions and are available offline',
   }
   assert.deepEqual(
     { articles, multi, objective, manual, reviewed, images: images.size },
-    { articles: 217, multi: 1119, objective: 2159, manual: 401, reviewed: 21, images: 733 },
+    { articles: 217, multi: 1119, objective: 2159, manual: 401, reviewed: 40, images: 733 },
   );
 });
 

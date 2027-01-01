@@ -51,7 +51,7 @@ test('every question has independent source regions and a worked solution', () =
         q.title &&
         q.solution.length > 20 &&
         q.solutionStatus ===
-          (q.source.year === 115 || q.id === 'tw-gsat-math-a-111-q01' ? 'reviewed' : 'draft'),
+          ([111, 115].includes(q.source.year) ? 'reviewed' : 'draft'),
     ),
   );
   assert.ok(
