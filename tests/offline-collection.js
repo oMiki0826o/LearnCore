@@ -103,6 +103,14 @@
             q.id + ' inline formula',
           )
         }
+        if (q.id === 'tw-gsat-science-115-q17') {
+          const group = document.querySelector('.reading-material')
+          expect(group.querySelector('.source-crop').open, q.id + ' diagram beside table')
+          expect(group.querySelector('table').textContent.includes('−133℃'), q.id + ' lunar night')
+        }
+        if (q.id === 'tw-gsat-science-115-q16') {
+          expect(document.querySelector('.question .source-crop').open, q.id + ' graph choices')
+        }
         const originals = [...document.querySelectorAll('.source-crop')]
         for (const original of originals) {
           if (!original.open) {

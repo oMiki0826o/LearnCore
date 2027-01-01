@@ -410,7 +410,7 @@ test('all knowledge links resolve in both directions and are available offline',
   }
   assert.deepEqual(
     { articles, multi, objective, manual, reviewed, images: images.size },
-    { articles: 217, multi: 1119, objective: 2159, manual: 401, reviewed: 21, images: 722 },
+    { articles: 217, multi: 1119, objective: 2159, manual: 401, reviewed: 21, images: 733 },
   );
 });
 
@@ -435,4 +435,53 @@ test('draft comparison grades numeric and expression answers using the practice 
   assert.equal(matches('number', 0.3, 0.1 + 0.2), true);
   assert.equal(matches('number', 0.3, '0.30000000000000004'), true);
   assert.equal(matches('manual', undefined, 42), null);
+});
+
+test('GSAT math B retains readable stems, groups, tables and formula options', () => {
+  const bank = 'tw-gsat-math-b';
+  const papers = Array.from({ length: 100 }, (_, i) => {
+    const year = 111 + Math.floor(i / 20);
+    const id = bank + '-' + year + '-q' + String((i % 20) + 1).padStart(2, '0');
+    const { question } = read('packs/content/' + bank + '/question-' + id + '.json');
+    const texts = [
+      question.content,
+      question.material?.content ?? '',
+      ...(question.response.options ?? []).map((o) => o.text),
+    ];
+    for (const text of texts) assert.doesNotMatch(text, /[\ue000-\uf8ff\ufffd]/u, id);
+    return question;
+  });
+  const table = papers[29].content
+    .split('\n')
+    .filter((line) => line.startsWith('|'))
+    .map((line) => line.slice(1, -1).split('|').map((cell) => cell.trim()));
+  assert.deepEqual(table.map((row) => row.length), [14, 14, 14, 14]);
+  assert.deepEqual(table[2].slice(1, 6), ['X', '', '', '2X', '']);
+  assert.deepEqual(table[3].slice(1, 6), ['Y', '', '2Y', '', '4Y']);
+  assert.ok(papers[35].content.includes('\\frac{\\Box\\Box\\Box}{24}'));
+  const questions = papers.slice(0, 20);
+  assert.equal(questions[2].response.options[4].text, '35');
+  assert.match(questions[15].content, /\\frac\{1\}\{15\}.*\\frac\{2\}\{9\}/);
+  assert.deepEqual(
+    questions[17].response.options.map((o) => o.text),
+    [36, 18, 20, 10, 8].map((d) => '$\\frac{\\pi}{' + d + '}$'),
+  );
+  for (const q of questions.slice(17)) {
+    assert.ok(q.material.content.includes('偏移距離'));
+    assert.ok(q.material.assets.includes('111-group-18-20-0.webp'));
+  }
+});
+
+test('science transcripts contain no broken glyphs in stems, shared passages or choices', () => {
+  const { questions } = read('packs/gsat-science.json');
+  assert.equal(questions.length, 289);
+  for (const q of questions) {
+    for (const value of [
+      q.content,
+      q.material?.content ?? '',
+      ...(q.response.options ?? []).map((o) => o.text),
+    ]) {
+      assert.doesNotMatch(value, /[\ue000-\uf8ff\ufffd]/u, q.id);
+    }
+  }
 });

@@ -45,10 +45,11 @@ export function renderMaterial(
       !textFirst ||
       broken ||
       needsPicture ||
-      (!table &&
-        /(?:如|見|右|左|下|上|附|依|據|由)[圖表]|[圖表]\s*[0-9一二三四五六七八九]|照片|地圖|畫底線|底線處|框內|\b(?:picture|diagram|graph|chart|figure)s?\b/i.test(
-          material.content,
-        ));
+      // A reconstructed table does not replace a separate diagram in the same passage.
+      /(?:如|見|右|左|下|上|附|依|據|由)圖|圖\s*[0-9一二三四五六七八九]|照片|地圖|畫底線|底線處|框內|\b(?:picture|diagram|graph|chart|figure)s?\b/i.test(
+        material.content,
+      ) ||
+      (!table && /(?:如|見|右|左|下|上|附|依|據|由)表|表\s*[0-9一二三四五六七八九]/.test(material.content));
     const original = document.createElement('details');
     original.className = 'source-crop';
     original.open = required;
