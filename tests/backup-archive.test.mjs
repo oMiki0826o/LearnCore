@@ -32,3 +32,19 @@ test('oversized uncompressed backup metadata is rejected before decompression', 
   view.setUint32(central + 24, maxBytes + 1, true);
   await assert.rejects(backupText(new Blob([zip])), /192 MiB/);
 });
+
+test('compressed backups cannot silently truncate output to a declared prefix', async () => {
+  const zip = zipSync({ 'LearnCore.json': strToU8('{}' + ' '.repeat(32768)) });
+  const view = new DataView(zip.buffer, zip.byteOffset, zip.length);
+  const central = view.getUint32(zip.length - 6, true);
+  view.setUint32(22, 2, true);
+  view.setUint32(central + 24, 2, true);
+  await assert.rejects(backupText(new Blob([zip])));
+});
+
+test('streamed backup preserves UTF-8 across multiple compressed chunks', async () => {
+  const text = JSON.stringify(Array.from({ length: 24000 }, (_, i) => '練習' + i));
+  const zip = zipSync({ 'LearnCore.json': strToU8(text) });
+  assert.ok(zip.length > 8192);
+  assert.equal(await backupText(new Blob([zip])), text);
+});

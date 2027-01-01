@@ -1,4 +1,4 @@
-import { unzip } from 'fflate';
+import { readArchive } from './archive.js';
 
 export const maxBytes = 192 * 1024 * 1024;
 // Include space for ZIP metadata and incompressible DEFLATE blocks.
@@ -34,38 +34,25 @@ export async function backupText(file: Blob): Promise<string> {
     return file.text();
   }
   const data = new Uint8Array(await file.arrayBuffer());
-  return new Promise((resolve, reject) => {
-    let size = 0;
-    unzip(
-      data,
-      {
-        filter(entry) {
-          if (
-            size ||
-            entry.name !== 'LearnCore.json' ||
-            ![0, 8].includes(entry.compression) ||
-            !Number.isSafeInteger(entry.originalSize) ||
-            entry.originalSize <= 0 ||
-            entry.originalSize > maxBytes ||
-            !Number.isSafeInteger(entry.size) ||
-            entry.size <= 0 ||
-            entry.size > data.length
-          )
-            throw Error('ZIP 備份須只含一份 192 MiB 以內的 LearnCore.json');
-          size = entry.originalSize;
-          return true;
-        },
-      },
-      (error, files) => {
-        if (error) return reject(error);
-        const bytes = files['LearnCore.json'];
-        if (!size || bytes?.length !== size) return reject(Error('ZIP 備份大小不符'));
-        try {
-          resolve(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
-        } catch {
-          reject(Error('備份文字編碼錯誤'));
-        }
-      },
-    );
+  let size = 0;
+  const files = await readArchive(data, (entry) => {
+    if (
+      size ||
+      entry.name !== 'LearnCore.json' ||
+      ![0, 8].includes(entry.compression) ||
+      !Number.isSafeInteger(entry.originalSize) ||
+      entry.originalSize <= 0 ||
+      entry.originalSize > maxBytes ||
+      !Number.isSafeInteger(entry.size) ||
+      entry.size <= 0 ||
+      entry.size > data.length
+    )
+      throw Error('ZIP 備份須只含一份 192 MiB 以內的 LearnCore.json');
+    size = entry.originalSize;
   });
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(files['LearnCore.json']);
+  } catch {
+    throw Error('備份文字編碼錯誤');
+  }
 }

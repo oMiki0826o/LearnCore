@@ -268,3 +268,16 @@ for (const [subject, exam, year, family, expected] of [
     assert.equal(grade(questions[0], ['a']), false);
   });
 }
+
+test('ZIP rejects excess output and mismatched local file names before accepting JSON', async () => {
+  const raw = JSON.stringify(pack);
+  const zip = zipSync({ 'pack.json': strToU8(raw + ' '.repeat(32768)) });
+  const view = new DataView(zip.buffer, zip.byteOffset, zip.length);
+  const central = view.getUint32(zip.length - 6, true);
+  const renamed = zip.slice();
+  renamed[30] = 120;
+  await assert.rejects(parseArchive(renamed), /資訊不符/);
+  view.setUint32(22, strToU8(raw).length, true);
+  view.setUint32(central + 24, strToU8(raw).length, true);
+  await assert.rejects(parseArchive(zip), /大小不符/);
+});

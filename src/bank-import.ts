@@ -2,7 +2,7 @@ import { sameData } from './same-data.js';
 import { safeId } from './identifiers.js';
 import { parseMarkdown } from './markdown.js';
 import { checkImportedImages, encodeImage, validateAssets } from './asset-library.js';
-import { unzip } from 'fflate';
+import { readArchive } from './archive.js';
 import { parsePack, type Pack } from './core.js';
 const MiB = 1024 * 1024;
 export const MAX_BYTES = 64 * MiB;
@@ -209,45 +209,24 @@ export async function folderImport(selection: ArrayLike<File>): Promise<Pack> {
 }
 export async function parseArchive(data: Uint8Array): Promise<Pack> {
   if (data.byteLength > MAX_BYTES) throw Error('ZIP 超過 64 MiB');
-  const seen = new Map<string, number>();
   let total = 0,
     entries = 0;
-  const files = await new Promise<Record<string, Uint8Array>>((resolve, reject) => {
-    try {
-      unzip(
-        data,
-        {
-          filter(file) {
-            if (++entries > MAX_ENTRIES) throw Error('ZIP 檔案數超過上限');
-            const name = file.name;
-            if ((name === 'questions/' || name === 'assets/') && file.originalSize === 0)
-              return false;
-            if (!validEntry(name) || seen.has(name))
-              throw Error('ZIP 含不支援或重複的路徑：' + name);
-            if (
-              !Number.isSafeInteger(file.originalSize) ||
-              file.originalSize < 0 ||
-              !Number.isSafeInteger(file.size) ||
-              file.size < 0 ||
-              ![0, 8].includes(file.compression)
-            )
-              throw Error('ZIP 中央目錄無效');
-            total += file.originalSize;
-            if (total > MAX_BYTES) throw Error('ZIP 解壓縮大小超過 64 MiB');
-            seen.set(name, file.originalSize);
-            return true;
-          },
-        },
-        (err, result) => (err ? reject(err) : resolve(result)),
-      );
-    } catch (e) {
-      reject(e);
-    }
+  const files = await readArchive(data, (file) => {
+    if (++entries > MAX_ENTRIES) throw Error('ZIP 檔案數超過上限');
+    const name = file.name;
+    if ((name === 'questions/' || name === 'assets/') && file.originalSize === 0) return;
+    if (!validEntry(name)) throw Error('ZIP 含不支援或重複的路徑：' + name);
+    if (
+      !Number.isSafeInteger(file.originalSize) ||
+      file.originalSize < 0 ||
+      !Number.isSafeInteger(file.size) ||
+      file.size < 0 ||
+      ![0, 8].includes(file.compression)
+    )
+      throw Error('ZIP 中央目錄無效');
+    total += file.originalSize;
+    if (total > MAX_BYTES) throw Error('ZIP 解壓縮大小超過 64 MiB');
   });
-  for (const [name, size] of seen) {
-    if (!Object.hasOwn(files, name) || files[name].length !== size)
-      throw Error('ZIP 檔案大小不符：' + name);
-  }
   return parseEntries(files);
 }
 function parseEntries(files: Record<string, Uint8Array>): Pack {
